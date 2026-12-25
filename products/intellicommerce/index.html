@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IntelliCommerce — Intelligence Behind Every Transaction</title><meta name="description" content="IntelliCommerce unifies storefronts, stores, warehouses, suppliers, payments and last-mile delivery into one AI-orchestrated commerce network — sensing…"><link rel="canonical" href="https://w3.intellisoft-tech.com/products/intellicommerce/"><meta property="og:type" content="website"><meta property="og:site_name" content="Intellisoft Technologies"><meta property="og:title" content="IntelliCommerce — Intelligence Behind Every Transaction"><meta property="og:description" content="IntelliCommerce unifies storefronts, stores, warehouses, suppliers, payments and last-mile delivery into one AI-orchestrated commerce network — sensing…"><meta property="og:url" content="https://w3.intellisoft-tech.com/products/intellicommerce/"><meta property="og:image" content="https://w3.intellisoft-tech.com/assets/icon-512.png"><meta name="theme-color" content="#14222c"><link rel="icon" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;800&display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --bg:#0A0F1C;
+    --bg-panel:#111A2E;
+    --bg-panel-2:#161F38;
+    --line: rgba(232,236,244,0.09);
+    --line-strong: rgba(232,236,244,0.16);
+    --text:#E9EDF6;
+    --text-dim:#8A93AD;
+    --text-faint:#5C6480;
+    --teal:#17E8C8;
+    --teal-dim: rgba(23,232,200,0.14);
+    --amber:#FF8A42;
+    --amber-dim: rgba(255,138,66,0.14);
+    --radius: 14px;
+    --disp: 'IBM Plex Sans', Arial, sans-serif;
+    --body: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+    --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.55;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1160px; margin:0 auto; padding:0 32px;}
+  @media (max-width:640px){ .wrap{padding:0 20px;} }
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--teal);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:7px; height:7px;
+    background:var(--teal);
+    border-radius:50%;
+    box-shadow:0 0 10px var(--teal);
+    flex:none;
+  }
+  .eyebrow.amber{color:var(--amber);}
+  .eyebrow.amber::before{background:var(--amber); box-shadow:0 0 10px var(--amber);}
+
+  h1,h2,h3{font-family:var(--disp); font-weight:600; letter-spacing:-0.01em;}
+  .section-title{
+    font-size:clamp(28px,4vw,42px);
+    line-height:1.12;
+    max-width:820px;
+    margin-bottom:16px;
+  }
+  .section-sub{
+    color:var(--text-dim);
+    font-size:17px;
+    max-width:640px;
+    margin-bottom:44px;
+  }
+  section{padding:96px 0; position:relative;}
+  .divider{
+    height:1px;
+    background:linear-gradient(90deg, transparent, var(--line-strong) 20%, var(--line-strong) 80%, transparent);
+  }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    backdrop-filter: blur(14px) saturate(140%);
+    background:rgba(10,15,28,0.72);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1160px; margin:0 auto; padding:0 32px;
+    height:68px; display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{
+    font-family:var(--disp); font-weight:700; font-size:19px;
+    display:flex; align-items:center; gap:10px; letter-spacing:-0.01em;
+  }
+  .brand-mark{
+    width:22px; height:22px; position:relative; flex:none;
+  }
+  .brand-mark span{
+    position:absolute; width:6px; height:6px; border-radius:50%; background:var(--teal);
+  }
+  .nav-links{display:flex; gap:30px; font-size:14px; color:var(--text-dim);}
+  .nav-links a{text-decoration:none; transition:color .2s;}
+  .nav-links a:hover{color:var(--text);}
+  .nav-cta{
+    font-family:var(--mono); font-size:13px;
+    border:1px solid var(--line-strong);
+    padding:9px 16px; border-radius:8px;
+    text-decoration:none;
+    transition: border-color .2s, background .2s;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{border-color:var(--teal); background:var(--teal-dim);}
+  @media (max-width:860px){ .nav-links{display:none;} }
+
+
+  /* ---------- PRODUCT IDENTITY BANNER ---------- */
+  .product-brand{
+    font-family:var(--mono); font-size:13px; font-weight:600;
+    letter-spacing:.22em; text-transform:uppercase; color:var(--teal);
+    margin-bottom:18px; text-shadow:0 0 12px rgba(23,232,200,.16);
+  }
+  .product-name{
+    font-family:var(--disp); font-size:clamp(48px,8vw,86px);
+    line-height:1; letter-spacing:-.045em; color:var(--text);
+    margin:0 auto 24px; font-weight:600;
+  }
+  .product-tagline{
+    color:var(--text-dim); font-size:clamp(18px,2.4vw,25px);
+    max-width:820px; margin:0 auto 34px;
+  }
+  .product-rule{width:110px;height:4px;background:var(--teal);margin:0 auto 32px;border-radius:3px;}
+  .product-capabilities{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:24px;
+    max-width:900px; margin:0 auto 62px; color:var(--text-dim);
+    font-size:15px; font-weight:600;
+  }
+  @media(max-width:640px){.product-capabilities{grid-template-columns:1fr;gap:10px;margin-bottom:44px}.product-name{font-size:clamp(42px,14vw,64px)}}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:180px 0 100px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      radial-gradient(700px 420px at 15% -10%, rgba(23,232,200,0.10), transparent 60%),
+      radial-gradient(600px 380px at 100% 10%, rgba(255,138,66,0.08), transparent 60%);
+    pointer-events:none;
+  }
+  .hero-grid{
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:64px 64px;
+    -webkit-mask-image: linear-gradient(to bottom, black, transparent 85%);
+    mask-image: linear-gradient(to bottom, black, transparent 85%);
+    opacity:0.5;
+    pointer-events:none;
+  }
+  .hero-content{position:relative; z-index:2; text-align:center;}
+  .hero h1{
+    font-size:clamp(40px,7vw,76px);
+    line-height:1.03;
+    max-width:900px;
+    margin:0 auto 24px;
+  }
+  .hero h1 .accent{color:var(--teal);}
+  .hero-lede{
+    color:var(--text-dim);
+    font-size:clamp(16px,2vw,19px);
+    max-width:600px;
+    margin:0 auto 40px;
+  }
+  .hero-ctas{display:flex; justify-content:center; gap:14px; flex-wrap:wrap; margin-bottom:90px;}
+  .btn-primary, .btn-secondary{
+    font-family:var(--mono); font-size:14px;
+    padding:14px 26px; border-radius:9px;
+    text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px;
+    transition: transform .2s ease, box-shadow .2s ease, background .2s;
+  }
+  .btn-primary{
+    background:var(--teal); color:#04241F; font-weight:600;
+    box-shadow:0 0 0 0 rgba(23,232,200,0.5);
+  }
+  .btn-primary:hover{ box-shadow:0 6px 30px rgba(23,232,200,0.35); transform:translateY(-1px); }
+  .btn-secondary{
+    border:1px solid var(--line-strong); color:var(--text);
+  }
+  .btn-secondary:hover{ border-color:var(--text-dim); }
+
+  /* ---------- NETWORK DIAGRAM (signature element) ---------- */
+  .network-stage{
+    position:relative;
+    max-width:920px;
+    margin:0 auto;
+  }
+  .network-stage svg{width:100%; height:auto; display:block;}
+  .flow-path{
+    fill:none;
+    stroke:var(--line-strong);
+    stroke-width:1.4;
+  }
+  .flow-dot{
+    fill:var(--teal);
+    filter:drop-shadow(0 0 6px rgba(23,232,200,0.9));
+  }
+  .flow-dot.amber{fill:var(--amber); filter:drop-shadow(0 0 6px rgba(255,138,66,0.9));}
+  .node-circle{
+    fill:var(--bg-panel);
+    stroke:var(--line-strong);
+    stroke-width:1.3;
+  }
+  .node-circle.active{ stroke:var(--teal); }
+  .node-label{
+    font-family:var(--mono);
+    font-size:11px;
+    fill:var(--text-dim);
+    text-anchor:middle;
+    letter-spacing:0.04em;
+  }
+  .node-sub{
+    font-family:var(--mono);
+    font-size:9px;
+    fill:var(--text-faint);
+    text-anchor:middle;
+  }
+  @keyframes travel1{ to{ offset-distance:100%; } }
+  .traveler{
+    offset-path: path(var(--d));
+    offset-rotate:0deg;
+    animation: travel var(--dur,4s) linear infinite;
+  }
+  @keyframes travel{ from{offset-distance:0%;} to{offset-distance:100%;} }
+
+  /* ---------- STAT STRIP ---------- */
+  .stat-strip{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    max-width:920px;
+    margin:0 auto;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .stat-strip div{
+    padding:26px 18px;
+    text-align:center;
+    border-right:1px solid var(--line);
+  }
+  .stat-strip div:last-child{border-right:none;}
+  .stat-num{font-family:var(--mono); color:var(--teal); font-size:13px; letter-spacing:0.03em; margin-bottom:6px;}
+  .stat-lbl{font-size:12px; color:var(--text-faint);}
+  @media (max-width:700px){ .stat-strip{grid-template-columns:repeat(2,1fr);} }
+
+  /* ---------- THESIS MARQUEE ---------- */
+  .thesis{background:var(--bg-panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .thesis-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start;}
+  @media (max-width:820px){ .thesis-grid{grid-template-columns:1fr; gap:36px;} }
+  .thesis h2{font-size:clamp(26px,3.4vw,36px); line-height:1.18; margin-bottom:18px;}
+  .thesis p{color:var(--text-dim); font-size:16px; max-width:480px;}
+  .decision-list{
+    display:flex; flex-direction:column; border-top:1px solid var(--line);
+  }
+  .decision-list div{
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+    font-family:var(--mono);
+    font-size:13.5px;
+    color:var(--text);
+    display:flex; gap:14px; align-items:baseline;
+  }
+  .decision-list div::before{
+    content:"→";
+    color:var(--amber);
+    flex:none;
+  }
+
+  /* ---------- CARD GRID ---------- */
+  .grid{
+    display:grid;
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+  }
+  .grid.cols-3{grid-template-columns:repeat(3,1fr);}
+  .grid.cols-4{grid-template-columns:repeat(4,1fr);}
+  .grid.cols-5{grid-template-columns:repeat(5,1fr);}
+  @media (max-width:900px){ .grid.cols-3, .grid.cols-4, .grid.cols-5{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .grid.cols-3, .grid.cols-4, .grid.cols-5{grid-template-columns:1fr;} }
+  .card{
+    background:var(--bg-panel);
+    padding:30px 26px;
+    transition: background .2s;
+  }
+  .card:hover{background:var(--bg-panel-2);}
+  .card .tag{
+    font-family:var(--mono); font-size:11px; color:var(--teal);
+    letter-spacing:0.06em; margin-bottom:14px; display:block;
+  }
+  .card h3{font-size:18px; margin-bottom:10px; font-weight:600;}
+  .card p{color:var(--text-dim); font-size:14.5px;}
+
+  /* ---------- AI ASSISTANT MOCKUP ---------- */
+  .assistant-wrap{
+    display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center;
+  }
+  @media (max-width:900px){ .assistant-wrap{grid-template-columns:1fr;} }
+  .chat-panel{
+    background:var(--bg-panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px;
+  }
+  .chat-panel .chat-head{
+    display:flex; align-items:center; gap:10px;
+    font-family:var(--mono); font-size:11.5px; color:var(--text-faint);
+    padding-bottom:16px; margin-bottom:16px; border-bottom:1px solid var(--line);
+  }
+  .chat-head .dot{width:7px;height:7px;border-radius:50%; background:var(--teal); box-shadow:0 0 8px var(--teal);}
+  .bubble{
+    max-width:88%;
+    padding:13px 16px;
+    border-radius:12px;
+    font-size:14.5px;
+    margin-bottom:12px;
+  }
+  .bubble.user{
+    margin-left:auto;
+    background:var(--teal-dim);
+    border:1px solid rgba(23,232,200,0.3);
+    border-bottom-right-radius:3px;
+  }
+  .bubble.ai{
+    background:var(--bg-panel-2);
+    border:1px solid var(--line);
+    border-bottom-left-radius:3px;
+    color:var(--text-dim);
+  }
+  .search-list{list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:10px 22px;}
+  .search-list li{
+    font-size:14px; color:var(--text-dim);
+    padding:10px 0; border-bottom:1px solid var(--line);
+    display:flex; gap:10px; align-items:center;
+  }
+  .search-list li::before{content:"◆"; color:var(--amber); font-size:8px;}
+
+  /* ---------- TELEMETRY PANEL ---------- */
+  .telemetry{
+    background:var(--bg-panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:26px;
+    font-family:var(--mono);
+  }
+  .telemetry-row{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:13px 0; border-bottom:1px solid var(--line);
+    font-size:13px;
+  }
+  .telemetry-row:last-child{border-bottom:none;}
+  .telemetry-row .lbl{color:var(--text-dim);}
+  .telemetry-row .val{color:var(--teal);}
+  .telemetry-row .val.warn{color:var(--amber);}
+  .bar{
+    width:110px; height:5px; background:var(--line); border-radius:3px; overflow:hidden; margin-left:14px;
+  }
+  .bar span{display:block; height:100%; background:var(--teal); border-radius:3px;}
+  .bar span.warn{background:var(--amber);}
+
+  /* ---------- FLOW DIAGRAM SECTION ---------- */
+  .flow-section{background:var(--bg-panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+
+  /* ---------- 3 COL FEATURE ---------- */
+  .feature-col{}
+  .feature-col h3{font-size:19px; margin-bottom:8px;}
+  .feature-col .tag{font-family:var(--mono); font-size:11px; color:var(--amber); letter-spacing:0.06em; display:block; margin-bottom:14px;}
+  .feature-col ul{list-style:none; margin-top:14px;}
+  .feature-col li{
+    font-size:14px; color:var(--text-dim);
+    padding:8px 0 8px 18px; position:relative;
+    border-top:1px solid var(--line);
+  }
+  .feature-col li:first-of-type{border-top:none;}
+  .feature-col li::before{content:"—"; position:absolute; left:0; color:var(--text-faint);}
+
+  /* ---------- CONTROL TOWER DASHBOARD ---------- */
+  .dash{
+    background:var(--bg-panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+  }
+  .dash-head{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:16px 22px; border-bottom:1px solid var(--line);
+    font-family:var(--mono); font-size:11.5px; color:var(--text-faint);
+  }
+  .dash-head .live{display:flex; align-items:center; gap:8px; color:var(--teal);}
+  .dash-head .live .dot{width:6px;height:6px;border-radius:50%; background:var(--teal); box-shadow:0 0 8px var(--teal); animation:pulse 1.6s ease-in-out infinite;}
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+  .dash-grid{display:grid; grid-template-columns:repeat(4,1fr);}
+  @media (max-width:820px){ .dash-grid{grid-template-columns:repeat(2,1fr);} }
+  .dash-cell{
+    padding:24px 22px;
+    border-right:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .dash-grid .dash-cell:nth-child(4n){border-right:none;}
+  .dash-cell .k{font-family:var(--mono); font-size:11px; color:var(--text-faint); letter-spacing:0.05em; margin-bottom:10px;}
+  .dash-cell .v{font-family:var(--disp); font-size:26px; font-weight:600;}
+  .dash-cell .v small{font-family:var(--mono); font-size:12px; color:var(--teal); font-weight:400; margin-left:6px;}
+  .dash-cell .v small.down{color:var(--amber);}
+  .dash-query{
+    padding:22px;
+    display:flex; flex-wrap:wrap; gap:10px;
+  }
+  .dash-query span{
+    font-family:var(--mono); font-size:12.5px;
+    border:1px solid var(--line-strong);
+    padding:8px 14px; border-radius:20px;
+    color:var(--text-dim);
+  }
+
+  /* ---------- BADGE GRID ---------- */
+  .badges{display:flex; flex-wrap:wrap; gap:10px;}
+  .badge{
+    font-family:var(--mono); font-size:12.5px;
+    border:1px solid var(--line-strong);
+    padding:9px 15px; border-radius:8px;
+    color:var(--text-dim);
+  }
+
+  /* ---------- INDUSTRIES ---------- */
+  .industry-card{
+    padding:26px;
+  }
+  .industry-card .n{font-family:var(--mono); font-size:11px; color:var(--text-faint); margin-bottom:12px;}
+  .industry-card h3{font-size:17px; margin-bottom:8px;}
+  .industry-card p{color:var(--text-dim); font-size:13.5px;}
+
+  /* ---------- LOOP DIAGRAM ---------- */
+  .loop-wrap{display:grid; grid-template-columns:0.9fr 1.1fr; gap:60px; align-items:center;}
+  @media (max-width:900px){ .loop-wrap{grid-template-columns:1fr;} }
+  .agent-list{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .agent-item{
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:16px 18px;
+  }
+  .agent-item .role{font-family:var(--mono); font-size:11px; color:var(--amber); display:block; margin-bottom:6px;}
+  .agent-item p{font-size:13.5px; color:var(--text-dim);}
+
+  /* ---------- DIFFERENTIATORS ---------- */
+  .diff-card .plus{
+    font-family:var(--mono); color:var(--teal); font-size:20px; margin-bottom:14px; display:block;
+  }
+
+  /* ---------- ADVANTAGE ---------- */
+  .advantage-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;}
+  @media (max-width:820px){ .advantage-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:560px){ .advantage-grid{grid-template-columns:1fr;} }
+
+  /* ---------- FINAL CTA ---------- */
+  .final-cta{
+    text-align:center;
+    padding:130px 0 140px;
+    position:relative;
+  }
+  .final-cta::before{
+    content:"";
+    position:absolute; inset:0;
+    background:radial-gradient(600px 340px at 50% 0%, rgba(23,232,200,0.10), transparent 65%);
+    pointer-events:none;
+  }
+  .final-cta h2{font-size:clamp(30px,5vw,52px); line-height:1.1; max-width:760px; margin:0 auto 20px; position:relative;}
+  .final-cta p{color:var(--text-dim); max-width:520px; margin:0 auto 38px; position:relative;}
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:44px 0;
+  }
+  .footer-inner{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;
+    font-family:var(--mono); font-size:12.5px; color:var(--text-faint);
+  }
+
+  /* ---------- PHOTO BAND ---------- */
+  .photo-band{
+    position:relative;
+    border-radius:var(--radius);
+    overflow:hidden;
+    border:1px solid var(--line);
+    aspect-ratio: 21/9;
+  }
+  .photo-band img{
+    width:100%; height:100%; object-fit:cover;
+    filter: grayscale(35%) contrast(1.05) brightness(0.75);
+    transform:scale(1.01);
+  }
+  .photo-band::after{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      linear-gradient(180deg, rgba(10,15,28,0.15) 0%, rgba(10,15,28,0.55) 65%, rgba(10,15,28,0.92) 100%),
+      linear-gradient(90deg, rgba(10,15,28,0.55) 0%, transparent 35%);
+  }
+  .photo-band .cap{
+    position:absolute; left:0; right:0; bottom:0;
+    padding:22px 26px;
+    display:flex; justify-content:space-between; align-items:flex-end; gap:20px;
+    flex-wrap:wrap;
+  }
+  .photo-band .cap .tag{
+    font-family:var(--mono); font-size:11px; color:var(--teal);
+    letter-spacing:0.08em; text-transform:uppercase; display:block; margin-bottom:6px;
+  }
+  .photo-band .cap h3{font-size:19px; max-width:460px;}
+  .photo-band .cap .feed{
+    font-family:var(--mono); font-size:11px; color:var(--text-faint);
+    border:1px solid var(--line-strong); border-radius:20px; padding:6px 12px;
+    display:flex; align-items:center; gap:8px; white-space:nowrap;
+  }
+  .photo-band .cap .feed .rec{width:6px;height:6px;border-radius:50%; background:var(--amber); box-shadow:0 0 6px var(--amber); animation:pulse 1.6s ease-in-out infinite;}
+
+  .photo-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;}
+  @media (max-width:820px){ .photo-grid{grid-template-columns:1fr;} }
+  .photo-grid .ph{position:relative; min-height:220px; background:var(--bg-panel);}
+  .photo-grid .ph img{width:100%; height:100%; object-fit:cover; position:absolute; inset:0; filter:grayscale(30%) contrast(1.05) brightness(0.8);}
+  .photo-grid .ph::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, transparent 40%, rgba(10,15,28,0.9) 100%);}
+  .photo-grid .ph .cap{position:absolute; left:0; right:0; bottom:0; padding:18px 20px; z-index:2;}
+  .photo-grid .ph .cap .tag{font-family:var(--mono); font-size:10.5px; color:var(--amber); letter-spacing:0.08em; text-transform:uppercase; display:block; margin-bottom:5px;}
+  .photo-grid .ph .cap p{font-size:13.5px; color:var(--text); max-width:280px;}
+  .photo-grid .info{padding:30px 28px; display:flex; flex-direction:column; justify-content:center;}
+
+  /* ---------- POINT OF CONTACT ---------- */
+  .poc-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;}
+  @media (max-width:820px){ .poc-grid{grid-template-columns:1fr;} }
+  .poc-card{background:var(--bg-panel); padding:30px 28px;}
+  .poc-card .role{font-family:var(--mono); font-size:11px; color:var(--teal); letter-spacing:0.08em; text-transform:uppercase; display:block; margin-bottom:12px;}
+  .poc-card h3{font-size:19px; margin-bottom:14px;}
+  .poc-card .line{display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-top:1px solid var(--line); font-size:14px;}
+  .poc-card .line:first-of-type{border-top:none;}
+  .poc-card .line span:first-child{color:var(--text-faint); font-family:var(--mono); font-size:11.5px;}
+  .poc-card .line a{color:var(--text); text-decoration:none; border-bottom:1px solid var(--line-strong); transition:border-color .2s, color .2s;}
+  .poc-card .line a:hover{color:var(--teal); border-color:var(--teal);}
+
+
+  /* ---------- AGENTIC COMMERCE POC ---------- */
+  .agentic-poc{margin-top:58px;border:1px solid var(--line-strong);border-radius:18px;overflow:hidden;background:linear-gradient(180deg,rgba(23,232,200,.035),rgba(255,255,255,.01));box-shadow:0 22px 60px rgba(0,0,0,.18);}
+  .poc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding:28px 30px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.018);}
+  .poc-head h3{font-size:26px;margin:4px 0 8px}.poc-head p{color:var(--text-dim);max-width:720px;font-size:14.5px}.poc-live{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--teal);border:1px solid rgba(23,232,200,.35);padding:8px 12px;border-radius:999px;white-space:nowrap}.poc-live:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 8px var(--teal);margin-right:8px}
+  .poc-shell{display:grid;grid-template-columns:320px 1fr;min-height:610px}.poc-controls{border-right:1px solid var(--line);padding:24px;background:rgba(0,0,0,.08)}.poc-controls .label,.poc-main .label{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint);margin-bottom:10px;display:block}.scenario-btn{width:100%;text-align:left;border:1px solid var(--line);background:var(--bg-panel);color:var(--text);padding:13px 14px;margin:0 0 9px;border-radius:9px;cursor:pointer;font-family:var(--body);font-size:13.5px;transition:.18s}.scenario-btn:hover,.scenario-btn.active{border-color:var(--teal);background:var(--teal-dim)}.scenario-btn b{display:block;margin-bottom:3px}.scenario-btn small{color:var(--text-faint);font-size:11.5px}.run-poc{width:100%;border:0;background:var(--teal);color:#04241f;font-family:var(--mono);font-weight:700;padding:13px 14px;border-radius:8px;margin-top:12px;cursor:pointer}.run-poc:hover{filter:brightness(1.06)}.poc-note{margin-top:15px;color:var(--text-faint);font-size:11.5px;line-height:1.5}.poc-main{padding:24px 26px}.poc-context{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}.ctx{border:1px solid var(--line);background:var(--bg-panel);padding:12px;border-radius:9px}.ctx b{display:block;color:var(--teal);font-family:var(--mono);font-size:13px}.ctx span{color:var(--text-faint);font-size:11px}.agent-trace{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:18px}.trace-row{display:grid;grid-template-columns:130px 1fr 105px;gap:12px;align-items:center;padding:12px 14px;border-top:1px solid var(--line);font-size:12.5px}.trace-row:first-child{border-top:0}.trace-agent{font-family:var(--mono);color:var(--teal);font-size:11px}.trace-action{color:var(--text-dim)}.trace-status{font-family:var(--mono);font-size:10.5px;text-align:right;color:var(--text-faint)}.trace-status.done{color:var(--teal)}.trace-status.review{color:var(--amber)}.decision-card{border:1px solid rgba(255,138,66,.3);background:rgba(255,138,66,.055);padding:18px;border-radius:10px;margin-bottom:18px}.decision-card .decision-title{font-family:var(--mono);color:var(--amber);font-size:11px;letter-spacing:.08em;margin-bottom:7px}.decision-card h4{font-family:var(--disp);font-size:18px;margin-bottom:7px}.decision-card p{font-size:13px;color:var(--text-dim)}.approval-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.approve,.reject{font-family:var(--mono);font-size:11px;padding:10px 14px;border-radius:7px;cursor:pointer}.approve{background:var(--teal);border:1px solid var(--teal);color:#04241f}.reject{background:transparent;border:1px solid var(--line-strong);color:var(--text)}.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.kpi{background:var(--bg-panel);border:1px solid var(--line);padding:13px;border-radius:9px}.kpi strong{display:block;font-family:var(--mono);font-size:16px;color:var(--text)}.kpi span{font-size:10.5px;color:var(--text-faint)}.audit-msg{margin-top:14px;font-family:var(--mono);font-size:10.5px;color:var(--text-faint);min-height:16px}.audit-msg.ok{color:var(--teal)}
+  @media(max-width:900px){.poc-shell{grid-template-columns:1fr}.poc-controls{border-right:0;border-bottom:1px solid var(--line)}.poc-context,.kpi-row{grid-template-columns:repeat(2,1fr)}.trace-row{grid-template-columns:110px 1fr}.trace-status{text-align:left;grid-column:2}}
+  @media(max-width:560px){.poc-head{flex-direction:column}.poc-context,.kpi-row{grid-template-columns:1fr}.trace-row{grid-template-columns:1fr}.trace-status{grid-column:auto}}
+
+  /* fade-in on scroll */
+  .reveal{ opacity:0; transform:translateY(16px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  
+  button.btn-primary, button.btn-secondary{
+    appearance:none; -webkit-appearance:none; cursor:pointer;
+    font:inherit; line-height:inherit;
+  }
+
+
+  
+  a.btn-primary, a.btn-secondary{cursor:pointer;}
+  #agentic-poc{scroll-margin-top:24px;}
+
+  
+  #seeAgenticBtn{
+    background:#16233a !important;
+    color:#ffffff !important;
+    border:1px solid #17E8C8 !important;
+    font-family:var(--mono) !important;
+    font-size:14px !important;
+    font-weight:600 !important;
+    -webkit-text-fill-color:#ffffff !important;
+  }
+  #seeAgenticBtn:hover, #seeAgenticBtn:focus{
+    background:#1d3049 !important;
+    color:#17E8C8 !important;
+    -webkit-text-fill-color:#17E8C8 !important;
+    box-shadow:0 6px 24px rgba(23,232,200,.18);
+    outline:none;
+  }
+
+  /* Top hero/header left alignment */
+  .hero-content{text-align:left;}
+  .product-name{margin:0 0 24px;}
+  .product-tagline{margin:0 0 34px;}
+  .product-rule{margin:0 0 32px;}
+  .product-capabilities{margin-left:0;margin-right:0;}
+  .hero h1{margin-left:0;margin-right:0;}
+  .hero-lede{margin-left:0;margin-right:0;}
+  .hero-ctas{justify-content:flex-start;}
+
+
+
+  /* ---------- TRUSTED & TOKENIZED COMMERCE POC ---------- */
+  .trust-poc{margin-top:52px;border:1px solid var(--line-strong);border-radius:18px;overflow:hidden;background:linear-gradient(180deg,rgba(23,232,200,.035),rgba(255,138,66,.02));box-shadow:0 22px 60px rgba(0,0,0,.16)}
+  .trust-head{display:flex;justify-content:space-between;gap:24px;padding:28px 30px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.018)}
+  .trust-head h3{font-size:26px;margin:4px 0 8px}.trust-head p{color:var(--text-dim);max-width:760px;font-size:14.5px}.trust-chip{font-family:var(--mono);font-size:11px;color:var(--teal);border:1px solid rgba(23,232,200,.35);padding:8px 12px;border-radius:999px;height:fit-content;white-space:nowrap}
+  .trust-shell{display:grid;grid-template-columns:310px 1fr;min-height:600px}.trust-controls{padding:24px;border-right:1px solid var(--line);background:rgba(0,0,0,.08)}
+  .trust-controls .label,.trust-main .label{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint);margin-bottom:10px;display:block}
+  .trust-scenario{width:100%;text-align:left;border:1px solid var(--line);background:var(--bg-panel);color:var(--text);padding:13px 14px;margin:0 0 9px;border-radius:9px;cursor:pointer;font-family:var(--body);font-size:13.5px}.trust-scenario.active,.trust-scenario:hover{border-color:var(--teal);background:var(--teal-dim)}.trust-scenario b{display:block;margin-bottom:3px}.trust-scenario small{color:var(--text-faint)}
+  .trust-run{width:100%;border:0;background:var(--teal);color:#04241f;font-family:var(--mono);font-weight:700;padding:13px;border-radius:8px;margin-top:12px;cursor:pointer}.trust-main{padding:24px 26px}
+  .ledger-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.ledger-panel,.passport-panel{border:1px solid var(--line);background:var(--bg-panel);border-radius:10px;overflow:hidden}.ledger-title{padding:13px 15px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--text-faint);letter-spacing:.07em}.ledger-event{display:grid;grid-template-columns:26px 1fr 88px;gap:10px;align-items:center;padding:12px 14px;border-top:1px solid var(--line);font-size:12.5px}.ledger-event:first-of-type{border-top:0}.ledger-icon{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line-strong);font-family:var(--mono);font-size:10px;color:var(--text-faint)}.ledger-event.done .ledger-icon{border-color:var(--teal);color:var(--teal)}.ledger-event .status{text-align:right;font-family:var(--mono);font-size:10px;color:var(--text-faint)}.ledger-event.done .status{color:var(--teal)}
+  .passport-body{padding:16px}.passport-id{font-family:var(--mono);font-size:12px;color:var(--teal);margin-bottom:14px}.passport-row{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-top:1px solid var(--line);font-size:12.5px}.passport-row:first-of-type{border-top:0}.passport-row span:first-child{color:var(--text-faint)}.trust-summary{margin-top:18px;border:1px solid rgba(255,138,66,.3);background:rgba(255,138,66,.055);padding:17px;border-radius:10px}.trust-summary h4{font-family:var(--disp);font-size:18px;margin-bottom:7px}.trust-summary p{color:var(--text-dim);font-size:13px}.trust-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}.trust-kpi{border:1px solid var(--line);background:var(--bg-panel);padding:13px;border-radius:9px}.trust-kpi strong{display:block;font-family:var(--mono);font-size:15px}.trust-kpi span{font-size:10.5px;color:var(--text-faint)}
+  @media(max-width:900px){.trust-shell{grid-template-columns:1fr}.trust-controls{border-right:0;border-bottom:1px solid var(--line)}.ledger-grid{grid-template-columns:1fr}.trust-kpis{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.trust-head{flex-direction:column}.trust-kpis{grid-template-columns:1fr}.ledger-event{grid-template-columns:26px 1fr}.ledger-event .status{grid-column:2;text-align:left}}
+
+
+  /* Hero tokenization highlight */
+  .hero-trust-pill{display:inline-flex;align-items:center;gap:9px;margin:0 0 20px;padding:8px 13px;border:1px solid rgba(255,138,66,.42);border-radius:999px;background:rgba(255,138,66,.09);color:#ffd7bd;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.055em;text-transform:uppercase}
+  .hero-trust-pill:before{content:"◆";color:var(--amber);font-size:9px}
+  .hero-trust-strip{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+  .hero-trust-strip span{padding:7px 10px;border:1px solid var(--line-strong);border-radius:7px;background:rgba(255,255,255,.035);color:var(--text-dim);font-family:var(--mono);font-size:10.5px}
+  .hero-token-link{color:#ffd7bd!important;border-color:rgba(255,138,66,.5)!important;background:rgba(255,138,66,.08)!important}
+  .hero-token-link:hover{color:#fff!important;border-color:var(--amber)!important;background:rgba(255,138,66,.16)!important}
+
+/* Compact imagery — reduce page length while preserving visual context */
+.hero-visual{padding:20px 16px 12px;max-height:310px;}
+.hero-visual .network-stage{max-height:220px;}
+.hero-visual .network-stage svg{height:210px;width:100%;object-fit:contain;}
+.photo-band{aspect-ratio:auto;height:250px;}
+.photo-grid .ph{min-height:170px;}
+.photo-grid .info{padding:24px 24px;}
+@media(max-width:820px){
+  .hero-visual{max-height:none;}
+  .hero-visual .network-stage{max-height:none;}
+  .hero-visual .network-stage svg{height:auto;}
+  .photo-band{height:210px;}
+  .photo-grid .ph{min-height:160px;}
+}
+
+
+/* IntelliBooks-inspired compact enterprise typography */
+:root{--disp:'Inter',Arial,sans-serif;--body:'Inter',Arial,sans-serif;--mono:'IBM Plex Mono',monospace}
+body{font-family:var(--body);font-size:15px;line-height:1.58;letter-spacing:0}
+h1,h2,h3,h4{font-family:var(--disp);letter-spacing:-.025em;font-weight:650}
+.product-name{font-size:clamp(35px,4.5vw,54px)!important;line-height:1.08!important}
+.hero h1{font-size:clamp(32px,4vw,49px)!important;line-height:1.12!important}
+.section-title,.benefits-intro .section-title{font-size:clamp(26px,3vw,36px)!important;line-height:1.2!important}
+.final-cta h2{font-size:clamp(28px,3.2vw,39px)!important;line-height:1.17!important}
+.poc-head h3,.trust-head h3,.ic-twin-head h3{font-size:clamp(23px,2.5vw,30px)!important}
+.section-sub{font-size:15.5px!important;line-height:1.65}
+.eyebrow{font-size:11px;letter-spacing:.1em}
+button,.btn,.subnav-btn{font-family:var(--body);font-weight:600}
+@media(max-width:640px){.hero h1{font-size:32px!important}.product-name{font-size:36px!important}.section-title,.benefits-intro .section-title{font-size:27px!important}}
+</style>
+<style>
+/* =====================================================
+   DATAGAPS-INSPIRED PRODUCT PAGE FORMAT
+   Preserves IntelliCommerce navy / teal / amber palette.
+   ===================================================== */
+:root{
+  --dg-max:1180px;
+  --dg-card:#111A2E;
+  --dg-card2:#141F36;
+  --dg-soft:rgba(255,255,255,.035);
+  --dg-radius:22px;
+  --dg-shadow:0 22px 70px rgba(0,0,0,.24);
+}
+body{background:var(--bg);}
+.wrap{max-width:var(--dg-max);}
+
+/* Hero: product-copy + visual, modeled on modern SaaS product pages */
+.hero{padding:108px 0 74px;min-height:auto;}
+.hero-bg-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:linear-gradient(to bottom,black,transparent 92%);mask-image:linear-gradient(to bottom,black,transparent 92%);
+  opacity:.42;pointer-events:none;
+}
+.hero-content{text-align:left;}
+.hero-layout{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(430px,.98fr);gap:62px;align-items:center;}
+.hero-copy{max-width:650px;}
+.product-brand{font-size:12px;margin-bottom:16px;}
+.product-name{font-size:clamp(54px,6vw,82px);margin:0 0 18px;text-align:left;}
+.hero h1{font-size:clamp(42px,5.3vw,67px);margin:0 0 22px;max-width:680px;letter-spacing:-.035em;}
+.hero-lede{font-size:18px;line-height:1.7;max-width:620px;margin:0 0 30px;}
+.hero-ctas{justify-content:flex-start;margin-bottom:0;}
+.hero-visual{background:linear-gradient(180deg,rgba(23,232,200,.055),rgba(255,255,255,.018));border:1px solid var(--line-strong);border-radius:26px;padding:30px 22px 18px;box-shadow:var(--dg-shadow);position:relative;overflow:hidden;}
+.hero-visual:before{content:"";position:absolute;width:250px;height:250px;right:-80px;top:-100px;border-radius:50%;background:rgba(23,232,200,.08);filter:blur(10px);}
+.hero-visual .network-stage{margin:0;max-width:none;position:relative;z-index:1;}
+.hero-visual-caption{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#E9EDF6;border-top:1px solid rgba(23,232,200,.28);padding:13px 14px;margin-top:8px;background:rgba(23,232,200,.08);border-radius:10px;box-shadow:inset 0 0 0 1px rgba(23,232,200,.08);}
+.hero-visual-caption::before{content:'●';color:var(--teal);margin-right:9px;text-shadow:0 0 8px var(--teal);font-size:9px;}
+@media(max-width:980px){.hero-layout{grid-template-columns:1fr;gap:42px}.hero-copy{max-width:760px}.hero-visual{max-width:780px}.product-name{text-align:left}}
+
+/* In-page product navigation */
+.product-subnav{position:sticky;top:0;z-index:80;background:rgba(10,15,28,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.product-subnav-inner{display:flex;gap:8px;align-items:center;overflow-x:auto;padding-top:12px;padding-bottom:12px;scrollbar-width:none;}
+.product-subnav-inner::-webkit-scrollbar{display:none}
+ .product-subnav .subnav-btn{flex:none;appearance:none;-webkit-appearance:none;background:transparent;font-family:var(--body);font-size:13px;font-weight:600;color:var(--text-dim);border:1px solid transparent;border-radius:999px;padding:8px 13px;transition:.2s;cursor:pointer;white-space:nowrap}
+.product-subnav .subnav-btn:hover,.product-subnav .subnav-btn:focus{color:var(--text);border-color:var(--line-strong);background:var(--dg-soft);outline:none}
+.product-subnav .subnav-btn.token{color:var(--amber);border-color:rgba(255,138,66,.26)}
+
+/* Benefits strip, similar cadence to Datagaps feature intro */
+.benefits-intro{padding:86px 0 34px;background:var(--bg);border-bottom:0;}
+.benefits-intro-inner{text-align:center;display:flex;flex-direction:column;align-items:center;}
+.benefits-intro .eyebrow{justify-content:center;}
+.benefits-intro .section-title{max-width:860px;font-size:clamp(34px,4.5vw,52px);}
+.benefits-intro .section-sub{max-width:790px;margin-bottom:0;font-size:18px;line-height:1.7;}
+
+/* Metric strip becomes three-dimensional SaaS benefit card */
+.stat-strip{margin-top:42px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--bg-panel);box-shadow:0 16px 48px rgba(0,0,0,.16);max-width:1160px;}
+.stat-strip div{padding:28px 20px;}
+.stat-num{font-size:12px;}
+.stat-lbl{font-size:12.5px;line-height:1.45;}
+
+/* Main sections: more open whitespace and Datagaps-like alternating feature blocks */
+.dg-section{padding:94px 0;}
+.dg-alt{background:linear-gradient(180deg,rgba(255,255,255,.018),rgba(255,255,255,.006));border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.flow-section{background:linear-gradient(180deg,#0E1729,#10192B);}
+.thesis{padding:92px 0;background:linear-gradient(180deg,#0F182B,#111A2E);}
+.section-title{font-size:clamp(34px,4.3vw,52px);line-height:1.08;letter-spacing:-.026em;max-width:900px;}
+.section-sub{font-size:17px;line-height:1.7;max-width:760px;margin-bottom:46px;}
+.eyebrow{margin-bottom:14px;font-size:11px;}
+
+/* Cards resemble product capability tiles rather than dense grid cells */
+.grid{gap:18px;background:transparent;border:0;border-radius:0;overflow:visible;}
+.card{background:linear-gradient(180deg,var(--dg-card),#0F1728);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 8px 28px rgba(0,0,0,.10);}
+.card:hover{background:var(--dg-card2);border-color:rgba(23,232,200,.24);transform:translateY(-2px);box-shadow:0 18px 44px rgba(0,0,0,.18);}
+.card h3{font-size:20px;line-height:1.25;}
+.card p{line-height:1.65;}
+.grid.cols-5{grid-template-columns:repeat(3,1fr);}
+.grid.cols-5 .card:nth-child(4),.grid.cols-5 .card:nth-child(5){grid-column:span 1;}
+@media(max-width:900px){.grid.cols-5{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid.cols-5{grid-template-columns:1fr}}
+
+/* Feature/detail panels */
+.assistant-wrap,.loop-wrap{gap:64px;}
+.chat-panel,.telemetry,.dash,.photo-band,.photo-grid{border-radius:22px;box-shadow:0 18px 54px rgba(0,0,0,.18);}
+.chat-panel{padding:26px;}
+.telemetry{overflow:hidden;}
+.badge{border-radius:999px;background:rgba(255,255,255,.025);}
+
+/* Thesis becomes benefit + list panel */
+.thesis-grid{grid-template-columns:.9fr 1.1fr;gap:72px;align-items:center;}
+.decision-list{background:rgba(0,0,0,.08);border:1px solid var(--line);border-radius:18px;padding:8px 22px;}
+.decision-list div{padding:16px 0;}
+@media(max-width:820px){.thesis-grid{grid-template-columns:1fr;gap:38px}}
+
+/* Agentic POC gets flagship product-demo treatment */
+.agentic-poc{margin-top:52px;border-radius:24px;box-shadow:0 28px 80px rgba(0,0,0,.28);}
+.poc-head{padding:34px 36px;background:linear-gradient(100deg,rgba(23,232,200,.075),rgba(255,138,66,.04));}
+.poc-head h3{font-size:32px;}
+.poc-head p{line-height:1.65;}
+.poc-shell{grid-template-columns:340px 1fr;}
+.poc-controls{padding:28px;}
+.poc-main{padding:28px 30px;}
+.scenario-btn{border-radius:12px;padding:15px;}
+.run-poc{padding:14px 16px;border-radius:10px;}
+.ctx,.kpi{border-radius:12px;}
+.agent-trace,.decision-card{border-radius:14px;}
+
+/* Final CTA */
+.final-cta{padding:104px 0 112px;background:linear-gradient(180deg,var(--bg),#0C1424);}
+.final-cta .wrap{border:1px solid var(--line-strong);border-radius:28px;padding:58px 38px;background:radial-gradient(480px 220px at 50% 0%,rgba(23,232,200,.11),transparent 70%),var(--bg-panel);box-shadow:var(--dg-shadow);}
+.final-cta h2{font-size:clamp(36px,5vw,58px);}
+
+
+.btn-primary{border-radius:10px;}
+button.btn-secondary,#seeAgenticBtn{background:#0E1A2F!important;color:#fff!important;border:1px solid rgba(23,232,200,.7)!important;border-radius:10px!important;font-family:var(--mono)!important;font-size:14px!important;padding:14px 26px!important;}
+button.btn-secondary:hover,#seeAgenticBtn:hover{background:rgba(23,232,200,.10)!important;color:var(--teal)!important;}
+
+@media(max-width:640px){
+  .hero{padding:76px 0 54px}.hero h1{font-size:44px}.product-name{font-size:52px}.hero-lede{font-size:16px}.hero-visual{padding:20px 12px 12px}
+  .dg-section{padding:68px 0}.benefits-intro{padding-top:64px}.section-title{font-size:36px}.poc-shell{grid-template-columns:1fr}
+  .final-cta .wrap{padding:42px 22px}
+}
+
+/* Stronger visibility for hero commerce-network SVG */
+.hero-visual{padding-top:38px;}
+.hero-visual .network-stage{padding:8px 2px 2px;overflow:visible;}
+.hero-visual .network-stage svg{overflow:visible;filter:drop-shadow(0 10px 24px rgba(0,0,0,.18));}
+.hero-visual .flow-path{stroke:rgba(233,237,246,.42);stroke-width:2;}
+.hero-visual .node-circle{fill:#16233B;stroke:rgba(233,237,246,.42);stroke-width:1.8;}
+.hero-visual .node-circle.active{stroke:var(--teal);stroke-width:2.2;filter:drop-shadow(0 0 5px rgba(23,232,200,.35));}
+.hero-visual .node-label{fill:#F3F7FC;font-size:12px;font-weight:600;}
+.hero-visual .node-sub{fill:#AEB8CC;font-size:9.5px;}
+.hero-visual .flow-dot{filter:drop-shadow(0 0 8px rgba(23,232,200,1));}
+.hero-visual .flow-dot.amber{filter:drop-shadow(0 0 8px rgba(255,138,66,1));}
+.hero-network-title{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#F3F7FC;margin:0 0 8px 2px;display:flex;align-items:center;gap:9px;}
+.hero-network-title::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 9px var(--teal);}
+</style>
+<style>
+/* IntelliCommerce Decision Twin POC */
+.ic-twin{margin-top:48px;border:1px solid var(--line-strong);border-radius:18px;overflow:hidden;background:var(--bg-panel)}
+.ic-twin-head{padding:28px 30px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:24px;align-items:flex-start}.ic-twin-head p{color:var(--text-dim);max-width:760px}.ic-twin-badge{font-family:var(--mono);font-size:11px;color:var(--teal);border:1px solid rgba(23,232,200,.35);padding:8px 12px;border-radius:999px;white-space:nowrap}
+.ic-twin-grid{display:grid;grid-template-columns:300px 1fr}.ic-twin-controls{padding:24px;border-right:1px solid var(--line)}.ic-twin-main{padding:24px}.ic-lbl{display:block;font:600 10.5px var(--mono);letter-spacing:.1em;color:var(--text-faint);text-transform:uppercase;margin:0 0 10px}.ic-intent{width:100%;background:#0a0f1c;color:var(--text);border:1px solid var(--line-strong);border-radius:9px;padding:12px;margin-bottom:12px;font-family:var(--body)}
+.ic-range{width:100%;accent-color:var(--teal);margin:4px 0 16px}.ic-run{width:100%;border:0;border-radius:8px;background:var(--teal);color:#04241f;font:700 12px var(--mono);padding:13px;cursor:pointer}.ic-run:hover{filter:brightness(1.06)}
+.ic-signals{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}.ic-signal,.ic-option{border:1px solid var(--line);border-radius:10px;background:#0d1527;padding:13px}.ic-signal b{display:block;font:600 14px var(--mono);color:var(--teal)}.ic-signal span{font-size:11px;color:var(--text-faint)}
+.ic-options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.ic-option{cursor:pointer;transition:.18s}.ic-option:hover,.ic-option.best{border-color:var(--teal);background:var(--teal-dim)}.ic-option .rank{font:600 10px var(--mono);color:var(--amber)}.ic-option h4{font-family:var(--disp);font-size:17px;margin:7px 0}.ic-option p{font-size:12px;color:var(--text-dim)}.ic-score{display:grid;grid-template-columns:1fr auto;gap:5px;margin-top:10px;font:11px var(--mono);color:var(--text-faint)}
+.ic-explain{margin-top:14px;padding:15px;border-left:3px solid var(--teal);background:rgba(23,232,200,.055);font-size:13px;color:var(--text-dim)}.ic-explain strong{color:var(--text)}
+.ic-value{margin-top:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.ic-value div{padding:12px;border:1px solid var(--line);border-radius:9px}.ic-value b{display:block;font:600 15px var(--mono);color:var(--text)}.ic-value span{font-size:10.5px;color:var(--text-faint)}
+@media(max-width:900px){.ic-twin-grid{grid-template-columns:1fr}.ic-twin-controls{border-right:0;border-bottom:1px solid var(--line)}.ic-signals,.ic-value{grid-template-columns:repeat(2,1fr)}.ic-options{grid-template-columns:1fr}}@media(max-width:560px){.ic-twin-head{flex-direction:column}.ic-signals,.ic-value{grid-template-columns:1fr}}
+</style>
+<style>
+/* Intellisoft Enterprise AI typography alignment */
+body{font-family:'IBM Plex Sans',Arial,sans-serif;}
+h1,h2,h3,h4,h5,h6,.product-name,.brand,.dash-cell .v,.decision-card h4,.trust-summary h4,.ic-option h4{
+  font-family:'IBM Plex Sans',Arial,sans-serif;
+  font-weight:600;
+}
+.product-name{font-weight:700;letter-spacing:-.04em;}
+.hero h1,.section-title,.final-cta h2{font-weight:600;letter-spacing:-.03em;}
+.product-brand,.eyebrow,.tag,.label,.badge,.stat-num,.nav-cta,.btn-primary,.btn-secondary{
+  font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+</style>
+
+
+<style>
+/* Partners-page inspired typography and spacing */
+:root{
+  --disp:'IBM Plex Sans', Arial, sans-serif;
+  --body:'IBM Plex Sans', Arial, sans-serif;
+  --mono:'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+body{font-family:var(--body);line-height:1.6;}
+h1,h2,h3,h4,.product-name,.section-title,.final-cta h2,.poc-head h3,.trust-head h3,.ic-twin-head h3{
+  font-family:var(--disp)!important;
+  font-weight:700;
+  letter-spacing:-.03em;
+}
+.product-name{font-weight:700;letter-spacing:-.045em;}
+.hero h1{font-weight:700;letter-spacing:-.04em;}
+.card h3,.feature-col h3,.industry-card h3,.agent-item h3{font-weight:600;letter-spacing:-.015em;}
+.eyebrow,.product-brand,.subnav-btn,.btn-primary,.btn-secondary,.tag,.badge,.stat-num{letter-spacing:.08em;}
+.hero-lede,.section-sub,.card p,.feature-col p,.thesis p{font-size:16px;line-height:1.68;}
+.product-subnav .subnav-btn{font-family:var(--body);font-weight:600;}
+.btn-primary,.btn-secondary,button.btn-secondary,#seeAgenticBtn{font-family:var(--body)!important;font-weight:700!important;letter-spacing:0!important;}
+.card,.chat-panel,.telemetry,.dash,.agentic-poc,.trust-poc,.ic-twin{border-radius:12px;}
+.hero-visual,.photo-band,.photo-grid,.final-cta .wrap{border-radius:14px;}
+.section-title{font-size:clamp(34px,4vw,50px);line-height:1.08;}
+.hero-layout{gap:54px;}
+.hero{padding-top:94px;}
+@media(max-width:640px){.hero h1{font-size:42px}.product-name{font-size:50px}.section-title{font-size:34px}}
+
+/* Refined title scale — closer to Partners page proportions */
+.product-name{font-size:clamp(40px,5.5vw,64px);line-height:1.03;letter-spacing:-.035em;}
+.hero h1{font-size:clamp(36px,4.8vw,58px);line-height:1.06;}
+.section-title{font-size:clamp(28px,3.4vw,40px);line-height:1.12;letter-spacing:-.02em;}
+.benefits-intro .section-title{font-size:clamp(30px,3.6vw,42px);}
+.final-cta h2{font-size:clamp(30px,3.8vw,44px);line-height:1.1;}
+.poc-head h3,.trust-head h3,.ic-twin-head h3{font-size:clamp(24px,2.8vw,34px);line-height:1.15;}
+h3{line-height:1.2;}
+@media(max-width:640px){.hero h1{font-size:36px}.product-name{font-size:42px}.section-title,.benefits-intro .section-title{font-size:30px}.final-cta h2{font-size:32px}}
+</style>
+
+
+<style>
+
+.gs-scroll-btn{
+  position:relative; z-index:5; pointer-events:auto !important; cursor:pointer !important;
+  touch-action:manipulation; user-select:none; -webkit-user-select:none;
+}
+.hero-ctas{gap:12px !important;}
+#seeAgenticBtn,#seeTokenizationBtn{min-height:46px;display:inline-flex !important;align-items:center;justify-content:center;}
+#agentic-poc,#trusted-commerce,#ai,#fulfillment,#tower,#industries{scroll-margin-top:86px;}
+
+/* Keep primary hero CTAs on one row */
+.hero-ctas{display:flex !important;flex-direction:row !important;flex-wrap:nowrap !important;align-items:center !important;justify-content:flex-start !important;gap:10px !important;width:100%;}
+.hero-ctas .btn-primary,.hero-ctas .btn-secondary{white-space:nowrap !important;flex:0 0 auto;padding:12px 18px !important;font-size:13px !important;min-height:44px;box-sizing:border-box;}
+@media(max-width:720px){
+  .hero-ctas{gap:7px !important;}
+  .hero-ctas .btn-primary,.hero-ctas .btn-secondary{padding:10px 11px !important;font-size:11px !important;}
+}
+@media(max-width:500px){
+  .hero-ctas{overflow-x:auto !important;padding-bottom:5px;scrollbar-width:thin;}
+  .hero-ctas .btn-primary,.hero-ctas .btn-secondary{font-size:10px !important;padding:9px 10px !important;}
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+
+<style>
+/* IntelliCommerce final design refinements: compact IntelliBooks-style scale */
+:root{--disp:Inter,'IBM Plex Sans',Arial,sans-serif;--body:Inter,'IBM Plex Sans',Arial,sans-serif;}
+body{font-family:var(--body);font-size:14px;line-height:1.6;}
+h1,h2,h3,h4,.product-name,.section-title{font-family:var(--disp)!important;letter-spacing:-.025em;}
+.product-brand{font-size:11px;letter-spacing:.13em;}
+.product-name{font-size:clamp(34px,4vw,52px)!important;line-height:1.12;}
+.hero h1{font-size:clamp(30px,3.5vw,46px)!important;line-height:1.12;}
+.section-title,.benefits-intro .section-title{font-size:clamp(25px,2.8vw,35px)!important;line-height:1.18;}
+.thesis h2{font-size:clamp(25px,2.7vw,34px);}
+.poc-head h3,.trust-head h3,.ic-twin-head h3{font-size:clamp(21px,2.3vw,28px)!important;}
+.final-cta h2{font-size:clamp(28px,3.3vw,40px)!important;}
+.hero-lede,.section-sub{font-size:15px!important;line-height:1.65!important;}
+.card h3{font-size:17px;}.card p{font-size:13.5px;}
+.hero-ctas{flex-wrap:nowrap!important;gap:8px!important;overflow-x:auto;scrollbar-width:thin;max-width:100%;}
+.hero-ctas .btn-primary,.hero-ctas .btn-secondary,#seeAgenticBtn,#seeTokenizationBtn{font-family:var(--body)!important;font-size:12px!important;font-weight:650!important;padding:11px 13px!important;min-height:42px;white-space:nowrap;flex-shrink:0;}
+.hero-visual{padding:18px 14px 12px!important;}.hero-visual .network-stage svg{max-height:210px;}
+.photo-band{height:210px!important;}.photo-grid .ph{min-height:160px!important;}
+@media(max-width:980px){.hero-layout{grid-template-columns:minmax(0,1fr)!important;gap:24px!important}.hero-visual{max-width:680px;width:100%;}}
+@media(max-width:640px){.wrap{padding:0 18px}.hero{padding-top:42px!important}.hero-ctas{padding-bottom:9px}.hero-ctas .btn-primary,.hero-ctas .btn-secondary,#seeAgenticBtn,#seeTokenizationBtn{font-size:11px!important;padding:10px 12px!important}.hero-visual .network-stage svg{height:auto!important}.photo-band{height:165px!important}.photo-band .cap h3{font-size:15px}.ic-twin-grid,.trust-shell{grid-template-columns:1fr!important}.ic-twin-controls,.trust-controls{border-right:0;border-bottom:1px solid var(--line)}.ic-options{grid-template-columns:1fr}.ic-signals,.ic-value,.trust-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<link rel="stylesheet" href="/assets/site.css?v=1.0.0"><script src="/assets/config.js?v=1.0.0" defer></script><script src="/assets/site.js?v=1.0.0" defer></script></head>
+<body><is-header><template shadowrootmode="open"><style>:host{all:initial;display:block;font-family:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:15px;line-height:1.5;color:#dfe8ee;-webkit-font-smoothing:antialiased}*{box-sizing:border-box}a{color:inherit;text-decoration:none}ul{list-style:none;margin:0;padding:0}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}:focus-visible{outline:2px solid #5cc8d2;outline-offset:2px;border-radius:4px}.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;color:#14222c;padding:8px 14px;z-index:9}.bar{background:#14222c;border-bottom:1px solid #26394680}.in{max-width:1320px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;gap:12px}.logo{display:block;flex:none}.logo img{display:block;height:40px;width:auto}nav.main{margin-left:auto;height:100%}.menu{display:flex;height:100%;align-items:center;gap:2px}.menu>li{height:100%;display:flex;align-items:center}.menu>li>a{display:flex;align-items:center;height:100%;padding:0 12px;font-weight:550;font-size:14.5px;white-space:nowrap;border-bottom:3px solid transparent;border-top:3px solid transparent}.menu>li:hover>a,.menu>li.open>a{color:#fff;background:#1c2e3a}.menu>li>a[aria-current]{border-bottom-color:#5cc8d2;color:#fff}.tg{width:24px;height:36px;margin-left:-12px;display:grid;place-items:center;opacity:.7}.tg:hover{opacity:1}.tg svg{width:10px}.cta{background:#5cc8d2;color:#0d1b24!important;height:auto!important;padding:9px 16px!important;border-radius:7px;border:0!important;margin-left:8px}.menu>li:hover>a.cta{background:#7bd6de}.ic{width:40px;height:40px;display:grid;place-items:center;border-radius:7px}.ic:hover{background:#1c2e3a}.ic svg{width:19px}.panel{position:absolute;top:68px;left:0;right:0;background:#182834;border-bottom:1px solid #2b4050;box-shadow:0 22px 40px #0006;visibility:hidden;opacity:0;transition:opacity .14s;z-index:5;max-height:calc(100vh - 68px);overflow:auto}.wrap{position:relative}.menu>li:hover .panel,.menu>li.open .panel{visibility:visible;opacity:1}.pin{max-width:1320px;margin:0 auto;padding:26px 24px 30px;display:grid;grid-template-columns:210px 1fr;gap:34px}.pin h2{font-size:21px;line-height:1.25;margin:0 0 8px;color:#fff;font-weight:650;letter-spacing:-.01em}.all{color:#7bd6de;font-weight:600;font-size:14px}.all:hover{text-decoration:underline}.cols{columns:4;column-gap:22px}.cols.few{columns:2;max-width:560px}.cols li{break-inside:avoid}.cols a{display:block;padding:7px 10px;margin-left:-10px;border-radius:6px;font-size:14.5px;color:#cfdbe3}.cols a:hover{background:#243845;color:#fff}.cols a[aria-current]{color:#7bd6de}.grp{display:grid;grid-template-columns:1fr 2.6fr;gap:34px}.grp h3{margin:0 0 8px;font-size:14px;color:#fff}.grp h3 a:hover{text-decoration:underline}.grp>div:first-child .cols{columns:1}.grp .cols{columns:3}.burger,.drawer{display:none}.drawer{position:absolute;left:0;right:0;top:68px;background:#14222c;max-height:calc(100dvh - 68px);overflow:auto;padding:8px 20px 28px;border-top:1px solid #26394a;box-shadow:0 22px 40px #0006;z-index:6}.drawer details{border-bottom:1px solid #26394a}.drawer summary,.drawer .solo{display:block;padding:14px 4px;font-size:17px;font-weight:600;cursor:pointer;list-style:none}.drawer .solo{border-bottom:1px solid #26394a}.drawer summary::-webkit-details-marker{display:none}.drawer summary:after{content:"+";float:right;font-weight:400;opacity:.7}.drawer details[open]>summary:after{content:"–"}.drawer details details{margin-left:12px;border:0}.drawer details details summary{font-size:15.5px;padding:10px 4px}.drawer li a{display:block;padding:10px 12px;color:#cfdbe3}@media(max-width:1180px){nav.main{display:none}.burger{display:grid;margin-left:auto;width:44px;height:44px;place-items:center}.burger svg{width:24px}.search{margin-left:0}.wrap.dopen .drawer{display:block}.ic.search{order:3}}@media(max-width:1280px) and (min-width:1181px){.menu>li>a{padding:0 9px;font-size:14px}}@media(max-width:560px){.in{padding:0 14px}.logo img{height:34px}}.foot{background:#14222c;color:#b9c8d2;font-size:14.5px}.fin{max-width:1320px;margin:0 auto;padding:52px 24px 30px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:34px}.fin img{height:44px;display:block;margin-bottom:16px}.fin h2{margin:0 0 12px;color:#fff;font-size:15px;font-weight:650}.fin li a{display:block;padding:5px 0}.fin a:hover{color:#fff;text-decoration:underline}.fin address{font-style:normal;line-height:1.7}.k{color:#8fa3b0;display:block;font-size:13px;margin-top:10px}.base{border-top:1px solid #263946}.base>div{max-width:1320px;margin:0 auto;padding:18px 24px;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;font-size:13.5px;color:#9fb1bd}.base a{margin-left:18px}.base a:hover{color:#fff}@media(max-width:1000px){.fin{grid-template-columns:1fr 1fr}}@media(max-width:560px){.fin{grid-template-columns:1fr;padding:38px 20px 24px}.base a:first-child{margin-left:0}}@media(prefers-reduced-motion:reduce){.panel{transition:none}}@media print{:host{display:none}}</style><a class="skip" href="#content">Skip to content</a><header class="wrap"><div class="bar"><div class="in"><a class="logo" href="/" aria-label="Intellisoft Technologies home"><img src="/assets/img/logo.webp" width="168" height="40" alt="Intellisoft Technologies"></a><nav class="main" aria-label="Main"><ul class="menu"><li><a data-top="1" href="/">Home</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Home menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Company</h2><a class="all" href="/">Home page</a></div><ul class="cols few"><li><a href="/home/about/">About</a></li><li><a href="/home/clients/">Clients</a></li><li><a href="/home/partners/">Partners</a></li><li><a href="/home/what-we-do/">What We Do</a></li><li><a href="/home/certifications/">Certifications</a></li><li><a href="/home/vendors/">Vendors</a></li></ul></div></div></li><li><a data-top="1" href="/services/">Services</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Services menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Services</h2><a class="all" href="/services/">All services</a></div><ul class="cols"><li><a href="/services/enterprise-ai-services/">Enterprise AI Services</a></li><li><a href="/services/generative-ai-llms/">Generative AI &amp; LLMs</a></li><li><a href="/services/machine-learning-ai-gpt/">Machine Learning &amp; AI GPT</a></li><li><a href="/services/aiaas/">AI as a Service</a></li><li><a href="/services/ai-data-center/">AI Data Center</a></li><li><a href="/services/geo-services/">Geo Services</a></li><li><a href="/services/federal-services/">Federal Services</a></li><li><a href="/services/cloud-professional-services/">Cloud Professional Services</a></li><li><a href="/services/cloud-data-services/">Cloud Data Services</a></li><li><a href="/services/data-analytics/">Data Analytics</a></li><li><a href="/services/consumer-data-analytic-system/">Consumer Data Analytic System</a></li><li><a href="/services/cybersecurity-services/">Cybersecurity Services</a></li><li><a href="/services/application-development-services/">Application Development</a></li><li><a href="/services/digital-transformation-e-commerce/">Digital Transformation &amp; E-Commerce</a></li><li><a href="/services/project-and-program-management/">Project &amp; Program Management</a></li></ul></div></div></li><li><a data-top="1" href="/products/">Products</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Products menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Products</h2><a class="all" href="/products/">All products</a></div><ul class="cols"><li><a href="/products/intellisoft-arctic/">Intellisoft Arctic</a></li><li><a href="/products/intelligaurd/">IntelliGuard</a></li><li><a href="/products/intelliextract/">IntelliExtract</a></li><li><a href="/products/intellidocs/">IntelliDocs</a></li><li><a href="/products/intellicosql/">IntelliCoSQL</a></li><li><a href="/products/intellierp/">IntelliERP</a></li><li><a href="/products/intellibooks/">IntelliBooks</a></li><li><a href="/products/intellitax/">IntelliTax</a></li><li><a href="/products/intelliinsure/">IntelliInsure</a></li><li><a href="/products/intelliscc/">IntelliSCC</a></li><li><a href="/products/intellicommerce/">IntelliCommerce</a></li><li><a href="/products/intellirebate/">IntelliRebate</a></li><li><a href="/products/intelllidelivery-app/">IntelliDelivery</a></li><li><a href="/products/intellihire/">IntelliHire</a></li><li><a href="/products/intelliems/">IntellEMS</a></li><li><a href="/products/intelliestate/">IntelliEstate</a></li><li><a href="/products/intellibuild/">IntelliBuild</a></li><li><a href="/products/intellicmms/">IntelliCMMS</a></li><li><a href="/products/intelligeoai/">IntelliGeoAI</a></li><li><a href="/products/intellihydro/">IntelliHydro</a></li><li><a href="/products/intellinourish/">IntelliNourish</a></li><li><a href="/products/rescueme/">RescueMe</a></li></ul></div></div></li><li><a data-top="1" href="/case-studies/">Case Studies</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Case Studies menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Case Studies</h2><a class="all" href="/case-studies/">All case studies</a></div><div class="grp"><div><h3><a href="/case-studies/federal/">Federal</a></h3><ul class="cols"><li><a href="/case-studies/federal/irs-modernized-electronic-filing-support/">IRS — Modernized Electronic Filing</a></li><li><a href="/case-studies/federal/irs-nonfiler-identification-process-modernization/">IRS — Nonfiler Identification</a></li><li><a href="/case-studies/federal/irs-middleware-operational-and-maintainence-support/">IRS — Middleware Operations &amp; Maintenance</a></li><li><a href="/case-studies/federal/uscis-transformation-service/">USCIS — Transformation Service</a></li><li><a href="/case-studies/federal/census-bureau-elastic-search/">Census Bureau — Elastic Search</a></li><li><a href="/case-studies/federal/cms-securing-snowflake-data-lake/">CMS — Securing Snowflake Data Lake</a></li><li><a href="/case-studies/federal/cms-affordable-care-act/">CMS — Affordable Care Act</a></li><li><a href="/case-studies/federal/twcc-workflow-management/">TWCC — Workflow Management</a></li></ul></div><div><h3><a href="/case-studies/commercial/">Commercial</a></h3><ul class="cols"><li><a href="/case-studies/commercial/american-express/">American Express</a></li><li><a href="/case-studies/commercial/amgen/">Amgen</a></li><li><a href="/case-studies/commercial/apple/">Apple</a></li><li><a href="/case-studies/commercial/att/">AT&amp;T</a></li><li><a href="/case-studies/commercial/carefirst-bluecross-blueshield/">CareFirst BlueCross BlueShield</a></li><li><a href="/case-studies/commercial/chevron/">Chevron</a></li><li><a href="/case-studies/commercial/citibank/">Citibank</a></li><li><a href="/case-studies/commercial/cloud-federations/">Cloud Federations</a></li><li><a href="/case-studies/commercial/cvs/">CVS</a></li><li><a href="/case-studies/commercial/floridablue/">Florida Blue</a></li><li><a href="/case-studies/commercial/geico/">GEICO</a></li><li><a href="/case-studies/commercial/gilead/">Gilead</a></li><li><a href="/case-studies/commercial/heart-media/">Hearst Media</a></li><li><a href="/case-studies/commercial/keya-accounting/">Keya Accounting</a></li><li><a href="/case-studies/commercial/lululemon/">Lululemon</a></li><li><a href="/case-studies/commercial/marriott-international/">Marriott International</a></li><li><a href="/case-studies/commercial/master-card/">Mastercard</a></li><li><a href="/case-studies/commercial/meta/">Meta</a></li><li><a href="/case-studies/commercial/pseg/">PSEG</a></li><li><a href="/case-studies/commercial/tbc-corporation/">TBC Corporation</a></li><li><a href="/case-studies/commercial/valero-energy/">Valero Energy</a></li><li><a href="/case-studies/commercial/vanguard/">Vanguard</a></li><li><a href="/case-studies/commercial/verizon/">Verizon</a></li><li><a href="/case-studies/commercial/wells-fargo/">Wells Fargo</a></li><li><a href="/case-studies/commercial/zoll/">ZOLL</a></li></ul></div></div></div></div></li><li><a data-top="1" href="/live/">Live</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Live menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Live applications</h2><a class="all" href="/live/">All live apps</a></div><ul class="cols"><li><a href="/live/intelliarctic/">IntelliArctic</a></li><li><a href="/live/intellitax/">IntelliTax</a></li><li><a href="/live/intellidocs/">IntelliDocs</a></li><li><a href="/live/intelliextract/">IntelliExtract</a></li><li><a href="/live/intellicosql/">IntelliCoSQL</a></li><li><a href="/live/intellisam/">IntelliSAM</a></li><li><a href="/live/intellihire/">IntelliHire</a></li><li><a href="/live/intelllforce/">IntelliForce</a></li><li><a href="/live/intelliguard/">IntelliGuard</a></li><li><a href="/live/intelliinsure/">IntelliInsure</a></li><li><a href="/live/intelliscc/">IntelliSCC</a></li><li><a href="/live/intellibooks/">IntelliBooks</a></li><li><a href="/live/intellierp/">IntelliERP</a></li><li><a href="/live/intellicommerce/">IntelliCommerce</a></li><li><a href="/live/intellinourish/">IntelliNourish</a></li><li><a href="/live/intelliems/">IntellEMS</a></li><li><a href="/live/intelliestate/">IntelliEstate</a></li><li><a href="/live/intellibuild/">IntelliBuild</a></li><li><a href="/live/rescueme/">RescueMe</a></li><li><a href="/live/intellicorptaxanalyzer/">IntelliCorpTaxAnalyzer</a></li></ul></div></div></li><li><a data-top="1" href="/white-papers/">Insights</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Insights menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Insights</h2><a class="all" href="/white-papers/">White papers</a></div><ul class="cols few"><li><a href="/white-papers/ai-powered-up/">AI Powered Up</a></li><li><a href="/white-papers/blogs/">Blogs</a></li><li><a href="/white-papers/highlights/">Highlights</a></li></ul></div></div></li><li><a data-top="1" href="/jobs/">Jobs</a></li><li><a data-top="1" href="/contact-us/" class="cta">Contact Us</a><div class="panel"><div class="pin"><div><h2>Contact Us</h2><a class="all" href="/contact-us/">Contact form</a></div><ul class="cols few"><li><a href="/contact-us/upcoming-seminars/">Upcoming Seminars</a></li><li><a href="/contact-us/outsourcing/">Outsourcing</a></li></ul></div></div></li></ul></nav><a class="ic search" href="/search/" aria-label="Search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="5.8"/><path d="M13 13l5 5"/></svg></a><button class="burger" type="button" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div><nav class="drawer" aria-label="Mobile"><details><summary>Home</summary><ul><li><a href="/">Home page</a></li><li><a href="/home/about/">About</a></li><li><a href="/home/clients/">Clients</a></li><li><a href="/home/partners/">Partners</a></li><li><a href="/home/what-we-do/">What We Do</a></li><li><a href="/home/certifications/">Certifications</a></li><li><a href="/home/vendors/">Vendors</a></li></ul></details><details><summary>Services</summary><ul><li><a href="/services/">Overview</a></li><li><a href="/services/enterprise-ai-services/">Enterprise AI Services</a></li><li><a href="/services/generative-ai-llms/">Generative AI &amp; LLMs</a></li><li><a href="/services/machine-learning-ai-gpt/">Machine Learning &amp; AI GPT</a></li><li><a href="/services/aiaas/">AI as a Service</a></li><li><a href="/services/ai-data-center/">AI Data Center</a></li><li><a href="/services/geo-services/">Geo Services</a></li><li><a href="/services/federal-services/">Federal Services</a></li><li><a href="/services/cloud-professional-services/">Cloud Professional Services</a></li><li><a href="/services/cloud-data-services/">Cloud Data Services</a></li><li><a href="/services/data-analytics/">Data Analytics</a></li><li><a href="/services/consumer-data-analytic-system/">Consumer Data Analytic System</a></li><li><a href="/services/cybersecurity-services/">Cybersecurity Services</a></li><li><a href="/services/application-development-services/">Application Development</a></li><li><a href="/services/digital-transformation-e-commerce/">Digital Transformation &amp; E-Commerce</a></li><li><a href="/services/project-and-program-management/">Project &amp; Program Management</a></li></ul></details><details><summary>Products</summary><ul><li><a href="/products/">Overview</a></li><li><a href="/products/intellisoft-arctic/">Intellisoft Arctic</a></li><li><a href="/products/intelligaurd/">IntelliGuard</a></li><li><a href="/products/intelliextract/">IntelliExtract</a></li><li><a href="/products/intellidocs/">IntelliDocs</a></li><li><a href="/products/intellicosql/">IntelliCoSQL</a></li><li><a href="/products/intellierp/">IntelliERP</a></li><li><a href="/products/intellibooks/">IntelliBooks</a></li><li><a href="/products/intellitax/">IntelliTax</a></li><li><a href="/products/intelliinsure/">IntelliInsure</a></li><li><a href="/products/intelliscc/">IntelliSCC</a></li><li><a href="/products/intellicommerce/">IntelliCommerce</a></li><li><a href="/products/intellirebate/">IntelliRebate</a></li><li><a href="/products/intelllidelivery-app/">IntelliDelivery</a></li><li><a href="/products/intellihire/">IntelliHire</a></li><li><a href="/products/intelliems/">IntellEMS</a></li><li><a href="/products/intelliestate/">IntelliEstate</a></li><li><a href="/products/intellibuild/">IntelliBuild</a></li><li><a href="/products/intellicmms/">IntelliCMMS</a></li><li><a href="/products/intelligeoai/">IntelliGeoAI</a></li><li><a href="/products/intellihydro/">IntelliHydro</a></li><li><a href="/products/intellinourish/">IntelliNourish</a></li><li><a href="/products/rescueme/">RescueMe</a></li></ul></details><details><summary>Case Studies</summary><ul><li><a href="/case-studies/">All case studies</a></li></ul><details><summary>Federal</summary><ul><li><a href="/case-studies/federal/">Overview</a></li><li><a href="/case-studies/federal/irs-modernized-electronic-filing-support/">IRS — Modernized Electronic Filing</a></li><li><a href="/case-studies/federal/irs-nonfiler-identification-process-modernization/">IRS — Nonfiler Identification</a></li><li><a href="/case-studies/federal/irs-middleware-operational-and-maintainence-support/">IRS — Middleware Operations &amp; Maintenance</a></li><li><a href="/case-studies/federal/uscis-transformation-service/">USCIS — Transformation Service</a></li><li><a href="/case-studies/federal/census-bureau-elastic-search/">Census Bureau — Elastic Search</a></li><li><a href="/case-studies/federal/cms-securing-snowflake-data-lake/">CMS — Securing Snowflake Data Lake</a></li><li><a href="/case-studies/federal/cms-affordable-care-act/">CMS — Affordable Care Act</a></li><li><a href="/case-studies/federal/twcc-workflow-management/">TWCC — Workflow Management</a></li></ul></details><details><summary>Commercial</summary><ul><li><a href="/case-studies/commercial/">Overview</a></li><li><a href="/case-studies/commercial/american-express/">American Express</a></li><li><a href="/case-studies/commercial/amgen/">Amgen</a></li><li><a href="/case-studies/commercial/apple/">Apple</a></li><li><a href="/case-studies/commercial/att/">AT&amp;T</a></li><li><a href="/case-studies/commercial/carefirst-bluecross-blueshield/">CareFirst BlueCross BlueShield</a></li><li><a href="/case-studies/commercial/chevron/">Chevron</a></li><li><a href="/case-studies/commercial/citibank/">Citibank</a></li><li><a href="/case-studies/commercial/cloud-federations/">Cloud Federations</a></li><li><a href="/case-studies/commercial/cvs/">CVS</a></li><li><a href="/case-studies/commercial/floridablue/">Florida Blue</a></li><li><a href="/case-studies/commercial/geico/">GEICO</a></li><li><a href="/case-studies/commercial/gilead/">Gilead</a></li><li><a href="/case-studies/commercial/heart-media/">Hearst Media</a></li><li><a href="/case-studies/commercial/keya-accounting/">Keya Accounting</a></li><li><a href="/case-studies/commercial/lululemon/">Lululemon</a></li><li><a href="/case-studies/commercial/marriott-international/">Marriott International</a></li><li><a href="/case-studies/commercial/master-card/">Mastercard</a></li><li><a href="/case-studies/commercial/meta/">Meta</a></li><li><a href="/case-studies/commercial/pseg/">PSEG</a></li><li><a href="/case-studies/commercial/tbc-corporation/">TBC Corporation</a></li><li><a href="/case-studies/commercial/valero-energy/">Valero Energy</a></li><li><a href="/case-studies/commercial/vanguard/">Vanguard</a></li><li><a href="/case-studies/commercial/verizon/">Verizon</a></li><li><a href="/case-studies/commercial/wells-fargo/">Wells Fargo</a></li><li><a href="/case-studies/commercial/zoll/">ZOLL</a></li></ul></details></details><details><summary>Live</summary><ul><li><a href="/live/">Overview</a></li><li><a href="/live/intelliarctic/">IntelliArctic</a></li><li><a href="/live/intellitax/">IntelliTax</a></li><li><a href="/live/intellidocs/">IntelliDocs</a></li><li><a href="/live/intelliextract/">IntelliExtract</a></li><li><a href="/live/intellicosql/">IntelliCoSQL</a></li><li><a href="/live/intellisam/">IntelliSAM</a></li><li><a href="/live/intellihire/">IntelliHire</a></li><li><a href="/live/intelllforce/">IntelliForce</a></li><li><a href="/live/intelliguard/">IntelliGuard</a></li><li><a href="/live/intelliinsure/">IntelliInsure</a></li><li><a href="/live/intelliscc/">IntelliSCC</a></li><li><a href="/live/intellibooks/">IntelliBooks</a></li><li><a href="/live/intellierp/">IntelliERP</a></li><li><a href="/live/intellicommerce/">IntelliCommerce</a></li><li><a href="/live/intellinourish/">IntelliNourish</a></li><li><a href="/live/intelliems/">IntellEMS</a></li><li><a href="/live/intelliestate/">IntelliEstate</a></li><li><a href="/live/intellibuild/">IntelliBuild</a></li><li><a href="/live/rescueme/">RescueMe</a></li><li><a href="/live/intellicorptaxanalyzer/">IntelliCorpTaxAnalyzer</a></li></ul></details><details><summary>Insights</summary><ul><li><a href="/white-papers/">Overview</a></li><li><a href="/white-papers/ai-powered-up/">AI Powered Up</a></li><li><a href="/white-papers/blogs/">Blogs</a></li><li><a href="/white-papers/highlights/">Highlights</a></li></ul></details><a class="solo" href="/jobs/">Jobs</a><details><summary>Contact Us</summary><ul><li><a href="/contact-us/">Contact form</a></li><li><a href="/contact-us/upcoming-seminars/">Upcoming Seminars</a></li><li><a href="/contact-us/outsourcing/">Outsourcing</a></li></ul></details></nav></header></template></is-header>
+<div id="content"></div>
+<!-- ================= HERO ================= -->
+<section class="hero">
+<div class="hero-bg-grid"></div>
+<div class="wrap hero-content"><div class="hero-layout"><div class="hero-copy">
+<div class="product-brand">INTELLISOFT TECHNOLOGIES</div>
+<div class="product-name">IntelliCommerce</div>
+<div class="hero-trust-pill">Agentic AI + Trusted &amp; Tokenized Commerce</div>
+<h1>Intelligence behind <span class="accent">every transaction.</span></h1>
+<p class="hero-lede">IntelliCommerce unifies storefronts, stores, warehouses, suppliers, payments and last-mile delivery into one AI-orchestrated commerce network — sensing demand, deciding fulfillment, and learning from every order. A trusted commerce layer can add <strong style="color:var(--text)">digital product passports, tokenized entitlements, verifiable provenance and policy-governed settlement</strong> where multi-party trust matters.</p>
+<div class="hero-trust-strip"><span>Digital Product Passports</span><span>Tokenized Entitlements</span><span>Verifiable Provenance</span><span>Smart Settlement</span></div>
+<div class="hero-ctas">
+<a class="btn-primary gs-demo-link" href="/contact-us/">Request a Demo →</a>
+<button class="btn-secondary gs-scroll-btn" id="seeAgenticBtn" data-scroll-target="agentic-poc" type="button">See Agentic Commerce</button>
+<button class="btn-secondary hero-token-link gs-scroll-btn" id="seeTokenizationBtn" data-scroll-target="trusted-commerce" type="button">Explore Tokenization</button>
+</div>
+
+</div><div class="hero-visual"><div class="hero-network-title">Commerce network decision flow</div><div class="network-stage">
+<svg fill="none" viewbox="0 0 920 300">
+<!-- paths: Customer(80,150) -> Store(260,60) -> Warehouse(460,220) -> Supplier(660,60) -> Delivery(840,150) -> back to Customer (loop) -->
+<path class="flow-path" d="M80,150 C150,90 190,80 260,60" id="p1"></path>
+<path class="flow-path" d="M260,60 C340,110 380,150 460,220" id="p2"></path>
+<path class="flow-path" d="M460,220 C540,170 580,110 660,60" id="p3"></path>
+<path class="flow-path" d="M660,60 C730,90 780,110 840,150" id="p4"></path>
+<path class="flow-path" d="M840,150 C700,270 250,270 80,150" id="p5" stroke-dasharray="2 6"></path>
+<circle class="node-circle active" cx="80" cy="150" r="30"></circle>
+<circle class="node-circle" cx="260" cy="60" r="26"></circle>
+<circle class="node-circle" cx="460" cy="220" r="26"></circle>
+<circle class="node-circle" cx="660" cy="60" r="26"></circle>
+<circle class="node-circle active" cx="840" cy="150" r="30"></circle>
+<text class="node-label" x="80" y="196">CUSTOMER</text>
+<text class="node-label" x="260" y="18">STORE</text>
+<text class="node-label" x="460" y="266">WAREHOUSE</text>
+<text class="node-label" x="660" y="18">SUPPLIER</text>
+<text class="node-label" x="840" y="196">DELIVERY</text>
+<text class="node-sub" x="80" y="210">node.01</text>
+<text class="node-sub" x="840" y="210">node.05</text>
+<circle class="flow-dot" r="4"><animatemotion dur="3.4s" path="M80,150 C150,90 190,80 260,60" repeatcount="indefinite"></animatemotion></circle>
+<circle class="flow-dot" r="4"><animatemotion dur="3.2s" path="M260,60 C340,110 380,150 460,220" repeatcount="indefinite"></animatemotion></circle>
+<circle class="flow-dot amber" r="4"><animatemotion dur="3.6s" path="M460,220 C540,170 580,110 660,60" repeatcount="indefinite"></animatemotion></circle>
+<circle class="flow-dot" r="4"><animatemotion dur="3.0s" path="M660,60 C730,90 780,110 840,150" repeatcount="indefinite"></animatemotion></circle>
+<circle class="flow-dot amber" opacity="0.85" r="3.4"><animatemotion dur="5.5s" path="M840,150 C700,270 250,270 80,150" repeatcount="indefinite"></animatemotion></circle>
+</svg>
+</div><div class="hero-visual-caption">AI-orchestrated commerce network · live decision flow</div></div></div></div>
+</section><div class="product-subnav"><div class="wrap product-subnav-inner" role="navigation" aria-label="IntelliCommerce sections"><button type="button" class="subnav-btn gs-scroll-btn" data-scroll-target="ai">AI &amp; Search</button><button type="button" class="subnav-btn gs-scroll-btn" data-scroll-target="fulfillment">Fulfillment</button><button type="button" class="subnav-btn gs-scroll-btn" data-scroll-target="tower">Control Tower</button><button type="button" class="subnav-btn gs-scroll-btn" data-scroll-target="industries">Industries</button><button type="button" class="subnav-btn gs-scroll-btn" data-scroll-target="agentic-poc">Agentic Commerce</button><button type="button" class="subnav-btn token gs-scroll-btn" data-scroll-target="trusted-commerce">Tokenization</button></div></div>
+<div class="wrap">
+<div class="stat-strip reveal">
+<div><div class="stat-num">SENSE → PREDICT</div><div class="stat-lbl">demand &amp; inventory signals</div></div>
+<div><div class="stat-num">DECIDE → ROUTE</div><div class="stat-lbl">fulfillment orchestration</div></div>
+<div><div class="stat-num">EXECUTE → DELIVER</div><div class="stat-lbl">last-mile &amp; store pickup</div></div>
+<div><div class="stat-num">LEARN → IMPROVE</div><div class="stat-lbl">closed-loop optimization</div></div>
+</div>
+</div>
+<div class="wrap reveal" style="padding-top:56px;">
+<div class="photo-band">
+<img alt="Multi-warehouse fulfillment operation" loading="lazy" src="https://images.unsplash.com/photo-1684695749267-233af13276d0?fm=jpg&amp;q=80&amp;w=2400&amp;auto=format&amp;fit=crop"/>
+<div class="cap">
+<div>
+<span class="tag">Fulfillment Network — Live Feed</span>
+<h3>Every warehouse, every order, one intelligence layer.</h3>
+</div>
+<div class="feed"><span class="rec"></span> NODE.03 — WAREHOUSE</div>
+</div>
+</div>
+</div>
+<!-- ================= THESIS ================= -->
+<section class="benefits-intro"><div class="wrap benefits-intro-inner"><div class="eyebrow">WHY INTELLICOMMERCE</div><h2 class="section-title">Turn commerce signals into faster, governed decisions.</h2><p class="section-sub">Connect customer demand, inventory, fulfillment, supplier, payment and delivery signals so teams can detect issues earlier, automate routine decisions and keep humans in control of consequential actions.</p></div></section><section class="thesis dg-section">
+<div class="wrap thesis-grid reveal">
+<div>
+<div class="eyebrow">01 — THE THESIS</div>
+<h2>Commerce that thinks before the customer clicks.</h2>
+<p>Traditional platforms process transactions. IntelliCommerce analyzes customer behavior, inventory, warehouse locations, order history and operational data to decide the things that actually move revenue.</p>
+</div>
+<div class="decision-list">
+<div>What products should be presented</div>
+<div>Which warehouse should fulfill an order</div>
+<div>When inventory may run low</div>
+<div>How an order should be split</div>
+<div>Which fulfillment option is most efficient</div>
+<div>Which customers should receive an offer</div>
+<div>What's frequently purchased together</div>
+<div>Where operational bottlenecks are forming</div>
+</div>
+</div>
+</section>
+<!-- ================= AI SHOPPING ASSISTANT + SEARCH ================= -->
+<section class="dg-section" id="ai">
+<div class="wrap">
+<div class="eyebrow">02 — INTELLICOMMERCE AI</div>
+<h2 class="section-title">A commerce intelligence layer, not just a search bar.</h2>
+<p class="section-sub">Natural-language product discovery, combined with catalog, inventory, pricing and availability data — customers search the way they actually talk.</p>
+<div class="assistant-wrap reveal">
+<div class="chat-panel">
+<div class="chat-head"><span class="dot"></span> AI SHOPPING ASSISTANT — LIVE</div>
+<div class="bubble user">Show me waterproof hiking shoes under $150 available for delivery this week.</div>
+<div class="bubble ai">Found 6 in-stock pairs matching size &amp; region. 4 ship from your local warehouse — arriving Thursday.</div>
+<div class="bubble user">What products work well with the camera I just purchased?</div>
+<div class="bubble ai">Based on your order: a 64GB card, a tripod, and a case — 89% of buyers added these together.</div>
+</div>
+<div>
+<h3 style="font-size:19px; margin-bottom:6px;">Intelligent Product Search</h3>
+<p style="color:var(--text-dim); font-size:14.5px; margin-bottom:6px;">Beyond keyword matching:</p>
+<ul class="search-list">
+<li>Semantic search</li>
+<li>Synonym recognition</li>
+<li>Multilingual search</li>
+<li>Typo tolerance</li>
+<li>Contextual suggestions</li>
+<li>Location-aware results</li>
+<li>Personalized ranking</li>
+<li>Autocomplete</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= RECOMMENDATIONS ================= -->
+<section class="dg-section dg-alt" style="padding-top:0;">
+<div class="wrap">
+<div class="eyebrow">03 — PERSONALIZATION</div>
+<h2 class="section-title">Every customer doesn't need to see the same storefront.</h2>
+<p class="section-sub">Behavior, purchase history, product relationships, geography, inventory and business rules — combined to personalize what each shopper sees.</p>
+<div class="grid cols-5 reveal">
+<div class="card"><span class="tag">01</span><h3>Recommended for You</h3><p>Products predicted to match individual customer interests.</p></div>
+<div class="card"><span class="tag">02</span><h3>Frequently Bought Together</h3><p>Complementary products and potential bundles.</p></div>
+<div class="card"><span class="tag">03</span><h3>Similar Products</h3><p>Alternatives based on characteristics &amp; behavior.</p></div>
+<div class="card"><span class="tag">04</span><h3>Next-Best Offer</h3><p>Relevant promotions based on purchasing patterns.</p></div>
+<div class="card"><span class="tag">05</span><h3>Location-Aware</h3><p>Merchandise actually available at the customer's location.</p></div>
+</div>
+</div>
+</section>
+<!-- ================= PREDICTIVE INVENTORY ================= -->
+<section class="flow-section dg-section">
+<div class="wrap">
+<div class="eyebrow amber">04 — PREDICTIVE INVENTORY</div>
+<div class="assistant-wrap reveal">
+<div>
+<h2 class="section-title" style="margin-bottom:16px;">Inventory shouldn't become a problem only after it's gone.</h2>
+<p style="color:var(--text-dim); font-size:15.5px; margin-bottom:0;">Historical sales, current inventory, order velocity, seasonality, promotions and warehouse activity combine to move organizations from reactive to <strong style="color:var(--text);">predictive inventory management.</strong></p>
+<ul class="feature-col-ul" style="margin-top:22px; list-style:none;">
+<li style="padding:8px 0; color:var(--text-dim); font-size:14px; border-top:1px solid var(--line);">— Demand forecasting &amp; replenishment recommendations</li>
+<li style="padding:8px 0; color:var(--text-dim); font-size:14px; border-top:1px solid var(--line);">— Overstock &amp; slow-moving inventory identification</li>
+<li style="padding:8px 0; color:var(--text-dim); font-size:14px; border-top:1px solid var(--line);">— Warehouse-level demand forecasting &amp; redistribution</li>
+</ul>
+</div>
+<div class="telemetry" style="padding:0; overflow:hidden;">
+<div style="position:relative; height:120px;">
+<img alt="Automated warehouse robotics" loading="lazy" src="https://images.unsplash.com/photo-1716191299980-a6e8827ba10b?fm=jpg&amp;q=80&amp;w=1600&amp;auto=format&amp;fit=crop" style="width:100%; height:100%; object-fit:cover; filter:grayscale(35%) contrast(1.05) brightness(0.7);"/>
+<div style="position:absolute; inset:0; background:linear-gradient(180deg, transparent 30%, rgba(17,26,46,1) 100%);"></div>
+<span style="position:absolute; left:20px; bottom:12px; font-family:var(--mono); font-size:10.5px; color:var(--amber); letter-spacing:0.08em; text-transform:uppercase;">Warehouse Sensor Feed</span>
+</div>
+<div style="padding:26px;">
+<div class="telemetry-row"><span class="lbl">SKU-2291 · Trail Runners</span><span class="val warn">STOCKOUT RISK<div class="bar"><span class="warn" style="width:82%"></span></div></span></div>
+<div class="telemetry-row"><span class="lbl">SKU-4410 · Insulated Bottle</span><span class="val">HEALTHY<div class="bar"><span style="width:61%"></span></div></span></div>
+<div class="telemetry-row"><span class="lbl">SKU-1187 · Rain Shell</span><span class="val warn">REORDER NOW<div class="bar"><span class="warn" style="width:91%"></span></div></span></div>
+<div class="telemetry-row"><span class="lbl">WH-EAST · Redistribution</span><span class="val">RECOMMENDED<div class="bar"><span style="width:44%"></span></div></span></div>
+<div class="telemetry-row"><span class="lbl">SKU-0093 · Base Layer</span><span class="val">OVERSTOCK<div class="bar"><span style="width:96%"></span></div></span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= FULFILLMENT / ORDER ORCHESTRATION ================= -->
+<section class="dg-section dg-alt" id="fulfillment">
+<div class="wrap">
+<div class="eyebrow">05 — FULFILLMENT &amp; ORDER ORCHESTRATION</div>
+<h2 class="section-title">Customer → Store → Warehouse → Supplier → Delivery → Customer.</h2>
+<p class="section-sub">Centralized inventory visibility across every warehouse, store and supplier. Orders spanning multiple locations are intelligently routed or split into separate shipments.</p>
+<div class="photo-grid reveal" style="margin-bottom:44px;">
+<div class="ph">
+<img alt="Forklift moving pallets through a warehouse" loading="lazy" src="https://images.unsplash.com/photo-1645736315000-6f788915923b?fm=jpg&amp;q=80&amp;w=1800&amp;auto=format&amp;fit=crop"/>
+<div class="cap"><span class="tag">Fulfillment in Motion</span><p>Pallet-level movement synced to the order engine in real time.</p></div>
+</div>
+<div class="info">
+<span class="eyebrow amber" style="margin-bottom:12px;">ROUTING FACTORS</span>
+<p style="color:var(--text-dim); font-size:15px;">Every order weighs product availability, shipping distance, warehouse priority, fulfillment cost and delivery requirements before it's routed — split automatically when items sit in different locations.</p>
+</div>
+</div>
+<div class="grid cols-3 reveal">
+<div class="feature-col card">
+<span class="tag" style="color:var(--amber);">ROUTING FACTORS</span>
+<h3>What the engine weighs</h3>
+<ul>
+<li>Product availability</li>
+<li>Customer location &amp; shipping distance</li>
+<li>Warehouse priority &amp; fulfillment cost</li>
+<li>Delivery requirements &amp; business rules</li>
+</ul>
+</div>
+<div class="feature-col card">
+<span class="tag" style="color:var(--amber);">ORDER LIFECYCLE</span>
+<h3>Managed end-to-end</h3>
+<ul>
+<li>Order routing &amp; split shipments</li>
+<li>Store, warehouse &amp; supplier fulfillment</li>
+<li>Delivery assignment</li>
+<li>Returns &amp; refund workflows</li>
+</ul>
+</div>
+<div class="feature-col card">
+<span class="tag" style="color:var(--amber);">SYNCHRONIZATION</span>
+<h3>Always current</h3>
+<ul>
+<li>API &amp; enterprise integrations</li>
+<li>Bulk data interfaces</li>
+<li>Order-status notifications</li>
+<li>Proof of delivery capture</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= OMNICHANNEL + POS ================= -->
+<section class="flow-section dg-section">
+<div class="wrap">
+<div class="eyebrow">06 — OMNICHANNEL &amp; POINT OF SALE</div>
+<h2 class="section-title">Web + Mobile + Store + POS + Warehouse + Supplier + Delivery.</h2>
+<p class="section-sub">Customers move between channels mid-purchase. Inventory and order data stay synchronized across every one of them.</p>
+<div class="badges reveal" style="margin-bottom:44px;">
+<span class="badge">Buy Online, Pick Up in Store</span>
+<span class="badge">Buy Online, Return in Store</span>
+<span class="badge">Ship from Store</span>
+<span class="badge">Local Delivery</span>
+<span class="badge">Warehouse Delivery</span>
+<span class="badge">Supplier Drop Shipping</span>
+<span class="badge">Multi-Location Fulfillment</span>
+</div>
+<div class="photo-band reveal" style="margin-bottom:44px;">
+<img alt="Point of sale terminal in use at a retail counter" loading="lazy" src="https://images.unsplash.com/photo-1647427017067-8f33ccbae493?fm=jpg&amp;q=80&amp;w=2400&amp;auto=format&amp;fit=crop"/>
+<div class="cap">
+<div>
+<span class="tag">Point of Sale — In-Store</span>
+<h3>The register knows what the warehouse knows.</h3>
+</div>
+<div class="feed"><span class="rec"></span> NODE.02 — STORE</div>
+</div>
+</div>
+<div class="grid cols-4 reveal">
+<div class="card"><h3 style="font-size:16px;">Real-Time Inventory</h3><p>Synced across every register and channel.</p></div>
+<div class="card"><h3 style="font-size:16px;">Customer Profiles</h3><p>Purchase history at the counter, instantly.</p></div>
+<div class="card"><h3 style="font-size:16px;">AI-Assisted Insight</h3><p>Recognize repeat customers &amp; buying patterns.</p></div>
+<div class="card"><h3 style="font-size:16px;">Store-Level Reporting</h3><p>Loyalty, discounts, returns, digital receipts.</p></div>
+</div>
+</div>
+</section>
+<!-- ================= MARKETPLACE / GEO / LAST-MILE ================= -->
+<section class="dg-section dg-alt">
+<div class="wrap">
+<div class="eyebrow">07 — MARKETPLACE, GEO &amp; LAST-MILE</div>
+<h2 class="section-title">Extend commerce beyond checkout — and beyond your own catalog.</h2>
+<div class="grid cols-3 reveal">
+<div class="feature-col card">
+<span class="tag">MARKETPLACE</span>
+<h3>Multi-seller commerce</h3>
+<p>Third-party suppliers onboard with managed catalogs, commissions, and automatic order routing to the right supplier for fulfillment.</p>
+</div>
+<div class="feature-col card">
+<span class="tag">GEO-INTELLIGENT</span>
+<h3>Location-aware everything</h3>
+<p>Product availability, eligible stores, delivery zones and regional promotions determined by where the customer actually is.</p>
+</div>
+<div class="feature-col card">
+<span class="tag">LAST-MILE</span>
+<h3>Delivery, tracked live</h3>
+<p>Driver assignment, GPS tracking, route planning and proof of delivery — signature, photo, timestamp and location.</p>
+</div>
+</div>
+<div class="photo-band reveal" style="margin-top:1px;">
+<img alt="Delivery driver en route" loading="lazy" src="https://images.unsplash.com/photo-1617347454431-f49d7ff5c3b1?fm=jpg&amp;q=80&amp;w=2400&amp;auto=format&amp;fit=crop"/>
+<div class="cap">
+<div>
+<span class="tag">Last-Mile — En Route</span>
+<h3>From dispatch to doorstep, tracked the whole way.</h3>
+</div>
+<div class="feed"><span class="rec"></span> NODE.05 — DELIVERY</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= CUSTOMER 360 / ENGAGEMENT / LOYALTY ================= -->
+<section class="flow-section dg-section">
+<div class="wrap">
+<div class="eyebrow amber">08 — CUSTOMER INTELLIGENCE</div>
+<h2 class="section-title">One customer. One profile. Every interaction.</h2>
+<div class="grid cols-3 reveal">
+<div class="feature-col card">
+<span class="tag" style="color:var(--amber);">CUSTOMER 360</span>
+<ul style="margin-top:0;">
+<li>Purchases &amp; browsing behavior</li>
+<li>Store interactions &amp; loyalty activity</li>
+<li>Returns &amp; communication preferences</li>
+</ul>
+</div>
+<div class="feature-col card">
+<span class="tag" style="color:var(--amber);">AI ENGAGEMENT</span>
+<ul style="margin-top:0;">
+<li>Order &amp; shipping updates</li>
+<li>Abandoned cart &amp; back-in-stock alerts</li>
+<li>Email, SMS, push &amp; messaging</li>
+</ul>
+</div>
+<div class="feature-col card">
+<span class="tag" style="color:var(--amber);">LOYALTY &amp; REWARDS</span>
+<ul style="margin-top:0;">
+<li>Repeat purchases &amp; referrals</li>
+<li>Reviews &amp; social sharing</li>
+<li>Membership milestones</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= CHECKOUT & PAYMENTS ================= -->
+<section class="dg-section dg-alt">
+<div class="wrap">
+<div class="eyebrow">09 — CHECKOUT &amp; PAYMENTS</div>
+<h2 class="section-title">Fewer steps. Fewer abandoned carts. Faster conversion.</h2>
+<div class="grid cols-4 reveal">
+<div class="card"><h3 style="font-size:16px;">Address Autocomplete</h3><p>Multiple shipping addresses, handled cleanly.</p></div>
+<div class="card"><h3 style="font-size:16px;">Store Pickup</h3><p>Delivery-date selection &amp; shipping calc.</p></div>
+<div class="card"><h3 style="font-size:16px;">Loyalty Redemption</h3><p>Promo codes and points, applied at checkout.</p></div>
+<div class="card"><h3 style="font-size:16px;">Payment Integration</h3><p>Cards, digital wallets, gift cards, COD &amp; refunds.</p></div>
+</div>
+</div>
+</section>
+<!-- ================= CONTROL TOWER ================= -->
+<section class="flow-section dg-section" id="tower">
+<div class="wrap">
+<div class="eyebrow">10 — COMMERCE CONTROL TOWER</div>
+<h2 class="section-title">See your entire commerce operation in one place.</h2>
+<p class="section-sub">Stores, warehouses, suppliers, customers, orders and delivery — one dashboard, with AI surfacing anomalies before they become problems.</p>
+<div class="dash reveal">
+<div class="dash-head">
+<span>OPERATIONS OVERVIEW</span>
+<span class="live"><span class="dot"></span> LIVE</span>
+</div>
+<div class="dash-grid">
+<div class="dash-cell"><div class="k">REVENUE (MTD)</div><div class="v">$4.2M<small>▲ 12%</small></div></div>
+<div class="dash-cell"><div class="k">ORDERS TODAY</div><div class="v">8,934<small>▲ 6%</small></div></div>
+<div class="dash-cell"><div class="k">CONVERSION</div><div class="v">3.8%<small class="down">▼ 0.2%</small></div></div>
+<div class="dash-cell"><div class="k">AVG ORDER VALUE</div><div class="v">$96<small>▲ 4%</small></div></div>
+<div class="dash-cell"><div class="k">STOCKOUT RISK</div><div class="v">14 SKUs<small class="down">▲ flagged</small></div></div>
+<div class="dash-cell"><div class="k">FULFILLMENT SLA</div><div class="v">97.4%<small>on-time</small></div></div>
+<div class="dash-cell"><div class="k">DELIVERY PERFORMANCE</div><div class="v">98.1%<small>on-time</small></div></div>
+<div class="dash-cell"><div class="k">RETENTION</div><div class="v">64%<small>90-day</small></div></div>
+</div>
+<div class="dash-query">
+<span>“Which products generated the highest margin this month?”</span>
+<span>“Which warehouses have excess inventory?”</span>
+<span>“Why did sales decline in the Northeast?”</span>
+<span>“Which trust events failed verification this week?”</span>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= ENTERPRISE INTEGRATION / ARCHITECTURE / SECURITY ================= -->
+<section class="dg-section dg-alt">
+<div class="wrap">
+<div class="eyebrow">11 — ENTERPRISE-READY</div>
+<h2 class="section-title">Complements your stack. Doesn't replace it.</h2>
+<p class="section-sub">API-first integration for the systems you already run — deployed incrementally, governed by design.</p>
+<div class="grid cols-3 reveal">
+<div class="feature-col card">
+<span class="tag" style="color:var(--amber);">INTEGRATES WITH</span>
+<div class="badges" style="margin-top:6px;">
+<span class="badge">ERP</span><span class="badge">CRM</span><span class="badge">WMS</span><span class="badge">PIM</span><span class="badge">Tax</span><span class="badge">Shipping</span>
+</div>
+</div>
+<div class="feature-col card">
+<span class="tag" style="color:var(--amber);">ARCHITECTURE</span>
+<div class="badges" style="margin-top:6px;">
+<span class="badge">Cloud-Native</span><span class="badge">Hybrid</span><span class="badge">Microservices</span><span class="badge">Event-Driven</span>
+</div>
+</div>
+<div class="feature-col card">
+<span class="tag" style="color:var(--amber);">GOVERNANCE</span>
+<div class="badges" style="margin-top:6px;">
+<span class="badge">RBAC</span><span class="badge">Encryption</span><span class="badge">Audit Logging</span><span class="badge">Human Approval</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= INDUSTRIES ================= -->
+<section class="flow-section dg-section" id="industries">
+<div class="wrap">
+<div class="eyebrow">12 — INDUSTRIES</div>
+<h2 class="section-title">Configured for how your business actually sells.</h2>
+<div class="grid cols-4 reveal">
+<div class="card industry-card"><div class="n">i.01</div><h3>Retail</h3><p>Unified stores, inventory, POS &amp; personalization.</p></div>
+<div class="card industry-card"><div class="n">i.02</div><h3>Grocery &amp; Food</h3><p>Location-aware inventory &amp; last-mile delivery.</p></div>
+<div class="card industry-card"><div class="n">i.03</div><h3>Distribution</h3><p>Multi-warehouse inventory &amp; order routing.</p></div>
+<div class="card industry-card"><div class="n">i.04</div><h3>Manufacturing</h3><p>Dealer, distributor &amp; direct-to-customer.</p></div>
+<div class="card industry-card"><div class="n">i.05</div><h3>Healthcare Commerce</h3><p>Controlled catalogs &amp; fulfillment workflows.</p></div>
+<div class="card industry-card"><div class="n">i.06</div><h3>B2B Commerce</h3><p>Customer-specific catalogs &amp; pricing.</p></div>
+<div class="card industry-card"><div class="n">i.07</div><h3>Marketplaces</h3><p>Multi-vendor catalogs &amp; commissions.</p></div>
+<div class="card industry-card"><div class="n">i.08</div><h3>Government</h3><p>Approved users, purchasing &amp; auditability.</p></div>
+</div>
+</div>
+</section>
+<!-- ================= DIFFERENTIATORS ================= -->
+<section class="dg-section dg-alt">
+<div class="wrap">
+<div class="eyebrow">13 — WHAT MAKES IT DIFFERENT</div>
+<h2 class="section-title">Most platforms focus on the storefront. This is the intelligence behind the operation.</h2>
+<div class="grid cols-3 reveal">
+<div class="card diff-card"><span class="plus">+AI</span><h3>Commerce + AI</h3><p>Embedded through search, recommendations, forecasting &amp; analytics.</p></div>
+<div class="card diff-card"><span class="plus">+INV</span><h3>Inventory Intelligence</h3><p>Connects demand directly to real inventory, everywhere it sits.</p></div>
+<div class="card diff-card"><span class="plus">+GEO</span><h3>Location Intelligence</h3><p>Availability, fulfillment &amp; offers, made location-aware.</p></div>
+<div class="card diff-card"><span class="plus">+LM</span><h3>Last-Mile Delivery</h3><p>The experience keeps going after checkout.</p></div>
+<div class="card diff-card"><span class="plus">+DATA</span><h3>Enterprise Data</h3><p>Connected to your systems, not another silo.</p></div>
+<div class="card diff-card"><span class="plus">+HUM</span><h3>Human Control</h3><p>AI recommends and automates — governance stays yours.</p></div>
+</div>
+</div>
+</section>
+
+<!-- ================= INTELLICOMMERCE DECISION TWIN POC ================= -->
+<section id="decision-twin">
+  <div class="wrap">
+    <div class="eyebrow">LIVE POC — COMMERCE DECISION TWIN</div>
+    <h2 class="section-title">Don't just predict demand. Simulate the decision before the business commits.</h2>
+    <p class="section-sub">A differentiated IntelliCommerce concept: create a live decision twin of inventory, margin, customer promise, fulfillment capacity and policy. The POC compares actions and explains the tradeoff instead of optimizing a single KPI in isolation.</p>
+    <div class="ic-twin reveal">
+      <div class="ic-twin-head"><div><h3 style="font-size:25px;margin-bottom:8px">Multi-objective Commerce Decision Lab</h3><p>Choose the business objective and risk tolerance. IntelliCommerce evaluates fulfillment, margin, customer promise and inventory resilience together, then recommends a governed action.</p></div><div class="ic-twin-badge">SIMULATION · NO LIVE TRANSACTION</div></div>
+      <div class="ic-twin-grid">
+        <div class="ic-twin-controls">
+          <span class="ic-lbl">Business event</span>
+          <select id="icIntent" class="ic-intent"><option value="vip">VIP order · scarce inventory</option><option value="spike">Demand spike · stockout risk</option><option value="delay">Carrier disruption · SLA risk</option><option value="excess">Excess inventory · margin pressure</option></select>
+          <span class="ic-lbl">Risk tolerance · <b id="icRiskVal" style="color:var(--teal)">40</b>%</span><input id="icRisk" class="ic-range" type="range" min="0" max="100" value="40">
+          <span class="ic-lbl">Optimize for</span>
+          <select id="icGoal" class="ic-intent"><option value="balanced">Balanced outcome</option><option value="promise">Customer promise</option><option value="margin">Margin protection</option><option value="inventory">Inventory resilience</option></select>
+          <button id="icSimulate" class="ic-run">SIMULATE DECISION →</button>
+          <p style="font-size:11px;color:var(--text-faint);margin-top:14px">Sample deterministic POC. Production can connect to OMS, WMS, ERP, CRM, pricing, carrier and payment services through governed APIs.</p>
+        </div>
+        <div class="ic-twin-main">
+          <span class="ic-lbl">Live decision context</span><div class="ic-signals"><div class="ic-signal"><b id="icInv">42 units</b><span>Scarce inventory</span></div><div class="ic-signal"><b id="icMargin">31%</b><span>Order margin</span></div><div class="ic-signal"><b id="icSla">18 hrs</b><span>Promise window</span></div><div class="ic-signal"><b id="icNodes">3 nodes</b><span>Feasible paths</span></div></div>
+          <span class="ic-lbl">Counterfactual actions</span><div class="ic-options"><div class="ic-option best" id="icO1"><span class="rank">RECOMMENDED</span><h4 id="icO1t">Reserve + route locally</h4><p id="icO1p">Protect the promise while preserving safety stock.</p><div class="ic-score"><span>Decision score</span><b id="icO1s">92 / 100</b></div></div><div class="ic-option" id="icO2"><span class="rank">ALTERNATIVE</span><h4 id="icO2t">Split fulfillment</h4><p id="icO2p">Higher service level with additional cost.</p><div class="ic-score"><span>Decision score</span><b id="icO2s">78 / 100</b></div></div><div class="ic-option" id="icO3"><span class="rank">AVOID</span><h4 id="icO3t">Ship from distant DC</h4><p id="icO3p">Protects local stock but risks the promise.</p><div class="ic-score"><span>Decision score</span><b id="icO3s">61 / 100</b></div></div></div>
+          <div class="ic-explain" id="icExplain"><strong>Why this wins:</strong> The recommended path balances customer promise, margin and post-order inventory instead of selecting the cheapest warehouse alone. A human approval gate can be required above configured value or risk thresholds.</div>
+          <div class="ic-value"><div><b id="icV1">+$184</b><span>Margin protected</span></div><div><b id="icV2">−14%</b><span>SLA risk</span></div><div><b id="icV3">+9 pts</b><span>Inventory resilience</span></div><div><b id="icV4">1.8 sec</b><span>Decision simulation</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AGENTIC COMMERCE ================= -->
+<section class="flow-section dg-section" id="agentic">
+<div class="wrap">
+<div class="eyebrow amber">14 — BEYOND GENERATIVE AI</div>
+<h2 class="section-title">A general AI assistant can answer questions. It can't operate your commerce network.</h2>
+<p class="section-sub">IntelliCommerce connects intelligence to real operational context — customer, product, price, inventory, warehouse, supplier, order, payment, location and delivery — so insight becomes action.</p>
+<div class="loop-wrap reveal" style="margin-bottom:64px;">
+<div class="network-stage">
+<svg fill="none" viewbox="0 0 320 320">
+<circle class="flow-path" cx="160" cy="160" r="118" stroke-dasharray="1 7"></circle>
+<g>
+<circle class="node-circle active" cx="160" cy="42" r="30"></circle>
+<text class="node-label" x="160" y="38">SENSE</text>
+<text class="node-sub" x="160" y="52">demand</text>
+<circle class="node-circle" cx="272" cy="115" r="30"></circle>
+<text class="node-label" x="272" y="111">PREDICT</text>
+<text class="node-sub" x="272" y="125">forecast</text>
+<circle class="node-circle" cx="228" cy="252" r="30"></circle>
+<text class="node-label" x="228" y="248">DECIDE</text>
+<text class="node-sub" x="228" y="262">route</text>
+<circle class="node-circle" cx="92" cy="252" r="30"></circle>
+<text class="node-label" x="92" y="248">EXECUTE</text>
+<text class="node-sub" x="92" y="262">fulfill</text>
+<circle class="node-circle active" cx="48" cy="115" r="30"></circle>
+<text class="node-label" x="48" y="111">LEARN</text>
+<text class="node-sub" x="48" y="125">improve</text>
+</g>
+<circle class="flow-dot" r="4">
+<animatemotion dur="9s" path="M160,42 A118,118 0 1,1 159.9,42" repeatcount="indefinite"></animatemotion>
+</circle>
+<circle class="flow-dot amber" opacity="0.8" r="3.4">
+<animatemotion begin="4.5s" dur="9s" path="M160,42 A118,118 0 1,1 159.9,42" repeatcount="indefinite"></animatemotion>
+</circle>
+</svg>
+</div>
+<div class="agent-list">
+<div class="agent-item"><span class="role">SHOPPING AGENT</span><p>Helps customers discover &amp; compare products.</p></div>
+<div class="agent-item"><span class="role">INVENTORY AGENT</span><p>Identifies shortages and excess inventory.</p></div>
+<div class="agent-item"><span class="role">FULFILLMENT AGENT</span><p>Recommends optimal fulfillment locations.</p></div>
+<div class="agent-item"><span class="role">PRICING AGENT</span><p>Analyzes pricing &amp; promotion opportunities.</p></div>
+<div class="agent-item"><span class="role">CUSTOMER AGENT</span><p>Personalizes engagement across channels.</p></div>
+<div class="agent-item"><span class="role">SUPPLIER AGENT</span><p>Monitors supplier &amp; fulfillment performance.</p></div>
+<div class="agent-item"><span class="role">DELIVERY AGENT</span><p>Coordinates last-mile operations.</p></div>
+<div class="agent-item"><span class="role">ANALYTICS AGENT</span><p>Continuously flags anomalies &amp; opportunities.</p></div>
+</div>
+</div>
+<p style="font-family:var(--mono); font-size:12.5px; color:var(--text-faint); text-align:center;">All agents operate under enterprise-defined policy and human governance.</p>
+<!-- Interactive Agentic Commerce POC -->
+<div class="agentic-poc reveal" id="agentic-poc">
+<div class="poc-head">
+<div>
+<span class="label">INTERACTIVE POC · AGENTIC COMMERCE</span>
+<h3>See agents coordinate a commerce decision.</h3>
+<p>Select a business event, run the simulation, review the recommended action, then approve or reject it. The POC shows how IntelliCommerce combines agent reasoning, enterprise context, policy controls and human authorization before execution.</p>
+</div>
+<div class="poc-live">POC READY</div>
+</div>
+<div class="poc-shell">
+<aside class="poc-controls">
+<span class="label">1 · Choose event</span>
+<button class="scenario-btn active" data-scenario="stockout"><b>Potential stockout</b><small>High-demand SKU may run out in 36 hours.</small></button>
+<button class="scenario-btn" data-scenario="order"><b>High-value order</b><small>Choose the best node for fulfillment.</small></button>
+<button class="scenario-btn" data-scenario="promo"><b>Promotion opportunity</b><small>Excess inventory + regional demand signal.</small></button>
+<button class="scenario-btn" data-scenario="delay"><b>Delivery disruption</b><small>Carrier delay threatens customer promise.</small></button>
+<button class="run-poc" id="runAgenticPoc">RUN AGENTIC COMMERCE →</button>
+<div class="poc-note">Demonstration uses sample data and deterministic client-side logic. Production deployments connect to authorized enterprise systems, policies, APIs and approval workflows.</div>
+</aside>
+<div class="poc-main">
+<span class="label">2 · Enterprise context</span>
+<div class="poc-context">
+<div class="ctx"><b id="ctxDemand">+31%</b><span>Demand signal</span></div>
+<div class="ctx"><b id="ctxInventory">84 units</b><span>Available inventory</span></div>
+<div class="ctx"><b id="ctxNodes">4 nodes</b><span>Eligible fulfillment nodes</span></div>
+<div class="ctx"><b id="ctxRisk">HIGH</b><span>Operational risk</span></div>
+</div>
+<span class="label">3 · Agent coordination trace</span>
+<div class="agent-trace" id="agentTrace">
+<div class="trace-row"><div class="trace-agent">INVENTORY AGENT</div><div class="trace-action" id="trace1">Waiting for event...</div><div class="trace-status" id="status1">QUEUED</div></div>
+<div class="trace-row"><div class="trace-agent">FORECAST AGENT</div><div class="trace-action" id="trace2">Waiting for event...</div><div class="trace-status" id="status2">QUEUED</div></div>
+<div class="trace-row"><div class="trace-agent">FULFILLMENT AGENT</div><div class="trace-action" id="trace3">Waiting for event...</div><div class="trace-status" id="status3">QUEUED</div></div>
+<div class="trace-row"><div class="trace-agent">POLICY AGENT</div><div class="trace-action" id="trace4">Waiting for event...</div><div class="trace-status" id="status4">QUEUED</div></div>
+</div>
+<span class="label">4 · Recommended action + human authorization</span>
+<div class="decision-card">
+<div class="decision-title">RECOMMENDED ACTION</div>
+<h4 id="decisionTitle">Run the POC to generate a recommendation.</h4>
+<p id="decisionText">The recommendation will include the business reason, expected operational effect and the policy gate requiring approval.</p>
+<div class="approval-row">
+<button class="approve" disabled="" id="approveDecision">APPROVE &amp; EXECUTE</button>
+<button class="reject" disabled="" id="rejectDecision">REJECT</button>
+</div>
+<div class="audit-msg" id="auditMsg">No action executed.</div>
+</div>
+<span class="label">5 · Expected outcome</span>
+<div class="kpi-row">
+<div class="kpi"><strong id="kpi1">—</strong><span id="kpi1l">Service level</span></div>
+<div class="kpi"><strong id="kpi2">—</strong><span id="kpi2l">Revenue protected</span></div>
+<div class="kpi"><strong id="kpi3">—</strong><span id="kpi3l">Inventory impact</span></div>
+<div class="kpi"><strong id="kpi4">—</strong><span id="kpi4l">Decision time</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+
+<!-- ================= TRUSTED & TOKENIZED COMMERCE ================= -->
+<section id="trusted-commerce" class="flow-section">
+  <div class="wrap">
+    <div class="eyebrow amber">15 — TRUSTED &amp; TOKENIZED COMMERCE</div>
+    <h2 class="section-title">From intelligent decisions to verifiable transactions.</h2>
+    <p class="section-sub">IntelliCommerce can add a trust layer for multi-party commerce: product provenance, digital product passports, tokenized entitlements, supplier settlement, loyalty value exchange and cryptographically verifiable agent actions — without turning the platform into a speculative crypto product.</p>
+    <p style="color:var(--text-faint); font-size:13.5px; max-width:760px; margin-top:-30px; margin-bottom:42px;">Built on signed, tamper-evident records — a permissioned ledger where multi-party trust requires it, a governed database where it doesn't. No token speculation, no public chain exposure required.</p>
+
+    <div class="grid cols-3 reveal" style="margin-bottom:20px;">
+      <div class="card"><span class="tag">PROVENANCE</span><h3>Digital Product Passport</h3><p>Bind origin, batch, certifications, custody, warranty, service history and ownership changes to a verifiable commerce record.</p></div>
+      <div class="card"><span class="tag">TOKENIZATION</span><h3>Tokenized Entitlements</h3><p>Represent loyalty value, warranty rights, memberships, access rights or ownership certificates as governed digital assets.</p></div>
+      <div class="card"><span class="tag">SETTLEMENT</span><h3>Smart Commerce Settlement</h3><p>Release payments, commissions, rebates or incentives only when verified shipment, delivery, quality or approval conditions are satisfied.</p></div>
+    </div>
+
+    <div style="margin-bottom:42px;">
+      <span class="eyebrow" style="margin-bottom:14px;">WHAT'S IN A PASSPORT</span>
+      <div class="grid cols-5 reveal">
+        <div class="card"><span class="tag">01</span><h3 style="font-size:15px;">Origin &amp; Batch</h3><p style="font-size:13px;">Manufacturer, facility, batch/serial and production date.</p></div>
+        <div class="card"><span class="tag">02</span><h3 style="font-size:15px;">Certifications</h3><p style="font-size:13px;">Compliance, quality and regulatory attestations.</p></div>
+        <div class="card"><span class="tag">03</span><h3 style="font-size:15px;">Custody Chain</h3><p style="font-size:13px;">Verified handoffs from supplier through delivery.</p></div>
+        <div class="card"><span class="tag">04</span><h3 style="font-size:15px;">Warranty Terms</h3><p style="font-size:13px;">Coverage window, conditions and claim history.</p></div>
+        <div class="card"><span class="tag">05</span><h3 style="font-size:15px;">Ownership History</h3><p style="font-size:13px;">Transfers recorded with selective disclosure — proof without oversharing.</p></div>
+      </div>
+    </div>
+
+    <div class="trust-poc reveal">
+      <div class="trust-head">
+        <div>
+          <span class="label">INTERACTIVE POC · TRUSTED COMMERCE LEDGER</span>
+          <h3>See AI decisions become verifiable commerce events.</h3>
+          <p>Select a scenario and run the flow. IntelliCommerce shows how policy approval, signed events, digital passports and tokenized rights can be recorded as an auditable trust chain.</p>
+        </div>
+        <div class="trust-chip">VERIFIABLE FLOW</div>
+      </div>
+      <div class="trust-shell">
+        <aside class="trust-controls">
+          <span class="label">1 · Choose scenario</span>
+          <button class="trust-scenario active" data-trust="luxury"><b>High-value product</b><small>Verify origin, ownership and warranty.</small></button>
+          <button class="trust-scenario" data-trust="supplier"><b>Supplier fulfillment</b><small>Shipment, delivery and settlement.</small></button>
+          <button class="trust-scenario" data-trust="loyalty"><b>Tokenized loyalty</b><small>Earn, redeem and govern rewards.</small></button>
+          <button class="trust-scenario" data-trust="agent"><b>Agentic purchase</b><small>Verify agent identity and spending authority.</small></button>
+          <button class="trust-scenario" data-trust="warranty"><b>Warranty claim / return</b><small>Verify coverage and settle instantly.</small></button>
+          <button id="runTrustPoc" class="trust-run">RUN TRUSTED COMMERCE →</button>
+          <div class="poc-note">Website POC uses sample data and simulated ledger events. Production implementations would connect to approved blockchain/DLT, identity, ERP, WMS, payment and policy services.</div>
+        </aside>
+        <div class="trust-main">
+          <div class="ledger-grid">
+            <div class="ledger-panel">
+              <div class="ledger-title">LEDGER / ATTESTATION EVENTS</div>
+              <div class="ledger-event" id="le1"><div class="ledger-icon">1</div><div id="lt1">Waiting for scenario...</div><div class="status" id="ls1">QUEUED</div></div>
+              <div class="ledger-event" id="le2"><div class="ledger-icon">2</div><div id="lt2">Waiting for scenario...</div><div class="status" id="ls2">QUEUED</div></div>
+              <div class="ledger-event" id="le3"><div class="ledger-icon">3</div><div id="lt3">Waiting for scenario...</div><div class="status" id="ls3">QUEUED</div></div>
+              <div class="ledger-event" id="le4"><div class="ledger-icon">4</div><div id="lt4">Waiting for scenario...</div><div class="status" id="ls4">QUEUED</div></div>
+              <div class="ledger-event" id="le5"><div class="ledger-icon">5</div><div id="lt5">Waiting for scenario...</div><div class="status" id="ls5">QUEUED</div></div>
+            </div>
+            <div class="passport-panel">
+              <div class="ledger-title">COMMERCE PASSPORT</div>
+              <div class="passport-body">
+                <div class="passport-id" id="passportId">PASS-ID · —</div>
+                <div class="passport-row"><span>Asset / Right</span><strong id="ppAsset">—</strong></div>
+                <div class="passport-row"><span>Owner / Holder</span><strong id="ppOwner">—</strong></div>
+                <div class="passport-row"><span>Trust status</span><strong id="ppTrust">UNVERIFIED</strong></div>
+                <div class="passport-row"><span>Settlement</span><strong id="ppSettle">PENDING</strong></div>
+                <div class="passport-row"><span>Policy result</span><strong id="ppPolicy">—</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="trust-summary">
+            <div class="decision-title">TRUST OUTCOME</div>
+            <h4 id="trustTitle">Run the POC to create a verifiable commerce flow.</h4>
+            <p id="trustText">The result will show what was verified, what digital right or passport changed, and when settlement can proceed.</p>
+          </div>
+          <div class="trust-kpis">
+            <div class="trust-kpi"><strong id="tk1">—</strong><span>Verified events</span></div>
+            <div class="trust-kpi"><strong id="tk2">—</strong><span>Manual reconciliations</span></div>
+            <div class="trust-kpi"><strong id="tk3">—</strong><span>Settlement state</span></div>
+            <div class="trust-kpi"><strong id="tk4">—</strong><span>Auditability</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ADVANTAGE ================= -->
+<section class="dg-section dg-alt">
+<div class="wrap">
+<div class="eyebrow">16 — THE ADVANTAGE</div>
+<h2 class="section-title">Discover → Personalize → Order → Pay → Fulfill → Deliver → Engage → Analyze → Optimize.</h2>
+<div class="advantage-grid reveal">
+<div class="card"><h3>Increase Revenue</h3><p>Better discovery, recommendations &amp; personalization.</p></div>
+<div class="card"><h3>Reduce Inventory Costs</h3><p>Forecasting &amp; multi-location inventory intelligence.</p></div>
+<div class="card"><h3>Improve Fulfillment</h3><p>Intelligent warehouse &amp; supplier orchestration.</p></div>
+<div class="card"><h3>Improve Experience</h3><p>Faster discovery, streamlined checkout, real-time visibility.</p></div>
+<div class="card"><h3>Reduce Operational Effort</h3><p>Automation &amp; AI-assisted decision making.</p></div>
+<div class="card"><h3>Actionable Intelligence</h3><p>Data becomes decisions, not just reports.</p></div>
+</div>
+</div>
+</section>
+<!-- ================= FINAL CTA ================= -->
+<section class="final-cta" id="demo">
+<div class="wrap">
+<div class="eyebrow" style="justify-content:center;">FROM DIGITAL COMMERCE TO INTELLIGENT COMMERCE</div>
+<h2>Intelligence behind every transaction.</h2>
+<p>See how IntelliCommerce can transform your commerce, inventory, fulfillment and customer experience.</p>
+<a class="btn-primary gs-demo-link" href="/contact-us/" style="font-size:15px; padding:16px 32px;">Request a Demo →</a>
+</div>
+</section>
+<script>
+
+  const els = document.querySelectorAll('.reveal');
+  const io = (typeof IntersectionObserver !== "undefined") ? new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.12}) : null;
+  els.forEach(el=>io ? io.observe(el) : el.classList.add("in"));
+
+
+  // attempt window.open during the same user gesture.
+  document.querySelectorAll('.gs-demo-link').forEach(function(link){
+    link.addEventListener('click', function(e){
+      var url = link.getAttribute('href');
+      if (!url) return;
+      var opened = null;
+      try { opened = window.open(url, '_blank', 'noopener,noreferrer'); } catch (err) {}
+      if (opened) {
+        e.preventDefault();
+        try { opened.opener = null; } catch (err) {}
+      }
+      // If window.open is blocked, do not preventDefault: the native <a target=_blank> remains the fallback.
+    });
+  });
+
+  // Agentic Commerce POC — sample deterministic simulation
+  const pocScenarios = {
+    stockout:{ctx:['+31%','84 units','4 nodes','HIGH'], traces:[
+      'Detected projected stockout for SKU TRL-442 within 36 hours.',
+      'Forecast confirms demand spike is likely to persist for 5 days.',
+      'Found 220 units at DC-West; transfer 120 units to DC-East.',
+      'Transfer is within inventory policy; manager approval required.'
+    ], title:'Rebalance 120 units from DC-West to DC-East.', text:'The agent team recommends a preventive stock transfer before the projected stockout. The action preserves customer availability while keeping DC-West above its safety-stock threshold.', k:['97.8%','$18.4K','− stockout','2.8 sec']},
+    order:{ctx:['VIP order','$12.8K','3 nodes','MEDIUM'], traces:[
+      'Validated available-to-promise inventory across three nodes.',
+      'Estimated demand impact is low; reserve is safe at all nodes.',
+      'DC-Central provides best cost-to-promise and delivery time.',
+      'Order value exceeds autonomous threshold; approval required.'
+    ], title:'Route the order through DC-Central with priority handling.', text:'The selected node meets the requested delivery promise at the lowest modeled fulfillment cost while avoiding an unnecessary split shipment.', k:['1-day','$246 saved','1 shipment','2.1 sec']},
+    promo:{ctx:['+18%','1,460 units','6 regions','LOW'], traces:[
+      'Identified excess inventory concentrated in two regions.',
+      'Detected above-baseline demand in Northeast customer segment.',
+      'Modeled targeted promotion against margin and inventory goals.',
+      'Promotion stays above margin floor; marketing approval required.'
+    ], title:'Launch a targeted 8% offer to the Northeast segment.', text:'The recommendation focuses on customers with higher purchase propensity while reducing excess inventory without crossing the configured margin floor.', k:['+6.4%','+$9.7K','−11% excess','3.4 sec']},
+    delay:{ctx:['Carrier +9h','38 orders','2 alternates','HIGH'], traces:[
+      'Detected carrier exception affecting 38 promised deliveries.',
+      'Predicted 24 orders will miss SLA without intervention.',
+      'Found alternate carrier capacity for 31 orders; 7 need outreach.',
+      'Recovery cost is within exception policy; approval required.'
+    ], title:'Reroute 31 orders and proactively contact 7 customers.', text:'The agent team recommends switching eligible shipments to an alternate carrier and creating service-recovery tasks for orders that cannot meet the original promise.', k:['31 saved','$4.1K','−82% late','2.6 sec']}
+  };
+  let activeScenario='stockout', recommendationReady=false;
+  document.querySelectorAll('.scenario-btn').forEach(btn=>btn.addEventListener('click',()=>{
+    document.querySelectorAll('.scenario-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); activeScenario=btn.dataset.scenario; recommendationReady=false; document.getElementById('approveDecision').disabled=true; document.getElementById('rejectDecision').disabled=true; document.getElementById('auditMsg').className='audit-msg'; document.getElementById('auditMsg').textContent='Scenario selected. Run the POC to generate a recommendation.';
+  }));
+  document.getElementById('runAgenticPoc')?.addEventListener('click',()=>{
+    const d=pocScenarios[activeScenario]; ['ctxDemand','ctxInventory','ctxNodes','ctxRisk'].forEach((id,i)=>document.getElementById(id).textContent=d.ctx[i]);
+    const statuses=['status1','status2','status3','status4']; const traces=['trace1','trace2','trace3','trace4'];
+    statuses.forEach(id=>{const e=document.getElementById(id);e.textContent='RUNNING';e.className='trace-status review'});
+    traces.forEach(id=>document.getElementById(id).textContent='Analyzing enterprise context...');
+    document.getElementById('auditMsg').className='audit-msg'; document.getElementById('auditMsg').textContent='Agents are evaluating context and policy constraints...';
+    d.traces.forEach((txt,i)=>setTimeout(()=>{document.getElementById(traces[i]).textContent=txt; const st=document.getElementById(statuses[i]);st.textContent=i===3?'REVIEW':'COMPLETE';st.className='trace-status '+(i===3?'review':'done');},350*(i+1)));
+    setTimeout(()=>{document.getElementById('decisionTitle').textContent=d.title;document.getElementById('decisionText').textContent=d.text;['kpi1','kpi2','kpi3','kpi4'].forEach((id,i)=>document.getElementById(id).textContent=d.k[i]);document.getElementById('approveDecision').disabled=false;document.getElementById('rejectDecision').disabled=false;document.getElementById('auditMsg').textContent='Recommendation generated. Human authorization required before execution.';recommendationReady=true;},1800);
+  });
+  document.getElementById('approveDecision')?.addEventListener('click',()=>{if(!recommendationReady)return;const a=document.getElementById('auditMsg');a.textContent='✓ APPROVED — execution request recorded with scenario, recommendation, policy result and approval event.';a.className='audit-msg ok';document.getElementById('status4').textContent='APPROVED';document.getElementById('status4').className='trace-status done';});
+  document.getElementById('rejectDecision')?.addEventListener('click',()=>{if(!recommendationReady)return;const a=document.getElementById('auditMsg');a.textContent='REJECTED — no operational action executed; decision retained in the audit trail.';a.className='audit-msg';document.getElementById('status4').textContent='REJECTED';document.getElementById('status4').className='trace-status review';});
+
+</script>
+
+<script>
+(function(){const risk=document.getElementById('icRisk'),rv=document.getElementById('icRiskVal'),intent=document.getElementById('icIntent'),goal=document.getElementById('icGoal');if(!risk)return;risk.oninput=()=>rv.textContent=risk.value;const D={vip:{sig:['42 units','31%','18 hrs','3 nodes'],o:['Reserve + route locally','Split fulfillment','Ship from distant DC'],p:['Protect the promise while preserving safety stock.','Higher service level with additional cost.','Protects local stock but risks the promise.'],v:['+$184','−14%','+9 pts','1.8 sec']},spike:{sig:['84 units','27%','36 hrs','4 nodes'],o:['Pre-position 120 units','Expedite supplier replenishment','Wait for reorder point'],p:['Moves stock before the predicted shortage.','Protects availability at a higher landed cost.','Lowest immediate cost but highest lost-sales risk.'],v:['+$18.4K','−71%','+16 pts','2.3 sec']},delay:{sig:['38 orders','24 at risk','9 hrs','2 carriers'],o:['Reroute 31 + notify 7','Upgrade all shipments','Hold current carrier'],p:['Targets recovery only where it changes the outcome.','Highest service protection but unnecessary cost.','Lowest cost with material SLA exposure.'],v:['+$4.1K','−82%','+12 pts','2.0 sec']},excess:{sig:['1,460 units','38%','21 days','6 regions'],o:['Target 8% offer','Transfer inventory','Broad markdown'],p:['Matches excess stock to high-propensity demand.','Improves regional balance with handling cost.','Fast liquidation but destroys avoidable margin.'],v:['+$9.7K','−23%','+11 pts','2.6 sec']}};document.getElementById('icSimulate').onclick=()=>{const d=D[intent.value],r=+risk.value,g=goal.value;['icInv','icMargin','icSla','icNodes'].forEach((x,i)=>document.getElementById(x).textContent=d.sig[i]);['icO1t','icO2t','icO3t'].forEach((x,i)=>document.getElementById(x).textContent=d.o[i]);['icO1p','icO2p','icO3p'].forEach((x,i)=>document.getElementById(x).textContent=d.p[i]);['icV1','icV2','icV3','icV4'].forEach((x,i)=>document.getElementById(x).textContent=d.v[i]);let base=g==='balanced'?92:g==='promise'?94:g==='margin'?90:91;base+=Math.round((r-40)/20);document.getElementById('icO1s').textContent=Math.min(98,base)+' / 100';document.getElementById('icO2s').textContent=Math.max(65,base-14)+' / 100';document.getElementById('icO3s').textContent=Math.max(48,base-31)+' / 100';document.getElementById('icExplain').innerHTML='<strong>Why this wins:</strong> IntelliCommerce evaluated the selected <b>'+goal.options[goal.selectedIndex].text.toLowerCase()+'</b> objective at '+r+'% risk tolerance across promise, margin, inventory and execution feasibility. The winning action can still require human authorization when policy thresholds are crossed.';};})();
+</script>
+
+<script>
+(function(){
+  const scenarios={
+    luxury:{events:['Manufacturer credential verified','Product passport matched to serial / batch','Chain of custody validated through distributor and store','Ownership + warranty entitlement transferred to customer','Signed commerce receipt written for resale / service history'],passport:['PASS-ID · CPP-88421','Luxury Watch #LX-2941','Customer Wallet / Account','VERIFIED','COMPLETE','ALLOW'],title:'Product authenticity, ownership and warranty are now verifiable.',text:'The commerce passport links provenance, custody, ownership and warranty without exposing unnecessary customer data.',k:['5 / 5','0','COMPLETE','END-TO-END']},
+    supplier:{events:['Purchase order authorization verified','Supplier credential + contract terms validated','Shipment event attested by warehouse / carrier','Proof of delivery matched to order and policy','Marketplace commission + supplier settlement authorized'],passport:['PASS-ID · SET-31007','Supplier Settlement Right','Approved Supplier','VERIFIED','AUTHORIZED','ALLOW'],title:'Verified delivery conditions triggered supplier settlement.',text:'Shared attestation events reduce disputes around shipment, acceptance, commissions, rebates and payment release.',k:['5 / 5','−3 steps','AUTHORIZED','SHARED']},
+    loyalty:{events:['Eligible purchase event verified','Reward entitlement minted under loyalty policy','Customer balance updated','Redemption request checked against campaign rules','Reward units redeemed and immutable audit receipt created'],passport:['PASS-ID · LTY-55218','1,240 Reward Units','Customer Loyalty Account','VERIFIED','REDEEMED','ALLOW'],title:'Loyalty value moved under explicit enterprise rules.',text:'Tokenization can make rewards portable across approved partners while retaining expiry, redemption, transfer and fraud controls.',k:['5 / 5','−2 steps','REDEEMED','TRACEABLE']},
+    agent:{events:['AI purchasing agent identity verified','Delegated budget and category permissions checked','Seller credential + product policy validated','Human approval threshold evaluated','Agent transaction receipt signed with decision provenance'],passport:['PASS-ID · AGT-10482','Agent Purchase Authorization','Procurement Agent A-17','VERIFIED','APPROVED','ALLOW'],title:'The AI agent proved who it is, what it may buy and why the transaction was allowed.',text:'Verifiable credentials and signed receipts create a machine-readable trust layer for agent-to-agent commerce and human oversight.',k:['5 / 5','−4 checks','APPROVED','PROVABLE']},
+    warranty:{events:['Product passport scanned and ownership matched','Purchase date verified against warranty window','Claim reason checked against coverage terms','Coverage confirmed; no manual documentation required','Replacement authorized and passport updated with claim record'],passport:['PASS-ID · WTY-77310','Warranty Claim Right','Customer Wallet / Account','VERIFIED','APPROVED','ALLOW'],title:'Warranty claim verified and approved without a manual review.',text:'The passport itself proves purchase, ownership and coverage window, so the claim resolves instantly instead of waiting on a receipt or support ticket.',k:['5 / 5','−1 ticket','APPROVED','INSTANT']}
+  };
+  let active='luxury';
+  const buttons=document.querySelectorAll('.trust-scenario');
+  buttons.forEach(b=>b.addEventListener('click',()=>{buttons.forEach(x=>x.classList.remove('active'));b.classList.add('active');active=b.dataset.trust;}));
+  document.getElementById('runTrustPoc')?.addEventListener('click',()=>{
+    const d=scenarios[active];
+    for(let i=1;i<=5;i++){document.getElementById('lt'+i).textContent='Verifying...';document.getElementById('ls'+i).textContent='RUNNING';document.getElementById('le'+i).classList.remove('done');}
+    d.events.forEach((e,idx)=>setTimeout(()=>{document.getElementById('lt'+(idx+1)).textContent=e;document.getElementById('ls'+(idx+1)).textContent='VERIFIED';document.getElementById('le'+(idx+1)).classList.add('done');},260*(idx+1)));
+    setTimeout(()=>{
+      const p=d.passport;document.getElementById('passportId').textContent=p[0];document.getElementById('ppAsset').textContent=p[1];document.getElementById('ppOwner').textContent=p[2];document.getElementById('ppTrust').textContent=p[3];document.getElementById('ppSettle').textContent=p[4];document.getElementById('ppPolicy').textContent=p[5];document.getElementById('trustTitle').textContent=d.title;document.getElementById('trustText').textContent=d.text;['tk1','tk2','tk3','tk4'].forEach((id,i)=>document.getElementById(id).textContent=d.k[i]);
+    },1650);
+  });
+})();
+</script>
+
+
+<script>
+(function(){
+  function scrollInsideEmbed(id){
+    var el=document.getElementById(id);
+    if(!el) return;
+    try{
+      el.scrollIntoView({behavior:'smooth',block:'start',inline:'nearest'});
+    }catch(err){
+      try{ el.scrollIntoView(true); }catch(e){}
+    }
+    // Secondary fallback for browsers where scrollIntoView is ignored.
+    setTimeout(function(){
+      var r=el.getBoundingClientRect();
+      if(r.top < 0 || r.top > window.innerHeight*0.85){
+        var y=(window.pageYOffset||document.documentElement.scrollTop||0)+r.top-72;
+        try{ window.scrollTo({top:y,behavior:'smooth'}); }catch(e){ window.scrollTo(0,y); }
+      }
+    },120);
+  }
+
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest('[data-scroll-target]');
+    if(!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    scrollInsideEmbed(btn.getAttribute('data-scroll-target'));
+  },false);
+
+  // Keyboard accessibility for any non-native controls added later.
+  document.querySelectorAll('[data-scroll-target]').forEach(function(btn){
+    if(!btn.hasAttribute('tabindex')) btn.setAttribute('tabindex','0');
+  });
+})();
+</script>
+
+
+<is-footer><template shadowrootmode="open"><style>:host{all:initial;display:block;font-family:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:15px;line-height:1.5;color:#dfe8ee;-webkit-font-smoothing:antialiased}*{box-sizing:border-box}a{color:inherit;text-decoration:none}ul{list-style:none;margin:0;padding:0}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}:focus-visible{outline:2px solid #5cc8d2;outline-offset:2px;border-radius:4px}.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;color:#14222c;padding:8px 14px;z-index:9}.bar{background:#14222c;border-bottom:1px solid #26394680}.in{max-width:1320px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;gap:12px}.logo{display:block;flex:none}.logo img{display:block;height:40px;width:auto}nav.main{margin-left:auto;height:100%}.menu{display:flex;height:100%;align-items:center;gap:2px}.menu>li{height:100%;display:flex;align-items:center}.menu>li>a{display:flex;align-items:center;height:100%;padding:0 12px;font-weight:550;font-size:14.5px;white-space:nowrap;border-bottom:3px solid transparent;border-top:3px solid transparent}.menu>li:hover>a,.menu>li.open>a{color:#fff;background:#1c2e3a}.menu>li>a[aria-current]{border-bottom-color:#5cc8d2;color:#fff}.tg{width:24px;height:36px;margin-left:-12px;display:grid;place-items:center;opacity:.7}.tg:hover{opacity:1}.tg svg{width:10px}.cta{background:#5cc8d2;color:#0d1b24!important;height:auto!important;padding:9px 16px!important;border-radius:7px;border:0!important;margin-left:8px}.menu>li:hover>a.cta{background:#7bd6de}.ic{width:40px;height:40px;display:grid;place-items:center;border-radius:7px}.ic:hover{background:#1c2e3a}.ic svg{width:19px}.panel{position:absolute;top:68px;left:0;right:0;background:#182834;border-bottom:1px solid #2b4050;box-shadow:0 22px 40px #0006;visibility:hidden;opacity:0;transition:opacity .14s;z-index:5;max-height:calc(100vh - 68px);overflow:auto}.wrap{position:relative}.menu>li:hover .panel,.menu>li.open .panel{visibility:visible;opacity:1}.pin{max-width:1320px;margin:0 auto;padding:26px 24px 30px;display:grid;grid-template-columns:210px 1fr;gap:34px}.pin h2{font-size:21px;line-height:1.25;margin:0 0 8px;color:#fff;font-weight:650;letter-spacing:-.01em}.all{color:#7bd6de;font-weight:600;font-size:14px}.all:hover{text-decoration:underline}.cols{columns:4;column-gap:22px}.cols.few{columns:2;max-width:560px}.cols li{break-inside:avoid}.cols a{display:block;padding:7px 10px;margin-left:-10px;border-radius:6px;font-size:14.5px;color:#cfdbe3}.cols a:hover{background:#243845;color:#fff}.cols a[aria-current]{color:#7bd6de}.grp{display:grid;grid-template-columns:1fr 2.6fr;gap:34px}.grp h3{margin:0 0 8px;font-size:14px;color:#fff}.grp h3 a:hover{text-decoration:underline}.grp>div:first-child .cols{columns:1}.grp .cols{columns:3}.burger,.drawer{display:none}.drawer{position:absolute;left:0;right:0;top:68px;background:#14222c;max-height:calc(100dvh - 68px);overflow:auto;padding:8px 20px 28px;border-top:1px solid #26394a;box-shadow:0 22px 40px #0006;z-index:6}.drawer details{border-bottom:1px solid #26394a}.drawer summary,.drawer .solo{display:block;padding:14px 4px;font-size:17px;font-weight:600;cursor:pointer;list-style:none}.drawer .solo{border-bottom:1px solid #26394a}.drawer summary::-webkit-details-marker{display:none}.drawer summary:after{content:"+";float:right;font-weight:400;opacity:.7}.drawer details[open]>summary:after{content:"–"}.drawer details details{margin-left:12px;border:0}.drawer details details summary{font-size:15.5px;padding:10px 4px}.drawer li a{display:block;padding:10px 12px;color:#cfdbe3}@media(max-width:1180px){nav.main{display:none}.burger{display:grid;margin-left:auto;width:44px;height:44px;place-items:center}.burger svg{width:24px}.search{margin-left:0}.wrap.dopen .drawer{display:block}.ic.search{order:3}}@media(max-width:1280px) and (min-width:1181px){.menu>li>a{padding:0 9px;font-size:14px}}@media(max-width:560px){.in{padding:0 14px}.logo img{height:34px}}.foot{background:#14222c;color:#b9c8d2;font-size:14.5px}.fin{max-width:1320px;margin:0 auto;padding:52px 24px 30px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:34px}.fin img{height:44px;display:block;margin-bottom:16px}.fin h2{margin:0 0 12px;color:#fff;font-size:15px;font-weight:650}.fin li a{display:block;padding:5px 0}.fin a:hover{color:#fff;text-decoration:underline}.fin address{font-style:normal;line-height:1.7}.k{color:#8fa3b0;display:block;font-size:13px;margin-top:10px}.base{border-top:1px solid #263946}.base>div{max-width:1320px;margin:0 auto;padding:18px 24px;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;font-size:13.5px;color:#9fb1bd}.base a{margin-left:18px}.base a:hover{color:#fff}@media(max-width:1000px){.fin{grid-template-columns:1fr 1fr}}@media(max-width:560px){.fin{grid-template-columns:1fr;padding:38px 20px 24px}.base a:first-child{margin-left:0}}@media(prefers-reduced-motion:reduce){.panel{transition:none}}@media print{:host{display:none}}</style><footer class="foot"><div class="fin"><div><img src="/assets/img/logo.webp" width="185" height="44" alt="Intellisoft Technologies" loading="lazy"><address>Intellisoft Technologies, Inc.<br>3615 Chain Bridge Road, Suite D<br>Fairfax, VA 22030</address></div>
+<div><h2>Services</h2><ul><li><a href="/services/enterprise-ai-services/">Enterprise AI Services</a></li><li><a href="/services/federal-services/">Federal Services</a></li><li><a href="/services/cloud-professional-services/">Cloud Professional Services</a></li><li><a href="/services/cybersecurity-services/">Cybersecurity Services</a></li><li><a href="/services/geo-services/">Geo Services</a></li><li><a href="/services/">All services</a></li></ul></div>
+<div><h2>Products</h2><ul><li><a href="/products/intellisoft-arctic/">Intellisoft Arctic</a></li><li><a href="/products/intelligaurd/">IntelliGuard</a></li><li><a href="/products/intelliextract/">IntelliExtract</a></li><li><a href="/products/intellidocs/">IntelliDocs</a></li><li><a href="/products/intellitax/">IntelliTax</a></li><li><a href="/products/">All products</a></li></ul></div>
+<div><h2>Company</h2><ul><li><a href="/home/about/">About</a></li><li><a href="/home/certifications/">Certifications</a></li><li><a href="/case-studies/">Case studies</a></li><li><a href="/jobs/">Jobs</a></li><li><a href="/home/vendors/">Vendors</a></li><li><a href="/white-papers/">Insights</a></li></ul></div>
+<div><h2>Contact</h2><a href="tel:+17039429358">703-942-9358</a><br>Fax 888-487-7801<span class="k">Sales</span><a href="mailto:sales@intellisoft-tech.com">sales@intellisoft-tech.com</a><span class="k">Federal bids</span><a href="mailto:fedbids@intellisoft-tech.com">fedbids@intellisoft-tech.com</a><span class="k">General</span><a href="mailto:info@intellisoft-tech.com">info@intellisoft-tech.com</a></div></div>
+<div class="base"><div><span>© 1995–2026 Intellisoft Technologies, Inc.</span><span><a href="https://www.linkedin.com/company/intellisoft-tech" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/IntellisoftTechnologies/" rel="noopener">Facebook</a></span></div></div></footer></template></is-footer></body></html>

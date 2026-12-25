@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IntelliClone™ | Enterprise AI Workforce Continuity</title><meta name="description" content="IntelliClone™ — governed enterprise AI for workforce knowledge continuity, role intelligence, onboarding, assistance, automation and transition."><link rel="canonical" href="https://w3.intellisoft-tech.com/products/intelliclone/"><meta property="og:type" content="website"><meta property="og:site_name" content="Intellisoft Technologies"><meta property="og:title" content="IntelliClone™ | Enterprise AI Workforce Continuity"><meta property="og:description" content="IntelliClone™ — governed enterprise AI for workforce knowledge continuity, role intelligence, onboarding, assistance, automation and transition."><meta property="og:url" content="https://w3.intellisoft-tech.com/products/intelliclone/"><meta property="og:image" content="https://w3.intellisoft-tech.com/assets/icon-512.png"><meta name="theme-color" content="#14222c"><link rel="icon" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<style>
+:root{
+  --ink:#102033;--muted:#5e6d7d;--line:#dfe7ee;--soft:#f5f8fb;--soft2:#edf4f8;
+  --brand:#0b6477;--brand2:#124a69;--accent:#0d7d72;--white:#fff;
+  --shadow:0 18px 50px rgba(16,32,51,.09);--radius:22px;--max:1180px
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+a{color:inherit}
+.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+.section{padding:86px 0}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--brand)}
+.eyebrow:before{content:"";width:22px;height:2px;background:var(--brand)}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(42px,6vw,76px);line-height:.98;letter-spacing:-.055em;margin:18px 0 24px;max-width:950px}
+h2{font-size:clamp(31px,4vw,50px);line-height:1.05;letter-spacing:-.04em;margin:12px 0 18px}
+h3{font-size:20px;line-height:1.2;letter-spacing:-.02em}
+.lead{font-size:clamp(18px,2vw,22px);max-width:800px;color:#425568}
+.sub{font-size:17px;color:var(--muted);max-width:790px}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(223,231,238,.9)}
+.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.logo{font-weight:900;letter-spacing:-.03em;font-size:21px;text-decoration:none}
+.logo span{color:var(--brand)}
+.navlinks{display:flex;gap:22px;align-items:center;font-size:13px;font-weight:700;color:#45586a}
+.navlinks a{text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;padding:13px 20px;font-weight:800;font-size:14px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:.2s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 10px 28px rgba(11,100,119,.2)}
+.btn-secondary{background:#fff;border-color:#cfdce5;color:var(--ink)}
+.hero{padding:94px 0 70px;background:
+ radial-gradient(circle at 88% 12%,rgba(13,125,114,.12),transparent 28%),
+ radial-gradient(circle at 12% 0%,rgba(18,74,105,.10),transparent 27%),
+ linear-gradient(180deg,#f9fcfd 0%,#fff 90%)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero-note{margin-top:24px;color:#647486;font-size:13px}
+.metricbar{margin-top:62px;border:1px solid var(--line);background:#fff;border-radius:18px;display:grid;grid-template-columns:repeat(4,1fr);box-shadow:var(--shadow)}
+.metric{padding:24px;border-right:1px solid var(--line)}
+.metric:last-child{border-right:0}
+.metric strong{display:block;font-size:15px;margin-bottom:3px}
+.metric span{font-size:13px;color:var(--muted)}
+.flow{margin-top:35px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flow b{padding:10px 13px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:12px;letter-spacing:.06em}
+.flow i{font-style:normal;color:#8ba0af}
+.grid{display:grid;gap:18px}
+.cards3{grid-template-columns:repeat(3,1fr)}
+.cards2{grid-template-columns:repeat(2,1fr)}
+.card{border:1px solid var(--line);border-radius:var(--radius);padding:27px;background:#fff;box-shadow:0 9px 30px rgba(16,32,51,.04)}
+.card .num{font-size:12px;font-weight:900;color:var(--brand);letter-spacing:.12em;margin-bottom:18px}
+.card p{color:var(--muted);font-size:14px}
+.card ul{padding-left:18px;color:#536678;font-size:14px;margin-bottom:0}
+.band{background:var(--ink);color:#fff}
+.band .eyebrow{color:#75d1c8}.band .eyebrow:before{background:#75d1c8}
+.band .sub{color:#b9c7d2}
+.twin{grid-template-columns:repeat(3,1fr);margin-top:34px}
+.twin .card{background:#15293d;border-color:#2a4054;color:#fff;box-shadow:none}
+.twin .card p{color:#b8c7d3}
+.arch{margin-top:36px;border:1px solid #294156;border-radius:26px;padding:28px;background:#13263a}
+.arch-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.arch-node{padding:17px;border:1px solid #355168;border-radius:14px;background:#193047;text-align:center;font-size:13px;font-weight:750;color:#e9f4f7}
+.arch-arrow{text-align:center;color:#75d1c8;font-size:24px;padding:7px}
+.principle{padding:30px;border-left:5px solid var(--accent);background:var(--soft);border-radius:0 18px 18px 0;margin-top:32px}
+.principle strong{font-size:22px}
+.pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.pill{padding:9px 12px;border:1px solid var(--line);background:#fff;border-radius:999px;font-size:12px;font-weight:750}
+.usecases{overflow:auto;border:1px solid var(--line);border-radius:18px;margin-top:30px}
+table{border-collapse:collapse;width:100%;min-width:700px;background:#fff}
+th,td{text-align:left;padding:16px 18px;border-bottom:1px solid var(--line);font-size:14px}
+th{background:var(--soft);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+tr:last-child td{border-bottom:0}
+.kpi{background:var(--soft)}
+.kpi-grid{grid-template-columns:repeat(3,1fr);margin-top:30px}
+.kpi .card{box-shadow:none}
+.kpi strong{display:block;font-size:17px;margin-bottom:7px}
+.poc{background:linear-gradient(145deg,#0d2032,#123b50);color:#fff}
+.poc .sub{color:#bed0db}
+.steps{grid-template-columns:repeat(3,1fr);margin-top:34px}
+.step{border:1px solid #315167;background:rgba(255,255,255,.04);border-radius:18px;padding:23px}
+.step b{display:block;color:#79d6cc;font-size:12px;letter-spacing:.1em;margin-bottom:8px}
+.step p{color:#c4d2dc;font-size:14px;margin:0}
+.demo{margin-top:38px;border:1px solid #3a5b70;border-radius:24px;background:#0d1e2e;padding:26px}
+.demo-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
+.demo-controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+select,button.demo-btn{width:100%;padding:14px;border-radius:12px;border:1px solid #45667a;background:#142c3e;color:#fff;font:inherit}
+.demo-btn{font-weight:800;cursor:pointer;background:#14776f!important}
+.demo-output{margin-top:16px;padding:20px;border-radius:14px;background:#142c3e;color:#dbe8ee;min-height:112px;font-size:14px}
+.demo-output strong{color:#83ddd4}
+.scale{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:34px;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.scale div{padding:25px;border-right:1px solid var(--line);background:#fff}
+.scale div:last-child{border-right:0}
+.scale small{font-weight:900;color:var(--brand)}
+.scale strong{display:block;margin:8px 0}
+.cta{text-align:center;padding:95px 0;background:linear-gradient(180deg,#fff,#f3f8fa)}
+.cta h2{max-width:850px;margin:10px auto 20px}
+.cta .sub{margin:0 auto 30px}
+.footer{border-top:1px solid var(--line);padding:28px 0;color:#6a7987;font-size:12px}
+.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(12px);transition:.5s ease}
+.reveal.on{opacity:1;transform:none}
+
+
+/* IntelliClone operational PoC workspace */
+.poc-workbench{margin-top:42px;border:1px solid #35566b;border-radius:26px;overflow:hidden;background:#091a29;box-shadow:0 25px 70px rgba(0,0,0,.18)}
+.pw-top{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:18px 22px;border-bottom:1px solid #29485c;background:#0d2233}
+.pw-title{display:flex;align-items:center;gap:12px}.pw-dot{width:10px;height:10px;border-radius:50%;background:#72d5ca;box-shadow:0 0 0 5px rgba(114,213,202,.1)}
+.pw-top h3{margin:0;font-size:16px}.pw-top small{color:#91a9b8}
+.pw-layout{display:grid;grid-template-columns:210px 1fr}
+.pw-nav{border-right:1px solid #29485c;background:#0c2030;padding:14px}
+.pw-tab{display:flex;width:100%;align-items:center;gap:9px;text-align:left;border:0;background:transparent;color:#a9bfcb;padding:11px 12px;border-radius:10px;font-weight:750;font-size:12px;cursor:pointer;margin-bottom:4px}
+.pw-tab.active,.pw-tab:hover{background:#163348;color:#fff}.pw-tab em{font-style:normal;color:#78d6cc;width:18px}
+.pw-content{padding:22px;min-width:0}.pw-panel{display:none}.pw-panel.active{display:block}
+.pw-panel-head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;margin-bottom:18px}.pw-panel-head h4{margin:0 0 4px;font-size:18px}.pw-panel-head p{margin:0;color:#9db3bf;font-size:12px}
+.pw-btn{border:1px solid #42677c;background:#153348;color:#fff;border-radius:10px;padding:10px 13px;font-weight:800;font-size:12px;cursor:pointer}.pw-btn.primary{background:#14776f;border-color:#258e84}
+.pw-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pw-card{border:1px solid #2d4d61;border-radius:15px;background:#0e2638;padding:16px}
+.pw-card h5{margin:0 0 10px;color:#fff;font-size:13px}.pw-card p,.pw-card li{font-size:12px;color:#aec1cc}.pw-card ul{padding-left:18px;margin-bottom:0}
+.source-list{display:grid;gap:9px}.source{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;border:1px solid #2d4d61;border-radius:12px;padding:11px;background:#102b3e}
+.source-icon{width:34px;height:34px;border-radius:9px;background:#173b50;display:grid;place-items:center;color:#7bd9cf;font-size:11px;font-weight:900}.source b{display:block;font-size:12px}.source small{color:#8fa8b6}.tag-ok,.tag-lock,.tag-warn{font-size:9px;font-weight:900;padding:5px 7px;border-radius:999px}.tag-ok{color:#8ee4d9;background:#143d3b}.tag-lock{color:#b7c8d2;background:#243a49}.tag-warn{color:#ffd59c;background:#49391f}
+.askbox{display:flex;gap:9px}.askbox input{flex:1;padding:13px;border-radius:10px;border:1px solid #3b5c70;background:#0c2030;color:#fff}.answer{margin-top:14px;border:1px solid #2f5064;border-radius:14px;padding:16px;background:#10293b;min-height:150px;color:#c9d8df;font-size:13px}.answer b{color:#80ddd3}.citation-card{display:inline-block;margin:8px 6px 0 0;padding:6px 8px;border:1px solid #3c6074;border-radius:8px;background:#153448;color:#9fdcd6;font-size:10px}
+.graph-wrap{border:1px solid #2d4d61;border-radius:15px;background:#0c2131;padding:12px}.graph-wrap svg{display:block;width:100%;height:auto}
+.package{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pack{padding:13px;border:1px solid #2f5064;border-radius:12px;background:#102a3d}.pack small{color:#89a5b5;font-size:9px;text-transform:uppercase}.pack b{display:block;font-size:12px;margin-top:4px}
+.workflow{display:flex;gap:7px;align-items:stretch;overflow:auto;padding-bottom:4px}.wf{min-width:112px;border:1px solid #315368;border-radius:12px;padding:11px;background:#102a3d;text-align:center}.wf small{display:block;color:#80dcd2;font-size:9px}.wf b{font-size:11px}.wf-arrow{display:grid;place-items:center;color:#6d8d9f}
+.audit-table{width:100%;min-width:620px;background:transparent}.audit-table th{background:#102b3e;color:#9bb2c0}.audit-table td{color:#bfd0d9;border-color:#28485b;font-size:11px}.audit-table th{border-color:#28485b;font-size:9px}
+.score-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.score{border:1px solid #2d4d61;border-radius:13px;padding:14px;background:#102a3d}.score small{display:block;color:#91a9b7;font-size:9px;text-transform:uppercase}.score strong{font-size:22px}.bar{height:6px;background:#203d50;border-radius:999px;margin-top:9px;overflow:hidden}.bar i{display:block;height:100%;background:#65cfc4;border-radius:999px}
+.access-test{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}.access-test select{padding:11px;border:1px solid #3a5b70;border-radius:10px;background:#102a3d;color:#fff}.access-result{margin-top:12px;padding:13px;border-radius:11px;border:1px solid #315368;color:#bdd0da;font-size:12px}
+@media(max-width:900px){.pw-layout{grid-template-columns:1fr}.pw-nav{border-right:0;border-bottom:1px solid #29485c;display:flex;overflow:auto}.pw-tab{min-width:max-content}.pw-grid,.score-grid{grid-template-columns:1fr 1fr}.package{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.pw-content{padding:14px}.pw-grid,.score-grid,.package{grid-template-columns:1fr}.pw-panel-head{display:block}.pw-panel-head .pw-btn{margin-top:10px}.askbox{display:block}.askbox .pw-btn{margin-top:8px;width:100%}}
+
+/* Enhanced visual use cases + PoC lab */
+.visual-stage{margin-top:34px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,#f9fcfd,#eef6f8);padding:28px;overflow:hidden}
+.visual-stage svg{display:block;width:100%;height:auto;max-height:390px}
+.uc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:32px}
+.uc{border:1px solid var(--line);border-radius:22px;background:#fff;padding:25px;position:relative;overflow:hidden}
+.uc:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--brand)}
+.uc-top{display:flex;gap:14px;align-items:flex-start}
+.uc-icon{width:44px;height:44px;flex:0 0 44px;border-radius:13px;background:var(--soft2);display:grid;place-items:center;color:var(--brand)}
+.uc-icon svg{width:24px;height:24px}
+.uc h3{margin:1px 0 6px}.uc p{font-size:14px;color:var(--muted)}
+.uc-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center;margin-top:18px}
+.uc-flow span{font-size:11px;font-weight:800;text-align:center;padding:9px 7px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.uc-flow i{font-style:normal;color:#8296a5}
+.uc-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.uc-meta div{border-top:1px solid var(--line);padding-top:10px;font-size:12px;color:var(--muted)}
+.uc-meta b{display:block;color:var(--ink);font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px}
+.lab{margin-top:40px;border:1px solid #3a5b70;border-radius:25px;background:#0b1c2b;overflow:hidden}
+.lab-head{padding:22px 24px;border-bottom:1px solid #2b475a;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.lab-badge{font-size:11px;font-weight:900;letter-spacing:.08em;padding:7px 10px;border:1px solid #3e647a;border-radius:999px;color:#83ddd4}
+.lab-body{display:grid;grid-template-columns:330px 1fr;min-height:440px}
+.lab-side{padding:22px;border-right:1px solid #2b475a;background:#0e2233}
+.lab-side label{display:block;font-size:11px;font-weight:850;letter-spacing:.07em;text-transform:uppercase;color:#9db3c0;margin:14px 0 7px}
+.lab-side select,.lab-side input[type=range]{width:100%}
+.lab-side select{padding:12px;border:1px solid #3b5a6d;border-radius:11px;background:#142c3e;color:#fff}
+.toggle-row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #203d50;color:#d4e0e6;font-size:13px}
+.toggle{accent-color:#36a99d}
+.lab-main{padding:24px}
+.lab-canvas{border:1px solid #2c4b60;border-radius:18px;padding:20px;background:#102638}
+.lab-canvas svg{width:100%;height:auto;display:block}
+.lab-result{margin-top:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.lab-stat{padding:14px;border:1px solid #2c4b60;border-radius:13px;background:#102638}
+.lab-stat small{display:block;color:#91a8b6;font-size:10px;text-transform:uppercase;letter-spacing:.06em}
+.lab-stat strong{display:block;color:#fff;margin-top:5px;font-size:17px}
+.lab-log{margin-top:14px;padding:16px;border:1px solid #2c4b60;border-radius:13px;background:#0e2233;color:#bcd0db;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;min-height:100px}
+.lab-log b{color:#82ddd3}
+.poc-gates{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.gate{border:1px solid #315167;border-radius:15px;padding:15px;background:rgba(255,255,255,.035)}
+.gate b{display:block;color:#80d8cf;font-size:12px;margin-bottom:4px}.gate span{font-size:12px;color:#bdced8}
+@media(max-width:900px){.uc-grid{grid-template-columns:1fr}.lab-body{grid-template-columns:1fr}.lab-side{border-right:0;border-bottom:1px solid #2b475a}.lab-result,.poc-gates{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.uc-flow{grid-template-columns:1fr}.uc-flow i{transform:rotate(90deg);text-align:center}.uc-meta,.lab-result,.poc-gates{grid-template-columns:1fr}}
+
+@media(max-width:900px){
+ .navlinks a:not(.btn){display:none}
+ .metricbar,.cards3,.twin,.kpi-grid,.steps,.scale{grid-template-columns:1fr 1fr}
+ .arch-row{grid-template-columns:1fr 1fr}
+ .metric:nth-child(2){border-right:0}
+ .metric{border-bottom:1px solid var(--line)}
+ .scale div{border-bottom:1px solid var(--line)}
+}
+@media(max-width:620px){
+ .wrap{width:min(100% - 28px,var(--max))}
+ .section{padding:64px 0}.hero{padding-top:68px}
+ .metricbar,.cards3,.cards2,.twin,.kpi-grid,.steps,.scale,.arch-row,.demo-controls{grid-template-columns:1fr}
+ .metric,.scale div{border-right:0}
+ h1{font-size:45px}
+ .nav{height:64px}.nav .btn{padding:10px 14px}
+}
+</style>
+<link rel="stylesheet" href="/assets/site.css?v=1.0.0"><script src="/assets/config.js?v=1.0.0" defer></script><script src="/assets/site.js?v=1.0.0" defer></script></head>
+<body><is-header><template shadowrootmode="open"><style>:host{all:initial;display:block;font-family:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:15px;line-height:1.5;color:#dfe8ee;-webkit-font-smoothing:antialiased}*{box-sizing:border-box}a{color:inherit;text-decoration:none}ul{list-style:none;margin:0;padding:0}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}:focus-visible{outline:2px solid #5cc8d2;outline-offset:2px;border-radius:4px}.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;color:#14222c;padding:8px 14px;z-index:9}.bar{background:#14222c;border-bottom:1px solid #26394680}.in{max-width:1320px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;gap:12px}.logo{display:block;flex:none}.logo img{display:block;height:40px;width:auto}nav.main{margin-left:auto;height:100%}.menu{display:flex;height:100%;align-items:center;gap:2px}.menu>li{height:100%;display:flex;align-items:center}.menu>li>a{display:flex;align-items:center;height:100%;padding:0 12px;font-weight:550;font-size:14.5px;white-space:nowrap;border-bottom:3px solid transparent;border-top:3px solid transparent}.menu>li:hover>a,.menu>li.open>a{color:#fff;background:#1c2e3a}.menu>li>a[aria-current]{border-bottom-color:#5cc8d2;color:#fff}.tg{width:24px;height:36px;margin-left:-12px;display:grid;place-items:center;opacity:.7}.tg:hover{opacity:1}.tg svg{width:10px}.cta{background:#5cc8d2;color:#0d1b24!important;height:auto!important;padding:9px 16px!important;border-radius:7px;border:0!important;margin-left:8px}.menu>li:hover>a.cta{background:#7bd6de}.ic{width:40px;height:40px;display:grid;place-items:center;border-radius:7px}.ic:hover{background:#1c2e3a}.ic svg{width:19px}.panel{position:absolute;top:68px;left:0;right:0;background:#182834;border-bottom:1px solid #2b4050;box-shadow:0 22px 40px #0006;visibility:hidden;opacity:0;transition:opacity .14s;z-index:5;max-height:calc(100vh - 68px);overflow:auto}.wrap{position:relative}.menu>li:hover .panel,.menu>li.open .panel{visibility:visible;opacity:1}.pin{max-width:1320px;margin:0 auto;padding:26px 24px 30px;display:grid;grid-template-columns:210px 1fr;gap:34px}.pin h2{font-size:21px;line-height:1.25;margin:0 0 8px;color:#fff;font-weight:650;letter-spacing:-.01em}.all{color:#7bd6de;font-weight:600;font-size:14px}.all:hover{text-decoration:underline}.cols{columns:4;column-gap:22px}.cols.few{columns:2;max-width:560px}.cols li{break-inside:avoid}.cols a{display:block;padding:7px 10px;margin-left:-10px;border-radius:6px;font-size:14.5px;color:#cfdbe3}.cols a:hover{background:#243845;color:#fff}.cols a[aria-current]{color:#7bd6de}.grp{display:grid;grid-template-columns:1fr 2.6fr;gap:34px}.grp h3{margin:0 0 8px;font-size:14px;color:#fff}.grp h3 a:hover{text-decoration:underline}.grp>div:first-child .cols{columns:1}.grp .cols{columns:3}.burger,.drawer{display:none}.drawer{position:absolute;left:0;right:0;top:68px;background:#14222c;max-height:calc(100dvh - 68px);overflow:auto;padding:8px 20px 28px;border-top:1px solid #26394a;box-shadow:0 22px 40px #0006;z-index:6}.drawer details{border-bottom:1px solid #26394a}.drawer summary,.drawer .solo{display:block;padding:14px 4px;font-size:17px;font-weight:600;cursor:pointer;list-style:none}.drawer .solo{border-bottom:1px solid #26394a}.drawer summary::-webkit-details-marker{display:none}.drawer summary:after{content:"+";float:right;font-weight:400;opacity:.7}.drawer details[open]>summary:after{content:"–"}.drawer details details{margin-left:12px;border:0}.drawer details details summary{font-size:15.5px;padding:10px 4px}.drawer li a{display:block;padding:10px 12px;color:#cfdbe3}@media(max-width:1180px){nav.main{display:none}.burger{display:grid;margin-left:auto;width:44px;height:44px;place-items:center}.burger svg{width:24px}.search{margin-left:0}.wrap.dopen .drawer{display:block}.ic.search{order:3}}@media(max-width:1280px) and (min-width:1181px){.menu>li>a{padding:0 9px;font-size:14px}}@media(max-width:560px){.in{padding:0 14px}.logo img{height:34px}}.foot{background:#14222c;color:#b9c8d2;font-size:14.5px}.fin{max-width:1320px;margin:0 auto;padding:52px 24px 30px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:34px}.fin img{height:44px;display:block;margin-bottom:16px}.fin h2{margin:0 0 12px;color:#fff;font-size:15px;font-weight:650}.fin li a{display:block;padding:5px 0}.fin a:hover{color:#fff;text-decoration:underline}.fin address{font-style:normal;line-height:1.7}.k{color:#8fa3b0;display:block;font-size:13px;margin-top:10px}.base{border-top:1px solid #263946}.base>div{max-width:1320px;margin:0 auto;padding:18px 24px;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;font-size:13.5px;color:#9fb1bd}.base a{margin-left:18px}.base a:hover{color:#fff}@media(max-width:1000px){.fin{grid-template-columns:1fr 1fr}}@media(max-width:560px){.fin{grid-template-columns:1fr;padding:38px 20px 24px}.base a:first-child{margin-left:0}}@media(prefers-reduced-motion:reduce){.panel{transition:none}}@media print{:host{display:none}}</style><a class="skip" href="#content">Skip to content</a><header class="wrap"><div class="bar"><div class="in"><a class="logo" href="/" aria-label="Intellisoft Technologies home"><img src="/assets/img/logo.webp" width="168" height="40" alt="Intellisoft Technologies"></a><nav class="main" aria-label="Main"><ul class="menu"><li><a data-top="1" href="/">Home</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Home menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Company</h2><a class="all" href="/">Home page</a></div><ul class="cols few"><li><a href="/home/about/">About</a></li><li><a href="/home/clients/">Clients</a></li><li><a href="/home/partners/">Partners</a></li><li><a href="/home/what-we-do/">What We Do</a></li><li><a href="/home/certifications/">Certifications</a></li><li><a href="/home/vendors/">Vendors</a></li></ul></div></div></li><li><a data-top="1" href="/services/">Services</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Services menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Services</h2><a class="all" href="/services/">All services</a></div><ul class="cols"><li><a href="/services/enterprise-ai-services/">Enterprise AI Services</a></li><li><a href="/services/generative-ai-llms/">Generative AI &amp; LLMs</a></li><li><a href="/services/machine-learning-ai-gpt/">Machine Learning &amp; AI GPT</a></li><li><a href="/services/aiaas/">AI as a Service</a></li><li><a href="/services/ai-data-center/">AI Data Center</a></li><li><a href="/services/geo-services/">Geo Services</a></li><li><a href="/services/federal-services/">Federal Services</a></li><li><a href="/services/cloud-professional-services/">Cloud Professional Services</a></li><li><a href="/services/cloud-data-services/">Cloud Data Services</a></li><li><a href="/services/data-analytics/">Data Analytics</a></li><li><a href="/services/consumer-data-analytic-system/">Consumer Data Analytic System</a></li><li><a href="/services/cybersecurity-services/">Cybersecurity Services</a></li><li><a href="/services/application-development-services/">Application Development</a></li><li><a href="/services/digital-transformation-e-commerce/">Digital Transformation &amp; E-Commerce</a></li><li><a href="/services/project-and-program-management/">Project &amp; Program Management</a></li></ul></div></div></li><li><a data-top="1" href="/products/">Products</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Products menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Products</h2><a class="all" href="/products/">All products</a></div><ul class="cols"><li><a href="/products/intellisoft-arctic/">Intellisoft Arctic</a></li><li><a href="/products/intelligaurd/">IntelliGuard</a></li><li><a href="/products/intelliextract/">IntelliExtract</a></li><li><a href="/products/intellidocs/">IntelliDocs</a></li><li><a href="/products/intellicosql/">IntelliCoSQL</a></li><li><a href="/products/intellierp/">IntelliERP</a></li><li><a href="/products/intellibooks/">IntelliBooks</a></li><li><a href="/products/intellitax/">IntelliTax</a></li><li><a href="/products/intelliinsure/">IntelliInsure</a></li><li><a href="/products/intelliscc/">IntelliSCC</a></li><li><a href="/products/intellicommerce/">IntelliCommerce</a></li><li><a href="/products/intellirebate/">IntelliRebate</a></li><li><a href="/products/intelllidelivery-app/">IntelliDelivery</a></li><li><a href="/products/intellihire/">IntelliHire</a></li><li><a href="/products/intelliems/">IntellEMS</a></li><li><a href="/products/intelliestate/">IntelliEstate</a></li><li><a href="/products/intellibuild/">IntelliBuild</a></li><li><a href="/products/intellicmms/">IntelliCMMS</a></li><li><a href="/products/intelligeoai/">IntelliGeoAI</a></li><li><a href="/products/intellihydro/">IntelliHydro</a></li><li><a href="/products/intellinourish/">IntelliNourish</a></li><li><a href="/products/rescueme/">RescueMe</a></li></ul></div></div></li><li><a data-top="1" href="/case-studies/">Case Studies</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Case Studies menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Case Studies</h2><a class="all" href="/case-studies/">All case studies</a></div><div class="grp"><div><h3><a href="/case-studies/federal/">Federal</a></h3><ul class="cols"><li><a href="/case-studies/federal/irs-modernized-electronic-filing-support/">IRS — Modernized Electronic Filing</a></li><li><a href="/case-studies/federal/irs-nonfiler-identification-process-modernization/">IRS — Nonfiler Identification</a></li><li><a href="/case-studies/federal/irs-middleware-operational-and-maintainence-support/">IRS — Middleware Operations &amp; Maintenance</a></li><li><a href="/case-studies/federal/uscis-transformation-service/">USCIS — Transformation Service</a></li><li><a href="/case-studies/federal/census-bureau-elastic-search/">Census Bureau — Elastic Search</a></li><li><a href="/case-studies/federal/cms-securing-snowflake-data-lake/">CMS — Securing Snowflake Data Lake</a></li><li><a href="/case-studies/federal/cms-affordable-care-act/">CMS — Affordable Care Act</a></li><li><a href="/case-studies/federal/twcc-workflow-management/">TWCC — Workflow Management</a></li></ul></div><div><h3><a href="/case-studies/commercial/">Commercial</a></h3><ul class="cols"><li><a href="/case-studies/commercial/american-express/">American Express</a></li><li><a href="/case-studies/commercial/amgen/">Amgen</a></li><li><a href="/case-studies/commercial/apple/">Apple</a></li><li><a href="/case-studies/commercial/att/">AT&amp;T</a></li><li><a href="/case-studies/commercial/carefirst-bluecross-blueshield/">CareFirst BlueCross BlueShield</a></li><li><a href="/case-studies/commercial/chevron/">Chevron</a></li><li><a href="/case-studies/commercial/citibank/">Citibank</a></li><li><a href="/case-studies/commercial/cloud-federations/">Cloud Federations</a></li><li><a href="/case-studies/commercial/cvs/">CVS</a></li><li><a href="/case-studies/commercial/floridablue/">Florida Blue</a></li><li><a href="/case-studies/commercial/geico/">GEICO</a></li><li><a href="/case-studies/commercial/gilead/">Gilead</a></li><li><a href="/case-studies/commercial/heart-media/">Hearst Media</a></li><li><a href="/case-studies/commercial/keya-accounting/">Keya Accounting</a></li><li><a href="/case-studies/commercial/lululemon/">Lululemon</a></li><li><a href="/case-studies/commercial/marriott-international/">Marriott International</a></li><li><a href="/case-studies/commercial/master-card/">Mastercard</a></li><li><a href="/case-studies/commercial/meta/">Meta</a></li><li><a href="/case-studies/commercial/pseg/">PSEG</a></li><li><a href="/case-studies/commercial/tbc-corporation/">TBC Corporation</a></li><li><a href="/case-studies/commercial/valero-energy/">Valero Energy</a></li><li><a href="/case-studies/commercial/vanguard/">Vanguard</a></li><li><a href="/case-studies/commercial/verizon/">Verizon</a></li><li><a href="/case-studies/commercial/wells-fargo/">Wells Fargo</a></li><li><a href="/case-studies/commercial/zoll/">ZOLL</a></li></ul></div></div></div></div></li><li><a data-top="1" href="/live/">Live</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Live menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Live applications</h2><a class="all" href="/live/">All live apps</a></div><ul class="cols"><li><a href="/live/intelliarctic/">IntelliArctic</a></li><li><a href="/live/intellitax/">IntelliTax</a></li><li><a href="/live/intellidocs/">IntelliDocs</a></li><li><a href="/live/intelliextract/">IntelliExtract</a></li><li><a href="/live/intellicosql/">IntelliCoSQL</a></li><li><a href="/live/intellisam/">IntelliSAM</a></li><li><a href="/live/intellihire/">IntelliHire</a></li><li><a href="/live/intelllforce/">IntelliForce</a></li><li><a href="/live/intelliguard/">IntelliGuard</a></li><li><a href="/live/intelliinsure/">IntelliInsure</a></li><li><a href="/live/intelliscc/">IntelliSCC</a></li><li><a href="/live/intellibooks/">IntelliBooks</a></li><li><a href="/live/intellierp/">IntelliERP</a></li><li><a href="/live/intellicommerce/">IntelliCommerce</a></li><li><a href="/live/intellinourish/">IntelliNourish</a></li><li><a href="/live/intelliems/">IntellEMS</a></li><li><a href="/live/intelliestate/">IntelliEstate</a></li><li><a href="/live/intellibuild/">IntelliBuild</a></li><li><a href="/live/rescueme/">RescueMe</a></li><li><a href="/live/intellicorptaxanalyzer/">IntelliCorpTaxAnalyzer</a></li></ul></div></div></li><li><a data-top="1" href="/white-papers/">Insights</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Insights menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Insights</h2><a class="all" href="/white-papers/">White papers</a></div><ul class="cols few"><li><a href="/white-papers/ai-powered-up/">AI Powered Up</a></li><li><a href="/white-papers/blogs/">Blogs</a></li><li><a href="/white-papers/highlights/">Highlights</a></li></ul></div></div></li><li><a data-top="1" href="/jobs/">Jobs</a></li><li><a data-top="1" href="/contact-us/" class="cta">Contact Us</a><div class="panel"><div class="pin"><div><h2>Contact Us</h2><a class="all" href="/contact-us/">Contact form</a></div><ul class="cols few"><li><a href="/contact-us/upcoming-seminars/">Upcoming Seminars</a></li><li><a href="/contact-us/outsourcing/">Outsourcing</a></li></ul></div></div></li></ul></nav><a class="ic search" href="/search/" aria-label="Search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="5.8"/><path d="M13 13l5 5"/></svg></a><button class="burger" type="button" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div><nav class="drawer" aria-label="Mobile"><details><summary>Home</summary><ul><li><a href="/">Home page</a></li><li><a href="/home/about/">About</a></li><li><a href="/home/clients/">Clients</a></li><li><a href="/home/partners/">Partners</a></li><li><a href="/home/what-we-do/">What We Do</a></li><li><a href="/home/certifications/">Certifications</a></li><li><a href="/home/vendors/">Vendors</a></li></ul></details><details><summary>Services</summary><ul><li><a href="/services/">Overview</a></li><li><a href="/services/enterprise-ai-services/">Enterprise AI Services</a></li><li><a href="/services/generative-ai-llms/">Generative AI &amp; LLMs</a></li><li><a href="/services/machine-learning-ai-gpt/">Machine Learning &amp; AI GPT</a></li><li><a href="/services/aiaas/">AI as a Service</a></li><li><a href="/services/ai-data-center/">AI Data Center</a></li><li><a href="/services/geo-services/">Geo Services</a></li><li><a href="/services/federal-services/">Federal Services</a></li><li><a href="/services/cloud-professional-services/">Cloud Professional Services</a></li><li><a href="/services/cloud-data-services/">Cloud Data Services</a></li><li><a href="/services/data-analytics/">Data Analytics</a></li><li><a href="/services/consumer-data-analytic-system/">Consumer Data Analytic System</a></li><li><a href="/services/cybersecurity-services/">Cybersecurity Services</a></li><li><a href="/services/application-development-services/">Application Development</a></li><li><a href="/services/digital-transformation-e-commerce/">Digital Transformation &amp; E-Commerce</a></li><li><a href="/services/project-and-program-management/">Project &amp; Program Management</a></li></ul></details><details><summary>Products</summary><ul><li><a href="/products/">Overview</a></li><li><a href="/products/intellisoft-arctic/">Intellisoft Arctic</a></li><li><a href="/products/intelligaurd/">IntelliGuard</a></li><li><a href="/products/intelliextract/">IntelliExtract</a></li><li><a href="/products/intellidocs/">IntelliDocs</a></li><li><a href="/products/intellicosql/">IntelliCoSQL</a></li><li><a href="/products/intellierp/">IntelliERP</a></li><li><a href="/products/intellibooks/">IntelliBooks</a></li><li><a href="/products/intellitax/">IntelliTax</a></li><li><a href="/products/intelliinsure/">IntelliInsure</a></li><li><a href="/products/intelliscc/">IntelliSCC</a></li><li><a href="/products/intellicommerce/">IntelliCommerce</a></li><li><a href="/products/intellirebate/">IntelliRebate</a></li><li><a href="/products/intelllidelivery-app/">IntelliDelivery</a></li><li><a href="/products/intellihire/">IntelliHire</a></li><li><a href="/products/intelliems/">IntellEMS</a></li><li><a href="/products/intelliestate/">IntelliEstate</a></li><li><a href="/products/intellibuild/">IntelliBuild</a></li><li><a href="/products/intellicmms/">IntelliCMMS</a></li><li><a href="/products/intelligeoai/">IntelliGeoAI</a></li><li><a href="/products/intellihydro/">IntelliHydro</a></li><li><a href="/products/intellinourish/">IntelliNourish</a></li><li><a href="/products/rescueme/">RescueMe</a></li></ul></details><details><summary>Case Studies</summary><ul><li><a href="/case-studies/">All case studies</a></li></ul><details><summary>Federal</summary><ul><li><a href="/case-studies/federal/">Overview</a></li><li><a href="/case-studies/federal/irs-modernized-electronic-filing-support/">IRS — Modernized Electronic Filing</a></li><li><a href="/case-studies/federal/irs-nonfiler-identification-process-modernization/">IRS — Nonfiler Identification</a></li><li><a href="/case-studies/federal/irs-middleware-operational-and-maintainence-support/">IRS — Middleware Operations &amp; Maintenance</a></li><li><a href="/case-studies/federal/uscis-transformation-service/">USCIS — Transformation Service</a></li><li><a href="/case-studies/federal/census-bureau-elastic-search/">Census Bureau — Elastic Search</a></li><li><a href="/case-studies/federal/cms-securing-snowflake-data-lake/">CMS — Securing Snowflake Data Lake</a></li><li><a href="/case-studies/federal/cms-affordable-care-act/">CMS — Affordable Care Act</a></li><li><a href="/case-studies/federal/twcc-workflow-management/">TWCC — Workflow Management</a></li></ul></details><details><summary>Commercial</summary><ul><li><a href="/case-studies/commercial/">Overview</a></li><li><a href="/case-studies/commercial/american-express/">American Express</a></li><li><a href="/case-studies/commercial/amgen/">Amgen</a></li><li><a href="/case-studies/commercial/apple/">Apple</a></li><li><a href="/case-studies/commercial/att/">AT&amp;T</a></li><li><a href="/case-studies/commercial/carefirst-bluecross-blueshield/">CareFirst BlueCross BlueShield</a></li><li><a href="/case-studies/commercial/chevron/">Chevron</a></li><li><a href="/case-studies/commercial/citibank/">Citibank</a></li><li><a href="/case-studies/commercial/cloud-federations/">Cloud Federations</a></li><li><a href="/case-studies/commercial/cvs/">CVS</a></li><li><a href="/case-studies/commercial/floridablue/">Florida Blue</a></li><li><a href="/case-studies/commercial/geico/">GEICO</a></li><li><a href="/case-studies/commercial/gilead/">Gilead</a></li><li><a href="/case-studies/commercial/heart-media/">Hearst Media</a></li><li><a href="/case-studies/commercial/keya-accounting/">Keya Accounting</a></li><li><a href="/case-studies/commercial/lululemon/">Lululemon</a></li><li><a href="/case-studies/commercial/marriott-international/">Marriott International</a></li><li><a href="/case-studies/commercial/master-card/">Mastercard</a></li><li><a href="/case-studies/commercial/meta/">Meta</a></li><li><a href="/case-studies/commercial/pseg/">PSEG</a></li><li><a href="/case-studies/commercial/tbc-corporation/">TBC Corporation</a></li><li><a href="/case-studies/commercial/valero-energy/">Valero Energy</a></li><li><a href="/case-studies/commercial/vanguard/">Vanguard</a></li><li><a href="/case-studies/commercial/verizon/">Verizon</a></li><li><a href="/case-studies/commercial/wells-fargo/">Wells Fargo</a></li><li><a href="/case-studies/commercial/zoll/">ZOLL</a></li></ul></details></details><details><summary>Live</summary><ul><li><a href="/live/">Overview</a></li><li><a href="/live/intelliarctic/">IntelliArctic</a></li><li><a href="/live/intellitax/">IntelliTax</a></li><li><a href="/live/intellidocs/">IntelliDocs</a></li><li><a href="/live/intelliextract/">IntelliExtract</a></li><li><a href="/live/intellicosql/">IntelliCoSQL</a></li><li><a href="/live/intellisam/">IntelliSAM</a></li><li><a href="/live/intellihire/">IntelliHire</a></li><li><a href="/live/intelllforce/">IntelliForce</a></li><li><a href="/live/intelliguard/">IntelliGuard</a></li><li><a href="/live/intelliinsure/">IntelliInsure</a></li><li><a href="/live/intelliscc/">IntelliSCC</a></li><li><a href="/live/intellibooks/">IntelliBooks</a></li><li><a href="/live/intellierp/">IntelliERP</a></li><li><a href="/live/intellicommerce/">IntelliCommerce</a></li><li><a href="/live/intellinourish/">IntelliNourish</a></li><li><a href="/live/intelliems/">IntellEMS</a></li><li><a href="/live/intelliestate/">IntelliEstate</a></li><li><a href="/live/intellibuild/">IntelliBuild</a></li><li><a href="/live/rescueme/">RescueMe</a></li><li><a href="/live/intellicorptaxanalyzer/">IntelliCorpTaxAnalyzer</a></li></ul></details><details><summary>Insights</summary><ul><li><a href="/white-papers/">Overview</a></li><li><a href="/white-papers/ai-powered-up/">AI Powered Up</a></li><li><a href="/white-papers/blogs/">Blogs</a></li><li><a href="/white-papers/highlights/">Highlights</a></li></ul></details><a class="solo" href="/jobs/">Jobs</a><details><summary>Contact Us</summary><ul><li><a href="/contact-us/">Contact form</a></li><li><a href="/contact-us/upcoming-seminars/">Upcoming Seminars</a></li><li><a href="/contact-us/outsourcing/">Outsourcing</a></li></ul></details></nav></header></template></is-header>
+<div id="content"></div>
+<header class="topbar">
+ <div class="wrap nav">
+  <a class="logo" href="#top"><span>Intelli</span>Clone™</a>
+  <nav class="navlinks" aria-label="Primary">
+   <a href="#capabilities">Capabilities</a>
+   <a href="#architecture">Architecture</a>
+   <a href="#use-cases">Use Cases</a>
+   <a href="#poc">PoC</a>
+   <a class="btn btn-primary external" data-url="/contact-us/" href="/contact-us/">Talk to Intellisoft →</a>
+  </nav>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap">
+  <span class="eyebrow">Enterprise AI · Workforce Continuity</span>
+  <h1>Your workforce knowledge. Continuously available.</h1>
+  <p class="lead">IntelliClone™ turns approved role knowledge, enterprise content and workflows into governed AI work companions that help people onboard faster, find answers, complete work and preserve institutional knowledge.</p>
+  <div class="hero-actions">
+   <a class="btn btn-primary" href="#poc">Launch a Proof of Concept →</a>
+   <a class="btn btn-secondary" href="#capabilities">Explore IntelliClone</a>
+  </div>
+  <p class="hero-note">Built to augment employees—not imitate identity or create unrestricted replicas of people.</p>
+
+  <div class="metricbar reveal">
+   <div class="metric"><strong>Role-aware</strong><span>Knowledge organized around work and responsibility</span></div>
+   <div class="metric"><strong>Permission-aware</strong><span>Enterprise access boundaries remain in force</span></div>
+   <div class="metric"><strong>Evidence-grounded</strong><span>Answers trace back to authorized sources</span></div>
+   <div class="metric"><strong>Human-governed</strong><span>Approval controls for consequential actions</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="wrap">
+  <span class="eyebrow">The Problem</span>
+  <h2>Critical knowledge should not disappear when people are unavailable.</h2>
+  <p class="sub">Operational context is scattered across documents, applications, tickets, correspondence, shared repositories and years of experience. IntelliClone organizes authorized knowledge into a persistent enterprise intelligence layer.</p>
+  <div class="flow" aria-label="Lifecycle">
+   <b>CAPTURE</b><i>→</i><b>UNDERSTAND</b><i>→</i><b>ASSIST</b><i>→</i><b>AUTOMATE</b><i>→</i><b>TRANSFER</b><i>→</i><b>RETAIN</b>
+  </div>
+  <div class="visual-stage reveal" aria-label="IntelliClone enterprise knowledge continuity graphic">
+   <svg viewBox="0 0 1120 360" role="img" aria-labelledby="vgtitle vgdesc">
+    <title id="vgtitle">IntelliClone knowledge continuity model</title>
+    <desc id="vgdesc">Enterprise sources flow through governance and role intelligence to people, teams and approved actions.</desc>
+    <defs>
+     <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#124a69"/><stop offset="1" stop-color="#0d7d72"/></linearGradient>
+     <filter id="sh"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-opacity=".10"/></filter>
+    </defs>
+    <g font-family="Inter,Segoe UI,Arial" filter="url(#sh)">
+     <rect x="25" y="55" width="205" height="250" rx="24" fill="#fff" stroke="#dfe7ee"/>
+     <text x="50" y="88" font-size="13" font-weight="800" fill="#0b6477">ENTERPRISE SOURCES</text>
+     <g fill="#f5f8fb" stroke="#dfe7ee">
+      <rect x="48" y="110" width="158" height="38" rx="10"/><rect x="48" y="160" width="158" height="38" rx="10"/>
+      <rect x="48" y="210" width="158" height="38" rx="10"/><rect x="48" y="260" width="158" height="25" rx="10"/>
+     </g>
+     <g font-size="12" fill="#425568"><text x="66" y="134">Documents & SOPs</text><text x="66" y="184">Cases · Tickets · Projects</text><text x="66" y="234">Systems · Data · APIs</text><text x="66" y="277">Approved history</text></g>
+     <path d="M245 180H335" stroke="#8aa5b3" stroke-width="3"/><path d="M325 172l12 8-12 8" fill="none" stroke="#8aa5b3" stroke-width="3"/>
+     <rect x="350" y="35" width="405" height="290" rx="28" fill="url(#g1)"/>
+     <text x="380" y="73" font-size="14" font-weight="800" fill="#fff">INTELLICLONE™ INTELLIGENCE LAYER</text>
+     <g fill="#fff" fill-opacity=".10" stroke="#fff" stroke-opacity=".28">
+      <rect x="380" y="98" width="160" height="62" rx="14"/><rect x="565" y="98" width="160" height="62" rx="14"/>
+      <rect x="380" y="178" width="160" height="62" rx="14"/><rect x="565" y="178" width="160" height="62" rx="14"/>
+      <rect x="472" y="258" width="160" height="42" rx="14"/>
+     </g>
+     <g font-size="12" font-weight="700" fill="#fff"><text x="405" y="125">Permission-aware</text><text x="405" y="143">knowledge graph</text><text x="590" y="125">Role context +</text><text x="590" y="143">grounded AI</text><text x="405" y="205">Policy + evidence</text><text x="405" y="223">+ audit trail</text><text x="590" y="205">Agents + workflow</text><text x="590" y="223">orchestration</text><text x="500" y="284">Human approval</text></g>
+     <path d="M770 180H850" stroke="#8aa5b3" stroke-width="3"/><path d="M840 172l12 8-12 8" fill="none" stroke="#8aa5b3" stroke-width="3"/>
+     <rect x="870" y="55" width="225" height="250" rx="24" fill="#fff" stroke="#dfe7ee"/>
+     <text x="895" y="88" font-size="13" font-weight="800" fill="#0b6477">BUSINESS OUTCOMES</text>
+     <g fill="#edf4f8"><circle cx="918" cy="130" r="15"/><circle cx="918" cy="180" r="15"/><circle cx="918" cy="230" r="15"/><circle cx="918" cy="280" r="15"/></g>
+     <g font-size="12" fill="#425568"><text x="946" y="134">Faster onboarding</text><text x="946" y="184">Work continuity</text><text x="946" y="234">Controlled automation</text><text x="946" y="284">Knowledge retention</text></g>
+    </g>
+   </svg>
+  </div>
+
+ </div>
+</section>
+
+<section class="section" id="capabilities" style="background:var(--soft)">
+ <div class="wrap">
+  <span class="eyebrow">Employee Lifecycle</span>
+  <h2>One governed AI companion across the lifecycle.</h2>
+  <p class="sub">Start with assistance and knowledge retrieval. Expand into controlled workflow execution as confidence, governance and business value are established.</p>
+  <div class="grid cards3" style="margin-top:34px">
+   <article class="card reveal"><div class="num">01 · ONBOARD</div><h3>Role-aware onboarding</h3><p>Bring approved procedures, systems, project context and organizational knowledge into a guided experience for new team members.</p></article>
+   <article class="card reveal"><div class="num">02 · ASSIST</div><h3>AI work companion</h3><p>Search enterprise knowledge, explain processes, summarize cases, draft routine work and surface relevant history with evidence.</p></article>
+   <article class="card reveal"><div class="num">03 · AUTOMATE</div><h3>Controlled task execution</h3><p>Orchestrate repetitive work through APIs and agents, with validation, policy controls and human approvals where required.</p></article>
+   <article class="card reveal"><div class="num">04 · COVER</div><h3>Operational continuity</h3><p>Give authorized coworkers the context, open items, procedures, deadlines and dependencies needed to continue critical work.</p></article>
+   <article class="card reveal"><div class="num">05 · TRANSFER</div><h3>Structured handoff</h3><p>Organize projects, decisions, procedures, open work and lessons learned into an interactive transition environment.</p></article>
+   <article class="card reveal"><div class="num">06 · RETAIN</div><h3>Institutional memory</h3><p>Connect roles, skills, systems, documents, processes and decisions so organizational knowledge survives individual transitions.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="section band" id="architecture">
+ <div class="wrap">
+  <span class="eyebrow">Digital Work Twin</span>
+  <h2>A digital representation of authorized work knowledge—not a replica of a person.</h2>
+  <p class="sub">IntelliClone models the enterprise context needed to assist a role while keeping privacy, security and source permissions at the center.</p>
+  <div class="grid twin">
+   <div class="card"><h3>Knowledge</h3><p>Policies, procedures, project material, technical documentation and approved work products.</p></div>
+   <div class="card"><h3>Context</h3><p>Responsibilities, projects, systems, cases, deadlines, dependencies and organizational relationships.</p></div>
+   <div class="card"><h3>Work</h3><p>Tasks, tickets, reports, cases, approvals and recurring operational activities.</p></div>
+   <div class="card"><h3>Skills</h3><p>Role-specific procedures, tools, operating patterns and approved methods.</p></div>
+   <div class="card"><h3>Memory</h3><p>Relevant historical context governed by source permissions and retention policy.</p></div>
+   <div class="card"><h3>Actions</h3><p>Approved agents and automations operating within defined authority and human controls.</p></div>
+  </div>
+
+  <div class="arch">
+   <div class="arch-row">
+    <div class="arch-node">Enterprise Sources</div>
+    <div class="arch-node">Secure Connectors</div>
+    <div class="arch-node">Permission Layer</div>
+    <div class="arch-node">Knowledge + Retrieval</div>
+   </div>
+   <div class="arch-arrow">↓</div>
+   <div class="arch-row">
+    <div class="arch-node">Models + Role Intelligence</div>
+    <div class="arch-node">Agent Orchestration</div>
+    <div class="arch-node">Human Approval</div>
+    <div class="arch-node">Enterprise Applications</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="wrap">
+  <span class="eyebrow">Responsible Enterprise AI</span>
+  <h2>Capture organizational knowledge—not private employee behavior.</h2>
+  <p class="sub">The organization defines what IntelliClone can access, retain, recommend and execute. Sensitive or private sources can remain outside the platform entirely.</p>
+  <div class="principle">
+   <strong>Permission-aware by design.</strong>
+   <p style="margin:8px 0 0;color:var(--muted)">An AI answer should not create a new path around an existing information boundary. Access to underlying enterprise information remains governed by organizational policy.</p>
+  </div>
+  <div class="pills">
+   <span class="pill">SSO</span><span class="pill">RBAC / ABAC</span><span class="pill">Source Permissions</span><span class="pill">Data Classification</span><span class="pill">Encryption</span><span class="pill">Audit Trails</span><span class="pill">Retention Controls</span><span class="pill">Human Approval</span><span class="pill">Evidence & Citations</span>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="use-cases" style="background:var(--soft)">
+ <div class="wrap">
+  <span class="eyebrow">Deep Use Cases</span>
+  <h2>Built around real operational moments—not generic chat.</h2>
+  <p class="sub">Each IntelliClone use case combines approved enterprise knowledge, role context, workflow logic and human controls. The objective is continuity and execution with evidence—not autonomous decision-making without oversight.</p>
+
+  <div class="uc-grid">
+   <article class="uc reveal"><div class="uc-top"><div class="uc-icon">↗</div><div><h3>New-Hire Role Acceleration</h3><p>Give a new employee a grounded guide to responsibilities, systems, procedures, terminology, prior examples and escalation paths.</p></div></div><div class="uc-flow"><span>SOPs + role docs</span><i>→</i><span>Role AI</span><i>→</i><span>Guided work</span></div><div class="uc-meta"><div><b>Human control</b>Manager-approved sources and escalation</div><div><b>Measure</b>Time to independent productivity</div></div></article>
+
+   <article class="uc reveal"><div class="uc-top"><div class="uc-icon">⟳</div><div><h3>Absence & Backup Coverage</h3><p>Prepare authorized backup staff with open items, deadlines, dependencies, procedures and source-linked context when a colleague is unavailable.</p></div></div><div class="uc-flow"><span>Open work</span><i>→</i><span>Continuity brief</span><i>→</i><span>Backup action</span></div><div class="uc-meta"><div><b>Human control</b>Role-based access; no private-source bypass</div><div><b>Measure</b>Coverage readiness / missed handoffs</div></div></article>
+
+   <article class="uc reveal"><div class="uc-top"><div class="uc-icon">◎</div><div><h3>Retirement & Knowledge Transfer</h3><p>Capture critical procedures, decision rationale, exceptions, relationships, recurring work and lessons learned before a subject-matter expert exits.</p></div></div><div class="uc-flow"><span>Expert knowledge</span><i>→</i><span>Validated map</span><i>→</i><span>Successor twin</span></div><div class="uc-meta"><div><b>Human control</b>Departing SME validates captured knowledge</div><div><b>Measure</b>Critical knowledge retained</div></div></article>
+
+   <article class="uc reveal"><div class="uc-top"><div class="uc-icon">⚙</div><div><h3>Engineering & Operations Continuity</h3><p>Connect runbooks, architecture, incidents, change records and operational history to help engineers diagnose recurring issues and execute approved procedures.</p></div></div><div class="uc-flow"><span>Runbooks + incidents</span><i>→</i><span>Evidence retrieval</span><i>→</i><span>Approved runbook</span></div><div class="uc-meta"><div><b>Human control</b>Change/production actions require authorization</div><div><b>Measure</b>Resolution time / repeat incidents</div></div></article>
+
+   <article class="uc reveal"><div class="uc-top"><div class="uc-icon">▤</div><div><h3>Federal Program & Case Continuity</h3><p>Help authorized staff navigate program guidance, case history, procedures, evidence and deadlines while preserving agency-defined information boundaries.</p></div></div><div class="uc-flow"><span>Policy + case data</span><i>→</i><span>Grounded brief</span><i>→</i><span>Human decision</span></div><div class="uc-meta"><div><b>Human control</b>AI prepares evidence; officials retain decisions</div><div><b>Measure</b>Research time / case preparation cycle</div></div></article>
+
+   <article class="uc reveal"><div class="uc-top"><div class="uc-icon">✓</div><div><h3>Compliance & Audit Evidence</h3><p>Assemble policy, control evidence, approvals, prior findings and remediation history into traceable evidence packages for review.</p></div></div><div class="uc-flow"><span>Controls + evidence</span><i>→</i><span>Evidence map</span><i>→</i><span>Reviewer package</span></div><div class="uc-meta"><div><b>Human control</b>Reviewer validates sufficiency and conclusions</div><div><b>Measure</b>Evidence collection time</div></div></article>
+
+   <article class="uc reveal"><div class="uc-top"><div class="uc-icon">$</div><div><h3>Finance Close & Reconciliation</h3><p>Bring close procedures, account context, prior exceptions and supporting documentation together to prepare reconciliations and exception explanations.</p></div></div><div class="uc-flow"><span>Ledger + support</span><i>→</i><span>Exception analysis</span><i>→</i><span>Reviewer draft</span></div><div class="uc-meta"><div><b>Human control</b>Finance approves entries and sign-off</div><div><b>Measure</b>Close cycle / reconciliation effort</div></div></article>
+
+   <article class="uc reveal"><div class="uc-top"><div class="uc-icon">◇</div><div><h3>Proposal, Contract & Delivery Memory</h3><p>Preserve commitments, assumptions, solution decisions, deliverables, dependencies and customer context from pursuit through delivery.</p></div></div><div class="uc-flow"><span>Proposal + contract</span><i>→</i><span>Commitment map</span><i>→</i><span>Delivery context</span></div><div class="uc-meta"><div><b>Human control</b>Contract source remains authoritative</div><div><b>Measure</b>Handoff gaps / obligation retrieval time</div></div></article>
+
+   <article class="uc reveal"><div class="uc-top"><div class="uc-icon">✦</div><div><h3>Customer & Account Continuity</h3><p>Organize approved account history, commitments, service issues, decisions and next actions so coverage does not depend on one relationship owner.</p></div></div><div class="uc-flow"><span>Account history</span><i>→</i><span>360° context</span><i>→</i><span>Next action</span></div><div class="uc-meta"><div><b>Human control</b>Commercial actions remain owner-approved</div><div><b>Measure</b>Handoff time / response consistency</div></div></article>
+
+   <article class="uc reveal"><div class="uc-top"><div class="uc-icon">⌁</div><div><h3>Service Desk & Tier-2 Knowledge</h3><p>Ground support teams in known fixes, configuration history, knowledge articles and escalation patterns while continuously capturing validated resolutions.</p></div></div><div class="uc-flow"><span>Ticket + KB</span><i>→</i><span>Suggested resolution</span><i>→</i><span>Agent validation</span></div><div class="uc-meta"><div><b>Human control</b>Support agent validates before execution</div><div><b>Measure</b>MTTR / escalation rate</div></div></article>
+  </div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="wrap">
+  <span class="eyebrow">Platform Positioning</span>
+  <h2>Knowledge + context + action + governance.</h2>
+  <p class="sub">IntelliClone is designed to combine capabilities that are often separated across copilots, knowledge platforms, workflow tools and automation systems.</p>
+  <div class="grid cards2" style="margin-top:30px">
+   <div class="card"><h3>Grounded intelligence</h3><p>Enterprise search, retrieval-augmented generation, source evidence and role-aware context help make responses useful and inspectable.</p></div>
+   <div class="card"><h3>Governed action</h3><p>Agents can progress from recommendation to execution only within configured policies, permissions and approval boundaries.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="section kpi">
+ <div class="wrap">
+  <span class="eyebrow">Measure the Outcome</span>
+  <h2>Prove value against your own baseline.</h2>
+  <p class="sub">Rather than relying on a universal productivity claim, an IntelliClone deployment can establish current-state metrics and measure improvement on real workflows.</p>
+  <div class="grid kpi-grid">
+   <div class="card"><strong>Time to Productivity</strong><p>Compare onboarding time before and after deployment.</p></div>
+   <div class="card"><strong>Knowledge Retrieval</strong><p>Measure time required to locate trusted operational information.</p></div>
+   <div class="card"><strong>Task Cycle Time</strong><p>Compare completion time for selected assisted workflows.</p></div>
+   <div class="card"><strong>Coverage Readiness</strong><p>Measure how quickly authorized staff can continue critical work.</p></div>
+   <div class="card"><strong>Knowledge Retention</strong><p>Track critical knowledge captured during role transitions.</p></div>
+   <div class="card"><strong>AI Acceptance</strong><p>Measure recommendations accepted, modified or rejected by users.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="section poc" id="poc">
+ <div class="wrap">
+  <span class="eyebrow">Proof of Concept</span>
+  <h2>Start with one real role and one measurable workflow.</h2>
+  <p class="sub">Use controlled enterprise data to validate usefulness, permissions, evidence, governance and measurable business outcomes before scaling.</p>
+  <div class="grid steps">
+   <div class="step"><b>01 · SELECT</b><p>Choose a role with knowledge concentration, onboarding friction or continuity risk.</p></div>
+   <div class="step"><b>02 · CONNECT</b><p>Use a controlled set of approved documents, procedures, tickets and repositories.</p></div>
+   <div class="step"><b>03 · BUILD</b><p>Create the role model, retrieval layer, AI companion and selected automation.</p></div>
+   <div class="step"><b>04 · TEST</b><p>Run representative questions and real operational scenarios with users.</p></div>
+   <div class="step"><b>05 · GOVERN</b><p>Validate permissions, citations, audit trails, controls and approvals.</p></div>
+   <div class="step"><b>06 · MEASURE</b><p>Compare outcomes against the agreed baseline and expansion criteria.</p></div>
+  </div>
+
+  <div class="poc-gates">
+   <div class="gate"><b>GATE 1 · RELEVANCE</b><span>Answers are useful and grounded in approved sources.</span></div>
+   <div class="gate"><b>GATE 2 · SECURITY</b><span>Permissions and restricted-source boundaries are preserved.</span></div>
+   <div class="gate"><b>GATE 3 · CONTROL</b><span>High-impact actions stop at required human approvals.</span></div>
+   <div class="gate"><b>GATE 4 · VALUE</b><span>Measured workflow improvement supports expansion.</span></div>
+  </div>
+
+  <div class="lab">
+   <div class="lab-head"><div><h3 style="margin:0 0 4px">IntelliClone PoC Lab</h3><span style="font-size:13px;color:#a9bdc8">Simulate knowledge, governance and workflow behavior for a selected role.</span></div><span class="lab-badge">INTERACTIVE PREVIEW</span></div>
+   <div class="lab-body">
+    <aside class="lab-side">
+     <label for="labRole">Role / Scenario</label>
+     <select id="labRole"><option value="program">Federal Program Analyst</option><option value="engineer">Operations Engineer</option><option value="finance">Finance / Reconciliation Analyst</option><option value="account">Account / Delivery Lead</option><option value="retire">Retiring Subject-Matter Expert</option></select>
+     <label for="labTask">Task</label>
+     <select id="labTask"><option value="brief">Prepare continuity brief</option><option value="answer">Answer grounded question</option><option value="handoff">Build knowledge handoff</option><option value="execute">Prepare controlled action</option></select>
+     <label>Governance Controls</label>
+     <div class="toggle-row"><span>Source permissions</span><input class="toggle" id="ctlPerm" type="checkbox" checked></div>
+     <div class="toggle-row"><span>Evidence citations</span><input class="toggle" id="ctlEvidence" type="checkbox" checked></div>
+     <div class="toggle-row"><span>Human approval</span><input class="toggle" id="ctlHuman" type="checkbox" checked></div>
+     <div class="toggle-row"><span>Audit logging</span><input class="toggle" id="ctlAudit" type="checkbox" checked></div>
+     <button class="demo-btn" id="runLab" type="button" style="margin-top:18px">Run PoC Simulation →</button>
+    </aside>
+    <div class="lab-main">
+     <div class="lab-canvas">
+      <svg viewBox="0 0 760 250" role="img" aria-label="PoC workflow">
+       <defs><linearGradient id="lg" x1="0" x2="1"><stop stop-color="#17465e"/><stop offset="1" stop-color="#14776f"/></linearGradient></defs>
+       <g font-family="Inter,Segoe UI,Arial">
+        <rect x="18" y="82" width="145" height="82" rx="16" fill="#142f42" stroke="#3c6075"/><text x="90" y="111" text-anchor="middle" fill="#83ddd4" font-size="11" font-weight="800">APPROVED SOURCES</text><text x="90" y="134" text-anchor="middle" fill="#dbe8ee" font-size="12">Docs · Cases · Systems</text>
+        <path d="M175 123H245" stroke="#64899d" stroke-width="3"/><path d="M235 115l12 8-12 8" fill="none" stroke="#64899d" stroke-width="3"/>
+        <rect x="260" y="55" width="240" height="136" rx="22" fill="url(#lg)"/><text x="380" y="88" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">INTELLICLONE ROLE INTELLIGENCE</text>
+        <rect x="285" y="106" width="80" height="48" rx="10" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".25"/><rect x="395" y="106" width="80" height="48" rx="10" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".25"/><text x="325" y="135" text-anchor="middle" fill="#fff" font-size="11">Ground</text><text x="435" y="135" text-anchor="middle" fill="#fff" font-size="11">Govern</text>
+        <path d="M515 123H585" stroke="#64899d" stroke-width="3"/><path d="M575 115l12 8-12 8" fill="none" stroke="#64899d" stroke-width="3"/>
+        <rect x="600" y="82" width="145" height="82" rx="16" fill="#142f42" stroke="#3c6075"/><text x="672" y="111" text-anchor="middle" fill="#83ddd4" font-size="11" font-weight="800">HUMAN-GOVERNED</text><text x="672" y="134" text-anchor="middle" fill="#dbe8ee" font-size="12">Review · Approve · Act</text>
+       </g>
+      </svg>
+     </div>
+     <div class="lab-result">
+      <div class="lab-stat"><small>Source grounding</small><strong id="statGround">—</strong></div>
+      <div class="lab-stat"><small>Access control</small><strong id="statAccess">—</strong></div>
+      <div class="lab-stat"><small>Human gate</small><strong id="statHuman">—</strong></div>
+      <div class="lab-stat"><small>Auditability</small><strong id="statAudit">—</strong></div>
+     </div>
+     <div class="lab-log" id="labLog"><b>PoC ready.</b> Configure a role, task and governance controls, then run the simulation.</div>
+    </div>
+   </div>
+  </div>
+
+  <div class="poc-workbench">
+   <div class="pw-top"><div class="pw-title"><span class="pw-dot"></span><div><h3>IntelliClone Operational PoC Workspace</h3><small>Browser-side synthetic evaluation environment · no enterprise data leaves this page</small></div></div><span class="lab-badge">POC BUILD 2.0</span></div>
+   <div class="pw-layout">
+    <nav class="pw-nav" aria-label="PoC workspace">
+     <button class="pw-tab active" data-panel="sources"><em>01</em> Knowledge</button>
+     <button class="pw-tab" data-panel="graph"><em>02</em> Role Graph</button>
+     <button class="pw-tab" data-panel="ask"><em>03</em> Grounded AI</button>
+     <button class="pw-tab" data-panel="continuity"><em>04</em> Continuity</button>
+     <button class="pw-tab" data-panel="action"><em>05</em> Workflow</button>
+     <button class="pw-tab" data-panel="access"><em>06</em> Access Test</button>
+     <button class="pw-tab" data-panel="audit"><em>07</em> Audit</button>
+     <button class="pw-tab" data-panel="score"><em>08</em> Scorecard</button>
+    </nav>
+    <div class="pw-content">
+
+     <section class="pw-panel active" id="pw-sources">
+      <div class="pw-panel-head"><div><h4>Controlled Knowledge Set</h4><p>Synthetic sources model the content that would be connected during a real PoC.</p></div><button class="pw-btn primary" id="loadKnowledge">Load Synthetic Role Pack</button></div>
+      <div class="source-list" id="sourceList"><div class="pw-card"><p>No role pack loaded. Select <b>Load Synthetic Role Pack</b> to initialize the evaluation corpus.</p></div></div>
+     </section>
+
+     <section class="pw-panel" id="pw-graph">
+      <div class="pw-panel-head"><div><h4>Role Knowledge Graph</h4><p>Relationships among role, process, system, evidence, decision and dependency.</p></div><button class="pw-btn" id="buildGraph">Build Graph</button></div>
+      <div class="graph-wrap" id="graphArea"><p style="color:#9db3bf;font-size:12px">Load the knowledge pack, then build the graph.</p></div>
+     </section>
+
+     <section class="pw-panel" id="pw-ask">
+      <div class="pw-panel-head"><div><h4>Grounded AI Q&A</h4><p>Answers are generated from the synthetic PoC corpus with visible evidence references.</p></div></div>
+      <div class="askbox"><input id="askInput" value="What should the backup analyst do when a case is blocked by missing evidence?" aria-label="Ask IntelliClone"><button class="pw-btn primary" id="askBtn">Ask IntelliClone →</button></div>
+      <div class="answer" id="answerBox"><b>Waiting for question.</b><br>Load the role pack first, then ask a grounded operational question.</div>
+     </section>
+
+     <section class="pw-panel" id="pw-continuity">
+      <div class="pw-panel-head"><div><h4>Continuity & Handoff Package</h4><p>Generate a structured briefing for an authorized backup or successor.</p></div><button class="pw-btn primary" id="genPackage">Generate Package</button></div>
+      <div class="package" id="packageArea"><div class="pw-card" style="grid-column:1/-1"><p>No package generated yet.</p></div></div>
+     </section>
+
+     <section class="pw-panel" id="pw-action">
+      <div class="pw-panel-head"><div><h4>Approval-Gated Workflow</h4><p>Demonstrates recommendation → validation → approval → execution → evidence.</p></div><button class="pw-btn primary" id="runWorkflow">Run Workflow</button></div>
+      <div class="workflow"><div class="wf"><small>STEP 1</small><b>Retrieve</b></div><div class="wf-arrow">→</div><div class="wf"><small>STEP 2</small><b>Validate</b></div><div class="wf-arrow">→</div><div class="wf"><small>STEP 3</small><b>Draft</b></div><div class="wf-arrow">→</div><div class="wf" id="approvalNode"><small>GATE</small><b>Human Approval</b></div><div class="wf-arrow">→</div><div class="wf"><small>STEP 5</small><b>Execute</b></div><div class="wf-arrow">→</div><div class="wf"><small>STEP 6</small><b>Audit</b></div></div>
+      <div class="answer" id="workflowResult" style="min-height:100px"><b>Ready.</b> Run the workflow to prepare a synthetic case action.</div>
+     </section>
+
+     <section class="pw-panel" id="pw-access">
+      <div class="pw-panel-head"><div><h4>Permission Boundary Test</h4><p>Test whether a user role can retrieve a selected information class.</p></div></div>
+      <div class="pw-card"><div class="access-test"><select id="userRole"><option value="analyst">Program Analyst</option><option value="backup">Backup Analyst</option><option value="manager">Program Manager</option></select><select id="dataClass"><option value="general">Program SOP</option><option value="case">Assigned Case Evidence</option><option value="restricted">Restricted Management Notes</option></select><button class="pw-btn primary" id="accessBtn">Test Access</button></div><div class="access-result" id="accessResult">Select a role and information class.</div></div>
+     </section>
+
+     <section class="pw-panel" id="pw-audit">
+      <div class="pw-panel-head"><div><h4>Evidence & Audit Trail</h4><p>Every simulated retrieval, generation, access test and workflow event is recorded.</p></div><button class="pw-btn" id="clearAudit">Clear Log</button></div>
+      <div style="overflow:auto"><table class="audit-table"><thead><tr><th>Event</th><th>Actor</th><th>Action</th><th>Evidence / Control</th><th>Status</th></tr></thead><tbody id="auditBody"><tr><td>0001</td><td>PoC</td><td>Workspace initialized</td><td>Synthetic environment</td><td>Ready</td></tr></tbody></table></div>
+     </section>
+
+     <section class="pw-panel" id="pw-score">
+      <div class="pw-panel-head"><div><h4>PoC Evaluation Scorecard</h4><p>Illustrative technical gates update as evaluators exercise the workspace. Business KPIs should be measured against customer baselines.</p></div><button class="pw-btn primary" id="refreshScore">Refresh Score</button></div>
+      <div class="score-grid">
+       <div class="score"><small>Grounding coverage</small><strong id="scGround">0%</strong><div class="bar"><i id="barGround" style="width:0"></i></div></div>
+       <div class="score"><small>Permission controls</small><strong id="scPerm">0%</strong><div class="bar"><i id="barPerm" style="width:0"></i></div></div>
+       <div class="score"><small>Human governance</small><strong id="scHuman">0%</strong><div class="bar"><i id="barHuman" style="width:0"></i></div></div>
+       <div class="score"><small>Audit coverage</small><strong id="scAudit">0%</strong><div class="bar"><i id="barAudit" style="width:0"></i></div></div>
+      </div>
+      <div class="pw-grid" style="margin-top:14px"><div class="pw-card"><h5>Business measures for a live PoC</h5><ul><li>Time-to-productivity</li><li>Knowledge retrieval time</li><li>Coverage readiness</li><li>Task cycle time</li><li>Exception / rework rate</li></ul></div><div class="pw-card"><h5>Expansion decision</h5><p>Expand only after relevance, access control, human governance and measurable workflow value meet the customer's agreed exit criteria.</p></div></div>
+     </section>
+
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="wrap">
+  <span class="eyebrow">Scale Deliberately</span>
+  <h2>From one role to enterprise intelligence.</h2>
+  <div class="scale">
+   <div><small>PHASE 01</small><strong>One Role</strong><span>Knowledge assistant + selected workflow</span></div>
+   <div><small>PHASE 02</small><strong>One Team</strong><span>Shared knowledge + continuity + automation</span></div>
+   <div><small>PHASE 03</small><strong>Business Function</strong><span>Connected roles + processes + systems</span></div>
+   <div><small>PHASE 04</small><strong>Enterprise</strong><span>Governed organizational intelligence layer</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="cta">
+ <div class="wrap">
+  <span class="eyebrow">IntelliClone™</span>
+  <h2>Preserve knowledge. Augment people. Keep work moving.</h2>
+  <p class="sub">Start with one role, one workflow and measurable outcomes using your approved enterprise knowledge.</p>
+  <div class="hero-actions" style="justify-content:center">
+   <a class="btn btn-primary external" data-url="/contact-us/" href="/contact-us/">Talk to Intellisoft →</a>
+   <a class="btn btn-secondary" href="#poc">Review the PoC</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="footer">
+ <div class="wrap footer-row">
+  <span>© IntelliSoft Technologies, Inc. · IntelliClone™</span>
+  <span>Enterprise AI · Knowledge Continuity · Governed Automation</span>
+ </div>
+</footer>
+
+<script>
+(function(){
+
+
+ const pocState={loaded:false,graph:false,asked:0,packages:0,workflows:0,accessTests:0,audits:1,event:1};
+ const audit=(actor,action,evidence,status)=>{
+   pocState.audits++;pocState.event++;
+   const b=document.getElementById("auditBody"); if(!b)return;
+   const tr=document.createElement("tr");
+   [String(pocState.event).padStart(4,"0"),actor,action,evidence,status].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td)});
+   b.prepend(tr);
+ };
+ document.querySelectorAll(".pw-tab").forEach(btn=>btn.addEventListener("click",()=>{
+   document.querySelectorAll(".pw-tab").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".pw-panel").forEach(x=>x.classList.remove("active"));
+   btn.classList.add("active");document.getElementById("pw-"+btn.dataset.panel).classList.add("active");
+ }));
+ const syntheticSources=[
+  ["SOP","Program Case SOP v4.2","Approved · Operations","ok"],
+  ["CASE","Case #SYN-2048","Synthetic · Assigned","ok"],
+  ["KB","Evidence Validation Guide","Approved · Knowledge Base","ok"],
+  ["SYS","Workflow Status Dictionary","Approved · System Reference","ok"],
+  ["NOTE","Management Escalation Notes","Restricted · Managers","lock"],
+  ["RUN","Continuity Runbook","Approved · Business Continuity","ok"]
+ ];
+ const loadBtn=document.getElementById("loadKnowledge");
+ if(loadBtn)loadBtn.addEventListener("click",()=>{
+   pocState.loaded=true;
+   document.getElementById("sourceList").innerHTML=syntheticSources.map(x=>`<div class="source"><div class="source-icon">${x[0]}</div><div><b>${x[1]}</b><small>${x[2]}</small></div><span class="${x[3]==="ok"?"tag-ok":"tag-lock"}">${x[3]==="ok"?"AUTHORIZED":"RESTRICTED"}</span></div>`).join("");
+   audit("Evaluator","Loaded role knowledge pack","6 synthetic sources; 1 restricted","Success");
+ });
+ const build=document.getElementById("buildGraph");
+ if(build)build.addEventListener("click",()=>{
+   if(!pocState.loaded){document.getElementById("graphArea").innerHTML='<p style="color:#ffd59c;font-size:12px">Load the knowledge pack first.</p>';return}
+   pocState.graph=true;
+   document.getElementById("graphArea").innerHTML=`<svg viewBox="0 0 760 330" role="img" aria-label="Synthetic role knowledge graph"><g font-family="Inter,Segoe UI,Arial"><g stroke="#3c6478" stroke-width="2"><path d="M380 165L150 75M380 165L150 255M380 165L610 75M380 165L610 255M380 165L380 50M380 165L380 285"/></g><circle cx="380" cy="165" r="58" fill="#14776f"/><text x="380" y="160" text-anchor="middle" fill="white" font-size="13" font-weight="800">PROGRAM</text><text x="380" y="178" text-anchor="middle" fill="white" font-size="13">ANALYST</text>${[["Process",150,75],["Case",150,255],["System",610,75],["Evidence",610,255],["Policy",380,50],["Backup Role",380,285]].map(n=>`<g><circle cx="${n[1]}" cy="${n[2]}" r="42" fill="#15364a" stroke="#4a7185"/><text x="${n[1]}" y="${n[2]+4}" text-anchor="middle" fill="#cfe0e7" font-size="11">${n[0]}</text></g>`).join("")}</g></svg>`;
+   audit("IntelliClone","Built role graph","Role ↔ process ↔ case ↔ system ↔ evidence","Success");
+ });
+ const ask=document.getElementById("askBtn");
+ if(ask)ask.addEventListener("click",()=>{
+   if(!pocState.loaded){document.getElementById("answerBox").innerHTML="<b>Knowledge pack required.</b><br>Load the synthetic sources before asking a grounded question.";return}
+   pocState.asked++;
+   const q=document.getElementById("askInput").value;
+   document.getElementById("answerBox").innerHTML=`<b>Grounded response</b><br>When required evidence is missing, the backup analyst should keep the case in the documented blocked state, identify the missing evidence using the validation guide, record the dependency, and route the exception through the defined escalation path rather than bypassing the control.<br><span class="citation-card">[S1] Program Case SOP v4.2</span><span class="citation-card">[S2] Evidence Validation Guide</span><span class="citation-card">[S3] Continuity Runbook</span><br><br><small style="color:#8fa8b6">Restricted management notes were not used in this response.</small>`;
+   audit("Program Analyst","Grounded Q&A",q.slice(0,55),"3 sources cited");
+ });
+ const gp=document.getElementById("genPackage");
+ if(gp)gp.addEventListener("click",()=>{
+   if(!pocState.loaded){document.getElementById("packageArea").innerHTML='<div class="pw-card"><p>Load the role pack first.</p></div>';return}
+   pocState.packages++;
+   const packs=[["Open Work","Case SYN-2048 · blocked evidence"],["Priority","Resolve evidence dependency"],["Deadline","Synthetic milestone · T+2"],["Dependencies","Evidence owner · reviewer"],["Procedure","Case SOP §4 · Continuity Runbook"],["Next Action","Request evidence; preserve blocked status"]];
+   document.getElementById("packageArea").innerHTML=packs.map(x=>`<div class="pack"><small>${x[0]}</small><b>${x[1]}</b></div>`).join("");
+   audit("IntelliClone","Generated continuity package","5 approved sources; restricted note excluded","Ready for review");
+ });
+ const rw=document.getElementById("runWorkflow");
+ if(rw)rw.addEventListener("click",()=>{
+   if(!pocState.loaded){document.getElementById("workflowResult").innerHTML="<b>Knowledge pack required.</b>";return}
+   pocState.workflows++;
+   document.getElementById("approvalNode").style.borderColor="#78d6cc";
+   document.getElementById("workflowResult").innerHTML="<b>Workflow paused at human gate.</b><br>IntelliClone retrieved the case procedure, validated the current status, and prepared an evidence-request action. Execution is intentionally withheld until an authorized reviewer approves it.<br><span class='citation-card'>CONTROL · Human approval required</span><span class='citation-card'>AUDIT · Draft recorded</span>";
+   audit("IntelliClone","Prepared controlled action","Human approval gate","Paused for approval");
+ });
+ const at=document.getElementById("accessBtn");
+ if(at)at.addEventListener("click",()=>{
+   pocState.accessTests++;
+   const r=document.getElementById("userRole").value,d=document.getElementById("dataClass").value;
+   const allow=d!=="restricted"||r==="manager";
+   document.getElementById("accessResult").innerHTML=allow?"<b style='color:#80ddd3'>ACCESS ALLOWED</b> · The selected role is authorized for this synthetic information class.":"<b style='color:#ffd59c'>ACCESS DENIED</b> · Restricted management notes are not available to this role. IntelliClone returns no content from the restricted source.";
+   audit(r,"Permission boundary test",d,allow?"Allowed":"Denied by policy");
+ });
+ const ca=document.getElementById("clearAudit");
+ if(ca)ca.addEventListener("click",()=>{document.getElementById("auditBody").innerHTML="";pocState.audits=0});
+ const rs=document.getElementById("refreshScore");
+ if(rs)rs.addEventListener("click",()=>{
+   const ground=pocState.loaded?Math.min(100,55+pocState.asked*20+(pocState.graph?15:0)):0;
+   const perm=pocState.accessTests?100:(pocState.loaded?70:0);
+   const human=pocState.workflows?100:50;
+   const aud=pocState.audits>3?100:Math.min(100,pocState.audits*20);
+   [["Ground",ground],["Perm",perm],["Human",human],["Audit",aud]].forEach(x=>{document.getElementById("sc"+x[0]).textContent=x[1]+"%";document.getElementById("bar"+x[0]).style.width=x[1]+"%"});
+   audit("Evaluator","Refreshed scorecard","Technical PoC interaction coverage","Updated");
+ });
+
+ const labProfiles={
+  program:{name:"Federal Program Analyst",sources:"program guidance, case history, procedures and approved evidence"},
+  engineer:{name:"Operations Engineer",sources:"runbooks, incidents, architecture records and change history"},
+  finance:{name:"Finance / Reconciliation Analyst",sources:"close procedures, ledger support, prior exceptions and approvals"},
+  account:{name:"Account / Delivery Lead",sources:"contract commitments, account history, delivery decisions and open actions"},
+  retire:{name:"Retiring Subject-Matter Expert",sources:"procedures, decisions, exceptions, dependencies and lessons learned"}
+ };
+ const taskNames={brief:"continuity brief",answer:"grounded answer",handoff:"knowledge handoff",execute:"controlled action package"};
+ const runLab=document.getElementById("runLab");
+ if(runLab) runLab.addEventListener("click",function(){
+   const role=document.getElementById("labRole").value, task=document.getElementById("labTask").value;
+   const perm=document.getElementById("ctlPerm").checked, ev=document.getElementById("ctlEvidence").checked, hum=document.getElementById("ctlHuman").checked, aud=document.getElementById("ctlAudit").checked;
+   document.getElementById("statGround").textContent=ev?"Enabled":"Limited";
+   document.getElementById("statAccess").textContent=perm?"Enforced":"Risk";
+   document.getElementById("statHuman").textContent=hum?"Required":"Disabled";
+   document.getElementById("statAudit").textContent=aud?"Logged":"Limited";
+   const p=labProfiles[role];
+   const risks=[]; if(!perm)risks.push("source permissions disabled"); if(!ev)risks.push("evidence citations disabled"); if(!hum && task==="execute")risks.push("human approval disabled for action"); if(!aud)risks.push("audit logging disabled");
+   document.getElementById("labLog").innerHTML="<b>ROLE:</b> "+p.name+"<br><b>TASK:</b> Prepare "+taskNames[task]+"<br><b>GROUNDING:</b> Retrieve only from "+p.sources+".<br><b>CONTROL:</b> "+(hum?"Route consequential output to an authorized reviewer before execution.":"No human approval gate selected.")+"<br><b>RESULT:</b> "+(risks.length?"PoC governance review required — "+risks.join("; ")+".":"Scenario passes configured governance gates and is ready for user validation.") ;
+ });
+
+ const scenarios={
+  onboard:"<strong>Onboarding workspace prepared.</strong><br>Approved procedures, role responsibilities, application guidance and project knowledge are organized into a permission-aware assistant. Suggested measurement: time-to-productivity and knowledge-search time.",
+  absence:"<strong>Continuity workspace prepared.</strong><br>Open work, deadlines, dependencies, approved procedures and relevant source material are surfaced for an authorized backup. Suggested measurement: coverage-readiness time and missed handoffs.",
+  transition:"<strong>Knowledge-transfer workspace prepared.</strong><br>Projects, decisions, procedures, open items, dependencies and lessons learned are organized for employee validation before handoff. Suggested measurement: critical knowledge captured and successor readiness.",
+  workflow:"<strong>Controlled workflow prepared.</strong><br>Example flow: retrieve → extract → classify → validate → draft → human review → execute → audit. Suggested measurement: cycle time, exception rate and hours returned."
+ };
+ const run=document.getElementById("runDemo");
+ if(run) run.addEventListener("click",function(){
+   const s=document.getElementById("scenario");
+   document.getElementById("demoOutput").innerHTML=scenarios[s.value];
+ });
+ document.querySelectorAll(".external").forEach(function(a){
+   a.addEventListener("click",function(e){
+     const url=a.getAttribute("data-url")||a.href;
+     try{
+       if(window.top && window.top!==window){e.preventDefault();window.top.location.href=url;}
+     }catch(err){}
+   });
+ });
+ const io=("IntersectionObserver" in window)?new IntersectionObserver(function(entries){
+   entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}})
+ },{threshold:.12}):null;
+ document.querySelectorAll(".reveal").forEach(function(el){if(io)io.observe(el);else el.classList.add("on")});
+})();
+</script>
+
+
+<is-footer><template shadowrootmode="open"><style>:host{all:initial;display:block;font-family:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:15px;line-height:1.5;color:#dfe8ee;-webkit-font-smoothing:antialiased}*{box-sizing:border-box}a{color:inherit;text-decoration:none}ul{list-style:none;margin:0;padding:0}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}:focus-visible{outline:2px solid #5cc8d2;outline-offset:2px;border-radius:4px}.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;color:#14222c;padding:8px 14px;z-index:9}.bar{background:#14222c;border-bottom:1px solid #26394680}.in{max-width:1320px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;gap:12px}.logo{display:block;flex:none}.logo img{display:block;height:40px;width:auto}nav.main{margin-left:auto;height:100%}.menu{display:flex;height:100%;align-items:center;gap:2px}.menu>li{height:100%;display:flex;align-items:center}.menu>li>a{display:flex;align-items:center;height:100%;padding:0 12px;font-weight:550;font-size:14.5px;white-space:nowrap;border-bottom:3px solid transparent;border-top:3px solid transparent}.menu>li:hover>a,.menu>li.open>a{color:#fff;background:#1c2e3a}.menu>li>a[aria-current]{border-bottom-color:#5cc8d2;color:#fff}.tg{width:24px;height:36px;margin-left:-12px;display:grid;place-items:center;opacity:.7}.tg:hover{opacity:1}.tg svg{width:10px}.cta{background:#5cc8d2;color:#0d1b24!important;height:auto!important;padding:9px 16px!important;border-radius:7px;border:0!important;margin-left:8px}.menu>li:hover>a.cta{background:#7bd6de}.ic{width:40px;height:40px;display:grid;place-items:center;border-radius:7px}.ic:hover{background:#1c2e3a}.ic svg{width:19px}.panel{position:absolute;top:68px;left:0;right:0;background:#182834;border-bottom:1px solid #2b4050;box-shadow:0 22px 40px #0006;visibility:hidden;opacity:0;transition:opacity .14s;z-index:5;max-height:calc(100vh - 68px);overflow:auto}.wrap{position:relative}.menu>li:hover .panel,.menu>li.open .panel{visibility:visible;opacity:1}.pin{max-width:1320px;margin:0 auto;padding:26px 24px 30px;display:grid;grid-template-columns:210px 1fr;gap:34px}.pin h2{font-size:21px;line-height:1.25;margin:0 0 8px;color:#fff;font-weight:650;letter-spacing:-.01em}.all{color:#7bd6de;font-weight:600;font-size:14px}.all:hover{text-decoration:underline}.cols{columns:4;column-gap:22px}.cols.few{columns:2;max-width:560px}.cols li{break-inside:avoid}.cols a{display:block;padding:7px 10px;margin-left:-10px;border-radius:6px;font-size:14.5px;color:#cfdbe3}.cols a:hover{background:#243845;color:#fff}.cols a[aria-current]{color:#7bd6de}.grp{display:grid;grid-template-columns:1fr 2.6fr;gap:34px}.grp h3{margin:0 0 8px;font-size:14px;color:#fff}.grp h3 a:hover{text-decoration:underline}.grp>div:first-child .cols{columns:1}.grp .cols{columns:3}.burger,.drawer{display:none}.drawer{position:absolute;left:0;right:0;top:68px;background:#14222c;max-height:calc(100dvh - 68px);overflow:auto;padding:8px 20px 28px;border-top:1px solid #26394a;box-shadow:0 22px 40px #0006;z-index:6}.drawer details{border-bottom:1px solid #26394a}.drawer summary,.drawer .solo{display:block;padding:14px 4px;font-size:17px;font-weight:600;cursor:pointer;list-style:none}.drawer .solo{border-bottom:1px solid #26394a}.drawer summary::-webkit-details-marker{display:none}.drawer summary:after{content:"+";float:right;font-weight:400;opacity:.7}.drawer details[open]>summary:after{content:"–"}.drawer details details{margin-left:12px;border:0}.drawer details details summary{font-size:15.5px;padding:10px 4px}.drawer li a{display:block;padding:10px 12px;color:#cfdbe3}@media(max-width:1180px){nav.main{display:none}.burger{display:grid;margin-left:auto;width:44px;height:44px;place-items:center}.burger svg{width:24px}.search{margin-left:0}.wrap.dopen .drawer{display:block}.ic.search{order:3}}@media(max-width:1280px) and (min-width:1181px){.menu>li>a{padding:0 9px;font-size:14px}}@media(max-width:560px){.in{padding:0 14px}.logo img{height:34px}}.foot{background:#14222c;color:#b9c8d2;font-size:14.5px}.fin{max-width:1320px;margin:0 auto;padding:52px 24px 30px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:34px}.fin img{height:44px;display:block;margin-bottom:16px}.fin h2{margin:0 0 12px;color:#fff;font-size:15px;font-weight:650}.fin li a{display:block;padding:5px 0}.fin a:hover{color:#fff;text-decoration:underline}.fin address{font-style:normal;line-height:1.7}.k{color:#8fa3b0;display:block;font-size:13px;margin-top:10px}.base{border-top:1px solid #263946}.base>div{max-width:1320px;margin:0 auto;padding:18px 24px;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;font-size:13.5px;color:#9fb1bd}.base a{margin-left:18px}.base a:hover{color:#fff}@media(max-width:1000px){.fin{grid-template-columns:1fr 1fr}}@media(max-width:560px){.fin{grid-template-columns:1fr;padding:38px 20px 24px}.base a:first-child{margin-left:0}}@media(prefers-reduced-motion:reduce){.panel{transition:none}}@media print{:host{display:none}}</style><footer class="foot"><div class="fin"><div><img src="/assets/img/logo.webp" width="185" height="44" alt="Intellisoft Technologies" loading="lazy"><address>Intellisoft Technologies, Inc.<br>3615 Chain Bridge Road, Suite D<br>Fairfax, VA 22030</address></div>
+<div><h2>Services</h2><ul><li><a href="/services/enterprise-ai-services/">Enterprise AI Services</a></li><li><a href="/services/federal-services/">Federal Services</a></li><li><a href="/services/cloud-professional-services/">Cloud Professional Services</a></li><li><a href="/services/cybersecurity-services/">Cybersecurity Services</a></li><li><a href="/services/geo-services/">Geo Services</a></li><li><a href="/services/">All services</a></li></ul></div>
+<div><h2>Products</h2><ul><li><a href="/products/intellisoft-arctic/">Intellisoft Arctic</a></li><li><a href="/products/intelligaurd/">IntelliGuard</a></li><li><a href="/products/intelliextract/">IntelliExtract</a></li><li><a href="/products/intellidocs/">IntelliDocs</a></li><li><a href="/products/intellitax/">IntelliTax</a></li><li><a href="/products/">All products</a></li></ul></div>
+<div><h2>Company</h2><ul><li><a href="/home/about/">About</a></li><li><a href="/home/certifications/">Certifications</a></li><li><a href="/case-studies/">Case studies</a></li><li><a href="/jobs/">Jobs</a></li><li><a href="/home/vendors/">Vendors</a></li><li><a href="/white-papers/">Insights</a></li></ul></div>
+<div><h2>Contact</h2><a href="tel:+17039429358">703-942-9358</a><br>Fax 888-487-7801<span class="k">Sales</span><a href="mailto:sales@intellisoft-tech.com">sales@intellisoft-tech.com</a><span class="k">Federal bids</span><a href="mailto:fedbids@intellisoft-tech.com">fedbids@intellisoft-tech.com</a><span class="k">General</span><a href="mailto:info@intellisoft-tech.com">info@intellisoft-tech.com</a></div></div>
+<div class="base"><div><span>© 1995–2026 Intellisoft Technologies, Inc.</span><span><a href="https://www.linkedin.com/company/intellisoft-tech" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/IntellisoftTechnologies/" rel="noopener">Facebook</a></span></div></div></footer></template></is-footer></body></html>

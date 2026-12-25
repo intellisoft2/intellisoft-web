@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GEICO Case Study | Intellisoft Technologies</title><meta name="description" content="Intellisoft Technologies case study covering GEICO digital insurance platforms, enterprise integration, performance engineering and production support."><link rel="canonical" href="https://w3.intellisoft-tech.com/case-studies/commercial/geico/"><meta property="og:type" content="website"><meta property="og:site_name" content="Intellisoft Technologies"><meta property="og:title" content="GEICO Case Study | Intellisoft Technologies"><meta property="og:description" content="Intellisoft Technologies case study covering GEICO digital insurance platforms, enterprise integration, performance engineering and production support."><meta property="og:url" content="https://w3.intellisoft-tech.com/case-studies/commercial/geico/"><meta property="og:image" content="https://w3.intellisoft-tech.com/assets/icon-512.png"><meta name="theme-color" content="#14222c"><link rel="icon" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<style id="geico-case-study-styles">
+   @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap');
+.geico-case-study{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:15px;line-height:1.65}
+.geico-case-study .gc-container{width:min(1120px,calc(100% - 40px))!important;max-width:1120px!important;margin-left:auto!important;margin-right:auto!important}
+.geico-case-study .gc-hero{min-height:0!important;display:block!important;align-items:initial!important;padding:0!important}
+.geico-case-study .gc-hero-inner{width:min(1120px,calc(100% - 40px))!important;max-width:1120px!important;margin-left:auto!important;margin-right:auto!important;padding:68px 0 62px!important}
+.geico-case-study .gc-eyebrow,.geico-case-study .gc-section-label,.geico-case-study .gc-meta-label,.geico-case-study .gc-operation-number{font-family:"IBM Plex Mono",monospace;font-size:.70rem;line-height:1.4;font-weight:600;letter-spacing:.13em}
+.geico-case-study .gc-eyebrow{margin:0 0 13px!important}
+.geico-case-study .gc-hero h1{max-width:900px;margin:0 0 15px!important;font-size:clamp(2.35rem,4vw,3.75rem)!important;line-height:1.05!important;letter-spacing:-.045em!important;font-weight:750}
+.geico-case-study .gc-hero-lead{max-width:790px;margin:0 0 24px!important;font-size:1.02rem!important;line-height:1.65}
+.geico-case-study .gc-hero-actions{gap:12px;margin-top:0!important}
+.geico-case-study .gc-btn{min-height:46px;padding:12px 18px;border-radius:8px;font-size:.90rem;font-weight:700}
+.geico-case-study .gc-section{padding:78px 0}
+.geico-case-study .gc-title{font-size:clamp(1.75rem,2.65vw,2.35rem)!important;line-height:1.16!important;letter-spacing:-.035em!important;font-weight:750}
+.geico-case-study .gc-intro,.geico-case-study .gc-body-copy p{font-size:.96rem;line-height:1.72}
+.geico-case-study .gc-overview-grid{gap:52px}
+.geico-case-study .gc-image-card,.geico-case-study .gc-engagement-card,.geico-case-study .gc-card,.geico-case-study .gc-operation,.geico-case-study .gc-impact-card,.geico-case-study .gc-service-link{border-radius:12px}
+.geico-case-study .gc-card{min-height:0}
+.geico-case-study .gc-cta-section{padding:78px 0}
+.geico-case-study .gc-cta h2{font-size:clamp(1.75rem,2.65vw,2.35rem)!important;line-height:1.16!important;letter-spacing:-.035em!important;font-weight:750;margin:0 0 14px!important}
+.geico-case-study .gc-cta p{margin:0!important;font-size:.96rem;line-height:1.72}
+@media(hover:hover){.geico-case-study .gc-btn:hover,.geico-case-study .gc-card:hover,.geico-case-study .gc-service-link:hover{transform:translateY(-2px)}}
+@media(max-width:680px){.geico-case-study .gc-container,.geico-case-study .gc-hero-inner{width:min(100% - 26px,1120px)!important}.geico-case-study .gc-hero-inner{padding:50px 0 48px!important}.geico-case-study .gc-hero h1{font-size:clamp(2rem,10vw,2.65rem)!important}.geico-case-study .gc-section{padding:64px 0}.geico-case-study .gc-title,.geico-case-study .gc-cta h2{font-size:clamp(1.55rem,7.5vw,2rem)!important}}
+@media(prefers-reduced-motion:reduce){.geico-case-study,.geico-case-study *{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+.geico-case-study a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+
+   .geico-case-study,
+  .geico-case-study * {
+    box-sizing: border-box;
+  }
+
+  .geico-case-study {
+    --navy: #061a2f;
+    --navy-2: #0a2948;
+    --blue: #006fc9;
+    --cyan: #42c4ee;
+    --ink: #142235;
+    --muted: #607083;
+    --light: #f4f8fb;
+    --lighter: #f8fbfd;
+    --border: #dbe6ee;
+    --white: #ffffff;
+    --shadow: 0 18px 50px rgba(5, 27, 48, 0.12);
+
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    color: var(--ink);
+    background: #fff;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      Roboto, Arial, Helvetica, sans-serif;
+    line-height: 1.65;
+  }
+
+  .geico-case-study a {
+    text-decoration: none;
+  }
+
+  .geico-case-study img {
+    display: block;
+    max-width: 100%;
+  }
+
+  .geico-case-study .gc-container {
+    width: min(1180px, calc(100% - 40px));
+    margin: 0 auto;
+  }
+
+  /* HERO */
+
+  .geico-case-study .gc-hero {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    background:
+      linear-gradient(
+        90deg,
+        rgba(4, 22, 40, 0.97) 0%,
+        rgba(4, 27, 50, 0.91) 44%,
+        rgba(4, 27, 50, 0.55) 72%,
+        rgba(4, 27, 50, 0.35) 100%
+      ),
+      url("https://cdn.propertynest.com/images/geico-car-insurace-ma.width-1285.format-jpeg.jpg")
+        center center / cover no-repeat;
+  }
+
+  .geico-case-study .gc-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(
+        circle at 75% 35%,
+        rgba(46, 182, 234, 0.14),
+        transparent 34%
+      );
+    pointer-events: none;
+  }
+
+  .geico-case-study .gc-hero-inner {
+    position: relative;
+    z-index: 2;
+    width: min(1180px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 95px 0;
+  }
+
+  .geico-case-study .gc-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    color: #8fdcff;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .geico-case-study .gc-eyebrow::before {
+    content: "";
+    width: 34px;
+    height: 2px;
+    background: var(--cyan);
+  }
+
+  .geico-case-study .gc-hero h1 {
+    max-width: 900px;
+    margin: 0;
+    color: #fff;
+    font-size: clamp(46px, 6vw, 78px);
+    line-height: 1;
+    letter-spacing: -0.045em;
+    font-weight: 800;
+  }
+
+  .geico-case-study .gc-hero h1 span {
+    color: var(--cyan);
+  }
+
+  .geico-case-study .gc-hero-lead {
+    max-width: 790px;
+    margin: 26px 0 0;
+    color: #e4eef5;
+    font-size: clamp(19px, 2vw, 23px);
+    line-height: 1.55;
+  }
+
+  .geico-case-study .gc-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 38px;
+  }
+
+  .geico-case-study .gc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 14px 25px;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: 750;
+    transition: all 0.2s ease;
+  }
+
+  .geico-case-study .gc-btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .geico-case-study .gc-btn-primary {
+    color: #fff !important;
+    background: var(--blue);
+    border: 1px solid var(--blue);
+  }
+
+  .geico-case-study .gc-btn-outline {
+    color: #fff !important;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+  }
+
+  /* META */
+
+  .geico-case-study .gc-meta-wrap {
+    position: relative;
+    z-index: 5;
+    margin-top: -52px;
+  }
+
+  .geico-case-study .gc-meta {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  .geico-case-study .gc-meta-item {
+    min-height: 110px;
+    padding: 24px 28px;
+    border-right: 1px solid var(--border);
+  }
+
+  .geico-case-study .gc-meta-item:last-child {
+    border-right: 0;
+  }
+
+  .geico-case-study .gc-meta-label {
+    margin-bottom: 5px;
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .geico-case-study .gc-meta-value {
+    color: var(--navy);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.42;
+  }
+
+  /* GLOBAL */
+
+  .geico-case-study .gc-section {
+    padding: 100px 0;
+  }
+
+  .geico-case-study .gc-section-soft {
+    background: var(--lighter);
+  }
+
+  .geico-case-study .gc-section-dark {
+    color: #fff;
+    background:
+      radial-gradient(
+        circle at 87% 20%,
+        rgba(57, 185, 230, 0.14),
+        transparent 32%
+      ),
+      linear-gradient(135deg, #06182c, #0b2948);
+  }
+
+  .geico-case-study .gc-section-label {
+    margin-bottom: 12px;
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .geico-case-study .gc-section-dark .gc-section-label {
+    color: #68d0f3;
+  }
+
+  .geico-case-study .gc-title {
+    max-width: 860px;
+    margin: 0;
+    color: var(--navy);
+    font-size: clamp(34px, 4.2vw, 54px);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+  }
+
+  .geico-case-study .gc-section-dark .gc-title {
+    color: #fff;
+  }
+
+  .geico-case-study .gc-intro {
+    max-width: 900px;
+    margin: 22px 0 0;
+    color: var(--muted);
+    font-size: 19px;
+    line-height: 1.75;
+  }
+
+  .geico-case-study .gc-section-dark .gc-intro {
+    color: #c9dbe7;
+  }
+
+  .geico-case-study .gc-body-copy p {
+    margin: 0 0 20px;
+    color: var(--muted);
+    font-size: 18px;
+  }
+
+  .geico-case-study .gc-body-copy strong {
+    color: var(--navy);
+  }
+
+  /* OVERVIEW */
+
+  .geico-case-study .gc-overview-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 72px;
+    align-items: center;
+  }
+
+  .geico-case-study .gc-image-card {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  .geico-case-study .gc-image-card img {
+    width: 100%;
+    min-height: 470px;
+    object-fit: cover;
+  }
+
+  .geico-case-study .gc-image-caption {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: 22px;
+    padding: 18px 20px;
+    color: #fff;
+    background: rgba(5, 28, 49, 0.88);
+    border-radius: 10px;
+    font-size: 14px;
+  }
+
+  /* ENGAGEMENTS */
+
+  .geico-case-study .gc-engagement-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 26px;
+    margin-top: 52px;
+  }
+
+  .geico-case-study .gc-engagement-card {
+    padding: 38px;
+    border-radius: 16px;
+    background: #fff;
+    border: 1px solid var(--border);
+    box-shadow: 0 12px 32px rgba(7, 31, 54, 0.06);
+  }
+
+  .geico-case-study .gc-engagement-card h3 {
+    margin: 0 0 15px;
+    color: var(--navy);
+    font-size: 26px;
+  }
+
+  .geico-case-study .gc-engagement-card p {
+    margin: 0 0 18px;
+    color: var(--muted);
+  }
+
+  .geico-case-study .gc-engagement-list {
+    margin: 22px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .geico-case-study .gc-engagement-list li {
+    position: relative;
+    padding: 11px 0 11px 27px;
+    color: var(--muted);
+    border-bottom: 1px solid #edf2f5;
+  }
+
+  .geico-case-study .gc-engagement-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--blue);
+    font-weight: 800;
+  }
+
+  /* CARDS */
+
+  .geico-case-study .gc-card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 48px;
+  }
+
+  .geico-case-study .gc-card {
+    min-height: 275px;
+    padding: 31px 29px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: #fff;
+    transition: 0.25s ease;
+  }
+
+  .geico-case-study .gc-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 45px rgba(8, 35, 62, 0.11);
+  }
+
+  .geico-case-study .gc-card-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 22px;
+    border-radius: 11px;
+    background: #eaf6fc;
+    color: var(--blue);
+    font-weight: 800;
+  }
+
+  .geico-case-study .gc-card h3 {
+    margin: 0 0 11px;
+    color: var(--navy);
+    font-size: 21px;
+  }
+
+  .geico-case-study .gc-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15.5px;
+  }
+
+  /* OPERATIONS */
+
+  .geico-case-study .gc-operations-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-top: 52px;
+  }
+
+  .geico-case-study .gc-operation {
+    min-height: 260px;
+    padding: 29px 25px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    background: rgba(255,255,255,0.055);
+  }
+
+  .geico-case-study .gc-operation-number {
+    margin-bottom: 28px;
+    color: #62d0f3;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+  }
+
+  .geico-case-study .gc-operation h3 {
+    margin: 0 0 11px;
+    color: #fff;
+    font-size: 22px;
+  }
+
+  .geico-case-study .gc-operation p {
+    margin: 0;
+    color: #bfd1df;
+    font-size: 14.5px;
+  }
+
+  /* IMPACT */
+
+  .geico-case-study .gc-impact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 50px;
+  }
+
+  .geico-case-study .gc-impact-card {
+    padding: 31px;
+    border-radius: 13px;
+    background: #fff;
+    border: 1px solid var(--border);
+  }
+
+  .geico-case-study .gc-impact-line {
+    width: 42px;
+    height: 3px;
+    margin-bottom: 21px;
+    background: var(--blue);
+  }
+
+  .geico-case-study .gc-impact-card h3 {
+    margin: 0 0 10px;
+    color: var(--navy);
+    font-size: 20px;
+  }
+
+  .geico-case-study .gc-impact-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15.5px;
+  }
+
+  /* MODERNIZATION */
+
+  .geico-case-study .gc-modern-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 70px;
+    margin-top: 48px;
+    align-items: center;
+  }
+
+  .geico-case-study .gc-modern-copy p {
+    color: #c9dae6;
+    font-size: 17px;
+  }
+
+  .geico-case-study .gc-modern-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .geico-case-study .gc-modern-item {
+    display: flex;
+    gap: 11px;
+    padding: 15px 16px;
+    border: 1px solid rgba(255,255,255,0.11);
+    border-radius: 9px;
+    background: rgba(255,255,255,0.055);
+    color: #eef7fb;
+    font-size: 14.5px;
+  }
+
+  .geico-case-study .gc-check {
+    color: #61d2f3;
+    font-weight: 900;
+  }
+
+  /* SERVICES */
+
+  .geico-case-study .gc-services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 45px;
+  }
+
+  .geico-case-study .gc-service-link {
+    display: block;
+    min-height: 170px;
+    padding: 26px 24px;
+    color: inherit !important;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: #fff;
+    transition: 0.2s ease;
+  }
+
+  .geico-case-study .gc-service-link:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 38px rgba(7, 31, 54, 0.09);
+  }
+
+  .geico-case-study .gc-service-link h3 {
+    margin: 0 0 10px;
+    color: var(--navy);
+    font-size: 19px;
+  }
+
+  .geico-case-study .gc-service-link p {
+    margin: 0 0 16px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .geico-case-study .gc-service-arrow {
+    color: var(--blue);
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  /* CTA */
+
+  .geico-case-study .gc-cta-section {
+    padding: 80px 0;
+    background: linear-gradient(115deg, #0065b8, #0088c9);
+  }
+
+  .geico-case-study .gc-cta {
+    display: grid;
+    grid-template-columns: 1.45fr auto;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .geico-case-study .gc-cta h2 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(32px, 4vw, 50px);
+    line-height: 1.08;
+  }
+
+  .geico-case-study .gc-cta p {
+    margin: 17px 0 0;
+    color: #e9f7fd;
+    font-size: 17px;
+  }
+
+  .geico-case-study .gc-cta .gc-btn {
+    color: var(--navy) !important;
+    background: #fff;
+    border: 1px solid #fff;
+  }
+
+  .geico-case-study .gc-note {
+    padding: 25px 0 35px;
+  }
+
+  .geico-case-study .gc-note p {
+    margin: 0;
+    color: #7a8793;
+    font-size: 12px;
+  }
+
+  @media (max-width: 1000px) {
+    .geico-case-study .gc-meta {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .geico-case-study .gc-overview-grid,
+    .geico-case-study .gc-modern-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .geico-case-study .gc-card-grid,
+    .geico-case-study .gc-impact-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .geico-case-study .gc-operations-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .geico-case-study .gc-services-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .geico-case-study .gc-cta {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .geico-case-study .gc-container,
+    .geico-case-study .gc-hero-inner {
+      width: min(100% - 28px, 1180px);
+    }
+
+    .geico-case-study .gc-hero {
+      min-height: 640px;
+    }
+
+    .geico-case-study .gc-meta {
+      grid-template-columns: 1fr;
+    }
+
+    .geico-case-study .gc-engagement-grid,
+    .geico-case-study .gc-card-grid,
+    .geico-case-study .gc-impact-grid,
+    .geico-case-study .gc-operations-grid,
+    .geico-case-study .gc-modern-list,
+    .geico-case-study .gc-services-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .geico-case-study .gc-section {
+      padding: 72px 0;
+    }
+
+    .geico-case-study .gc-hero-actions {
+      flex-direction: column;
+    }
+
+    .geico-case-study .gc-btn {
+      width: 100%;
+    }
+  }
+
+.geico-case-study .gc-overview-first{margin-top:26px;}
+  </style>
+<link rel="stylesheet" href="/assets/site.css?v=1.0.0"><script src="/assets/config.js?v=1.0.0" defer></script><script src="/assets/site.js?v=1.0.0" defer></script></head>
+<body><is-header class="stick"><template shadowrootmode="open"><style>:host{all:initial;display:block;font-family:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:15px;line-height:1.5;color:#dfe8ee;-webkit-font-smoothing:antialiased}*{box-sizing:border-box}a{color:inherit;text-decoration:none}ul{list-style:none;margin:0;padding:0}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}:focus-visible{outline:2px solid #5cc8d2;outline-offset:2px;border-radius:4px}.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;color:#14222c;padding:8px 14px;z-index:9}.bar{background:#14222c;border-bottom:1px solid #26394680}.in{max-width:1320px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;gap:12px}.logo{display:block;flex:none}.logo img{display:block;height:40px;width:auto}nav.main{margin-left:auto;height:100%}.menu{display:flex;height:100%;align-items:center;gap:2px}.menu>li{height:100%;display:flex;align-items:center}.menu>li>a{display:flex;align-items:center;height:100%;padding:0 12px;font-weight:550;font-size:14.5px;white-space:nowrap;border-bottom:3px solid transparent;border-top:3px solid transparent}.menu>li:hover>a,.menu>li.open>a{color:#fff;background:#1c2e3a}.menu>li>a[aria-current]{border-bottom-color:#5cc8d2;color:#fff}.tg{width:24px;height:36px;margin-left:-12px;display:grid;place-items:center;opacity:.7}.tg:hover{opacity:1}.tg svg{width:10px}.cta{background:#5cc8d2;color:#0d1b24!important;height:auto!important;padding:9px 16px!important;border-radius:7px;border:0!important;margin-left:8px}.menu>li:hover>a.cta{background:#7bd6de}.ic{width:40px;height:40px;display:grid;place-items:center;border-radius:7px}.ic:hover{background:#1c2e3a}.ic svg{width:19px}.panel{position:absolute;top:68px;left:0;right:0;background:#182834;border-bottom:1px solid #2b4050;box-shadow:0 22px 40px #0006;visibility:hidden;opacity:0;transition:opacity .14s;z-index:5;max-height:calc(100vh - 68px);overflow:auto}.wrap{position:relative}.menu>li:hover .panel,.menu>li.open .panel{visibility:visible;opacity:1}.pin{max-width:1320px;margin:0 auto;padding:26px 24px 30px;display:grid;grid-template-columns:210px 1fr;gap:34px}.pin h2{font-size:21px;line-height:1.25;margin:0 0 8px;color:#fff;font-weight:650;letter-spacing:-.01em}.all{color:#7bd6de;font-weight:600;font-size:14px}.all:hover{text-decoration:underline}.cols{columns:4;column-gap:22px}.cols.few{columns:2;max-width:560px}.cols li{break-inside:avoid}.cols a{display:block;padding:7px 10px;margin-left:-10px;border-radius:6px;font-size:14.5px;color:#cfdbe3}.cols a:hover{background:#243845;color:#fff}.cols a[aria-current]{color:#7bd6de}.grp{display:grid;grid-template-columns:1fr 2.6fr;gap:34px}.grp h3{margin:0 0 8px;font-size:14px;color:#fff}.grp h3 a:hover{text-decoration:underline}.grp>div:first-child .cols{columns:1}.grp .cols{columns:3}.burger,.drawer{display:none}.drawer{position:absolute;left:0;right:0;top:68px;background:#14222c;max-height:calc(100dvh - 68px);overflow:auto;padding:8px 20px 28px;border-top:1px solid #26394a;box-shadow:0 22px 40px #0006;z-index:6}.drawer details{border-bottom:1px solid #26394a}.drawer summary,.drawer .solo{display:block;padding:14px 4px;font-size:17px;font-weight:600;cursor:pointer;list-style:none}.drawer .solo{border-bottom:1px solid #26394a}.drawer summary::-webkit-details-marker{display:none}.drawer summary:after{content:"+";float:right;font-weight:400;opacity:.7}.drawer details[open]>summary:after{content:"–"}.drawer details details{margin-left:12px;border:0}.drawer details details summary{font-size:15.5px;padding:10px 4px}.drawer li a{display:block;padding:10px 12px;color:#cfdbe3}@media(max-width:1180px){nav.main{display:none}.burger{display:grid;margin-left:auto;width:44px;height:44px;place-items:center}.burger svg{width:24px}.search{margin-left:0}.wrap.dopen .drawer{display:block}.ic.search{order:3}}@media(max-width:1280px) and (min-width:1181px){.menu>li>a{padding:0 9px;font-size:14px}}@media(max-width:560px){.in{padding:0 14px}.logo img{height:34px}}.foot{background:#14222c;color:#b9c8d2;font-size:14.5px}.fin{max-width:1320px;margin:0 auto;padding:52px 24px 30px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:34px}.fin img{height:44px;display:block;margin-bottom:16px}.fin h2{margin:0 0 12px;color:#fff;font-size:15px;font-weight:650}.fin li a{display:block;padding:5px 0}.fin a:hover{color:#fff;text-decoration:underline}.fin address{font-style:normal;line-height:1.7}.k{color:#8fa3b0;display:block;font-size:13px;margin-top:10px}.base{border-top:1px solid #263946}.base>div{max-width:1320px;margin:0 auto;padding:18px 24px;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;font-size:13.5px;color:#9fb1bd}.base a{margin-left:18px}.base a:hover{color:#fff}@media(max-width:1000px){.fin{grid-template-columns:1fr 1fr}}@media(max-width:560px){.fin{grid-template-columns:1fr;padding:38px 20px 24px}.base a:first-child{margin-left:0}}@media(prefers-reduced-motion:reduce){.panel{transition:none}}@media print{:host{display:none}}</style><a class="skip" href="#content">Skip to content</a><header class="wrap"><div class="bar"><div class="in"><a class="logo" href="/" aria-label="Intellisoft Technologies home"><img src="/assets/img/logo.webp" width="168" height="40" alt="Intellisoft Technologies"></a><nav class="main" aria-label="Main"><ul class="menu"><li><a data-top="1" href="/">Home</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Home menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Company</h2><a class="all" href="/">Home page</a></div><ul class="cols few"><li><a href="/home/about/">About</a></li><li><a href="/home/clients/">Clients</a></li><li><a href="/home/partners/">Partners</a></li><li><a href="/home/what-we-do/">What We Do</a></li><li><a href="/home/certifications/">Certifications</a></li><li><a href="/home/vendors/">Vendors</a></li></ul></div></div></li><li><a data-top="1" href="/services/">Services</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Services menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Services</h2><a class="all" href="/services/">All services</a></div><ul class="cols"><li><a href="/services/enterprise-ai-services/">Enterprise AI Services</a></li><li><a href="/services/generative-ai-llms/">Generative AI &amp; LLMs</a></li><li><a href="/services/machine-learning-ai-gpt/">Machine Learning &amp; AI GPT</a></li><li><a href="/services/aiaas/">AI as a Service</a></li><li><a href="/services/ai-data-center/">AI Data Center</a></li><li><a href="/services/geo-services/">Geo Services</a></li><li><a href="/services/federal-services/">Federal Services</a></li><li><a href="/services/cloud-professional-services/">Cloud Professional Services</a></li><li><a href="/services/cloud-data-services/">Cloud Data Services</a></li><li><a href="/services/data-analytics/">Data Analytics</a></li><li><a href="/services/consumer-data-analytic-system/">Consumer Data Analytic System</a></li><li><a href="/services/cybersecurity-services/">Cybersecurity Services</a></li><li><a href="/services/application-development-services/">Application Development</a></li><li><a href="/services/digital-transformation-e-commerce/">Digital Transformation &amp; E-Commerce</a></li><li><a href="/services/project-and-program-management/">Project &amp; Program Management</a></li></ul></div></div></li><li><a data-top="1" href="/products/">Products</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Products menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Products</h2><a class="all" href="/products/">All products</a></div><ul class="cols"><li><a href="/products/intellisoft-arctic/">Intellisoft Arctic</a></li><li><a href="/products/intelligaurd/">IntelliGuard</a></li><li><a href="/products/intelliextract/">IntelliExtract</a></li><li><a href="/products/intellidocs/">IntelliDocs</a></li><li><a href="/products/intellicosql/">IntelliCoSQL</a></li><li><a href="/products/intellierp/">IntelliERP</a></li><li><a href="/products/intellibooks/">IntelliBooks</a></li><li><a href="/products/intellitax/">IntelliTax</a></li><li><a href="/products/intelliinsure/">IntelliInsure</a></li><li><a href="/products/intelliscc/">IntelliSCC</a></li><li><a href="/products/intellicommerce/">IntelliCommerce</a></li><li><a href="/products/intellirebate/">IntelliRebate</a></li><li><a href="/products/intelllidelivery-app/">IntelliDelivery</a></li><li><a href="/products/intellihire/">IntelliHire</a></li><li><a href="/products/intelliems/">IntellEMS</a></li><li><a href="/products/intelliestate/">IntelliEstate</a></li><li><a href="/products/intellibuild/">IntelliBuild</a></li><li><a href="/products/intellicmms/">IntelliCMMS</a></li><li><a href="/products/intelligeoai/">IntelliGeoAI</a></li><li><a href="/products/intellihydro/">IntelliHydro</a></li><li><a href="/products/intellinourish/">IntelliNourish</a></li><li><a href="/products/rescueme/">RescueMe</a></li></ul></div></div></li><li><a data-top="1" href="/case-studies/">Case Studies</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Case Studies menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Case Studies</h2><a class="all" href="/case-studies/">All case studies</a></div><div class="grp"><div><h3><a href="/case-studies/federal/">Federal</a></h3><ul class="cols"><li><a href="/case-studies/federal/irs-modernized-electronic-filing-support/">IRS — Modernized Electronic Filing</a></li><li><a href="/case-studies/federal/irs-nonfiler-identification-process-modernization/">IRS — Nonfiler Identification</a></li><li><a href="/case-studies/federal/irs-middleware-operational-and-maintainence-support/">IRS — Middleware Operations &amp; Maintenance</a></li><li><a href="/case-studies/federal/uscis-transformation-service/">USCIS — Transformation Service</a></li><li><a href="/case-studies/federal/census-bureau-elastic-search/">Census Bureau — Elastic Search</a></li><li><a href="/case-studies/federal/cms-securing-snowflake-data-lake/">CMS — Securing Snowflake Data Lake</a></li><li><a href="/case-studies/federal/cms-affordable-care-act/">CMS — Affordable Care Act</a></li><li><a href="/case-studies/federal/twcc-workflow-management/">TWCC — Workflow Management</a></li></ul></div><div><h3><a href="/case-studies/commercial/">Commercial</a></h3><ul class="cols"><li><a href="/case-studies/commercial/american-express/">American Express</a></li><li><a href="/case-studies/commercial/amgen/">Amgen</a></li><li><a href="/case-studies/commercial/apple/">Apple</a></li><li><a href="/case-studies/commercial/att/">AT&amp;T</a></li><li><a href="/case-studies/commercial/carefirst-bluecross-blueshield/">CareFirst BlueCross BlueShield</a></li><li><a href="/case-studies/commercial/chevron/">Chevron</a></li><li><a href="/case-studies/commercial/citibank/">Citibank</a></li><li><a href="/case-studies/commercial/cloud-federations/">Cloud Federations</a></li><li><a href="/case-studies/commercial/cvs/">CVS</a></li><li><a href="/case-studies/commercial/floridablue/">Florida Blue</a></li><li><a href="/case-studies/commercial/geico/">GEICO</a></li><li><a href="/case-studies/commercial/gilead/">Gilead</a></li><li><a href="/case-studies/commercial/heart-media/">Hearst Media</a></li><li><a href="/case-studies/commercial/keya-accounting/">Keya Accounting</a></li><li><a href="/case-studies/commercial/lululemon/">Lululemon</a></li><li><a href="/case-studies/commercial/marriott-international/">Marriott International</a></li><li><a href="/case-studies/commercial/master-card/">Mastercard</a></li><li><a href="/case-studies/commercial/meta/">Meta</a></li><li><a href="/case-studies/commercial/pseg/">PSEG</a></li><li><a href="/case-studies/commercial/tbc-corporation/">TBC Corporation</a></li><li><a href="/case-studies/commercial/valero-energy/">Valero Energy</a></li><li><a href="/case-studies/commercial/vanguard/">Vanguard</a></li><li><a href="/case-studies/commercial/verizon/">Verizon</a></li><li><a href="/case-studies/commercial/wells-fargo/">Wells Fargo</a></li><li><a href="/case-studies/commercial/zoll/">ZOLL</a></li></ul></div></div></div></div></li><li><a data-top="1" href="/live/">Live</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Live menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Live applications</h2><a class="all" href="/live/">All live apps</a></div><ul class="cols"><li><a href="/live/intelliarctic/">IntelliArctic</a></li><li><a href="/live/intellitax/">IntelliTax</a></li><li><a href="/live/intellidocs/">IntelliDocs</a></li><li><a href="/live/intelliextract/">IntelliExtract</a></li><li><a href="/live/intellicosql/">IntelliCoSQL</a></li><li><a href="/live/intellisam/">IntelliSAM</a></li><li><a href="/live/intellihire/">IntelliHire</a></li><li><a href="/live/intelllforce/">IntelliForce</a></li><li><a href="/live/intelliguard/">IntelliGuard</a></li><li><a href="/live/intelliinsure/">IntelliInsure</a></li><li><a href="/live/intelliscc/">IntelliSCC</a></li><li><a href="/live/intellibooks/">IntelliBooks</a></li><li><a href="/live/intellierp/">IntelliERP</a></li><li><a href="/live/intellicommerce/">IntelliCommerce</a></li><li><a href="/live/intellinourish/">IntelliNourish</a></li><li><a href="/live/intelliems/">IntellEMS</a></li><li><a href="/live/intelliestate/">IntelliEstate</a></li><li><a href="/live/intellibuild/">IntelliBuild</a></li><li><a href="/live/rescueme/">RescueMe</a></li><li><a href="/live/intellicorptaxanalyzer/">IntelliCorpTaxAnalyzer</a></li></ul></div></div></li><li><a data-top="1" href="/white-papers/">Insights</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Insights menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Insights</h2><a class="all" href="/white-papers/">White papers</a></div><ul class="cols few"><li><a href="/white-papers/ai-powered-up/">AI Powered Up</a></li><li><a href="/white-papers/blogs/">Blogs</a></li><li><a href="/white-papers/highlights/">Highlights</a></li></ul></div></div></li><li><a data-top="1" href="/jobs/">Jobs</a></li><li><a data-top="1" href="/contact-us/" class="cta">Contact Us</a><div class="panel"><div class="pin"><div><h2>Contact Us</h2><a class="all" href="/contact-us/">Contact form</a></div><ul class="cols few"><li><a href="/contact-us/upcoming-seminars/">Upcoming Seminars</a></li><li><a href="/contact-us/outsourcing/">Outsourcing</a></li></ul></div></div></li></ul></nav><a class="ic search" href="/search/" aria-label="Search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="5.8"/><path d="M13 13l5 5"/></svg></a><button class="burger" type="button" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div><nav class="drawer" aria-label="Mobile"><details><summary>Home</summary><ul><li><a href="/">Home page</a></li><li><a href="/home/about/">About</a></li><li><a href="/home/clients/">Clients</a></li><li><a href="/home/partners/">Partners</a></li><li><a href="/home/what-we-do/">What We Do</a></li><li><a href="/home/certifications/">Certifications</a></li><li><a href="/home/vendors/">Vendors</a></li></ul></details><details><summary>Services</summary><ul><li><a href="/services/">Overview</a></li><li><a href="/services/enterprise-ai-services/">Enterprise AI Services</a></li><li><a href="/services/generative-ai-llms/">Generative AI &amp; LLMs</a></li><li><a href="/services/machine-learning-ai-gpt/">Machine Learning &amp; AI GPT</a></li><li><a href="/services/aiaas/">AI as a Service</a></li><li><a href="/services/ai-data-center/">AI Data Center</a></li><li><a href="/services/geo-services/">Geo Services</a></li><li><a href="/services/federal-services/">Federal Services</a></li><li><a href="/services/cloud-professional-services/">Cloud Professional Services</a></li><li><a href="/services/cloud-data-services/">Cloud Data Services</a></li><li><a href="/services/data-analytics/">Data Analytics</a></li><li><a href="/services/consumer-data-analytic-system/">Consumer Data Analytic System</a></li><li><a href="/services/cybersecurity-services/">Cybersecurity Services</a></li><li><a href="/services/application-development-services/">Application Development</a></li><li><a href="/services/digital-transformation-e-commerce/">Digital Transformation &amp; E-Commerce</a></li><li><a href="/services/project-and-program-management/">Project &amp; Program Management</a></li></ul></details><details><summary>Products</summary><ul><li><a href="/products/">Overview</a></li><li><a href="/products/intellisoft-arctic/">Intellisoft Arctic</a></li><li><a href="/products/intelligaurd/">IntelliGuard</a></li><li><a href="/products/intelliextract/">IntelliExtract</a></li><li><a href="/products/intellidocs/">IntelliDocs</a></li><li><a href="/products/intellicosql/">IntelliCoSQL</a></li><li><a href="/products/intellierp/">IntelliERP</a></li><li><a href="/products/intellibooks/">IntelliBooks</a></li><li><a href="/products/intellitax/">IntelliTax</a></li><li><a href="/products/intelliinsure/">IntelliInsure</a></li><li><a href="/products/intelliscc/">IntelliSCC</a></li><li><a href="/products/intellicommerce/">IntelliCommerce</a></li><li><a href="/products/intellirebate/">IntelliRebate</a></li><li><a href="/products/intelllidelivery-app/">IntelliDelivery</a></li><li><a href="/products/intellihire/">IntelliHire</a></li><li><a href="/products/intelliems/">IntellEMS</a></li><li><a href="/products/intelliestate/">IntelliEstate</a></li><li><a href="/products/intellibuild/">IntelliBuild</a></li><li><a href="/products/intellicmms/">IntelliCMMS</a></li><li><a href="/products/intelligeoai/">IntelliGeoAI</a></li><li><a href="/products/intellihydro/">IntelliHydro</a></li><li><a href="/products/intellinourish/">IntelliNourish</a></li><li><a href="/products/rescueme/">RescueMe</a></li></ul></details><details><summary>Case Studies</summary><ul><li><a href="/case-studies/">All case studies</a></li></ul><details><summary>Federal</summary><ul><li><a href="/case-studies/federal/">Overview</a></li><li><a href="/case-studies/federal/irs-modernized-electronic-filing-support/">IRS — Modernized Electronic Filing</a></li><li><a href="/case-studies/federal/irs-nonfiler-identification-process-modernization/">IRS — Nonfiler Identification</a></li><li><a href="/case-studies/federal/irs-middleware-operational-and-maintainence-support/">IRS — Middleware Operations &amp; Maintenance</a></li><li><a href="/case-studies/federal/uscis-transformation-service/">USCIS — Transformation Service</a></li><li><a href="/case-studies/federal/census-bureau-elastic-search/">Census Bureau — Elastic Search</a></li><li><a href="/case-studies/federal/cms-securing-snowflake-data-lake/">CMS — Securing Snowflake Data Lake</a></li><li><a href="/case-studies/federal/cms-affordable-care-act/">CMS — Affordable Care Act</a></li><li><a href="/case-studies/federal/twcc-workflow-management/">TWCC — Workflow Management</a></li></ul></details><details><summary>Commercial</summary><ul><li><a href="/case-studies/commercial/">Overview</a></li><li><a href="/case-studies/commercial/american-express/">American Express</a></li><li><a href="/case-studies/commercial/amgen/">Amgen</a></li><li><a href="/case-studies/commercial/apple/">Apple</a></li><li><a href="/case-studies/commercial/att/">AT&amp;T</a></li><li><a href="/case-studies/commercial/carefirst-bluecross-blueshield/">CareFirst BlueCross BlueShield</a></li><li><a href="/case-studies/commercial/chevron/">Chevron</a></li><li><a href="/case-studies/commercial/citibank/">Citibank</a></li><li><a href="/case-studies/commercial/cloud-federations/">Cloud Federations</a></li><li><a href="/case-studies/commercial/cvs/">CVS</a></li><li><a href="/case-studies/commercial/floridablue/">Florida Blue</a></li><li><a href="/case-studies/commercial/geico/">GEICO</a></li><li><a href="/case-studies/commercial/gilead/">Gilead</a></li><li><a href="/case-studies/commercial/heart-media/">Hearst Media</a></li><li><a href="/case-studies/commercial/keya-accounting/">Keya Accounting</a></li><li><a href="/case-studies/commercial/lululemon/">Lululemon</a></li><li><a href="/case-studies/commercial/marriott-international/">Marriott International</a></li><li><a href="/case-studies/commercial/master-card/">Mastercard</a></li><li><a href="/case-studies/commercial/meta/">Meta</a></li><li><a href="/case-studies/commercial/pseg/">PSEG</a></li><li><a href="/case-studies/commercial/tbc-corporation/">TBC Corporation</a></li><li><a href="/case-studies/commercial/valero-energy/">Valero Energy</a></li><li><a href="/case-studies/commercial/vanguard/">Vanguard</a></li><li><a href="/case-studies/commercial/verizon/">Verizon</a></li><li><a href="/case-studies/commercial/wells-fargo/">Wells Fargo</a></li><li><a href="/case-studies/commercial/zoll/">ZOLL</a></li></ul></details></details><details><summary>Live</summary><ul><li><a href="/live/">Overview</a></li><li><a href="/live/intelliarctic/">IntelliArctic</a></li><li><a href="/live/intellitax/">IntelliTax</a></li><li><a href="/live/intellidocs/">IntelliDocs</a></li><li><a href="/live/intelliextract/">IntelliExtract</a></li><li><a href="/live/intellicosql/">IntelliCoSQL</a></li><li><a href="/live/intellisam/">IntelliSAM</a></li><li><a href="/live/intellihire/">IntelliHire</a></li><li><a href="/live/intelllforce/">IntelliForce</a></li><li><a href="/live/intelliguard/">IntelliGuard</a></li><li><a href="/live/intelliinsure/">IntelliInsure</a></li><li><a href="/live/intelliscc/">IntelliSCC</a></li><li><a href="/live/intellibooks/">IntelliBooks</a></li><li><a href="/live/intellierp/">IntelliERP</a></li><li><a href="/live/intellicommerce/">IntelliCommerce</a></li><li><a href="/live/intellinourish/">IntelliNourish</a></li><li><a href="/live/intelliems/">IntellEMS</a></li><li><a href="/live/intelliestate/">IntelliEstate</a></li><li><a href="/live/intellibuild/">IntelliBuild</a></li><li><a href="/live/rescueme/">RescueMe</a></li><li><a href="/live/intellicorptaxanalyzer/">IntelliCorpTaxAnalyzer</a></li></ul></details><details><summary>Insights</summary><ul><li><a href="/white-papers/">Overview</a></li><li><a href="/white-papers/ai-powered-up/">AI Powered Up</a></li><li><a href="/white-papers/blogs/">Blogs</a></li><li><a href="/white-papers/highlights/">Highlights</a></li></ul></details><a class="solo" href="/jobs/">Jobs</a><details><summary>Contact Us</summary><ul><li><a href="/contact-us/">Contact form</a></li><li><a href="/contact-us/upcoming-seminars/">Upcoming Seminars</a></li><li><a href="/contact-us/outsourcing/">Outsourcing</a></li></ul></details></nav></header></template></is-header>
+<div id="content"></div>
+html
+  <main aria-label="GEICO digital insurance case study" class="geico-case-study">
+   <section class="gc-hero">
+    <div class="gc-hero-inner">
+     <div class="gc-eyebrow">
+      Commercial Case Study · Insurance
+     </div>
+     <h1>
+      GEICO — Digital Insurance Platforms &amp; Enterprise Operations
+     </h1>
+     <p class="gc-hero-lead">
+      Across multiple GEICO engagements, Intellisoft supported digital
+        insurance application development, online Rate Quote &amp; Close,
+        Policyholder Service, enterprise integration, performance tuning,
+        and 24x7 production support.
+     </p>
+     <div class="gc-hero-actions">
+      <a class="gc-btn gc-btn-primary" href="/contact-us/">
+       Discuss Your Modernization Initiative →
+      </a>
+      <a class="gc-btn gc-btn-outline" href="/case-studies/commercial/">
+       Explore Commercial Case Studies
+      </a>
+     </div>
+    </div>
+   </section>
+   <div class="gc-meta-wrap">
+    <div class="gc-container">
+     <div class="gc-meta">
+      <div class="gc-meta-item">
+       <div class="gc-meta-label">
+        Client
+       </div>
+       <div class="gc-meta-value">
+        GEICO
+       </div>
+      </div>
+      <div class="gc-meta-item">
+       <div class="gc-meta-label">
+        Industry
+       </div>
+       <div class="gc-meta-value">
+        Property &amp; Casualty Insurance
+       </div>
+      </div>
+      <div class="gc-meta-item">
+       <div class="gc-meta-label">
+        Engagements
+       </div>
+       <div class="gc-meta-value">
+        Rate Quote &amp; Close · Policyholder Service
+       </div>
+      </div>
+      <div class="gc-meta-item">
+       <div class="gc-meta-label">
+        Capabilities
+       </div>
+       <div class="gc-meta-value">
+        Development · Integration · Performance Engineering · 24x7 Support
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <section class="gc-section">
+    <div class="gc-container">
+     <div class="gc-overview-grid">
+      <div class="gc-body-copy">
+       <div class="gc-section-label">
+        Engagement Overview
+       </div>
+       <h2 class="gc-title">
+        Supporting the full lifecycle of customer-facing insurance applications
+       </h2>
+       <p class="gc-overview-first">
+        GEICO's digital insurance environment required more than online
+            application development. Customer-facing systems needed to connect
+            reliably with established insurance platforms, perform consistently
+            under production workloads and remain available around the clock.
+       </p>
+       <p>
+        Intellisoft supported GEICO across multiple initiatives spanning
+            digital quoting, policyholder self-service, enterprise integration,
+            application performance engineering and production operations.
+       </p>
+       <p>
+        The work combined
+        <strong>
+         application modernization
+        </strong>
+        with
+        <strong>
+         operational reliability
+        </strong>
+        —helping customer-facing
+            insurance applications evolve while supporting the systems already
+            running critical business processes.
+       </p>
+      </div>
+      <div class="gc-image-card">
+       <img alt="Digital automobile insurance experience" src="https://cdn.propertynest.com/images/geico-car-insurace-ma.width-1285.format-jpeg.jpg"/>
+       <div class="gc-image-caption">
+        Digital insurance requires a seamless customer experience backed by
+            reliable integration, performance and production operations.
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section class="gc-section gc-section-soft">
+    <div class="gc-container">
+     <div class="gc-section-label">
+      Two Strategic Engagements
+     </div>
+     <h2 class="gc-title">
+      From online insurance transactions to ongoing application operations
+     </h2>
+     <p class="gc-intro">
+      Together, the engagements demonstrate Intellisoft's ability to support
+        both digital transformation initiatives and the day-to-day reliability
+        of mission-critical insurance applications.
+     </p>
+     <div class="gc-engagement-grid">
+      <article class="gc-engagement-card">
+       <div class="gc-section-label">
+        Engagement 01
+       </div>
+       <h3>
+        Rate Quote &amp; Close Digital Platform
+       </h3>
+       <p>
+        Intellisoft supported the design, development, integration, testing
+            and rollout of a web-based environment enabling customers to obtain
+            automobile insurance quotes and progress toward policy purchase.
+       </p>
+       <ul class="gc-engagement-list">
+        <li>
+         Online automobile insurance quoting
+        </li>
+        <li>
+         Quote-to-policy-close capabilities
+        </li>
+        <li>
+         SalesTalk integration
+        </li>
+        <li>
+         Knowledge-based business rules
+        </li>
+        <li>
+         Web and telephone channel continuity
+        </li>
+        <li>
+         Security, scalability and availability
+        </li>
+        <li>
+         Application and system knowledge transfer
+        </li>
+       </ul>
+      </article>
+      <article class="gc-engagement-card">
+       <div class="gc-section-label">
+        Engagement 02
+       </div>
+       <h3>
+        Policyholder Service &amp; Online Rate Quote
+       </h3>
+       <p>
+        In a separate engagement, Intellisoft supported application
+            development and ongoing operations for GEICO's Policyholder Service
+            and Online Rate Quote applications.
+       </p>
+       <ul class="gc-engagement-list">
+        <li>
+         Policyholder Service application development
+        </li>
+        <li>
+         Online Rate Quote application development
+        </li>
+        <li>
+         Application performance analysis
+        </li>
+        <li>
+         Performance tuning and optimization
+        </li>
+        <li>
+         Production issue investigation
+        </li>
+        <li>
+         24x7 production support
+        </li>
+        <li>
+         Application stability and reliability support
+        </li>
+       </ul>
+      </article>
+     </div>
+    </div>
+   </section>
+   <section class="gc-section">
+    <div class="gc-container">
+     <div class="gc-section-label">
+      Application Engineering
+     </div>
+     <h2 class="gc-title">
+      Building digital experiences around complex insurance processes
+     </h2>
+     <p class="gc-intro">
+      Intellisoft's application engineering responsibilities spanned both new
+        customer-facing functionality and enhancement of existing digital
+        insurance applications.
+     </p>
+     <div class="gc-card-grid">
+      <article class="gc-card">
+       <div class="gc-card-icon">
+        01
+       </div>
+       <h3>
+        Policyholder Service
+       </h3>
+       <p>
+        Development and enhancement of applications supporting digital
+            services for existing policyholders.
+       </p>
+      </article>
+      <article class="gc-card">
+       <div class="gc-card-icon">
+        02
+       </div>
+       <h3>
+        Online Rate Quote
+       </h3>
+       <p>
+        Development of customer-facing capabilities supporting digital
+            automobile insurance quotation workflows.
+       </p>
+      </article>
+      <article class="gc-card">
+       <div class="gc-card-icon">
+        03
+       </div>
+       <h3>
+        Quote-to-Close
+       </h3>
+       <p>
+        Support for progression from initial insurance quote through eligible
+            policy closure and binding transactions.
+       </p>
+      </article>
+      <article class="gc-card">
+       <div class="gc-card-icon">
+        04
+       </div>
+       <h3>
+        Enterprise Integration
+       </h3>
+       <p>
+        Integration with established backend platforms including SalesTalk
+            and related insurance transaction services.
+       </p>
+      </article>
+      <article class="gc-card">
+       <div class="gc-card-icon">
+        05
+       </div>
+       <h3>
+        Business Rules
+       </h3>
+       <p>
+        Knowledge-driven management of insurance rules and domain information
+            to support more efficient application changes.
+       </p>
+      </article>
+      <article class="gc-card">
+       <div class="gc-card-icon">
+        06
+       </div>
+       <h3>
+        Omnichannel Continuity
+       </h3>
+       <p>
+        Support for customer journeys spanning online and telephone-assisted
+            insurance interactions.
+       </p>
+      </article>
+     </div>
+    </div>
+   </section>
+   <section class="gc-section gc-section-dark">
+    <div class="gc-container">
+     <div class="gc-section-label">
+      Performance Engineering &amp; Production Support
+     </div>
+     <h2 class="gc-title">
+      Keeping business-critical digital applications fast and available
+     </h2>
+     <p class="gc-intro">
+      Application development was only one part of the engagement.
+        Intellisoft also analyzed production behavior, tuned performance and
+        provided around-the-clock support for customer-facing applications.
+     </p>
+     <div class="gc-operations-grid">
+      <article class="gc-operation">
+       <div class="gc-operation-number">
+        01 · ANALYZE
+       </div>
+       <h3>
+        Performance Analysis
+       </h3>
+       <p>
+        Analyze PHS and Rate Quote application behavior to identify
+            performance constraints, response-time issues and operational
+            bottlenecks.
+       </p>
+      </article>
+      <article class="gc-operation">
+       <div class="gc-operation-number">
+        02 · OPTIMIZE
+       </div>
+       <h3>
+        Performance Tuning
+       </h3>
+       <p>
+        Tune applications and supporting components to improve
+            responsiveness, efficiency, stability and transaction performance.
+       </p>
+      </article>
+      <article class="gc-operation">
+       <div class="gc-operation-number">
+        03 · SUPPORT
+       </div>
+       <h3>
+        24x7 Production Support
+       </h3>
+       <p>
+        Provide continuous production support, incident investigation,
+            troubleshooting and service-restoration assistance.
+       </p>
+      </article>
+      <article class="gc-operation">
+       <div class="gc-operation-number">
+        04 · IMPROVE
+       </div>
+       <h3>
+        Continuous Reliability
+       </h3>
+       <p>
+        Feed production findings back into application improvements to
+            strengthen long-term performance and operational stability.
+       </p>
+      </article>
+     </div>
+    </div>
+   </section>
+   <section class="gc-section gc-section-soft">
+    <div class="gc-container">
+     <div class="gc-section-label">
+      Business Impact
+     </div>
+     <h2 class="gc-title">
+      A broader digital insurance foundation
+     </h2>
+     <div class="gc-impact-grid">
+      <article class="gc-impact-card">
+       <div class="gc-impact-line">
+       </div>
+       <h3>
+        Digital Self-Service
+       </h3>
+       <p>
+        Expanded web-based insurance quoting and policyholder service
+            capabilities.
+       </p>
+      </article>
+      <article class="gc-impact-card">
+       <div class="gc-impact-line">
+       </div>
+       <h3>
+        Quote-to-Purchase
+       </h3>
+       <p>
+        Supported digital progression from insurance quotation toward policy
+            closure.
+       </p>
+      </article>
+      <article class="gc-impact-card">
+       <div class="gc-impact-line">
+       </div>
+       <h3>
+        Legacy Investment Protection
+       </h3>
+       <p>
+        Extended digital capabilities while continuing to leverage existing
+            backend systems.
+       </p>
+      </article>
+      <article class="gc-impact-card">
+       <div class="gc-impact-line">
+       </div>
+       <h3>
+        Better Performance
+       </h3>
+       <p>
+        Performance analysis and tuning addressed bottlenecks and improved
+            application responsiveness.
+       </p>
+      </article>
+      <article class="gc-impact-card">
+       <div class="gc-impact-line">
+       </div>
+       <h3>
+        24x7 Reliability
+       </h3>
+       <p>
+        Around-the-clock support helped maintain availability for
+            business-critical digital applications.
+       </p>
+      </article>
+      <article class="gc-impact-card">
+       <div class="gc-impact-line">
+       </div>
+       <h3>
+        Operational Knowledge
+       </h3>
+       <p>
+        Application operations and production findings supported ongoing
+            maintenance and continuous improvement.
+       </p>
+      </article>
+     </div>
+    </div>
+   </section>
+   <section class="gc-section gc-section-dark">
+    <div class="gc-container">
+     <div class="gc-section-label">
+      Modern Insurance Transformation
+     </div>
+     <h2 class="gc-title">
+      Extending proven modernization principles with cloud, data and AI
+     </h2>
+     <div class="gc-modern-grid">
+      <div class="gc-modern-copy">
+       <p>
+        The GEICO engagements demonstrate a modernization model that remains
+            relevant today: improve customer experiences, strengthen application
+            performance and progressively modernize the platforms behind them.
+       </p>
+       <p>
+        These same principles can now be extended with cloud-native
+            architectures, APIs, real-time data, intelligent automation and
+            enterprise AI.
+       </p>
+       <a class="gc-btn gc-btn-primary" href="/services/" style="margin-top:18px;">
+        Explore Intellisoft Services →
+       </a>
+      </div>
+      <div class="gc-modern-list">
+       <div class="gc-modern-item">
+        <span class="gc-check">
+         ✓
+        </span>
+        Cloud-native insurance applications
+       </div>
+       <div class="gc-modern-item">
+        <span class="gc-check">
+         ✓
+        </span>
+        API-led integration
+       </div>
+       <div class="gc-modern-item">
+        <span class="gc-check">
+         ✓
+        </span>
+        Microservices modernization
+       </div>
+       <div class="gc-modern-item">
+        <span class="gc-check">
+         ✓
+        </span>
+        Real-time data platforms
+       </div>
+       <div class="gc-modern-item">
+        <span class="gc-check">
+         ✓
+        </span>
+        AI-assisted customer service
+       </div>
+       <div class="gc-modern-item">
+        <span class="gc-check">
+         ✓
+        </span>
+        Intelligent document processing
+       </div>
+       <div class="gc-modern-item">
+        <span class="gc-check">
+         ✓
+        </span>
+        Predictive analytics
+       </div>
+       <div class="gc-modern-item">
+        <span class="gc-check">
+         ✓
+        </span>
+        Generative AI &amp; LLM solutions
+       </div>
+       <div class="gc-modern-item">
+        <span class="gc-check">
+         ✓
+        </span>
+        Automated underwriting support
+       </div>
+       <div class="gc-modern-item">
+        <span class="gc-check">
+         ✓
+        </span>
+        DevSecOps automation
+       </div>
+       <div class="gc-modern-item">
+        <span class="gc-check">
+         ✓
+        </span>
+        Zero Trust security
+       </div>
+       <div class="gc-modern-item">
+        <span class="gc-check">
+         ✓
+        </span>
+        Application observability
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section class="gc-section">
+    <div class="gc-container">
+     <div class="gc-section-label">
+      Related Intellisoft Capabilities
+     </div>
+     <h2 class="gc-title">
+      Modernize, optimize and operate critical enterprise applications
+     </h2>
+     <div class="gc-services-grid">
+      <a class="gc-service-link" href="/services/application-development-services/">
+       <h3>
+        Application Development
+       </h3>
+       <p>
+        Modern application engineering, integration and legacy modernization.
+       </p>
+       <span class="gc-service-arrow">
+        Explore service →
+       </span>
+      </a>
+      <a class="gc-service-link" href="/services/cloud-professional-services/">
+       <h3>
+        Cloud Services
+       </h3>
+       <p>
+        Cloud strategy, migration, modernization and platform engineering.
+       </p>
+       <span class="gc-service-arrow">
+        Explore service →
+       </span>
+      </a>
+      <a class="gc-service-link" href="/services/enterprise-ai-services/">
+       <h3>
+        Enterprise AI
+       </h3>
+       <p>
+        Generative AI, machine learning, analytics and intelligent automation.
+       </p>
+       <span class="gc-service-arrow">
+        Explore service →
+       </span>
+      </a>
+      <a class="gc-service-link" href="/services/cybersecurity-services/">
+       <h3>
+        Cybersecurity
+       </h3>
+       <p>
+        Security engineering, Zero Trust and cyber resilience.
+       </p>
+       <span class="gc-service-arrow">
+        Explore service →
+       </span>
+      </a>
+     </div>
+    </div>
+   </section>
+   <section class="gc-cta-section">
+    <div class="gc-container">
+     <div class="gc-cta">
+      <div>
+       <h2>
+        Need to modernize and operate mission-critical applications?
+       </h2>
+       <p>
+        Intellisoft helps enterprises build, integrate, optimize and support
+            digital platforms across application, cloud, data, AI and security.
+       </p>
+      </div>
+      <div>
+       <a class="gc-btn" href="/contact-us/">
+        Contact Intellisoft →
+       </a>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section class="gc-note">
+    <div class="gc-container">
+     <p>
+      GEICO and related trademarks are the property of their respective
+        owners. References are provided solely to describe Intellisoft
+        Technologies' project experience and are not intended to imply a current
+        endorsement or ongoing commercial relationship.
+     </p>
+    </div>
+   </section>
+  </main>
+  <script id="google-sites-link-fix">
+   (function(){document.querySelectorAll('a[data-legacy-link]').forEach(function(link){link.addEventListener("click",function(event){var url=this.getAttribute("href");event.preventDefault();try{window.top.location.href=url;}catch(error){window.open(url,"_blank","noopener,noreferrer");}});});})();
+  </script>
+
+
+<is-footer><template shadowrootmode="open"><style>:host{all:initial;display:block;font-family:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:15px;line-height:1.5;color:#dfe8ee;-webkit-font-smoothing:antialiased}*{box-sizing:border-box}a{color:inherit;text-decoration:none}ul{list-style:none;margin:0;padding:0}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}:focus-visible{outline:2px solid #5cc8d2;outline-offset:2px;border-radius:4px}.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;color:#14222c;padding:8px 14px;z-index:9}.bar{background:#14222c;border-bottom:1px solid #26394680}.in{max-width:1320px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;gap:12px}.logo{display:block;flex:none}.logo img{display:block;height:40px;width:auto}nav.main{margin-left:auto;height:100%}.menu{display:flex;height:100%;align-items:center;gap:2px}.menu>li{height:100%;display:flex;align-items:center}.menu>li>a{display:flex;align-items:center;height:100%;padding:0 12px;font-weight:550;font-size:14.5px;white-space:nowrap;border-bottom:3px solid transparent;border-top:3px solid transparent}.menu>li:hover>a,.menu>li.open>a{color:#fff;background:#1c2e3a}.menu>li>a[aria-current]{border-bottom-color:#5cc8d2;color:#fff}.tg{width:24px;height:36px;margin-left:-12px;display:grid;place-items:center;opacity:.7}.tg:hover{opacity:1}.tg svg{width:10px}.cta{background:#5cc8d2;color:#0d1b24!important;height:auto!important;padding:9px 16px!important;border-radius:7px;border:0!important;margin-left:8px}.menu>li:hover>a.cta{background:#7bd6de}.ic{width:40px;height:40px;display:grid;place-items:center;border-radius:7px}.ic:hover{background:#1c2e3a}.ic svg{width:19px}.panel{position:absolute;top:68px;left:0;right:0;background:#182834;border-bottom:1px solid #2b4050;box-shadow:0 22px 40px #0006;visibility:hidden;opacity:0;transition:opacity .14s;z-index:5;max-height:calc(100vh - 68px);overflow:auto}.wrap{position:relative}.menu>li:hover .panel,.menu>li.open .panel{visibility:visible;opacity:1}.pin{max-width:1320px;margin:0 auto;padding:26px 24px 30px;display:grid;grid-template-columns:210px 1fr;gap:34px}.pin h2{font-size:21px;line-height:1.25;margin:0 0 8px;color:#fff;font-weight:650;letter-spacing:-.01em}.all{color:#7bd6de;font-weight:600;font-size:14px}.all:hover{text-decoration:underline}.cols{columns:4;column-gap:22px}.cols.few{columns:2;max-width:560px}.cols li{break-inside:avoid}.cols a{display:block;padding:7px 10px;margin-left:-10px;border-radius:6px;font-size:14.5px;color:#cfdbe3}.cols a:hover{background:#243845;color:#fff}.cols a[aria-current]{color:#7bd6de}.grp{display:grid;grid-template-columns:1fr 2.6fr;gap:34px}.grp h3{margin:0 0 8px;font-size:14px;color:#fff}.grp h3 a:hover{text-decoration:underline}.grp>div:first-child .cols{columns:1}.grp .cols{columns:3}.burger,.drawer{display:none}.drawer{position:absolute;left:0;right:0;top:68px;background:#14222c;max-height:calc(100dvh - 68px);overflow:auto;padding:8px 20px 28px;border-top:1px solid #26394a;box-shadow:0 22px 40px #0006;z-index:6}.drawer details{border-bottom:1px solid #26394a}.drawer summary,.drawer .solo{display:block;padding:14px 4px;font-size:17px;font-weight:600;cursor:pointer;list-style:none}.drawer .solo{border-bottom:1px solid #26394a}.drawer summary::-webkit-details-marker{display:none}.drawer summary:after{content:"+";float:right;font-weight:400;opacity:.7}.drawer details[open]>summary:after{content:"–"}.drawer details details{margin-left:12px;border:0}.drawer details details summary{font-size:15.5px;padding:10px 4px}.drawer li a{display:block;padding:10px 12px;color:#cfdbe3}@media(max-width:1180px){nav.main{display:none}.burger{display:grid;margin-left:auto;width:44px;height:44px;place-items:center}.burger svg{width:24px}.search{margin-left:0}.wrap.dopen .drawer{display:block}.ic.search{order:3}}@media(max-width:1280px) and (min-width:1181px){.menu>li>a{padding:0 9px;font-size:14px}}@media(max-width:560px){.in{padding:0 14px}.logo img{height:34px}}.foot{background:#14222c;color:#b9c8d2;font-size:14.5px}.fin{max-width:1320px;margin:0 auto;padding:52px 24px 30px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:34px}.fin img{height:44px;display:block;margin-bottom:16px}.fin h2{margin:0 0 12px;color:#fff;font-size:15px;font-weight:650}.fin li a{display:block;padding:5px 0}.fin a:hover{color:#fff;text-decoration:underline}.fin address{font-style:normal;line-height:1.7}.k{color:#8fa3b0;display:block;font-size:13px;margin-top:10px}.base{border-top:1px solid #263946}.base>div{max-width:1320px;margin:0 auto;padding:18px 24px;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;font-size:13.5px;color:#9fb1bd}.base a{margin-left:18px}.base a:hover{color:#fff}@media(max-width:1000px){.fin{grid-template-columns:1fr 1fr}}@media(max-width:560px){.fin{grid-template-columns:1fr;padding:38px 20px 24px}.base a:first-child{margin-left:0}}@media(prefers-reduced-motion:reduce){.panel{transition:none}}@media print{:host{display:none}}</style><footer class="foot"><div class="fin"><div><img src="/assets/img/logo.webp" width="185" height="44" alt="Intellisoft Technologies" loading="lazy"><address>Intellisoft Technologies, Inc.<br>3615 Chain Bridge Road, Suite D<br>Fairfax, VA 22030</address></div>
+<div><h2>Services</h2><ul><li><a href="/services/enterprise-ai-services/">Enterprise AI Services</a></li><li><a href="/services/federal-services/">Federal Services</a></li><li><a href="/services/cloud-professional-services/">Cloud Professional Services</a></li><li><a href="/services/cybersecurity-services/">Cybersecurity Services</a></li><li><a href="/services/geo-services/">Geo Services</a></li><li><a href="/services/">All services</a></li></ul></div>
+<div><h2>Products</h2><ul><li><a href="/products/intellisoft-arctic/">Intellisoft Arctic</a></li><li><a href="/products/intelligaurd/">IntelliGuard</a></li><li><a href="/products/intelliextract/">IntelliExtract</a></li><li><a href="/products/intellidocs/">IntelliDocs</a></li><li><a href="/products/intellitax/">IntelliTax</a></li><li><a href="/products/">All products</a></li></ul></div>
+<div><h2>Company</h2><ul><li><a href="/home/about/">About</a></li><li><a href="/home/certifications/">Certifications</a></li><li><a href="/case-studies/">Case studies</a></li><li><a href="/jobs/">Jobs</a></li><li><a href="/home/vendors/">Vendors</a></li><li><a href="/white-papers/">Insights</a></li></ul></div>
+<div><h2>Contact</h2><a href="tel:+17039429358">703-942-9358</a><br>Fax 888-487-7801<span class="k">Sales</span><a href="mailto:sales@intellisoft-tech.com">sales@intellisoft-tech.com</a><span class="k">Federal bids</span><a href="mailto:fedbids@intellisoft-tech.com">fedbids@intellisoft-tech.com</a><span class="k">General</span><a href="mailto:info@intellisoft-tech.com">info@intellisoft-tech.com</a></div></div>
+<div class="base"><div><span>© 1995–2026 Intellisoft Technologies, Inc.</span><span><a href="https://www.linkedin.com/company/intellisoft-tech" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/IntellisoftTechnologies/" rel="noopener">Facebook</a></span></div></div></footer></template></is-footer></body></html>

@@ -1,0 +1,2486 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IntelliGuard.AI — Data-Centric Security for Cloud, AI &amp; Mission-Critical Systems</title><meta name="description" content="IntelliGuard.AI is a data-centric security control plane: multi-key protection, dynamic AI guard, tokenization, and format-preserving encryption for cloud…"><link rel="canonical" href="https://w3.intellisoft-tech.com/products/intelligaurd/"><meta property="og:type" content="website"><meta property="og:site_name" content="Intellisoft Technologies"><meta property="og:title" content="IntelliGuard.AI — Data-Centric Security for Cloud, AI &amp; Mission-Critical Systems"><meta property="og:description" content="IntelliGuard.AI is a data-centric security control plane: multi-key protection, dynamic AI guard, tokenization, and format-preserving encryption for cloud…"><meta property="og:url" content="https://w3.intellisoft-tech.com/products/intelligaurd/"><meta property="og:image" content="https://w3.intellisoft-tech.com/assets/icon-512.png"><meta name="theme-color" content="#14222c"><link rel="icon" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="author" content="Intellisoft Technologies">
+
+
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
+
+
+
+
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:        #05060a;
+    --ink-2:      #0b0d12;
+    --panel:      #10131a;
+    --panel-2:    #161b24;
+    --line:       #2a3140;
+    --steel:      #9aa3b5;
+    --steel-dim:  #6b7385;
+    --paper:      #f4f6fa;
+    --paper-dim:  #c5ccd8;
+    --cipher:     #6ba4f8;
+    --cipher-dim: #3d7de0;
+    --seal:       #e0b85a;
+    --seal-dim:   #b8892a;
+    --danger:     #e07a66;
+
+    --display: 'Outfit', system-ui, sans-serif;
+    --body: 'Manrope', system-ui, sans-serif;
+    --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans: var(--body);
+
+    --maxw: 1120px;
+    --radius: 14px;
+    --radius-sm: 10px;
+    --shadow-soft: 0 24px 48px -28px rgba(0,0,0,.65);
+    --glow-cipher: 0 0 40px -12px rgba(107,164,248,.35);
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 12% -10%, rgba(107,164,248,.10), transparent 55%),
+      radial-gradient(900px 500px at 100% 8%, rgba(224,184,90,.05), transparent 50%),
+      var(--ink);
+    color:var(--paper);
+    font-family:var(--sans);
+    font-weight:400;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.65;
+    letter-spacing:0.01em;
+    text-rendering:optimizeLegibility;
+  }
+  ::selection{ background:var(--cipher-dim); color:#ffffff; }
+
+  .skip-link{
+    position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden;
+  }
+  .skip-link:focus{
+    position:fixed; left:16px; top:16px; z-index:100; width:auto; height:auto; overflow:visible;
+    background:var(--cipher); color:#fff; padding:10px 14px; border-radius:8px;
+    font:600 13px var(--sans); text-decoration:none;
+    box-shadow:0 8px 24px rgba(0,0,0,.4);
+  }
+  .demo-env-banner{
+    display:flex; align-items:flex-start; gap:12px; flex-wrap:wrap;
+    margin:0 0 28px; padding:14px 16px;
+    border:1px solid rgba(212,169,79,.35); background:rgba(212,169,79,.07);
+    border-radius:12px; font-size:13.5px; color:var(--paper-dim); line-height:1.55;
+  }
+  .demo-env-banner strong{ color:var(--seal); font-weight:600; }
+  .demo-env-banner code{
+    font-family:var(--mono); font-size:12px; background:var(--panel-2);
+    padding:1px 6px; border-radius:4px; color:var(--paper-dim);
+  }
+  /* Only crypto-dependent demos are disabled when Web Crypto is unavailable.
+     Dynamic Guard, AI Privacy Gateway, and document tokenization remain usable. */
+  .crypto-unavailable [data-poc-view="field"] .poc-actions button,
+  .crypto-unavailable [data-poc-view="field"] .poc-field input,
+  .crypto-unavailable [data-poc-view="field"] .poc-field select,
+  .crypto-unavailable [data-poc-view="api"] #apiRunBtn{ opacity:.55; pointer-events:none; }
+
+  a{ color:inherit; }
+  img{ max-width:100%; display:block; }
+
+  .wrap{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  /* ---------- background texture ---------- */
+  .grain{
+    position:fixed; inset:0; pointer-events:none; z-index:1; opacity:.035; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky; top:0; z-index:40;
+    background:rgba(0,0,0,.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    height:64px;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-family:var(--mono); font-weight:600; letter-spacing:.02em;
+    font-size:15px; text-decoration:none; color:var(--paper);
+  }
+  .mark{
+    width:26px; height:26px; border-radius:6px;
+    background:linear-gradient(155deg, var(--cipher) 0%, var(--cipher-dim) 100%);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--ink); font-family:var(--mono); font-size:11px; font-weight:700;
+    box-shadow:0 0 0 1px rgba(60,120,216,.25), 0 6px 18px -6px rgba(60,120,216,.55);
+  }
+  .brand .dim{ color:var(--steel); font-weight:500; }
+
+  nav.links{ display:flex; gap:28px; }
+  nav.links a{
+    font-size:13.5px; color:var(--steel); text-decoration:none;
+    font-weight:500; letter-spacing:.01em;
+    transition:color .15s ease;
+  }
+  nav.links a:hover{ color:var(--paper); }
+
+  .cta{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--cipher); color:#ffffff;
+    font-family:var(--sans); font-weight:600; font-size:13.5px;
+    padding:9px 16px; border-radius:7px; text-decoration:none;
+    border:1px solid var(--cipher);
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+    white-space:nowrap;
+  }
+  .cta:hover{ transform:translateY(-1px); box-shadow:0 8px 22px -8px rgba(60,120,216,.6); }
+  .cta.ghost{
+    background:transparent; color:var(--paper); border-color:var(--line);
+  }
+  .cta.ghost:hover{ border-color:var(--cipher-dim); box-shadow:none; background:rgba(60,120,216,.06); }
+
+  .navToggle{ display:none; }
+
+
+  /* ---------- IntelliGuard product identity ---------- */
+  .product-identity{
+    position:relative;
+    z-index:3;
+    margin:0 0 34px;
+    max-width:900px;
+  }
+  .product-company{
+    font-family:var(--mono);
+    font-size:clamp(12px,1.4vw,15px);
+    font-weight:500;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:#7ee0d8;
+    margin-bottom:16px;
+  }
+  .product-name{
+    font-family:var(--display);
+    font-size:clamp(34px,4.6vw,50px);
+    line-height:1.02;
+    letter-spacing:-.025em;
+    font-weight:650;
+    color:#f7f9fc;
+    margin:0 0 14px;
+  }
+  @supports ((-webkit-background-clip:text) or (background-clip:text)){
+    .product-name{
+      background:linear-gradient(135deg, #ffffff 10%, #e8efff 50%, #a8c6f5 100%);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+  }
+  .product-tm{
+    display:inline-block;
+    margin-left:.12em;
+    font-family:var(--sans);
+    font-size:.28em;
+    line-height:1;
+    font-weight:600;
+    letter-spacing:0;
+    vertical-align:top;
+    transform:translateY(.18em);
+    color:#cbd9ef;
+    -webkit-text-fill-color:#cbd9ef;
+  }
+  .product-tagline{
+    font-family:var(--sans);
+    font-size:clamp(17px,2vw,22px);
+    line-height:1.45;
+    font-weight:500;
+    color:var(--steel);
+    margin:0;
+    max-width:34em;
+  }
+  @media(max-width:640px){
+    .product-identity{margin-bottom:28px}
+    .product-company{letter-spacing:.14em}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative; z-index:2;
+    padding:78px 0 68px;
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  .hero::before{
+    content:""; position:absolute; top:-220px; right:-180px; width:620px; height:620px;
+    background:radial-gradient(circle at center, rgba(60,120,216,.14), transparent 68%);
+    pointer-events:none;
+  }
+  .hero-illo{
+    position:absolute; top:64px; right:28px; width:280px; height:280px;
+    opacity:.9; pointer-events:none;
+  }
+  @media (max-width:980px){ .hero-illo{ display:none; } }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--mono); font-size:12px; letter-spacing:.09em; text-transform:uppercase;
+    color:var(--cipher); background:rgba(60,120,216,.08);
+    border:1px solid rgba(60,120,216,.25); padding:6px 12px; border-radius:100px;
+    margin-bottom:26px;
+  }
+  .eyebrow::before{ content:"●"; font-size:8px; color:var(--cipher); }
+
+  .hero h1{
+    font-family:var(--display); font-weight:700;
+    font-size:clamp(32px, 4.5vw, 48px);
+    line-height:1.12; letter-spacing:-.01em;
+    max-width:820px; margin:0 0 22px;
+  }
+  .hero h1 em{
+    font-style:italic; font-weight:400; color:var(--steel);
+  }
+  .hero p.lead{
+    font-size:18px; color:var(--paper-dim); max-width:600px; margin:0 0 36px;
+  }
+  .hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:64px; }
+
+  /* live tokenization demo — signature element */
+  .demo{
+    background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    padding:0; overflow:hidden;
+    box-shadow:0 30px 60px -30px rgba(0,0,0,.75);
+  }
+  .demo-bar{
+    display:flex; align-items:center; gap:8px;
+    padding:12px 18px; border-bottom:1px solid var(--line);
+    font-family:var(--mono); font-size:11.5px; color:var(--steel-dim);
+  }
+  .demo-bar .dot{ width:8px; height:8px; border-radius:50%; background:var(--line); }
+  .demo-bar .label{ margin-left:6px; letter-spacing:.04em; }
+  .demo-body{
+    display:grid; grid-template-columns:1fr auto 1fr;
+    align-items:center; gap:0;
+    padding:30px 26px;
+  }
+  .demo-col{ min-width:0; }
+  .demo-col .k{
+    font-family:var(--mono); font-size:11px; color:var(--steel-dim);
+    text-transform:uppercase; letter-spacing:.08em; margin-bottom:10px;
+  }
+  .demo-col .v{
+    font-family:var(--mono); font-size:20px; font-weight:500;
+    white-space:pre; overflow-x:auto;
+  }
+  .demo-col.source .v{ color:var(--paper); }
+  .demo-col.token .v{ color:var(--cipher); }
+  .demo-arrow{
+    display:flex; flex-direction:column; align-items:center; gap:6px;
+    padding:0 22px; color:var(--steel-dim);
+  }
+  .demo-arrow svg{ width:26px; height:26px; }
+  .demo-arrow span{
+    font-family:var(--mono); font-size:9.5px; text-transform:uppercase; letter-spacing:.08em;
+  }
+  .demo-foot{
+    display:flex; flex-wrap:wrap; gap:10px 22px;
+    padding:14px 26px 20px; border-top:1px solid var(--line);
+    font-family:var(--mono); font-size:11.5px; color:var(--steel-dim);
+  }
+  .demo-foot b{ color:var(--steel); font-weight:500; }
+
+  @media (max-width:640px){
+    .demo-body{ grid-template-columns:1fr; gap:18px; text-align:left; }
+    .demo-arrow{ flex-direction:row; padding:0; }
+    .demo-arrow svg{ transform:rotate(90deg); }
+  }
+
+  /* ---------- live POC panel ---------- */
+  .poc-panel{
+    background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    padding:30px 28px;
+  }
+  .poc-row{
+    display:grid; grid-template-columns:auto 1fr auto; gap:18px; align-items:end;
+    margin-bottom:22px;
+  }
+  .poc-field.wide{ min-width:0; }
+  @media (max-width:760px){
+    .poc-row{ grid-template-columns:1fr; }
+  }
+  .poc-field label{
+    display:block; font-family:var(--mono); font-size:11px; text-transform:uppercase;
+    letter-spacing:.07em; color:var(--steel-dim); margin-bottom:8px;
+  }
+  .poc-field select, .poc-field input{
+    width:100%; background:var(--panel-2); border:1px solid var(--line); border-radius:8px;
+    color:var(--paper); font-family:var(--mono); font-size:14.5px; padding:10px 12px;
+    outline:none; transition:border-color .15s ease;
+  }
+  .poc-field select{ min-width:170px; }
+  .poc-field input:focus, .poc-field select:focus{ border-color:var(--cipher); }
+  .poc-actions{
+    display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:6px;
+  }
+  .poc-actions button{ font-family:var(--sans); cursor:pointer; border-width:1px; border-style:solid; }
+  .poc-status{
+    font-family:var(--mono); font-size:12.5px; color:var(--steel-dim);
+  }
+  .poc-status.err{ color:var(--danger); }
+  .poc-result{
+    margin-top:20px; padding-top:20px; border-top:1px solid var(--line);
+    display:grid; gap:12px;
+  }
+  .poc-result-row{
+    display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap;
+  }
+  .poc-result-row .k{
+    font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.07em;
+    color:var(--steel-dim);
+  }
+  .poc-result-row .v{
+    font-family:var(--mono); font-size:18px; font-weight:500; color:var(--cipher);
+    word-break:break-all;
+  }
+  .poc-note{
+    margin:20px 0 0; font-size:13px; color:var(--steel-dim); line-height:1.6;
+  }
+  .poc-note code{
+    font-family:var(--mono); background:var(--panel-2); padding:1px 6px; border-radius:4px;
+    color:var(--paper-dim);
+  }
+
+  /* ---------- full-document demo ---------- */
+  .doc-demo{
+    margin-top:20px; background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    padding:30px 28px;
+  }
+  .doc-demo-head{
+    display:flex; justify-content:space-between; align-items:flex-end; gap:30px; flex-wrap:wrap;
+    margin-bottom:24px;
+  }
+  .doc-demo-head h3{ font-size:18px; margin:0 0 8px; font-weight:600; }
+  .doc-demo-head p{ margin:0; font-size:13.5px; color:var(--steel); max-width:560px; }
+  .doc-demo-key{ min-width:200px; }
+  .doc-demo-key label{
+    display:block; font-family:var(--mono); font-size:11px; text-transform:uppercase;
+    letter-spacing:.07em; color:var(--steel-dim); margin-bottom:8px;
+  }
+  .doc-demo-key input{
+    width:100%; background:var(--panel-2); border:1px solid var(--line); border-radius:8px;
+    color:var(--paper); font-family:var(--mono); font-size:14px; padding:9px 12px; outline:none;
+  }
+  .doc-demo-key input:focus{ border-color:var(--cipher); }
+
+  .doc-table-wrap{ overflow-x:auto; margin-bottom:22px; border:1px solid var(--line); border-radius:10px; }
+  table.doc-table{ width:100%; border-collapse:collapse; font-size:13.5px; min-width:560px; }
+  table.doc-table thead th{
+    text-align:left; font-family:var(--mono); font-size:10.5px; text-transform:uppercase;
+    letter-spacing:.07em; color:var(--steel-dim); background:var(--panel-2);
+    padding:11px 16px; border-bottom:1px solid var(--line); white-space:nowrap;
+  }
+  table.doc-table tbody td{
+    padding:11px 16px; border-bottom:1px solid var(--line); vertical-align:middle;
+  }
+  table.doc-table tbody tr:last-child td{ border-bottom:none; }
+  table.doc-table td.field{ font-weight:600; color:var(--paper); white-space:nowrap; }
+  table.doc-table td.method{ color:var(--steel-dim); font-size:12.5px; }
+  table.doc-table td.original{ font-family:var(--mono); color:var(--steel); }
+  table.doc-table td.protected{ font-family:var(--mono); color:var(--cipher); font-weight:500; }
+  table.doc-table td.protected .placeholder{ color:var(--steel-dim); font-family:var(--sans); }
+  table.doc-table tr.verified td.protected{ color:var(--seal); }
+  table.doc-table td.protected .mark{ font-family:var(--sans); font-size:12px; margin-left:8px; color:var(--seal); }
+
+
+  /* ---------- enhanced POC workbench ---------- */
+  .poc-tabs{
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;
+    margin:0 0 28px;padding:10px;
+    background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.008));
+    border:1px solid var(--line);border-radius:16px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.025),0 14px 34px rgba(0,0,0,.18)
+  }
+  .poc-tab{
+    position:relative;display:flex;align-items:center;gap:10px;min-height:58px;
+    border:1px solid #292929;background:linear-gradient(180deg,#151515,#101010);
+    color:var(--steel);padding:10px 12px;border-radius:11px;
+    font:500 11.5px/1.25 var(--mono);cursor:pointer;text-align:left;
+    transition:transform .18s ease,border-color .18s ease,background .18s ease,color .18s ease,box-shadow .18s ease
+  }
+  .poc-tab:hover{
+    transform:translateY(-2px);color:var(--paper);border-color:#3a4658;
+    background:linear-gradient(180deg,#191c21,#111318);
+    box-shadow:0 9px 22px rgba(0,0,0,.22)
+  }
+  .poc-tab .tab-icon{
+    width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:8px;
+    color:#8fa7c9;background:rgba(91,155,245,.07);border:1px solid rgba(91,155,245,.16)
+  }
+  .poc-tab .tab-icon svg{width:16px;height:16px}
+  .poc-tab .tab-copy{min-width:0;display:flex;flex-direction:column;gap:2px}
+  .poc-tab .tab-no{font-size:9.5px;letter-spacing:.1em;color:var(--steel-dim)}
+  .poc-tab .tab-label{font:600 11.5px/1.2 var(--sans);color:inherit;white-space:normal}
+  .poc-tab.active{
+    color:#fff;border-color:rgba(91,155,245,.58);
+    background:linear-gradient(145deg,rgba(91,155,245,.22),rgba(60,120,216,.08));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 8px 24px rgba(60,120,216,.13)
+  }
+  .poc-tab.active::after{
+    content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;border-radius:2px;
+    background:linear-gradient(90deg,transparent,var(--cipher),transparent);box-shadow:0 0 12px rgba(91,155,245,.65)
+  }
+  .poc-tab.active .tab-icon{color:#dbeafe;background:rgba(91,155,245,.18);border-color:rgba(91,155,245,.38)}
+  .poc-tab.active .tab-no{color:#8ebcff}
+  .poc-tab:focus-visible{outline:2px solid var(--cipher);outline-offset:2px}
+  @media(max-width:980px){.poc-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.poc-tab:last-child{grid-column:span 2}}
+  @media(max-width:560px){.poc-tabs{grid-template-columns:1fr;padding:8px}.poc-tab:last-child{grid-column:auto}.poc-tab{min-height:54px}}
+  .poc-view[hidden]{display:none!important}
+  .poc-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:18px 0}
+  .poc-metric{background:var(--panel-2);padding:13px 15px}.poc-metric b{display:block;font:600 18px var(--mono);color:var(--paper)}.poc-metric span{font:11px var(--mono);color:var(--steel-dim);text-transform:uppercase;letter-spacing:.06em}
+  .privacy-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.privacy-box{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}.privacy-box label{display:block;font:11px var(--mono);color:var(--steel-dim);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px}.privacy-box textarea{width:100%;min-height:180px;resize:vertical;background:#0c0c0c;color:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px;font:13px/1.6 var(--mono);outline:none}.privacy-box textarea:focus{border-color:var(--cipher)}
+  .entity-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.entity-chip{font:10.5px var(--mono);border:1px solid rgba(91,155,245,.3);color:var(--cipher);background:rgba(91,155,245,.07);padding:4px 7px;border-radius:999px}
+  .audit-log{max-height:220px;overflow:auto;background:#090909;border:1px solid var(--line);border-radius:9px;padding:8px 12px;font:11.5px/1.7 var(--mono);color:var(--steel)}.audit-log div{border-bottom:1px dashed #222;padding:5px 0}.audit-log div:last-child{border-bottom:0}.audit-log b{color:var(--paper-dim);font-weight:500}
+  .api-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.codebox{margin:0;background:#090909;border:1px solid var(--line);border-radius:9px;padding:14px;min-height:220px;overflow:auto;white-space:pre-wrap;word-break:break-word;font:12px/1.55 var(--mono);color:var(--paper-dim)}
+  .risk-banner{display:flex;align-items:center;gap:10px;margin:14px 0;padding:10px 12px;border:1px solid rgba(212,169,79,.3);background:rgba(212,169,79,.06);border-radius:8px;font-size:12.5px;color:var(--paper-dim)}
+  .risk-dot{width:8px;height:8px;border-radius:50%;background:var(--seal);box-shadow:0 0 12px rgba(212,169,79,.45)}
+  @media(max-width:760px){.poc-metrics{grid-template-columns:repeat(2,1fr)}.privacy-grid,.api-grid{grid-template-columns:1fr}}
+
+  /* ---------- section scaffolding ---------- */
+  section{ position:relative; z-index:2; padding:88px 0; border-bottom:1px solid var(--line); }
+  section.tight{ padding:72px 0; }
+  section:last-of-type{ border-bottom:none; }
+
+  #poc{ border-radius:18px; }
+  #poc.spotlight{ animation:pocBlink .5s steps(1,end) 6; }
+  @keyframes pocBlink{
+    0%, 49%   { box-shadow:0 0 0 4px #22c55e, 0 0 0 4px #22c55e inset, 0 0 46px rgba(34,197,94,.5); }
+    50%, 100% { box-shadow:0 0 0 0 transparent; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    #poc.spotlight{ animation:none; box-shadow:0 0 0 4px #22c55e, 0 0 0 4px #22c55e inset, 0 0 46px rgba(34,197,94,.5); }
+  }
+
+  .kicker{
+    font-family:var(--mono); font-size:12px; letter-spacing:.09em; text-transform:uppercase;
+    color:var(--cipher); margin:0 0 14px;
+  }
+  h2{
+    font-family:var(--display);
+    font-size:clamp(26px, 3.2vw, 36px); font-weight:700; letter-spacing:-.01em;
+    margin:0 0 16px; max-width:620px;
+  }
+  .section-lead{
+    color:var(--paper-dim); font-size:16.5px; max-width:640px; margin:0 0 44px;
+  }
+  .section-head{ margin-bottom:44px; }
+  .section-head.split{
+    display:flex; justify-content:space-between; align-items:flex-end; gap:40px; flex-wrap:wrap;
+  }
+
+  /* ---------- capability grid ---------- */
+  .grid{
+    display:grid; gap:1px; background:var(--line);
+    border:1px solid var(--line); border-radius:14px; overflow:hidden;
+  }
+  .grid.cols-3{ grid-template-columns:repeat(3,1fr); }
+  .grid.cols-4{ grid-template-columns:repeat(4,1fr); }
+  @media (max-width:860px){
+    .grid.cols-3, .grid.cols-4{ grid-template-columns:repeat(2,1fr); }
+  }
+  @media (max-width:560px){
+    .grid.cols-3, .grid.cols-4{ grid-template-columns:1fr; }
+  }
+  .cell{
+    background:var(--panel); padding:28px 26px;
+  }
+  .cell .idx{
+    font-family:var(--mono); font-size:11px; color:var(--cipher-dim); margin-bottom:14px;
+  }
+  .cell .icon{
+    width:34px; height:34px; margin-bottom:16px; color:var(--cipher);
+  }
+  .cell .icon svg{ width:100%; height:100%; }
+  .cell h3{
+    font-family:var(--display);
+    font-size:16.5px; font-weight:600; margin:0 0 10px; letter-spacing:-.005em;
+  }
+  .cell p{ margin:0; color:var(--steel); font-size:14.5px; }
+
+  /* ---------- flow diagram ---------- */
+  .flow{
+    display:flex; align-items:center; flex-wrap:wrap; gap:0;
+    background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    padding:28px 24px;
+  }
+  .flow-node{
+    font-family:var(--mono); font-size:12.5px; color:var(--paper);
+    background:var(--panel-2); border:1px solid var(--line);
+    padding:9px 14px; border-radius:8px; white-space:nowrap;
+  }
+  .flow-node.accent{
+    border-color:rgba(60,120,216,.4); color:var(--cipher); background:rgba(60,120,216,.06);
+  }
+  .flow-sep{
+    color:var(--steel-dim); padding:0 10px; font-size:14px; font-family:var(--mono);
+  }
+  @media (max-width:700px){
+    .flow{ flex-direction:column; align-items:flex-start; }
+    .flow-sep{ padding:8px 0; transform:rotate(90deg); }
+  }
+
+  .panel-note{
+    margin-top:20px; padding:16px 18px; border-radius:10px;
+    background:rgba(169,118,31,.06); border:1px solid rgba(169,118,31,.25);
+    font-size:13.5px; color:var(--paper-dim);
+  }
+  .panel-note b{ color:var(--seal); font-weight:600; }
+
+  /* ---------- two column ---------- */
+  .split-2{
+    display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:start;
+  }
+  @media (max-width:820px){ .split-2{ grid-template-columns:1fr; gap:36px; } }
+
+  .list-clean{ list-style:none; margin:0; padding:0; display:grid; gap:16px; }
+  .list-clean li{
+    display:flex; gap:12px; align-items:flex-start; font-size:15px; color:var(--paper-dim);
+  }
+  .list-clean li svg{ flex:none; margin-top:3px; width:16px; height:16px; color:var(--cipher); }
+  .list-clean b{ color:var(--paper); font-weight:600; }
+
+  /* ---------- platform chips ---------- */
+  .platform-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+  @media (max-width:760px){ .platform-grid{ grid-template-columns:repeat(2,1fr); } }
+  .platform-cell{ background:var(--panel); padding:24px 22px; }
+  .platform-cell .icon{ width:26px; height:26px; margin-bottom:14px; color:var(--cipher); }
+  .platform-cell .icon svg{ width:100%; height:100%; }
+  .platform-cell .p-name{ font-family:var(--mono); font-size:13px; color:var(--cipher); margin-bottom:12px; letter-spacing:.02em; }
+  .platform-cell ul{ margin:0; padding:0; list-style:none; display:grid; gap:6px; }
+  .platform-cell li{ font-size:13.5px; color:var(--steel); }
+
+  /* ---------- case study ---------- */
+  .case{
+    background:linear-gradient(180deg, var(--panel) 0%, var(--panel-2) 100%);
+    border:1px solid var(--line); border-radius:16px;
+    padding:44px 40px;
+  }
+  @media (max-width:640px){ .case{ padding:32px 22px; } }
+  .case-tag{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--mono); font-size:11.5px; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--seal); border:1px solid rgba(169,118,31,.35); background:rgba(169,118,31,.08);
+    padding:5px 11px; border-radius:100px; margin-bottom:20px;
+  }
+  .case h3{ font-family:var(--display); font-size:24px; margin:0 0 14px; font-weight:700; max-width:640px; }
+  .case p.desc{ color:var(--paper-dim); max-width:680px; margin:0 0 34px; font-size:15.5px; }
+  .case-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:26px 40px; margin-bottom:34px; }
+  @media (max-width:640px){ .case-grid{ grid-template-columns:1fr; } }
+  .case-item h4{ font-size:14.5px; margin:0 0 8px; font-family:var(--mono); color:var(--paper); font-weight:500; }
+  .case-item p{ margin:0; font-size:14px; color:var(--steel); }
+
+  /* ---------- use cases ---------- */
+  .usecase-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+  @media (max-width:860px){ .usecase-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px){ .usecase-grid{ grid-template-columns:1fr; } }
+  .uc{ background:var(--panel); padding:24px; }
+  .uc h4{ font-family:var(--display); font-size:14.5px; margin:0 0 8px; font-weight:600; }
+  .uc p{ margin:0; font-size:13.5px; color:var(--steel); }
+
+  /* ---------- why ---------- */
+  .why-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:28px 32px; }
+  @media (max-width:760px){ .why-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:520px){ .why-grid{ grid-template-columns:1fr; } }
+  .why-item h4{
+    font-family:var(--display);
+    font-size:15px; margin:0 0 8px; font-weight:600;
+    display:flex; align-items:center; gap:9px;
+  }
+  .why-item h4::before{
+    content:""; width:5px; height:5px; border-radius:50%; background:var(--cipher); flex:none;
+  }
+  .why-item p{ margin:0; font-size:13.5px; color:var(--steel); padding-left:14px; }
+
+  /* ---------- closing CTA ---------- */
+  .closing{
+    text-align:left;
+  }
+  .closing h2{ margin:0 0 16px; max-width:640px; }
+  .closing p{ color:var(--paper-dim); max-width:640px; margin:0 0 36px; font-size:16px; }
+  .closing .hero-ctas{ justify-content:flex-start; margin-bottom:0; }
+  .closing .kicker-centered{ text-align:left; }
+
+  /* ---------- footer ---------- */
+  footer{ padding:48px 0 60px; }
+  .foot-grid{
+    display:flex; justify-content:space-between; gap:40px; flex-wrap:wrap;
+    padding-top:36px; border-top:1px solid var(--line);
+  }
+  .foot-brand{ max-width:320px; }
+  .foot-brand .brand{ margin-bottom:14px; }
+  .foot-brand p{ color:var(--steel); font-size:13.5px; margin:0; }
+  .foot-cols{ display:flex; gap:56px; flex-wrap:wrap; }
+  .foot-col h5{
+    font-family:var(--mono); font-size:11.5px; text-transform:uppercase; letter-spacing:.07em;
+    color:var(--steel-dim); margin:0 0 14px; font-weight:500;
+  }
+  .foot-col a{
+    display:block; font-size:13.5px; color:var(--paper-dim); text-decoration:none;
+    margin-bottom:10px;
+  }
+  .foot-col a:hover{ color:var(--cipher); }
+  .foot-bottom{
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+    margin-top:40px; padding-top:20px; border-top:1px solid var(--line);
+    font-size:12.5px; color:var(--steel-dim); font-family:var(--mono);
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{ opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; animation:none !important; scroll-behavior:auto !important; }
+    .reveal{ opacity:1; transform:none; }
+  }
+
+  @media (max-width:820px){
+    nav.links{ display:none; }
+  }
+
+  /* Enhanced live-demo CTA + uploaded document previews */
+  #tryItLive.try-live{
+    border:2px solid #22c55e; color:#dcfce7; background:rgba(34,197,94,.06);
+    box-shadow:0 0 0 0 rgba(34,197,94,.65);
+    animation:tryLivePulse 1.15s ease-in-out infinite;
+  }
+  #tryItLive.try-live:hover{background:rgba(34,197,94,.13);border-color:#4ade80;color:#fff;box-shadow:0 0 24px rgba(34,197,94,.38)}
+  @keyframes tryLivePulse{
+    0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.55),0 0 10px rgba(34,197,94,.18);border-color:#22c55e}
+    50%{box-shadow:0 0 0 5px rgba(34,197,94,.08),0 0 24px rgba(34,197,94,.42);border-color:#86efac}
+  }
+  .doc-view-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:18px 0 12px}
+  .doc-view-toggle{display:inline-flex;padding:4px;background:#0b0b0b;border:1px solid var(--line);border-radius:9px;gap:4px}
+  .doc-view-toggle button{border:0;border-radius:6px;background:transparent;color:var(--steel);padding:7px 11px;font:11.5px var(--mono);cursor:pointer}
+  .doc-view-toggle button.active{background:rgba(91,155,245,.14);color:var(--paper);box-shadow:inset 0 0 0 1px rgba(91,155,245,.28)}
+  .doc-preview-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .doc-preview-card{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}
+  .doc-preview-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line);font:11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--steel-dim)}
+  .doc-preview-head .state{color:var(--cipher)}
+  .doc-canvas-area,.doc-html-area{background:#e9edf2;color:#111;min-height:390px;max-height:600px;overflow:auto;padding:18px}
+  .doc-html-paper{max-width:760px;margin:0 auto;background:#fff;color:#111;min-height:340px;padding:34px 38px;box-shadow:0 8px 24px rgba(0,0,0,.15);font:14px/1.55 Arial,sans-serif}
+  .doc-html-paper pre{white-space:pre-wrap;word-break:break-word;font:13px/1.55 var(--mono);margin:0}
+  .pdf-page{display:block;max-width:100%;height:auto;margin:0 auto 18px;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.16)}
+  .doc-text-area{display:none}
+  .doc-text-area textarea{width:100%;min-height:390px;resize:vertical;background:#0c0c0c;color:var(--paper);border:0;padding:16px;font:13px/1.6 var(--mono);outline:none}
+  .doc-preview-grid.text-mode .doc-canvas-area,.doc-preview-grid.text-mode .doc-html-area{display:none}
+  .doc-preview-grid.text-mode .doc-text-area{display:block}
+  @media(max-width:780px){.doc-preview-grid{grid-template-columns:1fr}.doc-canvas-area,.doc-html-area{max-height:520px}}
+
+
+  /* Reduced primary hero headline height */
+  .hero h1{
+    font-size:clamp(30px, 4.15vw, 46px);
+    line-height:1.06;
+  }
+
+
+  /* Match hero statement height to section heading typography */
+  .hero h1{
+    font-size:clamp(26px, 3.2vw, 36px);
+    line-height:1.2;
+    font-weight:700;
+    letter-spacing:-.01em;
+  }
+  .hero h1 em{
+    font-size:inherit;
+    line-height:inherit;
+  }
+
+  /* ---------- document → Dynamic Guard handoff ---------- */
+  .doc-to-guard{margin:16px 0 4px;padding:16px 18px;border:1px solid rgba(74,222,128,.34);border-radius:11px;background:linear-gradient(135deg,rgba(34,197,94,.08),rgba(91,155,245,.045));display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  .doc-to-guard[hidden]{display:none!important}
+  .doc-to-guard div{min-width:220px;flex:1}
+  .doc-to-guard b{display:block;margin-bottom:3px;color:#dcfce7;font:600 13.5px var(--sans)}
+  .doc-to-guard span{display:block;color:var(--steel);font-size:12.5px;line-height:1.5}
+  .guard-transfer-btn{background:#1b8b4b;border-color:#2fbf69;box-shadow:0 8px 22px -10px rgba(34,197,94,.55)}
+  .guard-transfer-btn:hover{background:#229e58;box-shadow:0 10px 26px -10px rgba(34,197,94,.72)}
+  @media(max-width:640px){.doc-to-guard{align-items:stretch}.guard-transfer-btn{width:100%;justify-content:center;text-align:center}}
+
+  .poc-view.guard-handoff-flash .guard-lab{animation:guardHandoffFlash .75s ease 2}
+  @keyframes guardHandoffFlash{0%,100%{filter:none}50%{filter:drop-shadow(0 0 13px rgba(74,222,128,.45))}}
+
+  /* ---------- layout utilities & visual polish ---------- */
+  .hero-bordered { border-bottom: 1px solid var(--line); }
+  .no-border { border-bottom: 0; }
+  .mb-0 { margin-bottom: 0; }
+  .mb-8 { margin-bottom: 8px; }
+  .mt-12 { margin-top: 12px; }
+  .mt-14 { margin-top: 14px; }
+  .mt-16 { margin-top: 16px; }
+  .mt-48 { margin-top: 48px; }
+  .mb-18 { margin-bottom: 18px; }
+  .mb-34 { margin-bottom: 34px; }
+
+  .upload-zone {
+    margin: 4px 0 22px;
+    padding: 22px;
+    border: 1px dashed var(--cipher-dim);
+    border-radius: 12px;
+    background: rgba(60, 120, 216, .05);
+  }
+
+  .preview-label { font: 12px var(--mono); color: var(--steel); }
+  .sample-label {
+    margin: 4px 0 10px;
+    color: var(--steel-dim);
+    font: 11px var(--mono);
+    letter-spacing: .07em;
+    text-transform: uppercase;
+  }
+  .audit-label {
+    display: block;
+    margin: 18px 0 8px;
+    color: var(--steel-dim);
+    font: 11px var(--mono);
+    letter-spacing: .07em;
+    text-transform: uppercase;
+  }
+  .subhead-compact { margin: 0 0 10px; font-size: 17px; }
+  .body-muted { margin: 0; color: var(--steel); font-size: 14.5px; }
+  .icon.icon-lg { width: 40px; height: 40px; margin-bottom: 20px; }
+  .icon.icon-seal { color: var(--seal); }
+  .kicker-centered { display: flex; justify-content: center; }
+  .mark.mark-muted { color: var(--steel-dim); }
+  .mark.mark-danger { color: var(--danger); }
+
+  /* Consistent card rhythm and typography */
+  .cell, .platform-cell, .uc, .poc-panel, .doc-demo, .case {
+    transition: border-color .18s ease, background-color .18s ease, transform .18s ease;
+  }
+  .cell:hover, .platform-cell:hover, .uc:hover {
+    background: #151515;
+  }
+  h1, h2, h3, h4, .product-name { text-wrap: balance; }
+  .section-lead, .lead, .cell p, .uc p, .why-item p { text-wrap: pretty; }
+
+  @media (max-width: 640px) {
+    .upload-zone { padding: 16px; }
+    .mt-48 { margin-top: 34px; }
+  }
+
+
+  /* Closing CTA aligned to the same heading rhythm as Why IntelliGuard */
+  .closing .section-head{ margin-bottom:44px; }
+  .closing .section-head .kicker{ margin:0 0 14px; }
+  .closing .section-head h2{ margin:0 0 16px; max-width:620px; }
+  .closing .section-head .section-lead{ margin:0; max-width:640px; }
+  .closing .hero-ctas{ margin:0; justify-content:flex-start; }
+
+
+  /* ---------- Dynamic AI Guard POC ---------- */
+  .guard-lab{display:grid;grid-template-columns:.9fr 1.1fr;gap:20px;align-items:stretch}
+  .guard-controls,.guard-visual{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:20px}
+  .guard-controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.guard-controls .full{grid-column:1/-1}
+  .guard-controls label{display:block;font:11px var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--steel-dim);margin-bottom:7px}
+  .guard-controls select{width:100%;background:#0c0c0c;color:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 11px;font:13px var(--sans)}
+  .guard-decision{margin-top:16px;border:1px solid rgba(91,155,245,.28);background:rgba(91,155,245,.06);border-radius:10px;padding:15px}.guard-decision b{display:block;font:600 20px var(--sans);color:var(--paper);margin:4px 0}.guard-decision span{font:12px var(--mono);color:var(--steel)}
+  .guard-svg{width:100%;height:auto;display:block;min-height:310px}.guard-svg text{font-family:var(--mono)}
+  .guard-path{stroke:#5b9bf5;stroke-width:2;stroke-dasharray:7 7;animation:guardFlow 1.3s linear infinite}.guard-node{fill:#111;stroke:#2a2a2a;stroke-width:1.2}.guard-node.active{stroke:#5b9bf5;filter:drop-shadow(0 0 7px rgba(91,155,245,.45))}.guard-node.key{stroke:#d4a94f}.guard-node.block{stroke:#e0715a}
+  @keyframes guardFlow{to{stroke-dashoffset:-28}}
+  .key-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.key-pill{border:1px solid var(--line);border-radius:8px;padding:9px 10px;font:11px var(--mono);color:var(--steel)}.key-pill.on{border-color:rgba(212,169,79,.5);color:var(--seal);background:rgba(212,169,79,.06)}
+  @media(max-width:820px){.guard-lab{grid-template-columns:1fr}.guard-controls{grid-template-columns:1fr}.guard-controls .full{grid-column:auto}}
+
+
+/* Featured POC mode — Dynamic Guard */
+.poc-tab[data-poc-tab="guard"]{
+  position:relative;
+  border-color:rgba(34,197,94,.58);
+  background:linear-gradient(145deg,rgba(34,197,94,.13),rgba(91,155,245,.07));
+  box-shadow:inset 0 0 0 1px rgba(34,197,94,.08),0 10px 28px -20px rgba(34,197,94,.8);
+}
+.poc-tab[data-poc-tab="guard"]::after{
+  content:"FEATURED";
+  position:absolute; top:7px; right:8px;
+  padding:3px 6px; border-radius:999px;
+  background:rgba(34,197,94,.14); border:1px solid rgba(34,197,94,.4);
+  color:#86efac; font:600 8px/1 var(--mono); letter-spacing:.08em;
+}
+.poc-tab[data-poc-tab="guard"] .tab-icon{color:#86efac}
+.poc-tab[data-poc-tab="guard"]:hover{
+  border-color:#4ade80;
+  background:linear-gradient(145deg,rgba(34,197,94,.19),rgba(91,155,245,.1));
+  box-shadow:0 12px 30px -18px rgba(34,197,94,.7);
+}
+.poc-tab[data-poc-tab="guard"].active{
+  border-color:#4ade80;
+  background:linear-gradient(145deg,rgba(34,197,94,.23),rgba(91,155,245,.12));
+  box-shadow:inset 0 0 0 1px rgba(74,222,128,.18),0 0 0 1px rgba(34,197,94,.12),0 12px 34px -18px rgba(34,197,94,.9);
+}
+.poc-tab[data-poc-tab="guard"].active::before{background:#4ade80;box-shadow:0 0 14px rgba(74,222,128,.8)}
+
+  /* ---------- Full Dynamic Guard data simulator ---------- */
+  .guard-data-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+  .guard-data-card{background:#0b0b0b;border:1px solid var(--line);border-radius:11px;overflow:hidden;min-width:0}
+  .guard-data-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);font:10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--steel-dim)}
+  .guard-data-head b{font-weight:600;color:var(--paper-dim)}
+  .guard-data-body{padding:13px 14px;font:12px/1.65 var(--mono);color:var(--paper-dim);white-space:pre-wrap;word-break:break-word;min-height:142px}
+  .guard-data-body.protected{color:#8fc1ff}
+  .guard-data-body.blocked{color:#f39a86}
+  .guard-policy-table{margin-top:14px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .guard-policy-row{display:grid;grid-template-columns:110px 1fr 145px;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line);font:11px/1.45 var(--mono);align-items:center}
+  .guard-policy-row:last-child{border-bottom:0}.guard-policy-row.head{background:#0b0b0b;color:var(--steel-dim);text-transform:uppercase;letter-spacing:.05em;font-size:9.5px}.guard-policy-row .field{color:var(--paper-dim)}.guard-policy-row .value{color:var(--steel);overflow-wrap:anywhere}.guard-policy-row .action{color:var(--cipher)}
+  .guard-policy-row.blocked .action{color:var(--danger)}
+  .guard-key-detail{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:9px}
+  .guard-key-detail div{padding:8px 9px;border:1px solid var(--line);border-radius:7px;background:#0b0b0b;font:10px/1.4 var(--mono);color:var(--steel-dim)}.guard-key-detail b{display:block;color:var(--seal);font-weight:500;margin-bottom:2px}
+  .guard-audit{margin-top:14px;max-height:150px;overflow:auto;background:#090909;border:1px solid var(--line);border-radius:9px;padding:8px 11px;font:10.5px/1.6 var(--mono);color:var(--steel)}.guard-audit div{padding:4px 0;border-bottom:1px dashed #222}.guard-audit div:last-child{border-bottom:0}
+  @media(max-width:700px){.guard-data-grid{grid-template-columns:1fr}.guard-policy-row{grid-template-columns:90px 1fr}.guard-policy-row .action{grid-column:2}.guard-policy-row.head{display:none}.guard-key-detail{grid-template-columns:1fr}}
+
+
+
+  /* ---------- POC navigation: tactile application buttons ---------- */
+  .poc-tabs{
+    display:grid;
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    gap:12px;
+    padding:0;
+    background:transparent;
+    border:0;
+    border-radius:0;
+    overflow:visible;
+  }
+  .poc-tab{
+    position:relative;
+    min-height:72px;
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+    gap:11px;
+    padding:13px 15px;
+    border:1px solid #343b46;
+    border-bottom-color:#242a32;
+    border-radius:11px;
+    background:linear-gradient(180deg,#242a33 0%,#171b21 100%);
+    color:#d7dce4;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.055),0 7px 16px rgba(0,0,0,.24);
+    font-family:var(--sans);
+    font-size:13px;
+    font-weight:650;
+    line-height:1.18;
+    text-align:left;
+    cursor:pointer;
+    transform:translateY(0);
+    transition:transform .16s ease,border-color .16s ease,background .16s ease,box-shadow .16s ease,color .16s ease;
+  }
+  .poc-tab:hover{
+    transform:translateY(-2px);
+    border-color:#536172;
+    background:linear-gradient(180deg,#2d3540 0%,#1c222a 100%);
+    color:#fff;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 11px 24px rgba(0,0,0,.30);
+  }
+  .poc-tab:active{transform:translateY(0);box-shadow:inset 0 2px 5px rgba(0,0,0,.35),0 3px 8px rgba(0,0,0,.2)}
+  .poc-tab:focus-visible{outline:2px solid var(--cipher);outline-offset:3px}
+  .poc-tab.active{
+    color:#fff;
+    border-color:#5b9bf5;
+    background:linear-gradient(180deg,#245a9e 0%,#173d70 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 0 1px rgba(91,155,245,.16),0 10px 24px rgba(31,95,175,.28);
+  }
+  .poc-tab svg{
+    flex:0 0 auto;
+    width:25px;
+    height:25px;
+    padding:5px;
+    border-radius:7px;
+    background:rgba(255,255,255,.055);
+    border:1px solid rgba(255,255,255,.08);
+    color:#8eb9f5;
+  }
+  .poc-tab.active svg{background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.16);color:#fff}
+  .poc-tab .tab-num,
+  .poc-tab .step,
+  .poc-tab [class*="num"]{
+    color:#8f9aaa;
+    font-family:var(--mono);
+    font-size:10px;
+    font-weight:600;
+    letter-spacing:.07em;
+  }
+  .poc-tab.active .tab-num,
+  .poc-tab.active .step,
+  .poc-tab.active [class*="num"]{color:#dbeafe}
+
+  /* Keep Dynamic Guard visually featured while retaining button behavior. */
+  .poc-tab[data-poc-tab="guard"]{
+    border-color:rgba(74,222,128,.52);
+    background:linear-gradient(180deg,#183326 0%,#10251b 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.055),0 7px 18px rgba(16,90,49,.18);
+  }
+  .poc-tab[data-poc-tab="guard"]:hover{background:linear-gradient(180deg,#204630 0%,#143020 100%);border-color:#4ade80}
+  .poc-tab[data-poc-tab="guard"].active{background:linear-gradient(180deg,#197443 0%,#10502e 100%);border-color:#67e89a;box-shadow:inset 0 1px 0 rgba(255,255,255,.11),0 0 0 1px rgba(74,222,128,.13),0 10px 25px rgba(20,125,69,.27)}
+  .poc-tab[data-poc-tab="guard"] svg{color:#86efac;background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.16)}
+  .poc-tab[data-poc-tab="guard"].active svg{color:#fff;background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.17)}
+
+  @media(max-width:980px){.poc-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(max-width:680px){.poc-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.poc-tab{min-height:66px}}
+  @media(max-width:430px){.poc-tabs{grid-template-columns:1fr}.poc-tab{min-height:58px}}
+
+  .guard-run-status{margin-left:12px}
+  @media(max-width:560px){.guard-run-status{width:100%;margin-left:0;margin-top:4px}}
+
+  /* ---------- visual polish ---------- */
+  h1, h2, h3, h4, .product-name, .tab-label{
+    font-family:var(--display);
+    text-wrap:balance;
+  }
+  h2{
+    font-family:var(--display);
+    font-weight:700;
+    letter-spacing:-.03em;
+    line-height:1.15;
+  }
+  h3{
+    font-family:var(--display);
+    font-weight:600;
+    letter-spacing:-.02em;
+  }
+  .kicker, .eyebrow, .tab-no, .poc-field label, .demo-col .k{
+    letter-spacing:.08em;
+  }
+  .section-lead, .lead, .cell p, .uc p, .why-item p, .body-muted{
+    text-wrap:pretty;
+    line-height:1.65;
+  }
+  .cta{
+    border-radius:10px;
+    letter-spacing:.01em;
+    box-shadow:0 1px 0 rgba(255,255,255,.12) inset, 0 10px 28px -14px rgba(61,125,224,.55);
+  }
+  .cta.ghost{
+    box-shadow:none;
+  }
+  .demo, .poc-panel, .doc-demo, .case, .grid, .platform-grid, .usecase-grid{
+    border-radius:var(--radius);
+    box-shadow:var(--shadow-soft);
+  }
+  .demo{
+    border-color:rgba(107,164,248,.18);
+    box-shadow:var(--shadow-soft), var(--glow-cipher);
+  }
+  .cell, .platform-cell, .uc, .privacy-box, .guard-controls, .guard-visual, .guard-data-card{
+    transition:background .2s ease, border-color .2s ease, transform .2s ease;
+  }
+  .cell:hover, .platform-cell:hover, .uc:hover{
+    background:#151a24;
+  }
+  .hero h1{
+    font-family:var(--display);
+    font-weight:700;
+    letter-spacing:-.03em;
+    line-height:1.12;
+  }
+  .hero h1 em{
+    font-style:italic;
+    font-weight:500;
+    color:var(--steel);
+    letter-spacing:-.02em;
+  }
+  .hero p.lead{
+    font-size:clamp(16px, 1.5vw, 18.5px);
+    line-height:1.65;
+    color:var(--paper-dim);
+    font-weight:450;
+  }
+  .flow{
+    border-radius:var(--radius);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.03);
+  }
+  .flow-node{
+    font-weight:500;
+    letter-spacing:.01em;
+  }
+  input, select, textarea, button{
+    font-family:inherit;
+  }
+  .poc-field input, .poc-field select, .doc-demo-key input, .privacy-box textarea{
+    border-radius:var(--radius-sm);
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  .poc-field input:focus, .poc-field select:focus, .doc-demo-key input:focus, .privacy-box textarea:focus{
+    box-shadow:0 0 0 3px rgba(107,164,248,.18);
+  }
+  .mark{
+    border-radius:8px;
+  }
+  .case{
+    border-radius:18px;
+    border-color:rgba(107,164,248,.16);
+  }
+  .panel-note, .demo-env-banner, .risk-banner{
+    border-radius:12px;
+  }
+  section{
+    position:relative;
+  }
+  .reveal{
+    transition:opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1);
+  }
+
+/* ---------- POC refinement: concise product flow ---------- */
+.poc-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:20px 0 18px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0c0e11}
+.poc-flow-step{position:relative;padding:13px 14px 12px 42px;min-height:62px;border-right:1px solid var(--line)}
+.poc-flow-step:last-child{border-right:0}.poc-flow-step b{display:block;font:650 12px/1.2 var(--sans);color:var(--paper);margin-bottom:4px}.poc-flow-step span{display:block;font:10px/1.35 var(--mono);color:var(--steel-dim)}
+.poc-flow-no{position:absolute!important;left:13px;top:14px;width:21px;height:21px;display:grid!important;place-items:center;border:1px solid rgba(91,155,245,.35);border-radius:50%;background:rgba(91,155,245,.09);color:#8ebcff!important;font:600 9px/1 var(--mono)!important}
+.poc-flow-step:last-child .poc-flow-no{border-color:rgba(74,222,128,.4);background:rgba(74,222,128,.09);color:#86efac!important}
+.poc-intro-note{margin:0 0 16px;font:11px/1.55 var(--mono);color:var(--steel-dim)}
+@media(max-width:820px){.poc-flow{grid-template-columns:1fr}.poc-flow-step{border-right:0;border-bottom:1px solid var(--line);min-height:auto}.poc-flow-step:last-child{border-bottom:0}}
+
+
+  .demo-source-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}.demo-source-bar .source-note{font:11px var(--mono);color:var(--steel-dim);margin-left:auto}.code-input{width:100%;min-height:290px;resize:vertical;background:#090909;color:var(--paper);border:0;outline:0;padding:16px;font:12px/1.65 var(--mono);box-sizing:border-box}.guard-input{width:100%;min-height:145px;resize:vertical;background:#0c0c0c;color:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px;font:12px/1.55 var(--mono);margin-bottom:12px}.mini-action{border:1px solid var(--line);background:var(--panel-2);color:var(--paper-dim);border-radius:7px;padding:7px 10px;font:10.5px var(--mono);cursor:pointer}.mini-action:hover{border-color:var(--cipher);color:var(--paper)}
+
+
+/* ---------- Guided POC help, examples & scenario presets ---------- */
+.help-tip{display:inline-grid;place-items:center;width:18px;height:18px;margin-left:6px;border:1px solid #465264;border-radius:50%;background:#11161d;color:#9fc5fb;font:700 10px/1 var(--mono);cursor:pointer;vertical-align:middle;transition:.15s ease}
+.help-tip:hover,.help-tip[aria-expanded="true"]{border-color:var(--cipher);color:#fff;background:rgba(107,164,248,.16)}
+.ig-popover{position:fixed;z-index:9999;width:min(320px,calc(100vw - 28px));padding:15px 16px;border:1px solid #39465a;border-radius:12px;background:#11161e;color:var(--paper-dim);box-shadow:0 18px 50px rgba(0,0,0,.55);font:13px/1.55 var(--sans)}
+.ig-popover[hidden]{display:none}.ig-popover b{display:block;color:#fff;font-size:13px;margin-bottom:5px}.ig-popover .ig-example{margin-top:9px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#0b0e13;color:#a9b6c8;font:11.5px/1.5 var(--mono)}
+.ig-popover button{margin-top:10px;border:1px solid rgba(107,164,248,.45);border-radius:7px;background:rgba(107,164,248,.12);color:#dbeafe;padding:7px 10px;font:600 11px var(--sans);cursor:pointer}
+.example-strip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px}.example-strip .strip-label{font:10.5px var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--steel-dim);margin-right:2px}.example-chip{border:1px solid #374252;border-radius:999px;background:#10151c;color:#bdc8d7;padding:6px 10px;font:600 11px var(--sans);cursor:pointer}.example-chip:hover,.example-chip.active{border-color:var(--cipher);background:rgba(107,164,248,.12);color:#fff}
+.sample-doc-btn{margin-left:4px}.guard-scenario-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#0c1016}.guard-scenario-bar label{font:10.5px var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--steel-dim)}.guard-scenario-bar select{min-width:220px;background:#0c0c0c;color:var(--paper);border:1px solid #384252;border-radius:8px;padding:8px 10px;font:12px var(--sans)}
+@media(max-width:640px){.ig-popover{left:14px!important;right:14px!important;bottom:14px!important;top:auto!important;width:auto}.guard-scenario-bar select{width:100%;min-width:0}}
+
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" integrity="sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js" integrity="sha384-/cXAMbzovUIKbBERjPmR3SnPTh8siWr5lsvFYj1Uq4XP0yaJUZJmsh0YXyGv5P0y" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+<link rel="stylesheet" href="/assets/site.css?v=1.0.0"><script src="/assets/config.js?v=1.0.0" defer></script><script src="/assets/site.js?v=1.0.0" defer></script></head>
+<body><is-header class="stick"><template shadowrootmode="open"><style>:host{all:initial;display:block;font-family:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:15px;line-height:1.5;color:#dfe8ee;-webkit-font-smoothing:antialiased}*{box-sizing:border-box}a{color:inherit;text-decoration:none}ul{list-style:none;margin:0;padding:0}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}:focus-visible{outline:2px solid #5cc8d2;outline-offset:2px;border-radius:4px}.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;color:#14222c;padding:8px 14px;z-index:9}.bar{background:#14222c;border-bottom:1px solid #26394680}.in{max-width:1320px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;gap:12px}.logo{display:block;flex:none}.logo img{display:block;height:40px;width:auto}nav.main{margin-left:auto;height:100%}.menu{display:flex;height:100%;align-items:center;gap:2px}.menu>li{height:100%;display:flex;align-items:center}.menu>li>a{display:flex;align-items:center;height:100%;padding:0 12px;font-weight:550;font-size:14.5px;white-space:nowrap;border-bottom:3px solid transparent;border-top:3px solid transparent}.menu>li:hover>a,.menu>li.open>a{color:#fff;background:#1c2e3a}.menu>li>a[aria-current]{border-bottom-color:#5cc8d2;color:#fff}.tg{width:24px;height:36px;margin-left:-12px;display:grid;place-items:center;opacity:.7}.tg:hover{opacity:1}.tg svg{width:10px}.cta{background:#5cc8d2;color:#0d1b24!important;height:auto!important;padding:9px 16px!important;border-radius:7px;border:0!important;margin-left:8px}.menu>li:hover>a.cta{background:#7bd6de}.ic{width:40px;height:40px;display:grid;place-items:center;border-radius:7px}.ic:hover{background:#1c2e3a}.ic svg{width:19px}.panel{position:absolute;top:68px;left:0;right:0;background:#182834;border-bottom:1px solid #2b4050;box-shadow:0 22px 40px #0006;visibility:hidden;opacity:0;transition:opacity .14s;z-index:5;max-height:calc(100vh - 68px);overflow:auto}.wrap{position:relative}.menu>li:hover .panel,.menu>li.open .panel{visibility:visible;opacity:1}.pin{max-width:1320px;margin:0 auto;padding:26px 24px 30px;display:grid;grid-template-columns:210px 1fr;gap:34px}.pin h2{font-size:21px;line-height:1.25;margin:0 0 8px;color:#fff;font-weight:650;letter-spacing:-.01em}.all{color:#7bd6de;font-weight:600;font-size:14px}.all:hover{text-decoration:underline}.cols{columns:4;column-gap:22px}.cols.few{columns:2;max-width:560px}.cols li{break-inside:avoid}.cols a{display:block;padding:7px 10px;margin-left:-10px;border-radius:6px;font-size:14.5px;color:#cfdbe3}.cols a:hover{background:#243845;color:#fff}.cols a[aria-current]{color:#7bd6de}.grp{display:grid;grid-template-columns:1fr 2.6fr;gap:34px}.grp h3{margin:0 0 8px;font-size:14px;color:#fff}.grp h3 a:hover{text-decoration:underline}.grp>div:first-child .cols{columns:1}.grp .cols{columns:3}.burger,.drawer{display:none}.drawer{position:absolute;left:0;right:0;top:68px;background:#14222c;max-height:calc(100dvh - 68px);overflow:auto;padding:8px 20px 28px;border-top:1px solid #26394a;box-shadow:0 22px 40px #0006;z-index:6}.drawer details{border-bottom:1px solid #26394a}.drawer summary,.drawer .solo{display:block;padding:14px 4px;font-size:17px;font-weight:600;cursor:pointer;list-style:none}.drawer .solo{border-bottom:1px solid #26394a}.drawer summary::-webkit-details-marker{display:none}.drawer summary:after{content:"+";float:right;font-weight:400;opacity:.7}.drawer details[open]>summary:after{content:"–"}.drawer details details{margin-left:12px;border:0}.drawer details details summary{font-size:15.5px;padding:10px 4px}.drawer li a{display:block;padding:10px 12px;color:#cfdbe3}@media(max-width:1180px){nav.main{display:none}.burger{display:grid;margin-left:auto;width:44px;height:44px;place-items:center}.burger svg{width:24px}.search{margin-left:0}.wrap.dopen .drawer{display:block}.ic.search{order:3}}@media(max-width:1280px) and (min-width:1181px){.menu>li>a{padding:0 9px;font-size:14px}}@media(max-width:560px){.in{padding:0 14px}.logo img{height:34px}}.foot{background:#14222c;color:#b9c8d2;font-size:14.5px}.fin{max-width:1320px;margin:0 auto;padding:52px 24px 30px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:34px}.fin img{height:44px;display:block;margin-bottom:16px}.fin h2{margin:0 0 12px;color:#fff;font-size:15px;font-weight:650}.fin li a{display:block;padding:5px 0}.fin a:hover{color:#fff;text-decoration:underline}.fin address{font-style:normal;line-height:1.7}.k{color:#8fa3b0;display:block;font-size:13px;margin-top:10px}.base{border-top:1px solid #263946}.base>div{max-width:1320px;margin:0 auto;padding:18px 24px;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;font-size:13.5px;color:#9fb1bd}.base a{margin-left:18px}.base a:hover{color:#fff}@media(max-width:1000px){.fin{grid-template-columns:1fr 1fr}}@media(max-width:560px){.fin{grid-template-columns:1fr;padding:38px 20px 24px}.base a:first-child{margin-left:0}}@media(prefers-reduced-motion:reduce){.panel{transition:none}}@media print{:host{display:none}}</style><a class="skip" href="#content">Skip to content</a><header class="wrap"><div class="bar"><div class="in"><a class="logo" href="/" aria-label="Intellisoft Technologies home"><img src="/assets/img/logo.webp" width="168" height="40" alt="Intellisoft Technologies"></a><nav class="main" aria-label="Main"><ul class="menu"><li><a data-top="1" href="/">Home</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Home menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Company</h2><a class="all" href="/">Home page</a></div><ul class="cols few"><li><a href="/home/about/">About</a></li><li><a href="/home/clients/">Clients</a></li><li><a href="/home/partners/">Partners</a></li><li><a href="/home/what-we-do/">What We Do</a></li><li><a href="/home/certifications/">Certifications</a></li><li><a href="/home/vendors/">Vendors</a></li></ul></div></div></li><li><a data-top="1" href="/services/">Services</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Services menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Services</h2><a class="all" href="/services/">All services</a></div><ul class="cols"><li><a href="/services/enterprise-ai-services/">Enterprise AI Services</a></li><li><a href="/services/generative-ai-llms/">Generative AI &amp; LLMs</a></li><li><a href="/services/machine-learning-ai-gpt/">Machine Learning &amp; AI GPT</a></li><li><a href="/services/aiaas/">AI as a Service</a></li><li><a href="/services/ai-data-center/">AI Data Center</a></li><li><a href="/services/geo-services/">Geo Services</a></li><li><a href="/services/federal-services/">Federal Services</a></li><li><a href="/services/cloud-professional-services/">Cloud Professional Services</a></li><li><a href="/services/cloud-data-services/">Cloud Data Services</a></li><li><a href="/services/data-analytics/">Data Analytics</a></li><li><a href="/services/consumer-data-analytic-system/">Consumer Data Analytic System</a></li><li><a href="/services/cybersecurity-services/">Cybersecurity Services</a></li><li><a href="/services/application-development-services/">Application Development</a></li><li><a href="/services/digital-transformation-e-commerce/">Digital Transformation &amp; E-Commerce</a></li><li><a href="/services/project-and-program-management/">Project &amp; Program Management</a></li></ul></div></div></li><li><a data-top="1" href="/products/">Products</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Products menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Products</h2><a class="all" href="/products/">All products</a></div><ul class="cols"><li><a href="/products/intellisoft-arctic/">Intellisoft Arctic</a></li><li><a href="/products/intelligaurd/">IntelliGuard</a></li><li><a href="/products/intelliextract/">IntelliExtract</a></li><li><a href="/products/intellidocs/">IntelliDocs</a></li><li><a href="/products/intellicosql/">IntelliCoSQL</a></li><li><a href="/products/intellierp/">IntelliERP</a></li><li><a href="/products/intellibooks/">IntelliBooks</a></li><li><a href="/products/intellitax/">IntelliTax</a></li><li><a href="/products/intelliinsure/">IntelliInsure</a></li><li><a href="/products/intelliscc/">IntelliSCC</a></li><li><a href="/products/intellicommerce/">IntelliCommerce</a></li><li><a href="/products/intellirebate/">IntelliRebate</a></li><li><a href="/products/intelllidelivery-app/">IntelliDelivery</a></li><li><a href="/products/intellihire/">IntelliHire</a></li><li><a href="/products/intelliems/">IntellEMS</a></li><li><a href="/products/intelliestate/">IntelliEstate</a></li><li><a href="/products/intellibuild/">IntelliBuild</a></li><li><a href="/products/intellicmms/">IntelliCMMS</a></li><li><a href="/products/intelligeoai/">IntelliGeoAI</a></li><li><a href="/products/intellihydro/">IntelliHydro</a></li><li><a href="/products/intellinourish/">IntelliNourish</a></li><li><a href="/products/rescueme/">RescueMe</a></li></ul></div></div></li><li><a data-top="1" href="/case-studies/">Case Studies</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Case Studies menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Case Studies</h2><a class="all" href="/case-studies/">All case studies</a></div><div class="grp"><div><h3><a href="/case-studies/federal/">Federal</a></h3><ul class="cols"><li><a href="/case-studies/federal/irs-modernized-electronic-filing-support/">IRS — Modernized Electronic Filing</a></li><li><a href="/case-studies/federal/irs-nonfiler-identification-process-modernization/">IRS — Nonfiler Identification</a></li><li><a href="/case-studies/federal/irs-middleware-operational-and-maintainence-support/">IRS — Middleware Operations &amp; Maintenance</a></li><li><a href="/case-studies/federal/uscis-transformation-service/">USCIS — Transformation Service</a></li><li><a href="/case-studies/federal/census-bureau-elastic-search/">Census Bureau — Elastic Search</a></li><li><a href="/case-studies/federal/cms-securing-snowflake-data-lake/">CMS — Securing Snowflake Data Lake</a></li><li><a href="/case-studies/federal/cms-affordable-care-act/">CMS — Affordable Care Act</a></li><li><a href="/case-studies/federal/twcc-workflow-management/">TWCC — Workflow Management</a></li></ul></div><div><h3><a href="/case-studies/commercial/">Commercial</a></h3><ul class="cols"><li><a href="/case-studies/commercial/american-express/">American Express</a></li><li><a href="/case-studies/commercial/amgen/">Amgen</a></li><li><a href="/case-studies/commercial/apple/">Apple</a></li><li><a href="/case-studies/commercial/att/">AT&amp;T</a></li><li><a href="/case-studies/commercial/carefirst-bluecross-blueshield/">CareFirst BlueCross BlueShield</a></li><li><a href="/case-studies/commercial/chevron/">Chevron</a></li><li><a href="/case-studies/commercial/citibank/">Citibank</a></li><li><a href="/case-studies/commercial/cloud-federations/">Cloud Federations</a></li><li><a href="/case-studies/commercial/cvs/">CVS</a></li><li><a href="/case-studies/commercial/floridablue/">Florida Blue</a></li><li><a href="/case-studies/commercial/geico/">GEICO</a></li><li><a href="/case-studies/commercial/gilead/">Gilead</a></li><li><a href="/case-studies/commercial/heart-media/">Hearst Media</a></li><li><a href="/case-studies/commercial/keya-accounting/">Keya Accounting</a></li><li><a href="/case-studies/commercial/lululemon/">Lululemon</a></li><li><a href="/case-studies/commercial/marriott-international/">Marriott International</a></li><li><a href="/case-studies/commercial/master-card/">Mastercard</a></li><li><a href="/case-studies/commercial/meta/">Meta</a></li><li><a href="/case-studies/commercial/pseg/">PSEG</a></li><li><a href="/case-studies/commercial/tbc-corporation/">TBC Corporation</a></li><li><a href="/case-studies/commercial/valero-energy/">Valero Energy</a></li><li><a href="/case-studies/commercial/vanguard/">Vanguard</a></li><li><a href="/case-studies/commercial/verizon/">Verizon</a></li><li><a href="/case-studies/commercial/wells-fargo/">Wells Fargo</a></li><li><a href="/case-studies/commercial/zoll/">ZOLL</a></li></ul></div></div></div></div></li><li><a data-top="1" href="/live/">Live</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Live menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Live applications</h2><a class="all" href="/live/">All live apps</a></div><ul class="cols"><li><a href="/live/intelliarctic/">IntelliArctic</a></li><li><a href="/live/intellitax/">IntelliTax</a></li><li><a href="/live/intellidocs/">IntelliDocs</a></li><li><a href="/live/intelliextract/">IntelliExtract</a></li><li><a href="/live/intellicosql/">IntelliCoSQL</a></li><li><a href="/live/intellisam/">IntelliSAM</a></li><li><a href="/live/intellihire/">IntelliHire</a></li><li><a href="/live/intelllforce/">IntelliForce</a></li><li><a href="/live/intelliguard/">IntelliGuard</a></li><li><a href="/live/intelliinsure/">IntelliInsure</a></li><li><a href="/live/intelliscc/">IntelliSCC</a></li><li><a href="/live/intellibooks/">IntelliBooks</a></li><li><a href="/live/intellierp/">IntelliERP</a></li><li><a href="/live/intellicommerce/">IntelliCommerce</a></li><li><a href="/live/intellinourish/">IntelliNourish</a></li><li><a href="/live/intelliems/">IntellEMS</a></li><li><a href="/live/intelliestate/">IntelliEstate</a></li><li><a href="/live/intellibuild/">IntelliBuild</a></li><li><a href="/live/rescueme/">RescueMe</a></li><li><a href="/live/intellicorptaxanalyzer/">IntelliCorpTaxAnalyzer</a></li></ul></div></div></li><li><a data-top="1" href="/white-papers/">Insights</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Insights menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Insights</h2><a class="all" href="/white-papers/">White papers</a></div><ul class="cols few"><li><a href="/white-papers/ai-powered-up/">AI Powered Up</a></li><li><a href="/white-papers/blogs/">Blogs</a></li><li><a href="/white-papers/highlights/">Highlights</a></li></ul></div></div></li><li><a data-top="1" href="/jobs/">Jobs</a></li><li><a data-top="1" href="/contact-us/" class="cta">Contact Us</a><div class="panel"><div class="pin"><div><h2>Contact Us</h2><a class="all" href="/contact-us/">Contact form</a></div><ul class="cols few"><li><a href="/contact-us/upcoming-seminars/">Upcoming Seminars</a></li><li><a href="/contact-us/outsourcing/">Outsourcing</a></li></ul></div></div></li></ul></nav><a class="ic search" href="/search/" aria-label="Search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="5.8"/><path d="M13 13l5 5"/></svg></a><button class="burger" type="button" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div><nav class="drawer" aria-label="Mobile"><details><summary>Home</summary><ul><li><a href="/">Home page</a></li><li><a href="/home/about/">About</a></li><li><a href="/home/clients/">Clients</a></li><li><a href="/home/partners/">Partners</a></li><li><a href="/home/what-we-do/">What We Do</a></li><li><a href="/home/certifications/">Certifications</a></li><li><a href="/home/vendors/">Vendors</a></li></ul></details><details><summary>Services</summary><ul><li><a href="/services/">Overview</a></li><li><a href="/services/enterprise-ai-services/">Enterprise AI Services</a></li><li><a href="/services/generative-ai-llms/">Generative AI &amp; LLMs</a></li><li><a href="/services/machine-learning-ai-gpt/">Machine Learning &amp; AI GPT</a></li><li><a href="/services/aiaas/">AI as a Service</a></li><li><a href="/services/ai-data-center/">AI Data Center</a></li><li><a href="/services/geo-services/">Geo Services</a></li><li><a href="/services/federal-services/">Federal Services</a></li><li><a href="/services/cloud-professional-services/">Cloud Professional Services</a></li><li><a href="/services/cloud-data-services/">Cloud Data Services</a></li><li><a href="/services/data-analytics/">Data Analytics</a></li><li><a href="/services/consumer-data-analytic-system/">Consumer Data Analytic System</a></li><li><a href="/services/cybersecurity-services/">Cybersecurity Services</a></li><li><a href="/services/application-development-services/">Application Development</a></li><li><a href="/services/digital-transformation-e-commerce/">Digital Transformation &amp; E-Commerce</a></li><li><a href="/services/project-and-program-management/">Project &amp; Program Management</a></li></ul></details><details><summary>Products</summary><ul><li><a href="/products/">Overview</a></li><li><a href="/products/intellisoft-arctic/">Intellisoft Arctic</a></li><li><a href="/products/intelligaurd/">IntelliGuard</a></li><li><a href="/products/intelliextract/">IntelliExtract</a></li><li><a href="/products/intellidocs/">IntelliDocs</a></li><li><a href="/products/intellicosql/">IntelliCoSQL</a></li><li><a href="/products/intellierp/">IntelliERP</a></li><li><a href="/products/intellibooks/">IntelliBooks</a></li><li><a href="/products/intellitax/">IntelliTax</a></li><li><a href="/products/intelliinsure/">IntelliInsure</a></li><li><a href="/products/intelliscc/">IntelliSCC</a></li><li><a href="/products/intellicommerce/">IntelliCommerce</a></li><li><a href="/products/intellirebate/">IntelliRebate</a></li><li><a href="/products/intelllidelivery-app/">IntelliDelivery</a></li><li><a href="/products/intellihire/">IntelliHire</a></li><li><a href="/products/intelliems/">IntellEMS</a></li><li><a href="/products/intelliestate/">IntelliEstate</a></li><li><a href="/products/intellibuild/">IntelliBuild</a></li><li><a href="/products/intellicmms/">IntelliCMMS</a></li><li><a href="/products/intelligeoai/">IntelliGeoAI</a></li><li><a href="/products/intellihydro/">IntelliHydro</a></li><li><a href="/products/intellinourish/">IntelliNourish</a></li><li><a href="/products/rescueme/">RescueMe</a></li></ul></details><details><summary>Case Studies</summary><ul><li><a href="/case-studies/">All case studies</a></li></ul><details><summary>Federal</summary><ul><li><a href="/case-studies/federal/">Overview</a></li><li><a href="/case-studies/federal/irs-modernized-electronic-filing-support/">IRS — Modernized Electronic Filing</a></li><li><a href="/case-studies/federal/irs-nonfiler-identification-process-modernization/">IRS — Nonfiler Identification</a></li><li><a href="/case-studies/federal/irs-middleware-operational-and-maintainence-support/">IRS — Middleware Operations &amp; Maintenance</a></li><li><a href="/case-studies/federal/uscis-transformation-service/">USCIS — Transformation Service</a></li><li><a href="/case-studies/federal/census-bureau-elastic-search/">Census Bureau — Elastic Search</a></li><li><a href="/case-studies/federal/cms-securing-snowflake-data-lake/">CMS — Securing Snowflake Data Lake</a></li><li><a href="/case-studies/federal/cms-affordable-care-act/">CMS — Affordable Care Act</a></li><li><a href="/case-studies/federal/twcc-workflow-management/">TWCC — Workflow Management</a></li></ul></details><details><summary>Commercial</summary><ul><li><a href="/case-studies/commercial/">Overview</a></li><li><a href="/case-studies/commercial/american-express/">American Express</a></li><li><a href="/case-studies/commercial/amgen/">Amgen</a></li><li><a href="/case-studies/commercial/apple/">Apple</a></li><li><a href="/case-studies/commercial/att/">AT&amp;T</a></li><li><a href="/case-studies/commercial/carefirst-bluecross-blueshield/">CareFirst BlueCross BlueShield</a></li><li><a href="/case-studies/commercial/chevron/">Chevron</a></li><li><a href="/case-studies/commercial/citibank/">Citibank</a></li><li><a href="/case-studies/commercial/cloud-federations/">Cloud Federations</a></li><li><a href="/case-studies/commercial/cvs/">CVS</a></li><li><a href="/case-studies/commercial/floridablue/">Florida Blue</a></li><li><a href="/case-studies/commercial/geico/">GEICO</a></li><li><a href="/case-studies/commercial/gilead/">Gilead</a></li><li><a href="/case-studies/commercial/heart-media/">Hearst Media</a></li><li><a href="/case-studies/commercial/keya-accounting/">Keya Accounting</a></li><li><a href="/case-studies/commercial/lululemon/">Lululemon</a></li><li><a href="/case-studies/commercial/marriott-international/">Marriott International</a></li><li><a href="/case-studies/commercial/master-card/">Mastercard</a></li><li><a href="/case-studies/commercial/meta/">Meta</a></li><li><a href="/case-studies/commercial/pseg/">PSEG</a></li><li><a href="/case-studies/commercial/tbc-corporation/">TBC Corporation</a></li><li><a href="/case-studies/commercial/valero-energy/">Valero Energy</a></li><li><a href="/case-studies/commercial/vanguard/">Vanguard</a></li><li><a href="/case-studies/commercial/verizon/">Verizon</a></li><li><a href="/case-studies/commercial/wells-fargo/">Wells Fargo</a></li><li><a href="/case-studies/commercial/zoll/">ZOLL</a></li></ul></details></details><details><summary>Live</summary><ul><li><a href="/live/">Overview</a></li><li><a href="/live/intelliarctic/">IntelliArctic</a></li><li><a href="/live/intellitax/">IntelliTax</a></li><li><a href="/live/intellidocs/">IntelliDocs</a></li><li><a href="/live/intelliextract/">IntelliExtract</a></li><li><a href="/live/intellicosql/">IntelliCoSQL</a></li><li><a href="/live/intellisam/">IntelliSAM</a></li><li><a href="/live/intellihire/">IntelliHire</a></li><li><a href="/live/intelllforce/">IntelliForce</a></li><li><a href="/live/intelliguard/">IntelliGuard</a></li><li><a href="/live/intelliinsure/">IntelliInsure</a></li><li><a href="/live/intelliscc/">IntelliSCC</a></li><li><a href="/live/intellibooks/">IntelliBooks</a></li><li><a href="/live/intellierp/">IntelliERP</a></li><li><a href="/live/intellicommerce/">IntelliCommerce</a></li><li><a href="/live/intellinourish/">IntelliNourish</a></li><li><a href="/live/intelliems/">IntellEMS</a></li><li><a href="/live/intelliestate/">IntelliEstate</a></li><li><a href="/live/intellibuild/">IntelliBuild</a></li><li><a href="/live/rescueme/">RescueMe</a></li><li><a href="/live/intellicorptaxanalyzer/">IntelliCorpTaxAnalyzer</a></li></ul></details><details><summary>Insights</summary><ul><li><a href="/white-papers/">Overview</a></li><li><a href="/white-papers/ai-powered-up/">AI Powered Up</a></li><li><a href="/white-papers/blogs/">Blogs</a></li><li><a href="/white-papers/highlights/">Highlights</a></li></ul></details><a class="solo" href="/jobs/">Jobs</a><details><summary>Contact Us</summary><ul><li><a href="/contact-us/">Contact form</a></li><li><a href="/contact-us/upcoming-seminars/">Upcoming Seminars</a></li><li><a href="/contact-us/outsourcing/">Outsourcing</a></li></ul></details></nav></header></template></is-header>
+<div id="content"></div>
+<a class="skip-link" href="#poc">Skip to live proof of concept</a>
+<noscript>
+  <div style="padding:20px;background:#1a1a1a;color:#f1f1f1;font-family:system-ui,sans-serif;text-align:center;border-bottom:1px solid #2a2a2a">
+    JavaScript is required for the IntelliGuard interactive demos. Marketing content below remains readable.
+  </div>
+</noscript>
+
+<div class="grain" aria-hidden="true"></div>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero hero-bordered">
+    <div class="wrap">
+
+      <div class="product-identity" aria-label="IntelliGuard product identity">
+        <div class="product-company">INTELLISOFT TECHNOLOGIES</div>
+        <div class="product-name">IntelliGuard<span class="product-tm">™</span></div>
+        <p class="product-tagline">Data-centric security for cloud, AI, and mission-critical systems</p>
+      </div>
+      <svg class="hero-illo" viewBox="0 0 280 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g opacity=".55">
+          <circle cx="140" cy="140" r="118" stroke="#2a2a2a" stroke-width="1"/>
+          <circle cx="140" cy="140" r="88" stroke="#2a2a2a" stroke-width="1"/>
+        </g>
+        <g stroke="#5b9bf5" stroke-width="1.4" opacity=".5">
+          <circle cx="140" cy="22" r="3" fill="#5b9bf5"/>
+          <circle cx="248" cy="90" r="3" fill="#5b9bf5"/>
+          <circle cx="248" cy="190" r="3" fill="#5b9bf5"/>
+          <circle cx="32" cy="190" r="3" fill="#5b9bf5"/>
+          <circle cx="32" cy="90" r="3" fill="#5b9bf5"/>
+          <line x1="140" y1="22" x2="140" y2="70"/>
+          <line x1="248" y1="90" x2="196" y2="112"/>
+          <line x1="248" y1="190" x2="196" y2="168"/>
+          <line x1="32" y1="190" x2="84" y2="168"/>
+          <line x1="32" y1="90" x2="84" y2="112"/>
+        </g>
+        <path d="M140 58 L204 82 V138 C204 178 176 206 140 220 C104 206 76 178 76 138 V82 L140 58Z"
+              fill="#111111" stroke="#5b9bf5" stroke-width="2"/>
+        <path d="M140 58 L204 82 V138 C204 178 176 206 140 220 C104 206 76 178 76 138 V82 L140 58Z"
+              fill="url(#shieldFade)" opacity=".5"/>
+        <rect x="118" y="122" width="44" height="34" rx="6" fill="none" stroke="#f1f1f1" stroke-width="2"/>
+        <path d="M126 122v-12a14 14 0 0 1 28 0v12" fill="none" stroke="#f1f1f1" stroke-width="2"/>
+        <circle cx="140" cy="138" r="4" fill="#5b9bf5"/>
+        <line x1="140" y1="142" x2="140" y2="150" stroke="#5b9bf5" stroke-width="2"/>
+        <defs>
+          <linearGradient id="shieldFade" x1="76" y1="58" x2="204" y2="220" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#5b9bf5" stop-opacity=".25"/>
+            <stop offset="1" stop-color="#5b9bf5" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="eyebrow">Multi-key protection · Dynamic AI Guard · Context-aware data security</div>
+      <h1>Protect the data —<br><em>even when everything around it changes.</em></h1>
+      <p class="lead">IntelliGuard.AI is a data-security control plane that combines multi-key protection, dynamic AI guard rules, context-aware tokenization, format-preserving encryption (NIST SP 800-38G FF1-class), and continuous authorization across databases, cloud platforms, APIs, agents, and Generative AI workloads.</p>
+      <div class="hero-ctas">
+        <a class="cta" href="/contact-us/">Talk to Sales</a>
+        <a class="cta ghost try-live" href="#poc" id="tryItLive">Try It Live →</a>
+      </div>
+
+      <div class="demo reveal">
+        <div class="demo-bar">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="label">field-level tokenization — live preview</span>
+        </div>
+        <div class="demo-body">
+          <div class="demo-col source">
+            <div class="k">Raw field · SSN</div>
+            <div class="v" id="src">123-45-6789</div>
+          </div>
+          <div class="demo-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <span>tokenize</span>
+          </div>
+          <div class="demo-col token">
+            <div class="k">Stored / transmitted value</div>
+            <div class="v" id="tok">123-45-6789</div>
+          </div>
+        </div>
+        <div class="demo-foot">
+          <span><b>Format:</b> preserved (9 digits, hyphenated)</span>
+          <span><b>Reversible:</b> only by authorized detokenization</span>
+          <span><b>Standard family:</b> NIST SP 800-38G (FF1)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE POC -->
+  <section id="poc" class="tight">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Live proof of concept</p>
+        <h2>See IntelliGuard protect data in real time.</h2>
+        <p class="section-lead">Explore five browser-based demonstrations — from format-preserving encryption and document protection to AI privacy, API enforcement, and Dynamic AI Guard. Each shows a different point in the IntelliGuard protection lifecycle.</p>
+      </div>
+      <div class="poc-flow reveal" aria-label="IntelliGuard protection lifecycle">
+        <div class="poc-flow-step"><span class="poc-flow-no">01</span><b>Discover</b><span>Identify sensitive data</span></div>
+        <div class="poc-flow-step"><span class="poc-flow-no">02</span><b>Decide</b><span>Evaluate context &amp; risk</span></div>
+        <div class="poc-flow-step"><span class="poc-flow-no">03</span><b>Protect</b><span>Mask · Tokenize · FPE</span></div>
+        <div class="poc-flow-step"><span class="poc-flow-no">04</span><b>Authorize</b><span>Release minimum necessary</span></div>
+        <div class="poc-flow-step"><span class="poc-flow-no">05</span><b>Audit</b><span>Verify every decision</span></div>
+      </div>
+
+      <p class="poc-intro-note reveal">Choose a demonstration below. <strong style="color:#86efac;font-weight:600">Dynamic Guard</strong> is the flagship policy-orchestration POC; the other modes demonstrate the protection techniques it can invoke.</p>
+
+      <div class="demo-env-banner reveal" role="note">
+        <strong>Demo environment.</strong>
+        <span>Client-side illustration only. Production deployments use enterprise KMS/HSM, policy services, audit logging, and validated cryptographic modules. Do not use real regulated data in this demo.</span>
+      </div>
+
+      <div class="poc-tabs reveal" role="tablist" aria-label="IntelliGuard POC modes">
+        <button class="poc-tab active" type="button" data-poc-tab="field"><span class="tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M9 15h6"/></svg></span><span class="tab-copy"><span class="tab-no">01</span><span class="tab-label">Field FPE</span></span></button>
+        <button class="poc-tab" type="button" data-poc-tab="document"><span class="tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v5h5M12 18v-7m0 0-3 3m3-3 3 3"/></svg></span><span class="tab-copy"><span class="tab-no">02</span><span class="tab-label">Upload Document</span></span></button>
+        <button class="poc-tab" type="button" data-poc-tab="ai"><span class="tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v5c0 4.6-2.8 8-7 10-4.2-2-7-5.4-7-10V6z"/><path d="M9 11h6M12 8v6"/></svg></span><span class="tab-copy"><span class="tab-no">03</span><span class="tab-label">AI Privacy Gateway</span></span></button>
+        <button class="poc-tab" type="button" data-poc-tab="api"><span class="tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 5L3 12l5 7M16 5l5 7-5 7M14 3l-4 18"/></svg></span><span class="tab-copy"><span class="tab-no">04</span><span class="tab-label">API / JSON</span></span></button>
+        <button class="poc-tab" type="button" data-poc-tab="guard"><span class="tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></span><span class="tab-copy"><span class="tab-no">05</span><span class="tab-label">Dynamic Guard</span></span></button>
+      </div>
+
+      <div class="poc-view" data-poc-view="field">
+      <div class="poc-panel reveal">
+        <div class="poc-row">
+          <div class="poc-field">
+            <label for="pocFormat">Field type</label>
+            <select id="pocFormat">
+              <option value="ssn">SSN (9 digits)</option>
+              <option value="card">Card number (16 digits)</option>
+              <option value="custom">Custom digits</option>
+            </select>
+          </div>
+          <div class="poc-field wide">
+            <label for="pocValue">Value</label>
+            <input id="pocValue" type="text" value="123-45-6789" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="poc-field">
+            <label for="pocKey">Passphrase (key)</label>
+            <input id="pocKey" type="text" value="demo-key-2026" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+
+        <div class="poc-actions">
+          <button class="cta" id="pocEncryptBtn" type="button">Encrypt →</button>
+          <button class="cta ghost" id="pocDecryptBtn" type="button">Decrypt →</button>
+          <span class="poc-status" id="pocStatus"></span>
+        </div>
+
+        <div class="poc-result" id="pocResult" hidden>
+          <div class="poc-result-row">
+            <span class="k">Result</span>
+            <span class="v" id="pocOutput"></span>
+          </div>
+          <div class="poc-result-row">
+            <span class="k">Round-trip check</span>
+            <span class="v" id="pocCheck"></span>
+          </div>
+        </div>
+
+        <p class="poc-note">Runs client-side via the Web Crypto API — AES-256 as the keyed round function inside a 10-round Feistel network, operating only on digits (separators like <code>-</code> and spaces stay in place). Educational illustration of the technique used in NIST SP 800-38G FF1-class designs — not a certified FF1 module. Same key + same input always produces the same token. Prefer large domains in production; very short values need extra controls.</p>
+      </div>
+
+      </div>
+
+      <!-- Full document walkthrough -->
+      <div class="poc-view" data-poc-view="document" hidden>
+      <div class="doc-demo reveal">
+        <div class="doc-demo-head">
+          <div>
+            <h3>Upload your own document and protect it.</h3>
+            <p>Select a PDF, DOCX, TXT, CSV, JSON, or Markdown file. IntelliGuard extracts readable text in the browser, detects common sensitive data, creates reversible session tokens, and shows a protected copy. The file is not uploaded to a server by this POC.</p>
+          </div>
+          <div class="doc-demo-key">
+            <label for="docKey">Passphrase (key)</label>
+            <input id="docKey" type="text" value="demo-key-2026" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+
+        <div class="upload-zone">
+          <div class="poc-field"><label for="userDocFile">Choose document</label><input id="userDocFile" type="file" accept=".pdf,.docx,.txt,.csv,.json,.md,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></div>
+          <div class="poc-actions mt-14"><button class="cta" id="userDocProcess" type="button">Process &amp; Protect →</button><button class="cta ghost" id="userDocRestore" type="button" disabled>Show Restored</button><button class="cta ghost" id="userDocDownload" type="button" disabled>Download Protected Text</button><span class="poc-status" id="userDocStatus">No document selected.</span></div>
+          <div class="doc-to-guard" id="docToGuardPanel" hidden>
+            <div><b>Continue with the same data</b><span>Send the detected values from this document directly into Dynamic AI Guard™ for context-aware policy evaluation.</span></div>
+            <button class="cta guard-transfer-btn" id="docToGuardBtn" type="button">Protect My Data with Dynamic Guard →</button>
+          </div>
+          <div class="poc-metrics"><div class="poc-metric"><b id="udPages">—</b><span>Pages / source</span></div><div class="poc-metric"><b id="udEntities">0</b><span>PII found</span></div><div class="poc-metric"><b id="udProtected">0</b><span>Values protected</span></div><div class="poc-metric"><b id="udChars">0</b><span>Characters</span></div></div>
+
+          <div class="doc-view-toolbar">
+            <div class="preview-label">Uploaded document preview</div>
+            <div class="doc-view-toggle" aria-label="Document preview mode">
+              <button type="button" class="active" id="docVisualBtn">Document View</button>
+              <button type="button" id="docTextBtn">Text View</button>
+            </div>
+          </div>
+
+          <div class="doc-preview-grid" id="docPreviewGrid">
+            <div class="doc-preview-card">
+              <div class="doc-preview-head"><span>Original uploaded document</span><span class="state" id="originalFormatLabel">Original</span></div>
+              <div class="doc-html-area" id="userDocOriginalVisual"><div class="doc-html-paper"><pre>Select a document and press Process &amp; Protect.</pre></div></div>
+              <div class="doc-text-area"><textarea id="userDocRaw" readonly placeholder="Extracted document text will appear here..."></textarea></div>
+            </div>
+            <div class="doc-preview-card">
+              <div class="doc-preview-head"><span>IntelliGuard protected document</span><span class="state">Protected</span></div>
+              <div class="doc-html-area" id="userDocProtectedVisual"><div class="doc-html-paper"><pre>Protected document will appear here.</pre></div></div>
+              <div class="doc-text-area"><textarea id="userDocSafe" readonly placeholder="Protected text will appear here..."></textarea></div>
+            </div>
+          </div>
+          <div class="entity-chips mt-12" id="userDocEntities"></div>
+          <p class="poc-note mb-0">Document View preserves the uploaded file's visual structure where the browser can reproduce it. For PDFs, the original pages are rendered directly and sensitive text is covered/replaced in the protected preview. Text View shows the extracted and protected text used by the POC.</p>
+        </div>
+
+        <div class="sample-label" id="walkthroughLabel">Starter sample walkthrough · replaced automatically when you upload a document</div>
+        <div class="doc-table-wrap">
+          <table class="doc-table" id="docTable">
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Method</th>
+                <th>Original</th>
+                <th>Protected</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- rows injected by JS from the sample record -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="poc-actions">
+          <button class="cta" id="docProtectBtn" type="button">Protect Document →</button>
+          <button class="cta ghost" id="docRestoreBtn" type="button" disabled>Restore &amp; Verify →</button>
+          <span class="poc-status" id="docStatus"></span>
+        </div>
+
+        <p class="poc-note" id="docVaultNote" hidden>Name and email are protected by vault-based pseudonymization, not math — reversing them means looking the token up in a secure mapping store, not decrypting it. This demo keeps that mapping in your browser's memory for the "Restore" step; a real deployment keeps it in a server-side vault, never on the client.</p>
+      </div>
+      </div>
+
+      <div class="poc-view" data-poc-view="ai" hidden>
+        <div class="doc-demo reveal">
+          <div class="doc-demo-head"><div><h3>AI Privacy Gateway</h3><p>Paste any prompt containing sensitive data, load the sample, or reuse data detected from an uploaded document. IntelliGuard replaces detected entities with reversible session tokens and demonstrates authorized rehydration.</p></div></div>
+          <div class="demo-source-bar"><button class="mini-action" type="button" id="aiLoadSample">Load Sample</button><button class="mini-action" type="button" id="aiUseUpload">Use Uploaded Data</button><span class="source-note" id="aiSourceNote">Editable input · sample preloaded</span></div>
+          <div class="privacy-grid">
+            <div class="privacy-box"><label for="aiRaw">Enterprise prompt · before protection</label><textarea id="aiRaw">Summarize the claim for Jane A. Sample, SSN 123-45-6789, DOB 04/12/1985. Contact jane.sample@example.com or (703) 555-0142. Bank account 9931-882047.</textarea><div class="entity-chips" id="aiEntities"></div></div>
+            <div class="privacy-box"><label for="aiSafe">LLM-bound prompt · protected</label><textarea id="aiSafe" readonly></textarea><div class="entity-chips" id="aiSafeEntities"></div></div>
+          </div>
+          <div class="poc-actions mt-16"><button class="cta" id="aiProtectBtn" type="button">Detect &amp; Protect →</button><button class="cta ghost" id="aiRehydrateBtn" type="button" disabled>Simulate LLM + Rehydrate</button><span class="poc-status" id="aiStatus"></span></div>
+          <div class="poc-metrics"><div class="poc-metric"><b id="mEntities">0</b><span>Entities detected</span></div><div class="poc-metric"><b id="mProtected">0</b><span>Protected</span></div><div class="poc-metric"><b id="mExposure">100%</b><span>PII exposure</span></div><div class="poc-metric"><b id="mLatency">—</b><span>Local latency</span></div></div>
+          <div class="risk-banner"><span class="risk-dot"></span><span>This browser demo uses deterministic pattern detection and an in-memory token vault. Production IntelliGuard uses enterprise classification, policy engines, KMS/HSM-backed keys, authorization, and auditable server-side vault services — never client-side secrets for regulated workloads.</span></div>
+          <label class="audit-label">Audit trail</label><div class="audit-log" id="aiAudit"><div>Ready. No data has left this browser.</div></div>
+        </div>
+      </div>
+
+      <div class="poc-view" data-poc-view="api" hidden>
+        <div class="doc-demo reveal">
+          <div class="doc-demo-head"><div><h3>API / JSON protection simulator</h3><p>Edit the JSON directly, load the sample, or build a request from the uploaded document. IntelliGuard applies protection by field/value pattern while preserving the JSON schema.</p></div></div>
+          <div class="demo-source-bar"><button class="mini-action" type="button" id="apiLoadSample">Load Sample</button><button class="mini-action" type="button" id="apiUseUpload">Use Uploaded Data</button><span class="source-note" id="apiSourceNote">Editable JSON · sample preloaded</span></div>
+          <div class="api-grid"><div><div class="kicker mb-8">Request · editable</div><textarea class="code-input" id="apiRequest" spellcheck="false"></textarea></div><div><div class="kicker mb-8">Protected response</div><pre class="codebox" id="apiResponse">Press “Run Protection Policy” to generate a protected response.</pre></div></div>
+          <div class="poc-actions mt-16"><button class="cta" id="apiRunBtn" type="button">Run Protection Policy →</button><button class="cta ghost" id="apiResetBtn" type="button">Reset</button><span class="poc-status" id="apiStatus"></span></div>
+          <div class="poc-metrics"><div class="poc-metric"><b>4</b><span>Policies applied</span></div><div class="poc-metric"><b id="apiFields">0</b><span>Fields protected</span></div><div class="poc-metric"><b>Schema</b><span>Preserved</span></div><div class="poc-metric"><b>Local</b><span>Execution</span></div></div>
+        </div>
+      </div>
+
+      <div class="poc-view" data-poc-view="guard" hidden>
+        <div class="doc-demo reveal">
+          <div class="doc-demo-head"><div><h3>Dynamic AI Guard + MultiKey simulator</h3><p>Change the request context and watch IntelliGuard choose the minimum-necessary protection action. This POC demonstrates policy orchestration; production enforcement would integrate identity, KMS/HSM, data classification, model gateways, and audit services.</p></div></div>
+          <div class="guard-lab">
+            <div>
+              <div class="guard-controls">
+                <div><label>User trust</label><select id="gTrust"><option value="high">Verified employee</option><option value="medium">Partner / contractor</option><option value="low">Unknown / risky</option></select></div>
+                <div><label>Workload</label><select id="gWork"><option value="payroll">Payroll transaction</option><option value="support">Customer support</option><option value="legacy">Legacy application</option><option value="genai">External GenAI</option></select></div>
+                <div><label>Data sensitivity</label><select id="gData"><option value="restricted">Restricted · SSN / account</option><option value="confidential">Confidential · customer</option><option value="internal">Internal</option></select></div>
+                <div><label>Runtime risk</label><select id="gRisk"><option value="low">Low</option><option value="medium">Elevated</option><option value="high">High</option></select></div>
+                <div class="full"><button class="cta" type="button" id="gRun">Evaluate Protection →</button><span id="gRunStatus" class="poc-status guard-run-status"></span></div>
+              </div>
+              <div class="guard-decision"><span>INTELLIGUARD DECISION</span><b id="gDecision">FPE + MultiKey release</b><span id="gReason">Verified payroll context · restricted data · low runtime risk</span></div>
+              <div class="key-strip"><div class="key-pill on" id="gKey1">01 · Tenant key</div><div class="key-pill on" id="gKey2">02 · Policy key</div><div class="key-pill on" id="gKey3">03 · Session key</div></div>
+              <div class="guard-key-detail"><div><b id="gKey1State">Tenant · ACTIVE</b><span id="gKey1Id">TK-••••-7A91</span></div><div><b id="gKey2State">Policy · ACTIVE</b><span id="gKey2Id">PK-••••-42C8</span></div><div><b id="gKey3State">Session · ACTIVE</b><span id="gKey3Id">SK-••••-E31F</span></div></div>
+            </div>
+            <div class="guard-visual">
+              <svg class="guard-svg" viewBox="0 0 660 360" role="img" aria-label="IntelliGuard dynamic protection decision flow">
+                <defs><marker id="ga" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#5b9bf5"/></marker></defs>
+                <path class="guard-path" marker-end="url(#ga)" d="M120 180 H225 M335 180 H430 M540 180 H610" fill="none"/>
+                <rect class="guard-node active" x="20" y="135" width="100" height="90" rx="12"/><text x="70" y="168" fill="#f1f1f1" text-anchor="middle" font-size="12">REQUEST</text><text x="70" y="190" fill="#9a9a9a" text-anchor="middle" font-size="10">identity</text><text x="70" y="206" fill="#9a9a9a" text-anchor="middle" font-size="10">purpose · data</text>
+                <rect class="guard-node active" x="225" y="125" width="110" height="110" rx="12"/><text x="280" y="164" fill="#5b9bf5" text-anchor="middle" font-size="12">AI GUARD</text><text x="280" y="186" fill="#9a9a9a" text-anchor="middle" font-size="10">risk + policy</text><text x="280" y="202" fill="#9a9a9a" text-anchor="middle" font-size="10">minimum need</text>
+                <rect class="guard-node key" x="430" y="125" width="110" height="110" rx="12"/><text x="485" y="164" fill="#d4a94f" text-anchor="middle" font-size="12">MULTIKEY</text><text x="485" y="186" fill="#9a9a9a" text-anchor="middle" font-size="10">tenant + policy</text><text x="485" y="202" fill="#9a9a9a" text-anchor="middle" font-size="10">+ session</text>
+                <rect class="guard-node active" id="gSvgOut" x="570" y="135" width="80" height="90" rx="12"/><text x="610" y="169" fill="#f1f1f1" text-anchor="middle" font-size="11">OUTPUT</text><text id="gSvgAction" x="610" y="193" fill="#5b9bf5" text-anchor="middle" font-size="10">FPE</text>
+                <path d="M280 125 V70 H485 V125" stroke="#2a2a2a" fill="none"/><circle cx="330" cy="70" r="7" fill="#d4a94f"/><circle cx="382" cy="70" r="7" fill="#d4a94f"/><circle cx="434" cy="70" r="7" fill="#d4a94f"/><text x="382" y="48" fill="#6b6b6b" text-anchor="middle" font-size="10">INDEPENDENT TRUST DOMAINS</text>
+                <text x="330" y="315" fill="#6b6b6b" text-anchor="middle" font-size="10">ALLOW · MASK · TOKENIZE · FPE · ENCRYPT · APPROVAL · BLOCK</text>
+              </svg>
+            </div>
+          </div>
+          <div class="poc-metrics"><div class="poc-metric"><b id="gKeys">3/3</b><span>Trust factors</span></div><div class="poc-metric"><b id="gExposure">Minimum</b><span>Data exposure</span></div><div class="poc-metric"><b id="gPolicy">Adaptive</b><span>Policy mode</span></div><div class="poc-metric"><b id="gAudit">Logged</b><span>Decision trail</span></div></div>
+          <div class="guard-data-grid">
+            <div class="guard-data-card"><div class="guard-data-head"><b>01 · Source data</b><span id="gSourceLabel">sample record</span></div><div class="demo-source-bar"><button class="mini-action" type="button" id="gLoadSample">Load Sample</button><button class="mini-action" type="button" id="gUseUpload">Use Uploaded Data</button></div><textarea class="guard-input" id="gSourceInput" spellcheck="false" aria-label="Dynamic Guard source JSON"></textarea><div class="guard-data-body" id="gSourceData"></div></div>
+            <div class="guard-data-card"><div class="guard-data-head"><b>02 · Released representation</b><span id="gReleaseLabel">protected</span></div><div class="guard-data-body protected" id="gProtectedData"></div></div>
+          </div>
+          <div class="guard-policy-table" id="gPolicyTable"></div>
+          <div class="guard-audit" id="gGuardAudit"><div>Simulator ready. Synthetic data only; nothing leaves this browser.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADVANCED PROTECTION FABRIC -->
+  <section id="protection-fabric">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Adaptive protection fabric</p>
+        <h2>Designed so one compromised control is not enough.</h2>
+        <p class="section-lead">IntelliGuard layers independent trust, runtime policy, and minimum-necessary data release. Protection can change by identity, workload, purpose, model, destination, risk, and time — without forcing every application to implement its own security logic.</p>
+      </div>
+      <div class="grid cols-3 reveal">
+        <div class="cell"><div class="idx">01</div><h3>IntelliGuard MultiKey™</h3><p>Combine tenant-owned, platform, workload, and ephemeral key domains. High-risk operations can require multiple independent authorizations instead of relying on one reusable secret.</p></div>
+        <div class="cell"><div class="idx">02</div><h3>Dynamic AI Guard™</h3><p>Evaluate identity, data class, prompt, tool, model, destination, purpose, and session risk before sensitive information is released to an AI workflow.</p></div>
+        <div class="cell"><div class="idx">03</div><h3>Adaptive Data Shield™</h3><p>Select the minimum necessary representation at runtime: allow, mask, tokenize, FPE, encrypt, redact, require approval, or block.</p></div>
+        <div class="cell"><div class="idx">04</div><h3>Context-Bound Tokens™</h3><p>Bind protected values to tenant, application, purpose, environment, or time window so copied tokens are less useful outside their authorized context.</p></div>
+        <div class="cell"><div class="idx">05</div><h3>Zero-Exposure AI Mode™</h3><p>Keep selected sensitive values outside model context. AI operates on aliases while authorized services selectively rehydrate permitted values after inference.</p></div>
+        <div class="cell"><div class="idx">06</div><h3>Continuous Protection Graph™</h3><p>Map relationships across data, identities, applications, APIs, models, agents, keys, destinations, and policies to expose and reduce potential data-release paths.</p></div>
+      </div>
+      <div class="panel-note reveal"><b>Defense-in-depth:</b> IntelliGuard is designed to reduce single points of compromise. No security architecture can guarantee that protected data can never be broken or exposed; the objective is to make unauthorized disclosure require defeating multiple independent controls while continuously limiting blast radius.</div>
+    </div>
+  </section>
+
+  <!-- RUNTIME DECISION ENGINE -->
+  <section class="tight" id="decision-engine">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Runtime decision engine</p>
+        <h2>One data value. Different protection for every context.</h2>
+        <p class="section-lead">Instead of treating encryption as a fixed storage setting, IntelliGuard evaluates the request and releases only the representation required to complete the task.</p>
+      </div>
+      <div class="flow reveal">
+        <div class="flow-node">Sensitive Data</div><div class="flow-sep">→</div>
+        <div class="flow-node">Discover + Classify</div><div class="flow-sep">→</div>
+        <div class="flow-node accent">Dynamic AI Guard</div><div class="flow-sep">→</div>
+        <div class="flow-node accent">MultiKey</div><div class="flow-sep">→</div>
+        <div class="flow-node">Minimum-Necessary Release</div><div class="flow-sep">→</div>
+        <div class="flow-node">Continuous Verify</div>
+      </div>
+      <div class="usecase-grid reveal" style="margin-top:22px">
+        <div class="uc"><h4>Payroll application</h4><p>Authorized transaction → full value only when policy and key conditions are satisfied.</p></div>
+        <div class="uc"><h4>Customer support</h4><p>Operational need → masked value such as ***-**-6789.</p></div>
+        <div class="uc"><h4>Legacy application</h4><p>Schema-sensitive workflow → format-preserving protected value.</p></div>
+        <div class="uc"><h4>Generative AI</h4><p>Model context → alias or token; unauthorized destinations can be blocked entirely.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT / WHO -->
+  <section class="tight">
+    <div class="wrap">
+      <div class="split-2">
+        <div>
+          <p class="kicker">What it protects</p>
+          <h2>Built for the data that can't afford to leak.</h2>
+          <p class="section-lead mb-0">IntelliGuard.AI combines tokenization, format-preserving encryption, multi-key controls, context-bound access, dynamic AI guard rules, and continuous authorization to reduce the chance that any single compromised key, identity, application, model, or administrator can expose critical information.</p>
+        </div>
+        <ul class="list-clean">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span>Personally Identifiable Information <b>(PII)</b></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span><b>Taxpayer information</b> &amp; Social Security Numbers</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span><b>Financial and banking</b> data</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span>Healthcare and <b>PHI</b> data</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span>Customer, employee &amp; <b>credential</b> data</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span>Sensitive data feeding <b>AI / ML &amp; GenAI</b> systems</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPABILITIES -->
+  <section id="capabilities">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Core capabilities</p>
+        <h2>Secure data without disrupting applications.</h2>
+        <p class="section-lead">IntelliGuard goes beyond static encryption. It continuously decides how much of each sensitive value a workload should receive — plaintext, masked, tokenized, format-preserved, encrypted, approval-gated, or blocked — while preserving the application interfaces that need to keep working.</p>
+      </div>
+      <div class="grid cols-3 reveal">
+        <div class="cell">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="10" width="7" height="7" rx="1.5"/><rect x="14" y="10" width="7" height="7" rx="1.5"/><path d="M10 13.5h4M12 3v5M12 3l-3 2M12 3l3 2"/></svg></div>
+          <div class="idx">01</div>
+          <h3>Field-Level Tokenization</h3>
+          <p>Protect individual sensitive fields — SSNs, account numbers, taxpayer identifiers, payment data — instead of encrypting entire datasets.</p>
+        </div>
+        <div class="cell">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 6V4.5A1.5 1.5 0 0 1 8.5 3h7A1.5 1.5 0 0 1 17 4.5V6M7 12h10"/></svg></div>
+          <div class="idx">02</div>
+          <h3>Format-Preserving Encryption</h3>
+          <p>Secure sensitive values while keeping length and character set intact (NIST SP 800-38G FF1-class), minimizing changes to schemas and interfaces.</p>
+        </div>
+        <div class="cell">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4" fill="currentColor" stroke="none"/></svg></div>
+          <div class="idx">03</div>
+          <h3>AES-256 Encryption</h3>
+          <p>Strong encryption for sensitive information at rest and throughout protected processing workflows.</p>
+        </div>
+        <div class="cell">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12a8 8 0 0 1 14.5-4.6M20 12a8 8 0 0 1-14.5 4.6"/><path d="M18.5 3v4.4H14M5.5 21v-4.4H10"/></svg></div>
+          <div class="idx">04</div>
+          <h3>Tokenization &amp; Detokenization Services</h3>
+          <p>Applications connect through secure APIs that govern exactly when sensitive data may be tokenized or detokenized.</p>
+        </div>
+        <div class="cell">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/><circle cx="8" cy="17" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg></div>
+          <div class="idx">05</div>
+          <h3>Centralized Policy Enforcement</h3>
+          <p>Define what must be protected, who can access it, who can detokenize it, and where it's allowed to travel.</p>
+        </div>
+        <div class="cell">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3.2v5.3c0 4.4-3 7.7-7 9.5-4-1.8-7-5.1-7-9.5V6.2L12 3Z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <div class="idx">06</div>
+          <h3>AI Usage Controls</h3>
+          <p>Policies extend to how sensitive information can be used by AI systems — not just where it's stored.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GENERATIVE AI -->
+  <section id="genai">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">IntelliGuard for Generative AI</p>
+        <h2>How do you use LLMs without exposing enterprise data?</h2>
+        <p class="section-lead">IntelliGuard sits as a security layer between enterprise data and AI systems — identifying and protecting sensitive information before it's ever transmitted to a model.</p>
+      </div>
+
+      <div class="reveal">
+        <div class="flow">
+          <div class="flow-node">Enterprise Data</div><div class="flow-sep">→</div>
+          <div class="flow-node">Sensitive Data Detection</div><div class="flow-sep">→</div>
+          <div class="flow-node accent">Tokenization / Encryption</div><div class="flow-sep">→</div>
+          <div class="flow-node">LLM</div><div class="flow-sep">→</div>
+          <div class="flow-node">Protected Response</div><div class="flow-sep">→</div>
+          <div class="flow-node accent">Authorized Rehydration</div>
+        </div>
+      </div>
+
+      <div class="split-2 mt-48">
+        <div>
+          <h3 class="subhead-compact">RAG &amp; Vector Database Protection</h3>
+          <p class="body-muted">IntelliGuard integrates into Retrieval-Augmented Generation pipelines to protect sensitive information before documents and embeddings enter AI pipelines.</p>
+        </div>
+        <ul class="list-clean">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Enterprise knowledge bases</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Vector databases &amp; semantic search</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Document intelligence systems &amp; AI agents</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOUD NATIVE -->
+  <section class="tight">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Cloud-native protection</p>
+        <h2>Built for hybrid and multi-cloud environments.</h2>
+      </div>
+      <div class="platform-grid reveal">
+        <div class="platform-cell">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 18a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 17 8.06 4.5 4.5 0 0 1 16.5 17H7Z"/></svg></div>
+          <div class="p-name">AWS</div>
+          <ul><li>Amazon Redshift</li><li>Amazon RDS</li><li>Amazon S3</li><li>Application environments</li></ul>
+        </div>
+        <div class="platform-cell">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 18a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 17 8.06 4.5 4.5 0 0 1 16.5 17H7Z"/></svg></div>
+          <div class="p-name">Microsoft Azure</div>
+          <ul><li>Azure databases</li><li>Azure data platforms</li><li>AI &amp; application workloads</li></ul>
+        </div>
+        <div class="platform-cell">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 18a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 17 8.06 4.5 4.5 0 0 1 16.5 17H7Z"/></svg></div>
+          <div class="p-name">Google Cloud</div>
+          <ul><li>BigQuery</li><li>Cloud databases</li><li>AI / data workloads</li></ul>
+        </div>
+        <div class="platform-cell">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v18M12 3l-5 3M12 3l5 3M12 21l-5-3M12 21l5-3M4.5 7.5v9l7.5 4.5 7.5-4.5v-9L12 3 4.5 7.5Z"/></svg></div>
+          <div class="p-name">Snowflake</div>
+          <ul><li>Protected analytical datasets</li><li>Secure data sharing</li><li>Sensitive-field tokenization</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECURE MIGRATION -->
+  <section class="tight">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Secure cloud migration</p>
+        <h2>A security-first path from legacy systems to modern platforms.</h2>
+      </div>
+      <div class="reveal">
+        <div class="flow">
+          <div class="flow-node">Source Systems</div><div class="flow-sep">→</div>
+          <div class="flow-node">Discovery</div><div class="flow-sep">→</div>
+          <div class="flow-node">Classification</div><div class="flow-sep">→</div>
+          <div class="flow-node accent">Tokenization / Encryption</div><div class="flow-sep">→</div>
+          <div class="flow-node">Secure Migration</div><div class="flow-sep">→</div>
+          <div class="flow-node">Cloud Data Platform</div><div class="flow-sep">→</div>
+          <div class="flow-node">Authorized Apps &amp; Analytics</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEDERAL -->
+  <section id="federal">
+    <div class="wrap">
+      <div class="split-2">
+        <div class="reveal">
+          <div class="icon icon-lg icon-seal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="9" r="6"/><path d="M9 13.5 7 21l5-2.5L17 21l-2-7.5"/><path d="m9.5 9 1.7 1.7L14.8 7"/></svg>
+          </div>
+          <p class="kicker">Federal &amp; government</p>
+          <h2>Designed for environments where audit and access control aren't optional.</h2>
+          <p class="section-lead mb-0">IntelliGuard supports security architectures aligned with applicable federal requirements and guidance. Specific compliance and certification claims should be validated against the cryptographic modules and configuration deployed for each customer environment.</p>
+        </div>
+        <ul class="list-clean reveal">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>NIST cybersecurity guidance</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>FIPS-validated cryptographic modules where required</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Zero Trust principles &amp; least-privilege access</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Data-centric security</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Encryption &amp; key-management controls</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Continuous monitoring &amp; auditing</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE STUDY -->
+  <section id="case-study">
+    <div class="wrap">
+      <div class="case reveal">
+        <span class="case-tag">Reference Architecture</span>
+        <h3>IRS Modernized e-File (MeF): protecting taxpayer data at scale</h3>
+        <p class="desc">Building on Intellisoft's experience supporting IRS technology environments — including MeF, IBM Content Management, and enterprise data modernization — IntelliGuard provides a security architecture applicable to high-volume tax-processing systems. SSNs, EINs, taxpayer identifiers, banking information, and return data can be tokenized or encrypted before being persisted, exchanged, migrated, or exposed to analytics and AI systems.</p>
+
+        <div class="flow mb-34">
+          <div class="flow-node">Taxpayer / Preparer</div><div class="flow-sep">→</div>
+          <div class="flow-node">Secure Filing Gateway</div><div class="flow-sep">→</div>
+          <div class="flow-node accent">IntelliGuard Protection Layer</div><div class="flow-sep">→</div>
+          <div class="flow-node">MeF Processing</div><div class="flow-sep">→</div>
+          <div class="flow-node">Enterprise Data Platforms</div><div class="flow-sep">→</div>
+          <div class="flow-node">Analytics / Fraud Detection / AI</div>
+        </div>
+
+        <div class="case-grid">
+          <div class="case-item">
+            <h4>End-to-end encryption</h4>
+            <p>Sensitive fields stay protected while data formats remain intact for downstream processing.</p>
+          </div>
+          <div class="case-item">
+            <h4>Real-time fraud analytics</h4>
+            <p>Predictive analysis and anomaly detection run directly on tokenized data — nothing sensitive is exposed.</p>
+          </div>
+          <div class="case-item">
+            <h4>Seamless cloud migration</h4>
+            <p>Encrypted data moves securely into Redshift, BigQuery, and Snowflake as infrastructure modernizes.</p>
+          </div>
+          <div class="case-item">
+            <h4>Compliance by design</h4>
+            <p>Aligned with NIST guidance and FIPS-validated cryptographic modules where the deployed configuration requires them.</p>
+          </div>
+        </div>
+
+        <div class="panel-note">
+          <b>Principle:</b> use the data required for analytics and AI without unnecessarily exposing the sensitive information underneath it.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXTRACT PAIRING -->
+  <section class="tight">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Paired with IntelliExtract</p>
+        <h2>From unstructured documents to protected, AI-ready data.</h2>
+        <p class="section-lead">IntelliExtract pulls structured data out of PDFs, scanned documents, forms, and government records. IntelliGuard identifies and protects the sensitive information it finds.</p>
+      </div>
+      <div class="reveal">
+        <div class="flow">
+          <div class="flow-node">Document</div><div class="flow-sep">→</div>
+          <div class="flow-node">IntelliExtract</div><div class="flow-sep">→</div>
+          <div class="flow-node">Data Classification</div><div class="flow-sep">→</div>
+          <div class="flow-node accent">IntelliGuard</div><div class="flow-sep">→</div>
+          <div class="flow-node">Protected Data</div><div class="flow-sep">→</div>
+          <div class="flow-node">Cloud / Analytics / AI</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENTERPRISE AI LIFECYCLE -->
+  <section class="tight">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Across the AI lifecycle</p>
+        <h2>One security layer, from source system to AI agent.</h2>
+      </div>
+      <div class="reveal">
+        <div class="flow mb-18">
+          <div class="flow-node">Enterprise Apps</div><div class="flow-sep">→</div>
+          <div class="flow-node">Databases / Documents / APIs</div>
+        </div>
+        <div class="flow mb-18">
+          <div class="flow-node accent">Discover</div><div class="flow-sep">→</div>
+          <div class="flow-node accent">Classify</div><div class="flow-sep">→</div>
+          <div class="flow-node accent">Tokenize</div><div class="flow-sep">→</div>
+          <div class="flow-node accent">Encrypt</div><div class="flow-sep">→</div>
+          <div class="flow-node accent">Control</div><div class="flow-sep">→</div>
+          <div class="flow-node accent">Audit</div>
+        </div>
+        <div class="flow">
+          <div class="flow-node">Data Lake / Warehouse / Vector DB</div><div class="flow-sep">→</div>
+          <div class="flow-node">AI / ML / LLM / RAG</div><div class="flow-sep">→</div>
+          <div class="flow-node">Applications &amp; AI Agents</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- USE CASES -->
+  <section id="usecases">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Key use cases</p>
+        <h2>Where IntelliGuard fits into your environment.</h2>
+      </div>
+      <div class="usecase-grid reveal">
+        <div class="uc"><h4>Federal Government</h4><p>Protect sensitive data across modernization, analytics, cloud, and AI initiatives.</p></div>
+        <div class="uc"><h4>Tax Processing</h4><p>Secure taxpayer identifiers and financial data through e-filing and processing.</p></div>
+        <div class="uc"><h4>Financial Services</h4><p>Secure account numbers, customer data, and regulated financial information.</p></div>
+        <div class="uc"><h4>Healthcare</h4><p>Protect PHI across analytics and AI environments.</p></div>
+        <div class="uc"><h4>Cloud Migration</h4><p>Tokenize or encrypt data before it moves to the cloud.</p></div>
+        <div class="uc"><h4>Generative AI</h4><p>Prevent sensitive data from unnecessarily reaching LLMs.</p></div>
+        <div class="uc"><h4>Vector Databases &amp; RAG</h4><p>Protect data used in enterprise AI knowledge systems.</p></div>
+        <div class="uc"><h4>Application Modernization</h4><p>Add modern data-security controls without replacing legacy systems.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="tight">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Why IntelliGuard</p>
+        <h2>Seven reasons it fits environments others can't reach.</h2>
+      </div>
+      <div class="why-grid reveal">
+        <div class="why-item"><h4>Data-Centric Security</h4><p>Protects the information itself — not just the infrastructure around it.</p></div>
+        <div class="why-item"><h4>AI-Ready</h4><p>Built for LLM, RAG, vector-database, and AI-agent architectures.</p></div>
+        <div class="why-item"><h4>Cloud Ready</h4><p>Supports hybrid, multi-cloud, and cloud-native deployment patterns.</p></div>
+        <div class="why-item"><h4>Application Friendly</h4><p>Format-preserving design reduces disruption to existing applications.</p></div>
+        <div class="why-item"><h4>API Driven</h4><p>Integrates into applications, data pipelines, and AI workflows.</p></div>
+        <div class="why-item"><h4>Enterprise Scale</h4><p>Built for high-volume, mission-critical processing environments.</p></div>
+        <div class="why-item"><h4>Federal Experience</h4><p>Grounded in decades of Intellisoft's federal and IRS technology work.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING CTA -->
+  <section id="contact" class="tight no-border">
+    <div class="wrap closing">
+      <div class="section-head reveal">
+        <p class="kicker">Secure the data. Reduce the blast radius. Protect the AI.</p>
+        <h2>Modern enterprises shouldn't have to choose between innovation and security.</h2>
+        <p class="section-lead">IntelliGuard gives you the data-protection foundation to modernize applications, migrate to the cloud, and adopt Generative AI — while keeping control of your most sensitive information.</p>
+      </div>
+      <div class="hero-ctas reveal">
+        <a class="cta" href="/contact-us/">Contact Us</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  // Scroll reveal
+  (function(){
+    var els = document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){ els.forEach(function(e){ e.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){ entry.target.classList.add('in'); io.unobserve(entry.target); }
+      });
+    }, { threshold:.12, rootMargin:"0px 0px -40px 0px" });
+    els.forEach(function(e){ io.observe(e); });
+  })();
+
+  // Tokenization demo — scramble the source value into a token, then settle
+  (function(){
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var tokEl = document.getElementById('tok');
+    if(!tokEl) return;
+
+    var finalToken = "8h4-K7-2pQx";
+    var glyphs = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789";
+    var format = "###-##-####"; // digits stay digit-shaped, hyphens stay put
+
+    function randChar(){ return glyphs[Math.floor(Math.random()*glyphs.length)]; }
+
+    function scrambleTo(target, duration){
+      if(reduce){ tokEl.textContent = target; return; }
+      var frames = 16, i = 0;
+      var iv = setInterval(function(){
+        i++;
+        var out = "";
+        for(var c = 0; c < target.length; c++){
+          var ch = target[c];
+          if(ch === "-"){ out += "-"; continue; }
+          out += (i > frames - 4 || Math.random() < i/frames) ? ch : randChar();
+        }
+        tokEl.textContent = out;
+        if(i >= frames){ clearInterval(iv); tokEl.textContent = target; }
+      }, duration/frames);
+    }
+
+    function run(){
+      scrambleTo(finalToken, 900);
+    }
+
+    var started = false;
+    var target = document.querySelector('.demo');
+    if(target && 'IntersectionObserver' in window){
+      var io2 = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.isIntersecting && !started){ started = true; run(); io2.disconnect(); }
+        });
+      }, { threshold:.4 });
+      io2.observe(target);
+    } else {
+      run();
+    }
+  })();
+
+  // ---------------------------------------------------------------
+  // Live proof-of-concept: educational format-preserving encryption,
+  // client-side via Web Crypto. Radix-10 Feistel using AES-256 as the
+  // keyed round function — same design family as NIST SP 800-38G FF1.
+  // Not a certified FF1 module.
+  // ---------------------------------------------------------------
+  (function(){
+    var ROUNDS = 10;
+    var cryptoOk = !!(window.crypto && crypto.subtle && typeof TextEncoder !== 'undefined');
+    if (!cryptoOk) {
+      document.documentElement.classList.add('crypto-unavailable');
+      var st = document.getElementById('pocStatus');
+      if (st) {
+        st.className = 'poc-status err';
+        st.textContent = 'Web Crypto API unavailable in this browser. Interactive FPE requires a modern, secure context (HTTPS or localhost).';
+      }
+    }
+
+    function mod(a, m){ var r = a % m; return r >= 0n ? r : r + m; }
+
+    function padDigits(bi, len){
+      var s = bi.toString();
+      if (s.length > len) s = s.slice(s.length - len);
+      while (s.length < len) s = '0' + s;
+      return s;
+    }
+
+    function splitLen(n){ var u = Math.floor(n/2); return [u, n-u]; }
+
+    function lengthSchedule(n, rounds){
+      var uv = splitLen(n), a = uv[0], b = uv[1];
+      var lens = [];
+      for (var i = 0; i < rounds; i++){
+        lens.push(a);
+        var newA = b, newB = a;
+        a = newA; b = newB;
+      }
+      return { lens: lens, finalA: a, finalB: b };
+    }
+
+    async function deriveKey(passphrase){
+      var enc = new TextEncoder().encode(passphrase);
+      var hash = await crypto.subtle.digest('SHA-256', enc);
+      return crypto.subtle.importKey('raw', hash, { name:'AES-CBC' }, false, ['encrypt']);
+    }
+
+    async function roundF(key, round, tweak, half, modLen){
+      var padded = half.length > 15 ? half.slice(half.length-15) : half.padStart(15,'0');
+      var partBytes = new TextEncoder().encode(padded);
+      var block = new Uint8Array(16);
+      block[0] = round & 0xff;
+      block[1] = tweak & 0xff;
+      block.set(partBytes.slice(0,14), 2);
+      var iv = new Uint8Array(16);
+      var ct = await crypto.subtle.encrypt({ name:'AES-CBC', iv:iv }, key, block);
+      var bytes = new Uint8Array(ct).slice(0,8);
+      var n = 0n;
+      for (var i = 0; i < bytes.length; i++) n = (n << 8n) | BigInt(bytes[i]);
+      return mod(n, 10n ** BigInt(modLen));
+    }
+
+    async function fpeEncrypt(digits, passphrase, tweak){
+      tweak = tweak || 0;
+      var key = await deriveKey(passphrase);
+      var u = splitLen(digits.length)[0];
+      var A = digits.slice(0,u), B = digits.slice(u);
+      for (var i = 0; i < ROUNDS; i++){
+        var modLen = A.length;
+        var r = await roundF(key, i, tweak, B, modLen);
+        var newB = padDigits(mod(BigInt(A) + r, 10n ** BigInt(modLen)), modLen);
+        A = B; B = newB;
+      }
+      return A + B;
+    }
+
+    async function fpeDecrypt(token, passphrase, tweak){
+      tweak = tweak || 0;
+      var key = await deriveKey(passphrase);
+      var sched = lengthSchedule(token.length, ROUNDS);
+      var A = token.slice(0, sched.finalA);
+      var B = token.slice(sched.finalA, sched.finalA + sched.finalB);
+      for (var i = ROUNDS - 1; i >= 0; i--){
+        var modLen = sched.lens[i];
+        var B_i = A;
+        var r = await roundF(key, i, tweak, B_i, modLen);
+        var A_i = padDigits(mod(BigInt(B) - r, 10n ** BigInt(modLen)), modLen);
+        A = A_i; B = B_i;
+      }
+      return A + B;
+    }
+
+    // format helpers — preserve non-digit characters (hyphens, spaces) in place
+    function extractDigits(raw){ return raw.replace(/\D/g, ''); }
+    function applyTemplate(template, newDigits){
+      var idx = 0;
+      return template.replace(/\d/g, function(){ return newDigits[idx++]; });
+    }
+
+    // shared with the full-document demo below
+    window.IGFPE = {
+      fpeEncrypt: fpeEncrypt,
+      fpeDecrypt: fpeDecrypt,
+      extractDigits: extractDigits,
+      applyTemplate: applyTemplate
+    };
+
+    var fmtEl = document.getElementById('pocFormat');
+    var valEl = document.getElementById('pocValue');
+    var keyEl = document.getElementById('pocKey');
+    var encBtn = document.getElementById('pocEncryptBtn');
+    var decBtn = document.getElementById('pocDecryptBtn');
+    var statusEl = document.getElementById('pocStatus');
+    var resultEl = document.getElementById('pocResult');
+    var outputEl = document.getElementById('pocOutput');
+    var checkEl = document.getElementById('pocCheck');
+
+    if (!fmtEl || !valEl || !keyEl || !encBtn || !decBtn) return;
+
+    var defaults = {
+      ssn: '123-45-6789',
+      card: '4111 1111 1111 1111',
+      custom: '424242424242'
+    };
+    var lastOriginalDigits = null;
+
+    fmtEl.addEventListener('change', function(){
+      valEl.value = defaults[fmtEl.value] || '';
+      lastOriginalDigits = null;
+      resultEl.hidden = true;
+      statusEl.textContent = '';
+      statusEl.className = 'poc-status';
+    });
+
+    function setBusy(busy){
+      encBtn.disabled = busy; decBtn.disabled = busy;
+      statusEl.className = 'poc-status';
+      statusEl.textContent = busy ? 'Running AES-256 Feistel rounds…' : '';
+    }
+
+    function showError(msg){
+      statusEl.className = 'poc-status err';
+      statusEl.textContent = msg;
+    }
+
+    encBtn.addEventListener('click', async function(){
+      if (!cryptoOk){ showError('Web Crypto API unavailable.'); return; }
+      var raw = valEl.value;
+      var digits = extractDigits(raw);
+      var key = keyEl.value;
+      if (!digits.length){ showError('Enter a value with at least one digit.'); return; }
+      if (!key.length){ showError('Enter a passphrase.'); return; }
+      setBusy(true);
+      try{
+        var token = await fpeEncrypt(digits, key);
+        var formatted = applyTemplate(raw, token);
+        lastOriginalDigits = digits;
+        valEl.value = formatted;
+        outputEl.textContent = formatted;
+        checkEl.textContent = 'format preserved · ' + digits.length + ' digit' + (digits.length===1?'':'s') + ' → ' + token.length + ' digit' + (token.length===1?'':'s');
+        resultEl.hidden = false;
+        statusEl.textContent = 'Encrypted.';
+      } catch(e){
+        showError('Encryption failed: ' + e.message);
+      } finally {
+        setBusy(false);
+      }
+    });
+
+    decBtn.addEventListener('click', async function(){
+      if (!cryptoOk){ showError('Web Crypto API unavailable.'); return; }
+      var raw = valEl.value;
+      var digits = extractDigits(raw);
+      var key = keyEl.value;
+      if (!digits.length){ showError('Enter a token with at least one digit.'); return; }
+      if (!key.length){ showError('Enter a passphrase.'); return; }
+      setBusy(true);
+      try{
+        var recovered = await fpeDecrypt(digits, key);
+        var formatted = applyTemplate(raw, recovered);
+        valEl.value = formatted;
+        outputEl.textContent = formatted;
+        if (lastOriginalDigits){
+          checkEl.textContent = (recovered === lastOriginalDigits)
+            ? '✓ matches the original value'
+            : 'recovered value (no original on record to compare — wrong key or edited token)';
+        } else {
+          checkEl.textContent = 'recovered value (encrypt first in this session to verify a match)';
+        }
+        resultEl.hidden = false;
+        statusEl.textContent = 'Decrypted.';
+      } catch(e){
+        showError('Decryption failed: ' + e.message);
+      } finally {
+        setBusy(false);
+      }
+    });
+  })();
+
+  // ---------------------------------------------------------------
+  // Full-document demo: a synthetic customer intake form protected
+  // field-by-field using the appropriate method per field type —
+  // FPE for numeric fields (via window.IGFPE), date-shifting for the
+  // birthdate, and vault-based pseudonymization for name/email.
+  // ---------------------------------------------------------------
+  (function(){
+    var tableBody = document.querySelector('#docTable tbody');
+    var keyEl = document.getElementById('docKey');
+    var protectBtn = document.getElementById('docProtectBtn');
+    var restoreBtn = document.getElementById('docRestoreBtn');
+    var statusEl = document.getElementById('docStatus');
+    var vaultNote = document.getElementById('docVaultNote');
+    if (!tableBody || !window.IGFPE) return;
+
+    var record = [
+      { id:'name',    field:'Full Name',        method:'Vault-based pseudonymization', kind:'name',  original:'Jane A. Sample' },
+      { id:'dob',     field:'Date of Birth',     method:'Date-shifting',                kind:'date',  original:'04/12/1985' },
+      { id:'ssn',     field:'SSN',               method:'Field-level FPE (digits)',     kind:'fpe',   original:'123-45-6789' },
+      { id:'addr',    field:'Street Address',    method:'Field-level FPE (house number)', kind:'fpe',   original:'4821 Oakview Terrace' },
+      { id:'zip',     field:'ZIP Code',          method:'Field-level FPE (digits)',     kind:'fpe',   original:'22030' },
+      { id:'phone',   field:'Phone Number',      method:'Field-level FPE (digits)',     kind:'fpe',   original:'(703) 555-0142' },
+      { id:'email',   field:'Email Address',     method:'Vault-based pseudonymization', kind:'email', original:'jane.sample@example.com' },
+      { id:'account', field:'Bank Account No.',  method:'Field-level FPE (digits)',     kind:'fpe',   original:'9931-882047' },
+      { id:'card',    field:'Card Number',       method:'Field-level FPE (digits)',     kind:'fpe',   original:'4111 1111 1111 1111' }
+    ];
+
+    // render initial rows
+    record.forEach(function(row){
+      var tr = document.createElement('tr');
+      tr.id = 'row-' + row.id;
+      tr.innerHTML =
+        '<td class="field">' + row.field + '</td>' +
+        '<td class="method">' + row.method + '</td>' +
+        '<td class="original">' + row.original + '</td>' +
+        '<td class="protected"><span class="placeholder">—</span></td>';
+      tableBody.appendChild(tr);
+    });
+
+    tableBody.dataset.mode = 'synthetic';
+    window.IGRenderUploadedWalkthrough = function(found, sessionVault, fileName){
+      tableBody.innerHTML = '';
+      tableBody.dataset.mode = 'uploaded';
+      var label = document.getElementById('walkthroughLabel');
+      if(label) label.textContent = 'Uploaded document · detected sensitive data walkthrough' + (fileName ? ' · ' + fileName : '');
+      var methods={SSN:'Field protection / tokenization',EMAIL:'Vault tokenization',PHONE:'Masking / tokenization',DOB:'Date protection',CARD:'Payment-data tokenization',IP:'Network identifier tokenization'};
+      if(!found || !found.length){
+        var empty=document.createElement('tr');
+        empty.innerHTML='<td class="field" colspan="4" style="color:var(--steel);padding:18px">No supported sensitive values were detected in the uploaded document.</td>';
+        tableBody.appendChild(empty);
+      } else {
+        found.slice(0,50).forEach(function(item,idx){
+          var protectedValue='[PROTECTED]';
+          Object.keys(sessionVault||{}).some(function(tok){if(sessionVault[tok]===item.value){protectedValue=tok;return true;}return false;});
+          var tr=document.createElement('tr');
+          tr.id='uploaded-row-'+idx;
+          var f=document.createElement('td');f.className='field';f.textContent=item.type;
+          var m=document.createElement('td');m.className='method';m.textContent=methods[item.type]||'Policy protection';
+          var o=document.createElement('td');o.className='original';o.textContent=item.value;
+          var p=document.createElement('td');p.className='protected';p.textContent=protectedValue;
+          tr.append(f,m,o,p);tableBody.appendChild(tr);
+        });
+      }
+      if(statusEl){statusEl.className='poc-status';statusEl.textContent=(found&&found.length?found.length:0)+' detected value(s) from the uploaded document are shown above.';}
+      if(protectBtn){protectBtn.disabled=true;protectBtn.textContent='Protected from Upload ✓';}
+      if(restoreBtn){restoreBtn.disabled=true;}
+      if(vaultNote) vaultNote.hidden=false;
+    };
+
+    var vault = {}; // in-memory stand-in for a server-side pseudonymization vault
+    var dateOffsetYears = null;
+
+    async function pseudonymToken(value, key, prefix, len){
+      var enc = new TextEncoder().encode(key + '::' + value);
+      var hash = await crypto.subtle.digest('SHA-256', enc);
+      var hex = Array.prototype.map.call(new Uint8Array(hash), function(b){
+        return b.toString(16).padStart(2,'0');
+      }).join('').toUpperCase();
+      return prefix + hex.slice(0, len);
+    }
+
+    async function getDateOffsetYears(key){
+      if (dateOffsetYears !== null) return dateOffsetYears;
+      var enc = new TextEncoder().encode(key + '::dateshift');
+      var hash = await crypto.subtle.digest('SHA-256', enc);
+      var bytes = new Uint8Array(hash);
+      dateOffsetYears = (bytes[0] % 11) - 5; // deterministic, -5..+5 years
+      return dateOffsetYears;
+    }
+
+    function shiftDate(mmddyyyy, years){
+      var parts = mmddyyyy.split('/').map(Number);
+      var d = new Date(parts[2] + years, parts[0] - 1, parts[1]);
+      var mm = String(d.getMonth()+1).padStart(2,'0');
+      var dd = String(d.getDate()).padStart(2,'0');
+      return mm + '/' + dd + '/' + d.getFullYear();
+    }
+
+    async function protectField(row, key){
+      if (row.kind === 'fpe'){
+        var digits = window.IGFPE.extractDigits(row.original);
+        var token = await window.IGFPE.fpeEncrypt(digits, key);
+        return window.IGFPE.applyTemplate(row.original, token);
+      }
+      if (row.kind === 'date'){
+        var years = await getDateOffsetYears(key);
+        var shifted = shiftDate(row.original, years);
+        return shifted + ' *';
+      }
+      if (row.kind === 'name'){
+        var tok = await pseudonymToken(row.original, key, 'NAME-TK-', 8);
+        vault[row.id] = row.original;
+        return tok;
+      }
+      if (row.kind === 'email'){
+        var at = row.original.indexOf('@');
+        var user = row.original.slice(0, at), domain = row.original.slice(at+1);
+        var utok = await pseudonymToken(user, key, '', 6);
+        vault[row.id] = row.original;
+        return utok.toLowerCase() + '@' + domain;
+      }
+      return row.original;
+    }
+
+    async function restoreField(row, key, currentProtected){
+      if (row.kind === 'fpe'){
+        var digits = window.IGFPE.extractDigits(currentProtected);
+        var recovered = await window.IGFPE.fpeDecrypt(digits, key);
+        return window.IGFPE.applyTemplate(currentProtected, recovered);
+      }
+      if (row.kind === 'date'){
+        var years = await getDateOffsetYears(key);
+        var clean = currentProtected.replace(/\s*\*$/, '');
+        return shiftDate(clean, -years);
+      }
+      if (row.kind === 'name' || row.kind === 'email'){
+        return vault[row.id] || null; // only recoverable via the (session) vault
+      }
+      return currentProtected;
+    }
+
+    protectBtn.addEventListener('click', async function(){
+      if(tableBody.dataset.mode==='uploaded'){ statusEl.className='poc-status'; statusEl.textContent='This table is showing the uploaded document. Re-process the upload above to refresh protection.'; return; }
+      var key = keyEl.value;
+      if (!key.length){ statusEl.className='poc-status err'; statusEl.textContent='Enter a passphrase.'; return; }
+      protectBtn.disabled = true; restoreBtn.disabled = true;
+      statusEl.className = 'poc-status';
+      statusEl.textContent = 'Protecting fields…';
+      dateOffsetYears = null; vault = {};
+
+      for (var i = 0; i < record.length; i++){
+        var row = record[i];
+        var protectedVal = await protectField(row, key);
+        var cell = document.querySelector('#row-' + row.id + ' .protected');
+        cell.textContent = protectedVal;
+      }
+
+      statusEl.textContent = 'Protected — 9 of 9 fields.';
+      vaultNote.hidden = false;
+      protectBtn.disabled = false;
+      restoreBtn.disabled = false;
+    });
+
+    restoreBtn.addEventListener('click', async function(){
+      if(tableBody.dataset.mode==='uploaded'){ statusEl.className='poc-status'; statusEl.textContent='Use Show Restored in the uploaded-document controls above.'; return; }
+      var key = keyEl.value;
+      protectBtn.disabled = true; restoreBtn.disabled = true;
+      statusEl.className = 'poc-status';
+      statusEl.textContent = 'Restoring fields…';
+
+      var matches = 0;
+      for (var i = 0; i < record.length; i++){
+        var row = record[i];
+        var cell = document.querySelector('#row-' + row.id + ' .protected');
+        var currentProtected = cell.textContent;
+        var restored = await restoreField(row, key, currentProtected);
+        var tr = document.getElementById('row-' + row.id);
+        if (restored === row.original){
+          matches++;
+          cell.innerHTML = row.original + '<span class="mark">✓ restored</span>';
+          tr.classList.add('verified');
+        } else if (restored === null){
+          cell.innerHTML = currentProtected + '<span class="mark mark-muted">no vault entry</span>';
+        } else {
+          cell.innerHTML = restored + '<span class="mark mark-danger">✗ mismatch</span>';
+        }
+      }
+
+      statusEl.textContent = 'Restored — ' + matches + ' of ' + record.length + ' fields verified exact.';
+      protectBtn.disabled = false;
+      restoreBtn.disabled = false;
+    });
+  })();
+
+
+  // Enhanced POC tabs + AI privacy gateway + JSON policy simulator
+  (function(){
+    var tabs=document.querySelectorAll('[data-poc-tab]'), views=document.querySelectorAll('[data-poc-view]');
+    function activatePocTab(tab){
+      var name=tab.getAttribute('data-poc-tab');
+      tabs.forEach(function(t){
+        var selected=t===tab;
+        t.classList.toggle('active',selected);
+        t.setAttribute('aria-selected',selected?'true':'false');
+        t.setAttribute('tabindex',selected?'0':'-1');
+      });
+      views.forEach(function(v){
+        var active=v.getAttribute('data-poc-view')===name;
+        v.hidden=!active;
+        if(active){
+          v.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});
+          if(name==='guard' && typeof window.evaluateDynamicGuard==='function') window.evaluateDynamicGuard();
+        }
+      });
+    }
+    tabs.forEach(function(tab,index){
+      tab.setAttribute('role','tab');
+      tab.setAttribute('aria-selected',tab.classList.contains('active')?'true':'false');
+      tab.setAttribute('tabindex',tab.classList.contains('active')?'0':'-1');
+      tab.addEventListener('click',function(){activatePocTab(tab)});
+      tab.addEventListener('keydown',function(e){
+        if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft'&&e.key!=='Home'&&e.key!=='End')return;
+        e.preventDefault();
+        var next=index;
+        if(e.key==='ArrowRight')next=(index+1)%tabs.length;
+        if(e.key==='ArrowLeft')next=(index-1+tabs.length)%tabs.length;
+        if(e.key==='Home')next=0;
+        if(e.key==='End')next=tabs.length-1;
+        tabs[next].focus();activatePocTab(tabs[next]);
+      });
+    });
+
+    function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
+    function stamp(){return new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'});}
+    var aiRaw=document.getElementById('aiRaw'), aiSafe=document.getElementById('aiSafe'), aiProtect=document.getElementById('aiProtectBtn'), aiRehydrate=document.getElementById('aiRehydrateBtn'), aiStatus=document.getElementById('aiStatus'), aiAudit=document.getElementById('aiAudit');
+    var vault={};
+    function log(msg){if(aiAudit){var d=document.createElement('div');d.innerHTML='<b>'+stamp()+'</b> · '+msg;aiAudit.prepend(d)}}
+    function detect(text){
+      var defs=[
+        ['SSN',/\b\d{3}-\d{2}-\d{4}\b/g],['DOB',/\b(?:0?[1-9]|1[0-2])\/(?:0?[1-9]|[12]\d|3[01])\/(?:19|20)\d{2}\b/g],['EMAIL',/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi],['PHONE',/\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b/g],['ACCOUNT',/\b\d{4}-\d{6}\b/g]
+      ]; var out=[]; defs.forEach(function(d){var m; d[1].lastIndex=0; while((m=d[1].exec(text))!==null)out.push({type:d[0],value:m[0],index:m.index});});
+      var namePatterns=[/\b(?:for|name\s*[:=]|customer\s*[:=])\s+([A-Z][a-z]+(?:\s+[A-Z]\.)?\s+[A-Z][a-z]+)\b/g,/\"(?:customer_name|name|full_name)\"\s*:\s*\"([^\"]+)\"/g]; namePatterns.forEach(function(re){var m;while((m=re.exec(text))!==null){var v=m[1];var ix=m.index+m[0].lastIndexOf(v);out.push({type:'NAME',value:v,index:ix});}});
+      return out.sort(function(a,b){return a.index-b.index});
+    }
+    if(aiProtect) aiProtect.addEventListener('click',function(){var t0=performance.now(), text=aiRaw.value, ents=detect(text), safe=text;vault={};var counts={};ents.slice().sort(function(a,b){return b.index-a.index}).forEach(function(e){counts[e.type]=(counts[e.type]||0)+1;var token='[['+e.type+'_'+String(counts[e.type]).padStart(2,'0')+']]';vault[token]=e.value;safe=safe.slice(0,e.index)+token+safe.slice(e.index+e.value.length)});aiSafe.value=safe;document.getElementById('aiEntities').innerHTML=ents.map(function(e){return '<span class="entity-chip">'+e.type+'</span>'}).join('');document.getElementById('aiSafeEntities').innerHTML=Object.keys(vault).map(function(k){return '<span class="entity-chip">'+k+'</span>'}).join('');document.getElementById('mEntities').textContent=ents.length;document.getElementById('mProtected').textContent=Object.keys(vault).length;document.getElementById('mExposure').textContent=ents.length?'0%':'n/a';document.getElementById('mLatency').textContent=Math.max(1,Math.round(performance.now()-t0))+' ms';aiStatus.textContent='Protected locally. Safe prompt ready for LLM.';aiRehydrate.disabled=!ents.length;log('Policy scan detected '+ents.length+' sensitive entities; '+Object.keys(vault).length+' values vaulted.');log('Outbound LLM payload contains tokens only — raw PII withheld.');});
+    if(aiRehydrate) aiRehydrate.addEventListener('click',function(){var simulated='LLM response: The claim for [[NAME_01]] should be reviewed. Contact [[EMAIL_01]] if additional documentation is required.';Object.keys(vault).forEach(function(k){simulated=simulated.replace(new RegExp(escRe(k),'g'),vault[k])});aiSafe.value=simulated;aiStatus.textContent='Authorized rehydration complete.';log('Simulated LLM response received with protected placeholders.');log('Authorization check passed; approved tokens rehydrated from session vault.');});
+
+    var sampleReq={request_id:'IG-DEMO-2026-0829',policy:'enterprise-pii-default',data:{customer_name:'Jane A. Sample',ssn:'123-45-6789',email:'jane.sample@example.com',account:'9931-882047',claim_amount:18425.75,case_status:'OPEN'}};
+    var reqEl=document.getElementById('apiRequest'),resEl=document.getElementById('apiResponse'),run=document.getElementById('apiRunBtn'),reset=document.getElementById('apiResetBtn');
+    function setApiRequest(obj,note){if(reqEl)reqEl.value=JSON.stringify(obj,null,2);var n=document.getElementById('apiSourceNote');if(n)n.textContent=note||'Editable JSON';}
+    setApiRequest(sampleReq,'Editable JSON · sample preloaded');
+    var apiSample=document.getElementById('apiLoadSample'),apiUpload=document.getElementById('apiUseUpload');
+    if(apiSample)apiSample.addEventListener('click',function(){setApiRequest(sampleReq,'Sample data loaded');});
+    if(apiUpload)apiUpload.addEventListener('click',function(){var u=window.IGSharedData&&window.IGSharedData.upload;if(!u||!u.entities||!u.entities.length){document.getElementById('apiStatus').textContent='Upload and process a document first.';return;}var data={};u.entities.slice(0,20).forEach(function(e,i){data[e.type.toLowerCase()+'_'+String(i+1).padStart(2,'0')]=e.value;});setApiRequest({request_id:'IG-UPLOAD-'+Date.now(),policy:'enterprise-pii-default',source_file:u.fileName||'uploaded-document',data:data},'Built from uploaded document');});
+    if(run && !(window.crypto && crypto.subtle && typeof TextEncoder !== 'undefined')){ run.disabled=true; var apiSt=document.getElementById('apiStatus'); if(apiSt){apiSt.className='poc-status err';apiSt.textContent='Web Crypto unavailable here. Open under HTTPS or localhost to run the API/FPE demo.';} }
+    async function protectJsonValue(v,key,field){if(typeof v!=='string')return v;var low=String(field||'').toLowerCase();if(/ssn|account|card|phone/.test(low) && /\d/.test(v)){var d=window.IGFPE.extractDigits(v);return window.IGFPE.applyTemplate(v,await window.IGFPE.fpeEncrypt(d,key));}if(/email/.test(low)||/@/.test(v)){return 'usr_'+Math.abs(v.split('').reduce(function(a,c){return ((a<<5)-a)+c.charCodeAt(0)|0},0)).toString(16)+'@protected.invalid';}if(/name/.test(low)){var dig=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(key+'::'+v));return 'NAME-TK-'+Array.from(new Uint8Array(dig)).map(function(b){return b.toString(16).padStart(2,'0')}).join('').slice(0,8).toUpperCase();}return v;}
+    async function walk(obj,key,path,stats){if(Array.isArray(obj)){for(var i=0;i<obj.length;i++)obj[i]=await walk(obj[i],key,path+'['+i+']',stats);return obj;}if(obj&&typeof obj==='object'){for(var k in obj){if(Object.prototype.hasOwnProperty.call(obj,k))obj[k]=await walk(obj[k],key,path+'.'+k,stats);}return obj;}var nv=await protectJsonValue(obj,key,path);if(nv!==obj)stats.count++;return nv;}
+    if(run)run.addEventListener('click',async function(){run.disabled=true;var st=document.getElementById('apiStatus');st.textContent='Applying policy…';try{var req=JSON.parse(reqEl.value);var out=JSON.parse(JSON.stringify(req)),stats={count:0};out=await walk(out,'intelliguard-api-demo','root',stats);out.protection={status:'PROTECTED',policy_version:'demo-1.1',fields_protected:stats.count,schema_preserved:true};resEl.textContent=JSON.stringify(out,null,2);document.getElementById('apiFields').textContent=stats.count;st.textContent='Policy applied successfully to editable JSON.';}catch(e){st.textContent='Check JSON / demo error: '+e.message}finally{run.disabled=false}});
+    if(reset)reset.addEventListener('click',function(){setApiRequest(sampleReq,'Editable JSON · sample restored');resEl.textContent='Press “Run Protection Policy” to generate a protected response.';document.getElementById('apiFields').textContent='0';document.getElementById('apiStatus').textContent='';});
+    var aiSample=document.getElementById('aiLoadSample'),aiUpload=document.getElementById('aiUseUpload');
+    if(aiSample)aiSample.addEventListener('click',function(){aiRaw.value='Summarize the claim for Jane A. Sample, SSN 123-45-6789, DOB 04/12/1985. Contact jane.sample@example.com or (703) 555-0142. Bank account 9931-882047.';document.getElementById('aiSourceNote').textContent='Sample data loaded';});
+    if(aiUpload)aiUpload.addEventListener('click',function(){var u=window.IGSharedData&&window.IGSharedData.upload;if(!u||!u.text){aiStatus.textContent='Upload and process a document first.';return;}aiRaw.value=u.text.slice(0,5000);document.getElementById('aiSourceNote').textContent='Using uploaded document · '+(u.fileName||'document');});
+  })();
+
+  // "Try It Live" — one green blinking button; click scrolls to the live POC.
+  (function(){
+    var link=document.getElementById('tryItLive'), target=document.getElementById('poc');
+    if(!link||!target)return;
+    link.addEventListener('click',function(e){e.preventDefault();target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});
+  })();
+  // User-document POC: preserve visual format + protected view + text toggle
+  (function(){
+    var fi=document.getElementById('userDocFile'), btn=document.getElementById('userDocProcess'), restore=document.getElementById('userDocRestore'), dl=document.getElementById('userDocDownload');
+    if(!fi||!btn)return;
+    var raw=document.getElementById('userDocRaw'), safe=document.getElementById('userDocSafe'), status=document.getElementById('userDocStatus'), chips=document.getElementById('userDocEntities');
+    var origVisual=document.getElementById('userDocOriginalVisual'), protVisual=document.getElementById('userDocProtectedVisual'), grid=document.getElementById('docPreviewGrid');
+    var visualBtn=document.getElementById('docVisualBtn'), textBtn=document.getElementById('docTextBtn'), formatLabel=document.getElementById('originalFormatLabel');
+    var vault={}, originalText='', protectedText='', currentFile=null, restoredShown=false;
+    if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+    function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]})}
+    function defs(){return [['SSN',/\b\d{3}-\d{2}-\d{4}\b/g],['EMAIL',/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi],['PHONE',/\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b/g],['DOB',/\b(?:0?[1-9]|1[0-2])[\/-](?:0?[1-9]|[12]\d|3[01])[\/-](?:19|20)\d{2}\b/g],['CARD',/\b(?:\d[ -]*?){13,19}\b/g],['IP',/\b(?:\d{1,3}\.){3}\d{1,3}\b/g]]}
+    function scanText(text){var found=[];defs().forEach(function(d){var re=d[1],m;re.lastIndex=0;while((m=re.exec(text))!==null){var val=m[0];if(d[0]==='CARD'&&val.replace(/\D/g,'').length<13)continue;found.push({type:d[0],value:val,index:m.index})}});found.sort(function(a,b){return a.index-b.index});return found}
+    function protect(text){var found=scanText(text), unique=[],seen={};found.forEach(function(x){var k=x.type+'|'+x.index+'|'+x.value;if(!seen[k]){seen[k]=1;unique.push(x)}});var out=text,counts={};vault={};unique.slice().sort(function(a,b){return b.index-a.index}).forEach(function(e){counts[e.type]=(counts[e.type]||0)+1;var tok='[['+e.type+'_'+String(counts[e.type]).padStart(3,'0')+']]';vault[tok]=e.value;out=out.slice(0,e.index)+tok+out.slice(e.index+e.value.length)});return {text:out,found:unique}}
+    function protectInline(text){var out=text;Object.keys(vault).forEach(function(tok){out=out.split(vault[tok]).join(tok)});return out}
+    function textPaper(text){return '<div class="doc-html-paper"><pre>'+esc(text)+'</pre></div>'}
+    function setMode(textMode){grid.classList.toggle('text-mode',!!textMode);visualBtn.classList.toggle('active',!textMode);textBtn.classList.toggle('active',!!textMode)}
+    visualBtn.addEventListener('click',function(){setMode(false)});textBtn.addEventListener('click',function(){setMode(true)});
+
+    async function extractPDF(f){
+      if(!window.pdfjsLib)throw Error('PDF reader library could not load.');
+      var data=await f.arrayBuffer(), pdf=await pdfjsLib.getDocument({data:data}).promise, parts=[];
+      origVisual.innerHTML='';protVisual.innerHTML='';
+      for(var i=1;i<=pdf.numPages;i++){
+        var pg=await pdf.getPage(i),tc=await pg.getTextContent();parts.push(tc.items.map(function(x){return x.str}).join(' '));
+        var viewport=pg.getViewport({scale:1.2});
+        var c=document.createElement('canvas'), ctx=c.getContext('2d');c.width=Math.ceil(viewport.width);c.height=Math.ceil(viewport.height);c.className='pdf-page';
+        await pg.render({canvasContext:ctx,viewport:viewport}).promise;origVisual.appendChild(c);
+        var pc=document.createElement('canvas'), pctx=pc.getContext('2d');pc.width=c.width;pc.height=c.height;pc.className='pdf-page';pctx.drawImage(c,0,0);
+        tc.items.forEach(function(it){
+          if(!it.str)return; var matches=scanText(it.str); if(!matches.length)return;
+          var tr=pdfjsLib.Util.transform(viewport.transform,it.transform), x=tr[4], y=tr[5], fs=Math.max(9,Math.hypot(tr[2],tr[3]));
+          var protectedItem=it.str;matches.slice().reverse().forEach(function(m){var token=Object.keys(vault).find(function(k){return vault[k]===m.value})||'[[PROTECTED]]';protectedItem=protectedItem.slice(0,m.index)+token+protectedItem.slice(m.index+m.value.length)});
+          pctx.save();pctx.fillStyle='#fff';pctx.fillRect(x-2,y-fs-3,Math.max(25,(it.width||protectedItem.length*fs*.45)*1.2),fs+7);pctx.fillStyle='#2457a7';pctx.font=Math.max(8,fs*.78)+'px Arial';pctx.fillText(protectedItem,x,y);pctx.restore();
+        });
+        protVisual.appendChild(pc);
+      }
+      document.getElementById('udPages').textContent=pdf.numPages+' pages';return parts.join('\n\n');
+    }
+    async function renderDOCX(f){
+      if(!window.mammoth)throw Error('DOCX reader library could not load.');
+      var ab=await f.arrayBuffer(), rawRes=await mammoth.extractRawText({arrayBuffer:ab}), htmlRes=await mammoth.convertToHtml({arrayBuffer:ab});
+      document.getElementById('udPages').textContent='DOCX';origVisual.innerHTML='<div class="doc-html-paper">'+htmlRes.value+'</div>';
+      return {text:rawRes.value,html:htmlRes.value};
+    }
+    function renderPlain(text,ext){document.getElementById('udPages').textContent=(ext||'TEXT').toUpperCase();origVisual.innerHTML=textPaper(text)}
+
+    fi.addEventListener('change',function(){currentFile=fi.files[0]||null;status.classList.remove('err');status.textContent=currentFile?'Ready: '+currentFile.name:'No document selected.';formatLabel.textContent=currentFile?(currentFile.name.split('.').pop()||'FILE').toUpperCase():'Original'});
+    btn.addEventListener('click',async function(){
+      var f=fi.files[0];if(!f){status.textContent='Choose a document first.';status.classList.add('err');return}
+      currentFile=f;status.classList.remove('err');btn.disabled=true;status.textContent='Reading, classifying, and protecting document…';setMode(false);
+      try{
+        var ext=(f.name.split('.').pop()||'').toLowerCase(), docxHtml=null, text;
+        // First extract text so the session vault exists before protected visual rendering.
+        if(ext==='docx'){
+          var d=await renderDOCX(f);text=d.text;docxHtml=d.html;
+        }else if(ext==='pdf'){
+          // Initial text extraction pass.
+          if(!window.pdfjsLib)throw Error('PDF reader library could not load.');
+          var pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise, parts=[];for(var i=1;i<=pdf.numPages;i++){var pg=await pdf.getPage(i),tc=await pg.getTextContent();parts.push(tc.items.map(function(x){return x.str}).join(' '))}text=parts.join('\n\n');document.getElementById('udPages').textContent=pdf.numPages+' pages';
+        }else{text=await f.text();renderPlain(text,ext)}
+        if(!text.trim())throw Error('No readable text was found. Scanned/image-only PDFs require OCR.');
+        originalText=text;var r=protect(text);protectedText=r.text;raw.value=text;safe.value=protectedText;
+        // Render protected visual while retaining original document presentation.
+        if(ext==='pdf') await extractPDF(f);
+        else if(ext==='docx') protVisual.innerHTML='<div class="doc-html-paper">'+protectInline(docxHtml)+'</div>';
+        else protVisual.innerHTML=textPaper(protectedText);
+        document.getElementById('udEntities').textContent=r.found.length;document.getElementById('udProtected').textContent=Object.keys(vault).length;document.getElementById('udChars').textContent=text.length.toLocaleString();
+        chips.innerHTML=r.found.slice(0,40).map(function(e){return '<span class="entity-chip">'+e.type+'</span>'}).join('')+(r.found.length>40?'<span class="entity-chip">+'+(r.found.length-40)+' more</span>':'');
+        window.IGSharedData=window.IGSharedData||{};window.IGSharedData.upload={fileName:f.name,text:text,protectedText:protectedText,entities:r.found.map(function(e){return {type:e.type,value:e.value};})};
+        if(typeof window.IGRenderUploadedWalkthrough==='function') window.IGRenderUploadedWalkthrough(r.found,vault,f.name);
+        restore.disabled=false;dl.disabled=false;restoredShown=false;restore.textContent='Show Restored';status.textContent='Processed locally: '+r.found.length+' sensitive value(s) detected and protected.';var handoff=document.getElementById('docToGuardPanel');if(handoff)handoff.hidden=!(r.found&&r.found.length);
+      }catch(e){status.textContent='Could not process: '+e.message;status.classList.add('err')}finally{btn.disabled=false}
+    });
+    restore.addEventListener('click',function(){
+      if(!originalText)return;restoredShown=!restoredShown;
+      if(restoredShown){safe.value=originalText;protVisual.innerHTML=textPaper(originalText);restore.textContent='Show Protected';status.textContent='Authorized restore preview: original values rehydrated from the in-memory session vault.'}
+      else{safe.value=protectedText;protVisual.innerHTML=textPaper(protectedText);restore.textContent='Show Restored';status.textContent='Protected preview restored.'}
+    });
+    dl.addEventListener('click',function(){var b=new Blob([protectedText||safe.value],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=((currentFile&&currentFile.name)||'document').replace(/\.[^.]+$/,'')+'_IntelliGuard_protected.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000)});
+  })();
+
+  // Dynamic Guard simulator is initialized by the isolated runner below.
+
+</script>
+
+
+<script>
+/* Uploaded document → Dynamic AI Guard handoff. */
+(function(){
+  function initDocGuardHandoff(){
+    var btn=document.getElementById('docToGuardBtn');
+    if(!btn)return;
+    btn.addEventListener('click',function(){
+      var u=window.IGSharedData&&window.IGSharedData.upload;
+      var status=document.getElementById('userDocStatus');
+      if(!u||!u.entities||!u.entities.length){if(status)status.textContent='Process a document with detected sensitive data first.';return;}
+      var guardTab=document.querySelector('[data-poc-tab="guard"]');
+      if(guardTab)guardTab.click();
+      var useUpload=document.getElementById('gUseUpload');
+      if(useUpload)useUpload.click();
+      var guardView=document.querySelector('[data-poc-view="guard"]');
+      if(guardView){guardView.scrollIntoView({behavior:'smooth',block:'start'});guardView.classList.add('guard-handoff-flash');setTimeout(function(){guardView.classList.remove('guard-handoff-flash');},1500);}
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initDocGuardHandoff);else initDocGuardHandoff();
+})();
+
+/* Standalone Dynamic Guard runner: isolated so the CTA works even if another demo module throws. */
+(function(){
+  function byId(id){ return document.getElementById(id); }
+  function value(id){ var el=byId(id); return el ? el.value : ''; }
+  function esc(v){ return String(v).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];}); }
+  function hashText(str){ var h=2166136261; for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);} return (h>>>0).toString(16).toUpperCase().padStart(8,'0'); }
+  function token(label,v,ctx){ return '<'+label+'_'+hashText(v+'|'+ctx).slice(0,6)+'>'; }
+  function fpe(v,ctx){ var shift=(parseInt(hashText(ctx).slice(0,2),16)%9)+1; return String(v).replace(/\d/g,function(d){return String((Number(d)+shift)%10);}); }
+  function mask(v,t){ v=String(v); if(t==='ssn')return '***-**-'+v.slice(-4); if(t==='account')return '••••-••'+v.slice(-4); if(t==='email'){var p=v.split('@');return (p[0]||'').slice(0,1)+'***@'+(p[1]||'');} if(t==='phone')return '(***) ***-'+v.replace(/\D/g,'').slice(-4); return '[MASKED]'; }
+  var defaultSample={name:'Jane A. Sample',ssn:'123-45-6789',account:'9931-882047',email:'jane.sample@example.com',phone:'(703) 555-0142',claim:'CLM-2026-10482',amount:'$18,420.75'};
+  var sample=Object.assign({},defaultSample);
+  function setGuardSource(obj,label){sample=obj&&Object.keys(obj).length?obj:Object.assign({},defaultSample);var inp=byId('gSourceInput');if(inp)inp.value=JSON.stringify(sample,null,2);setText('gSourceLabel',label||'editable source');}
+  function readGuardSource(){var inp=byId('gSourceInput');if(!inp)return sample;try{var o=JSON.parse(inp.value);if(o&&typeof o==='object'&&!Array.isArray(o))sample=o;}catch(e){}return sample;}
+  var auditNo=0;
+  function audit(msg){var a=byId('gGuardAudit');if(!a)return;var d=document.createElement('div');d.textContent=String(++auditNo).padStart(2,'0')+' · '+msg;a.insertBefore(d,a.firstChild);while(a.children.length>7)a.removeChild(a.lastChild);}
+  function setText(id,v){var e=byId(id);if(e)e.textContent=v;}
+  function run(ev){
+    if(ev){ev.preventDefault();ev.stopPropagation();}
+    var btn=byId('gRun'), status=byId('gRunStatus');
+    try{
+      if(btn){btn.disabled=true;btn.textContent='Evaluating…';}
+      if(status){status.classList.remove('err');status.textContent='Inspecting context · applying guard rules · authorizing keys…';}
+      var trust=value('gTrust'),work=value('gWork'),data=value('gData'),risk=value('gRisk');
+      var action='FPE + MultiKey release',reason='Verified business context · minimum-necessary protected release',keys=3,exposure='Minimum',blocked=false,mode='fpe';
+      if(risk==='high'||trust==='low'){action='BLOCK + step-up approval';reason='Runtime risk exceeds release threshold · no sensitive value released';keys=0;exposure='Zero';blocked=true;mode='block';}
+      else if(work==='genai'&&data==='restricted'){action='Zero-Exposure tokenization';reason='Restricted data stays outside model context · reversible aliases only';keys=2;exposure='Zero';mode='token';}
+      else if(work==='support'){action=data==='restricted'?'Mask + context-bound token':'Context-bound token';reason='Support purpose receives only the minimum representation required';keys=2;exposure='Limited';mode=data==='restricted'?'masktoken':'token';}
+      else if(work==='legacy'){action='Format-preserving encryption';reason='Legacy schema preserved while sensitive values remain protected';keys=2;exposure='Limited';mode='fpe';}
+      else if(risk==='medium'){action='FPE + step-up verification';reason='Elevated runtime risk requires stronger authorization before release';keys=3;exposure='Minimum';mode='fpe';}
+      readGuardSource();
+      var ctx=[trust,work,data,risk].join('|'),out={},actions={}; Object.keys(sample).forEach(function(k){out[k]=sample[k];actions[k]='ALLOW';});
+      if(mode==='block'){Object.keys(out).forEach(function(k){out[k]='[NOT RELEASED]';actions[k]='BLOCK';});}
+      else if(mode==='token'){Object.keys(sample).forEach(function(k){if(typeof sample[k]==='string'){out[k]=token(k.toUpperCase(),sample[k],ctx);actions[k]='CONTEXT TOKEN';}});}
+      else if(mode==='masktoken'){Object.keys(sample).forEach(function(k){if(typeof sample[k]!=='string')return;if(k==='name'||/name/.test(k)){out[k]=token('PERSON',sample[k],ctx);actions[k]='CONTEXT TOKEN';}else if(/ssn|account|email|phone/.test(k)){out[k]=mask(sample[k],k.match(/ssn|account|email|phone/)[0]);actions[k]='MASK';}});}
+      else {Object.keys(sample).forEach(function(k){if(typeof sample[k]!=='string')return;if(/ssn|account|card/.test(k)){out[k]=fpe(sample[k],ctx);actions[k]='FPE';}else if(/email/.test(k)){out[k]=token('EMAIL',sample[k],ctx);actions[k]='TOKEN';}else if(/phone/.test(k)){out[k]=mask(sample[k],'phone');actions[k]='MASK';}});}
+      if(data==='internal'&&!blocked){Object.keys(sample).forEach(function(k){if(/name|email/.test(k)){out[k]=sample[k];actions[k]='ALLOW';}});}
+      setText('gDecision',action);setText('gReason',reason);setText('gKeys',keys+'/3');setText('gExposure',exposure);
+      setText('gSourceData',Object.keys(sample).map(function(k){return k+': '+sample[k];}).join('\n'));
+      var protectedEl=byId('gProtectedData');if(protectedEl){protectedEl.textContent=Object.keys(out).map(function(k){return k+': '+out[k];}).join('\n');protectedEl.className='guard-data-body '+(blocked?'blocked':'protected');}
+      setText('gReleaseLabel',blocked?'blocked':'policy protected');
+      var table=byId('gPolicyTable');if(table){var html='<div class="guard-policy-row head"><span>Field</span><span>Released value</span><span>Guard action</span></div>';Object.keys(out).forEach(function(k){html+='<div class="guard-policy-row'+(blocked?' blocked':'')+'"><span class="field">'+esc(k)+'</span><span class="value">'+esc(out[k])+'</span><span class="action">'+esc(actions[k])+'</span></div>';});table.innerHTML=html;}
+      for(var i=1;i<=3;i++){var on=i<=keys,pill=byId('gKey'+i);if(pill)pill.classList.toggle('on',on);setText('gKey'+i+'State',(i===1?'Tenant':i===2?'Policy':'Session')+' · '+(on?'ACTIVE':'WITHHELD'));setText('gKey'+i+'Id',on?['TK-••••-7A91','PK-••••-42C8','SK-••••-E31F'][i-1]:'not released');}
+      var node=byId('gSvgOut'),label=byId('gSvgAction');if(node)node.setAttribute('class','guard-node '+(blocked?'block':'active'));if(label){label.textContent=blocked?'BLOCK':mode==='token'?'TOKEN':mode==='masktoken'?'MASK':'FPE';label.setAttribute('fill',blocked?'#e0715a':'#5b9bf5');}
+      audit((blocked?'DENY':'ALLOW')+' · '+action+' · '+trust+'/'+work+'/'+data+'/'+risk+' · keys '+keys+'/3');
+      if(status)status.textContent='Protection evaluated · '+action+' · '+keys+'/3 keys authorized.';
+    }catch(err){if(status){status.classList.add('err');status.textContent='Simulator error: '+err.message;} console.error(err);}
+    finally{if(btn){btn.disabled=false;btn.textContent='Evaluate Protection →';}}
+  }
+  window.runIntelliGuardProtection=run; window.evaluateDynamicGuard=run;
+  function init(){var b=byId('gRun');if(!b)return;setGuardSource(defaultSample,'sample record');b.style.cursor='pointer';b.addEventListener('click',run);['gTrust','gWork','gData','gRisk'].forEach(function(id){var e=byId(id);if(e)e.addEventListener('change',function(){run();});});var ls=byId('gLoadSample');if(ls)ls.addEventListener('click',function(){setGuardSource(defaultSample,'sample record');run();});var uu=byId('gUseUpload');if(uu)uu.addEventListener('click',function(){var u=window.IGSharedData&&window.IGSharedData.upload;if(!u||!u.entities||!u.entities.length){if(status)status.textContent='Upload and process a document first.';return;}var o={};u.entities.slice(0,20).forEach(function(e,i){o[e.type.toLowerCase()+'_'+String(i+1).padStart(2,'0')]=e.value;});setGuardSource(o,'uploaded document · '+(u.fileName||'source'));run();});var gi=byId('gSourceInput');if(gi)gi.addEventListener('change',run);run();}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+
+<script>
+(function(){
+'use strict';
+function el(id){return document.getElementById(id)}
+function chip(text,fn){var b=document.createElement('button');b.type='button';b.className='example-chip';b.textContent=text;b.addEventListener('click',fn);return b}
+function strip(label){var d=document.createElement('div');d.className='example-strip';var l=document.createElement('span');l.className='strip-label';l.textContent=label;d.appendChild(l);return d}
+function fire(node,type){if(node)node.dispatchEvent(new Event(type||'change',{bubbles:true}))}
+
+// One reusable, non-blocking help popover.
+var pop=document.createElement('div');pop.className='ig-popover';pop.hidden=true;pop.setAttribute('role','dialog');pop.setAttribute('aria-live','polite');document.body.appendChild(pop);var active=null;
+function closePop(){pop.hidden=true;if(active)active.setAttribute('aria-expanded','false');active=null}
+function showPop(btn,info){active=btn;btn.setAttribute('aria-expanded','true');pop.innerHTML='<b>'+info.title+'</b><span>'+info.body+'</span><div class="ig-example"><strong>Example</strong><br>'+info.example+'</div>'+(info.use?'<button type="button" class="ig-use-example">Use example</button>':'');pop.hidden=false;var r=btn.getBoundingClientRect(),w=Math.min(320,window.innerWidth-28);var left=Math.min(Math.max(14,r.left),window.innerWidth-w-14);var top=r.bottom+8;if(top+230>window.innerHeight)top=Math.max(14,r.top-220);pop.style.left=left+'px';pop.style.top=top+'px';var u=pop.querySelector('.ig-use-example');if(u)u.onclick=function(){info.use();closePop()}}
+function addHelp(label,info){if(!label)return;var b=document.createElement('button');b.type='button';b.className='help-tip';b.textContent='i';b.setAttribute('aria-label','More information: '+info.title);b.setAttribute('aria-expanded','false');b.addEventListener('click',function(e){e.stopPropagation();if(active===b&&!pop.hidden)return closePop();closePop();showPop(b,info)});label.appendChild(b)}
+document.addEventListener('click',function(e){if(!pop.hidden&&!pop.contains(e.target)&&!e.target.classList.contains('help-tip'))closePop()});document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop()});
+
+// Field FPE contextual guidance.
+var value=el('pocValue'),format=el('pocFormat'),key=el('pocKey');
+addHelp(document.querySelector('label[for="pocFormat"]'),{title:'Field type',body:'Choose the data format IntelliGuard should preserve while protecting the digits.',example:'SSN → 123-45-6789 · Card → 4111 1111 1111 1111'});
+addHelp(document.querySelector('label[for="pocValue"]'),{title:'Value to protect',body:'Use synthetic data only. The demo preserves separators and protects the numeric characters.',example:'123-45-6789',use:function(){format.value='ssn';value.value='123-45-6789';fire(format);fire(value,'input')}});
+addHelp(document.querySelector('label[for="pocKey"]'),{title:'Demo passphrase',body:'This browser POC derives demo key material from this passphrase. Production deployments use managed KMS/HSM-backed keys.',example:'demo-key-2026',use:function(){key.value='demo-key-2026';fire(key,'input')}});
+
+// Upload: instant synthetic document.
+var fileInput=el('userDocFile'),processBtn=el('userDocProcess');if(fileInput&&processBtn){var actions=processBtn.parentElement;var sample=document.createElement('button');sample.type='button';sample.className='cta ghost sample-doc-btn';sample.textContent='Try Sample Document';sample.addEventListener('click',function(){var txt='INTELLIGUARD SYNTHETIC INSURANCE CLAIM\\n\\nClaim ID: CLM-2026-10482\\nCustomer: Alex Morgan\\nSSN: 321-54-9876\\nDOB: 08/19/1988\\nEmail: alex.morgan@example.com\\nPhone: (571) 555-0186\\nBank Account: 7712-449820\\nPayment Amount: $12,680.50\\n\\nThis record is synthetic and provided only for the IntelliGuard demonstration.';try{var f=new File([txt],'IntelliGuard-Synthetic-Claim.txt',{type:'text/plain'}),dt=new DataTransfer();dt.items.add(f);fileInput.files=dt.files;fire(fileInput);processBtn.click()}catch(e){if(el('userDocStatus'))el('userDocStatus').textContent='Sample creation is not supported by this browser. Choose a local synthetic file instead.'}});actions.insertBefore(sample,actions.querySelector('.poc-status'))}
+addHelp(document.querySelector('label[for="userDocFile"]'),{title:'Document input',body:'Choose a synthetic PDF, DOCX, TXT, CSV, JSON, or Markdown document. Processing stays in the browser for this POC.',example:'Synthetic claim containing a name, SSN, email, phone and account number.'});
+
+// AI Privacy Gateway presets.
+var aiRaw=el('aiRaw'),aiProtect=el('aiProtectBtn');if(aiRaw){var aiStrip=strip('Try example');var aiExamples={
+'Insurance Claim':'Summarize claim CLM-2026-20417 for Maria Chen, SSN 456-78-9012. Contact maria.chen@example.com or (703) 555-0174. Bank account 8821-390144.',
+'Healthcare Record':'Prepare a care summary for Daniel Brooks, DOB 11/03/1976, phone (571) 555-0133, email daniel.brooks@example.com. Member ID 583920174.',
+'Banking Request':'Review the payment request for Priya Shah, SSN 567-89-0123, account 4419-772630, email priya.shah@example.com, phone (202) 555-0198.'};Object.keys(aiExamples).forEach(function(n){aiStrip.appendChild(chip(n,function(){aiRaw.value=aiExamples[n];fire(aiRaw,'input');if(el('aiSourceNote'))el('aiSourceNote').textContent='Synthetic '+n.toLowerCase()+' example';if(aiProtect)aiProtect.click()}))});var aiBar=el('aiLoadSample');if(aiBar&&aiBar.parentElement)aiBar.parentElement.insertAdjacentElement('afterend',aiStrip)}
+
+// API JSON presets.
+var apiReq=el('apiRequest');if(apiReq){var apiStrip=strip('Example API');var apis={
+'Customer API':{request_id:'IG-CUST-1042',customer:{name:'Jordan Lee',email:'jordan.lee@example.com',phone:'(703) 555-0118',ssn:'678-90-1234'}},
+'Insurance Claim':{request_id:'IG-CLM-20417',claim:{claim_id:'CLM-2026-20417',name:'Maria Chen',ssn:'456-78-9012',account:'8821-390144',amount:'$12,680.50'}},
+'Payment':{request_id:'IG-PAY-8821',payment:{name:'Priya Shah',account:'4419-772630',card:'4111 1111 1111 1111',email:'priya.shah@example.com'}},
+'Healthcare':{request_id:'IG-HLTH-5839',patient:{name:'Daniel Brooks',dob:'11/03/1976',email:'daniel.brooks@example.com',phone:'(571) 555-0133'}}};Object.keys(apis).forEach(function(n){apiStrip.appendChild(chip(n,function(){apiReq.value=JSON.stringify(apis[n],null,2);fire(apiReq,'input');if(el('apiSourceNote'))el('apiSourceNote').textContent='Synthetic '+n+' example'}))});var apiBar=el('apiLoadSample');if(apiBar&&apiBar.parentElement)apiBar.parentElement.insertAdjacentElement('afterend',apiStrip)}
+
+// Dynamic Guard scenario presets + contextual help.
+var controls=document.querySelector('[data-poc-view="guard"] .guard-controls');if(controls){var bar=document.createElement('div');bar.className='guard-scenario-bar';bar.innerHTML='<label for="gScenario">Try a scenario</label><select id="gScenario"><option value="payroll">Verified payroll employee</option><option value="support">Customer-support agent</option><option value="genai">External GenAI request</option><option value="legacy">Legacy application</option><option value="risk">High-risk access attempt</option></select><button type="button" class="example-chip" id="gApplyScenario">Apply scenario</button>';controls.parentElement.insertBefore(bar,controls);var scenarios={payroll:['high','payroll','restricted','low'],support:['medium','support','confidential','low'],genai:['high','genai','restricted','medium'],legacy:['high','legacy','restricted','low'],risk:['low','genai','restricted','high']};el('gApplyScenario').onclick=function(){var a=scenarios[el('gScenario').value];['gTrust','gWork','gData','gRisk'].forEach(function(id,i){el(id).value=a[i];fire(el(id))});if(el('gRun'))el('gRun').click()}}
+var helpMap={gTrust:{title:'User trust',body:'Represents the confidence IntelliGuard has in the requesting identity and session.',example:'Verified employee · approved contractor · unknown/risky user'},gWork:{title:'Workload',body:'The business or application context requesting access. Different workloads can receive different data representations.',example:'Payroll may receive FPE data; an external GenAI workflow may receive tokens only.'},gData:{title:'Data sensitivity',body:'Classification of the information involved in the request.',example:'Restricted: SSN/account · Confidential: customer data · Internal: non-public business data'},gRisk:{title:'Runtime risk',body:'A dynamic signal that can incorporate identity, device, geography, behavior and session conditions.',example:'High risk can withhold keys and block release even when the user normally has access.'}};Object.keys(helpMap).forEach(function(id){var n=el(id);if(n)addHelp(n.closest('div').querySelector('label'),helpMap[id])});
+})();
+</script>
+
+
+<is-footer><template shadowrootmode="open"><style>:host{all:initial;display:block;font-family:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:15px;line-height:1.5;color:#dfe8ee;-webkit-font-smoothing:antialiased}*{box-sizing:border-box}a{color:inherit;text-decoration:none}ul{list-style:none;margin:0;padding:0}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}:focus-visible{outline:2px solid #5cc8d2;outline-offset:2px;border-radius:4px}.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;color:#14222c;padding:8px 14px;z-index:9}.bar{background:#14222c;border-bottom:1px solid #26394680}.in{max-width:1320px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;gap:12px}.logo{display:block;flex:none}.logo img{display:block;height:40px;width:auto}nav.main{margin-left:auto;height:100%}.menu{display:flex;height:100%;align-items:center;gap:2px}.menu>li{height:100%;display:flex;align-items:center}.menu>li>a{display:flex;align-items:center;height:100%;padding:0 12px;font-weight:550;font-size:14.5px;white-space:nowrap;border-bottom:3px solid transparent;border-top:3px solid transparent}.menu>li:hover>a,.menu>li.open>a{color:#fff;background:#1c2e3a}.menu>li>a[aria-current]{border-bottom-color:#5cc8d2;color:#fff}.tg{width:24px;height:36px;margin-left:-12px;display:grid;place-items:center;opacity:.7}.tg:hover{opacity:1}.tg svg{width:10px}.cta{background:#5cc8d2;color:#0d1b24!important;height:auto!important;padding:9px 16px!important;border-radius:7px;border:0!important;margin-left:8px}.menu>li:hover>a.cta{background:#7bd6de}.ic{width:40px;height:40px;display:grid;place-items:center;border-radius:7px}.ic:hover{background:#1c2e3a}.ic svg{width:19px}.panel{position:absolute;top:68px;left:0;right:0;background:#182834;border-bottom:1px solid #2b4050;box-shadow:0 22px 40px #0006;visibility:hidden;opacity:0;transition:opacity .14s;z-index:5;max-height:calc(100vh - 68px);overflow:auto}.wrap{position:relative}.menu>li:hover .panel,.menu>li.open .panel{visibility:visible;opacity:1}.pin{max-width:1320px;margin:0 auto;padding:26px 24px 30px;display:grid;grid-template-columns:210px 1fr;gap:34px}.pin h2{font-size:21px;line-height:1.25;margin:0 0 8px;color:#fff;font-weight:650;letter-spacing:-.01em}.all{color:#7bd6de;font-weight:600;font-size:14px}.all:hover{text-decoration:underline}.cols{columns:4;column-gap:22px}.cols.few{columns:2;max-width:560px}.cols li{break-inside:avoid}.cols a{display:block;padding:7px 10px;margin-left:-10px;border-radius:6px;font-size:14.5px;color:#cfdbe3}.cols a:hover{background:#243845;color:#fff}.cols a[aria-current]{color:#7bd6de}.grp{display:grid;grid-template-columns:1fr 2.6fr;gap:34px}.grp h3{margin:0 0 8px;font-size:14px;color:#fff}.grp h3 a:hover{text-decoration:underline}.grp>div:first-child .cols{columns:1}.grp .cols{columns:3}.burger,.drawer{display:none}.drawer{position:absolute;left:0;right:0;top:68px;background:#14222c;max-height:calc(100dvh - 68px);overflow:auto;padding:8px 20px 28px;border-top:1px solid #26394a;box-shadow:0 22px 40px #0006;z-index:6}.drawer details{border-bottom:1px solid #26394a}.drawer summary,.drawer .solo{display:block;padding:14px 4px;font-size:17px;font-weight:600;cursor:pointer;list-style:none}.drawer .solo{border-bottom:1px solid #26394a}.drawer summary::-webkit-details-marker{display:none}.drawer summary:after{content:"+";float:right;font-weight:400;opacity:.7}.drawer details[open]>summary:after{content:"–"}.drawer details details{margin-left:12px;border:0}.drawer details details summary{font-size:15.5px;padding:10px 4px}.drawer li a{display:block;padding:10px 12px;color:#cfdbe3}@media(max-width:1180px){nav.main{display:none}.burger{display:grid;margin-left:auto;width:44px;height:44px;place-items:center}.burger svg{width:24px}.search{margin-left:0}.wrap.dopen .drawer{display:block}.ic.search{order:3}}@media(max-width:1280px) and (min-width:1181px){.menu>li>a{padding:0 9px;font-size:14px}}@media(max-width:560px){.in{padding:0 14px}.logo img{height:34px}}.foot{background:#14222c;color:#b9c8d2;font-size:14.5px}.fin{max-width:1320px;margin:0 auto;padding:52px 24px 30px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:34px}.fin img{height:44px;display:block;margin-bottom:16px}.fin h2{margin:0 0 12px;color:#fff;font-size:15px;font-weight:650}.fin li a{display:block;padding:5px 0}.fin a:hover{color:#fff;text-decoration:underline}.fin address{font-style:normal;line-height:1.7}.k{color:#8fa3b0;display:block;font-size:13px;margin-top:10px}.base{border-top:1px solid #263946}.base>div{max-width:1320px;margin:0 auto;padding:18px 24px;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;font-size:13.5px;color:#9fb1bd}.base a{margin-left:18px}.base a:hover{color:#fff}@media(max-width:1000px){.fin{grid-template-columns:1fr 1fr}}@media(max-width:560px){.fin{grid-template-columns:1fr;padding:38px 20px 24px}.base a:first-child{margin-left:0}}@media(prefers-reduced-motion:reduce){.panel{transition:none}}@media print{:host{display:none}}</style><footer class="foot"><div class="fin"><div><img src="/assets/img/logo.webp" width="185" height="44" alt="Intellisoft Technologies" loading="lazy"><address>Intellisoft Technologies, Inc.<br>3615 Chain Bridge Road, Suite D<br>Fairfax, VA 22030</address></div>
+<div><h2>Services</h2><ul><li><a href="/services/enterprise-ai-services/">Enterprise AI Services</a></li><li><a href="/services/federal-services/">Federal Services</a></li><li><a href="/services/cloud-professional-services/">Cloud Professional Services</a></li><li><a href="/services/cybersecurity-services/">Cybersecurity Services</a></li><li><a href="/services/geo-services/">Geo Services</a></li><li><a href="/services/">All services</a></li></ul></div>
+<div><h2>Products</h2><ul><li><a href="/products/intellisoft-arctic/">Intellisoft Arctic</a></li><li><a href="/products/intelligaurd/">IntelliGuard</a></li><li><a href="/products/intelliextract/">IntelliExtract</a></li><li><a href="/products/intellidocs/">IntelliDocs</a></li><li><a href="/products/intellitax/">IntelliTax</a></li><li><a href="/products/">All products</a></li></ul></div>
+<div><h2>Company</h2><ul><li><a href="/home/about/">About</a></li><li><a href="/home/certifications/">Certifications</a></li><li><a href="/case-studies/">Case studies</a></li><li><a href="/jobs/">Jobs</a></li><li><a href="/home/vendors/">Vendors</a></li><li><a href="/white-papers/">Insights</a></li></ul></div>
+<div><h2>Contact</h2><a href="tel:+17039429358">703-942-9358</a><br>Fax 888-487-7801<span class="k">Sales</span><a href="mailto:sales@intellisoft-tech.com">sales@intellisoft-tech.com</a><span class="k">Federal bids</span><a href="mailto:fedbids@intellisoft-tech.com">fedbids@intellisoft-tech.com</a><span class="k">General</span><a href="mailto:info@intellisoft-tech.com">info@intellisoft-tech.com</a></div></div>
+<div class="base"><div><span>© 1995–2026 Intellisoft Technologies, Inc.</span><span><a href="https://www.linkedin.com/company/intellisoft-tech" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/IntellisoftTechnologies/" rel="noopener">Facebook</a></span></div></div></footer></template></is-footer></body></html>

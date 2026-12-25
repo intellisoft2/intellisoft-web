@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IRS Enterprise Middleware Operations, Integration &amp; Modernization | Intellisoft Technologies</title><meta name="description" content="Intellisoft Technologies IRS Enterprise Middleware Operations, Integration &amp; Modernization case study."><link rel="canonical" href="https://w3.intellisoft-tech.com/case-studies/federal/irs-middleware-operational-and-maintainence-support/"><meta property="og:type" content="website"><meta property="og:site_name" content="Intellisoft Technologies"><meta property="og:title" content="IRS Enterprise Middleware Operations, Integration &amp; Modernization | Intellisoft Technologies"><meta property="og:description" content="Intellisoft Technologies IRS Enterprise Middleware Operations, Integration &amp; Modernization case study."><meta property="og:url" content="https://w3.intellisoft-tech.com/case-studies/federal/irs-middleware-operational-and-maintainence-support/"><meta property="og:image" content="https://w3.intellisoft-tech.com/assets/icon-512.png"><meta name="theme-color" content="#14222c"><link rel="icon" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --navy:#071b33;
+      --navy-2:#0c2b4d;
+      --blue:#0f67b2;
+      --cyan:#1aa7d8;
+      --ink:#17243a;
+      --muted:#607089;
+      --line:#dbe4ee;
+      --soft:#f5f8fc;
+      --white:#ffffff;
+      --green:#0c806c;
+      --shadow:0 18px 60px rgba(7,27,51,.12);
+      --radius:22px;
+      --max:1180px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+
+    body{
+      margin:0;
+      font-family:"Inter",Arial,Helvetica,sans-serif;
+      color:var(--ink);
+      background:#fff;
+      font-size:15.5px;
+      line-height:1.62;
+    }
+
+    a{color:inherit}
+    img{max-width:100%;display:block}
+
+    .page{overflow:hidden}
+    .wrap{
+      width:min(var(--max),calc(100% - 40px));
+      margin:auto;
+    }
+
+    /* =========================================================
+       HERO
+       ========================================================= */
+
+    .hero{
+      position:relative;
+      color:#fff;
+      background:
+        radial-gradient(circle at 78% 18%,rgba(26,167,216,.28),transparent 28%),
+        radial-gradient(circle at 86% 82%,rgba(15,103,178,.35),transparent 30%),
+        linear-gradient(135deg,#06182d 0%,#0a294b 58%,#0c3d6a 100%);
+      padding:72px 0 68px;
+    }
+
+    .hero:before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+      background-size:42px 42px;
+      mask-image:linear-gradient(to bottom,rgba(0,0,0,.65),transparent);
+      pointer-events:none;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:minmax(0,1.3fr) minmax(320px,.7fr);
+      gap:52px;
+      align-items:center;
+      position:relative;
+      z-index:1;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      font-family:"IBM Plex Mono",monospace;
+      font-weight:500;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      font-size:.72rem;
+      color:#8eddf6;
+      margin-bottom:22px;
+    }
+
+    .eyebrow:before{
+      content:"";
+      width:34px;
+      height:2px;
+      background:#55c9ef;
+      border-radius:2px;
+    }
+
+    h1{
+      margin:0;
+      font-family:Georgia,"Times New Roman",serif;
+      font-size:clamp(2.4rem,4.1vw,4rem);
+      line-height:1.02;
+      letter-spacing:-.035em;
+      font-weight:700;
+      max-width:880px;
+    }
+
+    .hero-lead{
+      margin:28px 0 0;
+      max-width:780px;
+      font-size:1.05rem;
+      line-height:1.55;
+      color:#d5e6f5;
+    }
+
+    .actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px;
+      margin-top:34px;
+    }
+
+    .btn{
+      appearance:none;
+      border:0;
+      cursor:pointer;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:9px;
+      min-height:48px;
+      padding:0 20px;
+      text-decoration:none;
+      border-radius:6px;
+      font-family:"Inter",sans-serif;
+      font-weight:600;
+      font-size:.92rem;
+      transition:.2s ease;
+    }
+
+    .btn-primary{
+      background:#fff;
+      color:#09223f;
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-2px);
+      box-shadow:0 12px 30px rgba(0,0,0,.18);
+    }
+
+    .btn-secondary{
+      border:1px solid rgba(255,255,255,.28);
+      color:#fff;
+      background:rgba(255,255,255,.07);
+    }
+
+    .btn-secondary:hover{
+      background:rgba(255,255,255,.13);
+    }
+
+    .hero-card{
+      border:1px solid rgba(255,255,255,.15);
+      background:rgba(255,255,255,.08);
+      backdrop-filter:blur(16px);
+      border-radius:20px;
+      padding:26px;
+      box-shadow:0 30px 80px rgba(0,0,0,.22);
+    }
+
+    .hero-card h3{
+      margin:0 0 18px;
+      font-size:1.1rem;
+    }
+
+    .facts{
+      display:grid;
+      gap:0;
+    }
+
+    .fact{
+      padding:17px 0;
+      border-top:1px solid rgba(255,255,255,.13);
+    }
+
+    .fact:first-child{
+      border-top:0;
+      padding-top:0;
+    }
+
+    .fact small{
+      display:block;
+      color:#9ec1dc;
+      text-transform:uppercase;
+      letter-spacing:.1em;
+      font-weight:800;
+      font-size:.69rem;
+    }
+
+    .fact strong{
+      display:block;
+      margin-top:5px;
+      font-size:1.02rem;
+    }
+
+    /* =========================================================
+       SECTIONS
+       ========================================================= */
+
+    .section{
+      padding:72px 0;
+    }
+
+    .section.soft{
+      background:var(--soft);
+    }
+
+    .section.dark{
+      background:var(--navy);
+      color:#fff;
+    }
+
+    .kicker{
+      color:var(--blue);
+      text-transform:uppercase;
+      letter-spacing:.12em;
+      font-weight:700;
+      font-size:.75rem;
+      margin-bottom:11px;
+    }
+
+    .dark .kicker{
+      color:#62c9eb;
+    }
+
+    h2{
+      margin:0;
+      font-size:clamp(1.7rem,2.6vw,2.35rem);
+      letter-spacing:-.025em;
+      line-height:1.12;
+      font-weight:700;
+    }
+
+    .section-intro{
+      max-width:790px;
+      color:var(--muted);
+      font-size:.98rem;
+      margin:18px 0 0;
+    }
+
+    .dark .section-intro{
+      color:#bfd0df;
+    }
+
+    /* =========================================================
+       CHALLENGE GRID
+       ========================================================= */
+
+    .challenge-grid{
+      margin-top:44px;
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:18px;
+    }
+
+    .challenge{
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:14px;
+      padding:23px;
+      min-height:210px;
+    }
+
+    .num{
+      width:38px;
+      height:38px;
+      border-radius:12px;
+      display:grid;
+      place-items:center;
+      background:#eaf4fc;
+      color:var(--blue);
+      font-weight:900;
+      margin-bottom:20px;
+    }
+
+    .challenge h3{
+      font-size:1.08rem;
+      margin:0 0 10px;
+    }
+
+    .challenge p{
+      margin:0;
+      color:var(--muted);
+      font-size:.95rem;
+    }
+
+    /* =========================================================
+       CAPABILITIES
+       ========================================================= */
+
+    .cap-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:20px;
+      margin-top:44px;
+    }
+
+    .cap{
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:25px;
+      background:#fff;
+      box-shadow:0 8px 28px rgba(11,40,70,.055);
+    }
+
+    .cap h3{
+      margin:0 0 10px;
+      font-size:1.18rem;
+    }
+
+    .cap p{
+      margin:0;
+      color:var(--muted);
+    }
+
+    .cap .tag{
+      display:inline-block;
+      margin-bottom:17px;
+      padding:6px 10px;
+      border-radius:999px;
+      background:#edf6fd;
+      color:#0b5d9d;
+      font-weight:800;
+      font-size:.75rem;
+    }
+
+    /* =========================================================
+       PLATFORM
+       ========================================================= */
+
+    .platform{
+      margin-top:46px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:26px;
+      align-items:stretch;
+    }
+
+    .platform-card{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:28px;
+    }
+
+    .platform-card h3{
+      margin:0 0 18px;
+    }
+
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    .chip{
+      border:1px solid #d8e4ef;
+      background:#f7fafc;
+      padding:8px 11px;
+      border-radius:999px;
+      font-size:.86rem;
+      font-weight:750;
+    }
+
+    /* =========================================================
+       OPERATIONS
+       ========================================================= */
+
+    .ops{
+      margin-top:42px;
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:32px;
+      align-items:center;
+    }
+
+    .ops-panel{
+      border-radius:24px;
+      padding:34px;
+      background:linear-gradient(150deg,#0d345c,#0c2440);
+      border:1px solid rgba(255,255,255,.12);
+    }
+
+    .ops-flow{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+      margin-top:20px;
+    }
+
+    .ops-flow span{
+      text-align:center;
+      padding:13px 7px;
+      border-radius:13px;
+      border:1px solid rgba(255,255,255,.13);
+      background:rgba(255,255,255,.06);
+      font-weight:800;
+      font-size:.84rem;
+      color:#eaf6ff;
+    }
+
+    .ops-copy p{
+      color:#c5d6e4;
+    }
+
+    /* =========================================================
+       RESULTS
+       ========================================================= */
+
+    .results{
+      margin-top:44px;
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+
+    .result{
+      border-radius:14px;
+      padding:25px;
+      background:#fff;
+      border:1px solid var(--line);
+    }
+
+    .result h3{
+      margin:0 0 8px;
+      font-size:1.08rem;
+    }
+
+    .result p{
+      margin:0;
+      color:var(--muted);
+      font-size:.95rem;
+    }
+
+    /* =========================================================
+       MODERNIZATION
+       ========================================================= */
+
+    .modern{
+      padding:52px;
+      border-radius:18px;
+      background:
+        radial-gradient(circle at 85% 10%,rgba(26,167,216,.22),transparent 26%),
+        linear-gradient(135deg,#071b33,#0b3158);
+      color:#fff;
+      box-shadow:var(--shadow);
+    }
+
+    .modern p{
+      color:#c8d8e6;
+      max-width:800px;
+    }
+
+    .modern-grid{
+      margin-top:28px;
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:12px;
+    }
+
+    .modern-grid div{
+      border:1px solid rgba(255,255,255,.13);
+      background:rgba(255,255,255,.06);
+      border-radius:15px;
+      padding:15px;
+      font-weight:800;
+      font-size:.9rem;
+    }
+
+    /* =========================================================
+       CTA
+       ========================================================= */
+
+    .cta{
+      text-align:center;
+    }
+
+    .cta p{
+      max-width:780px;
+      margin:18px auto 28px;
+      color:var(--muted);
+    }
+
+    .cta .btn-primary{
+      background:var(--navy);
+      color:#fff;
+    }
+
+    .cta .btn-secondary{
+      border:1px solid #cbd8e5;
+      color:var(--navy);
+      background:#fff;
+    }
+
+    .note{
+      margin-top:28px;
+      color:#758397;
+      font-size:.82rem;
+      text-align:center;
+    }
+
+    /* =========================================================
+       FEDERAL SERVICES VISUAL ALIGNMENT
+       ========================================================= */
+
+    h2,
+    h3,
+    .btn,
+    .fact strong{
+      font-family:"Inter",Arial,Helvetica,sans-serif;
+    }
+
+    .eyebrow,
+    .kicker,
+    .tag,
+    .chip{
+      font-family:"IBM Plex Mono",monospace;
+    }
+
+    h3{
+      line-height:1.3;
+      color:inherit;
+    }
+
+    p{
+      letter-spacing:.002em;
+    }
+
+    .challenge,
+    .cap,
+    .platform-card,
+    .result{
+      transition:
+        transform .18s ease,
+        box-shadow .18s ease,
+        border-color .18s ease;
+    }
+
+    .challenge:hover,
+    .cap:hover,
+    .platform-card:hover,
+    .result:hover{
+      transform:translateY(-3px);
+      box-shadow:0 12px 30px rgba(7,27,51,.08);
+      border-color:#c9d8e7;
+    }
+
+    .hero-card{
+      box-shadow:0 22px 58px rgba(0,0,0,.18);
+    }
+
+    .section-intro{
+      line-height:1.72;
+    }
+
+    .cap p,
+    .challenge p,
+    .result p{
+      line-height:1.62;
+    }
+
+    .btn:focus-visible{
+      outline:3px solid rgba(85,201,239,.5);
+      outline-offset:3px;
+    }
+
+    @media(max-width:640px){
+      h1{
+        font-size:2.25rem;
+      }
+
+      h2{
+        font-size:clamp(1.55rem,7vw,2rem);
+      }
+    }
+
+    @media(max-width:960px){
+      .hero-grid,
+      .ops,
+      .platform{
+        grid-template-columns:1fr;
+      }
+
+      .hero-card{
+        max-width:620px;
+      }
+
+      .challenge-grid{
+        grid-template-columns:repeat(2,1fr);
+      }
+
+      .cap-grid,
+      .results{
+        grid-template-columns:repeat(2,1fr);
+      }
+
+      .modern-grid{
+        grid-template-columns:repeat(2,1fr);
+      }
+    }
+
+    @media(max-width:640px){
+      .wrap{
+        width:min(100% - 26px,var(--max));
+      }
+
+      .hero{
+        padding:62px 0;
+      }
+
+      .section{
+        padding:62px 0;
+      }
+
+      .challenge-grid,
+      .cap-grid,
+      .results,
+      .modern-grid{
+        grid-template-columns:1fr;
+      }
+
+      .modern{
+        padding:30px 22px;
+      }
+
+      .ops-flow{
+        grid-template-columns:1fr 1fr;
+      }
+
+      .actions{
+        flex-direction:column;
+        align-items:stretch;
+      }
+
+      .btn{
+        width:100%;
+      }
+    }
+
+    /* =========================================================
+       2026 UI REFINEMENT — consolidated visual system
+       ========================================================= */
+
+    :root{
+      --max:1160px;
+      --radius-sm:12px;
+      --radius-md:16px;
+      --radius-lg:20px;
+      --section-space:76px;
+      --card-shadow:0 10px 30px rgba(7,27,51,.055);
+      --card-shadow-hover:0 18px 42px rgba(7,27,51,.10);
+    }
+
+    body{
+      font-size:15px;
+      line-height:1.65;
+      -webkit-font-smoothing:antialiased;
+      text-rendering:optimizeLegibility;
+    }
+
+    .page{
+      width:100%;
+      overflow:clip;
+    }
+
+    .wrap{
+      width:min(var(--max),calc(100% - 48px));
+      margin-inline:auto;
+    }
+
+    .hero{
+      padding:68px 0 64px;
+    }
+
+    .hero-grid{
+      grid-template-columns:minmax(0,1.38fr) minmax(300px,.62fr);
+      gap:48px;
+    }
+
+    .eyebrow{
+      margin-bottom:18px;
+      font-size:.7rem;
+      letter-spacing:.145em;
+    }
+
+    h1{
+      font-family:"Inter",Arial,Helvetica,sans-serif;
+      font-size:clamp(2.35rem,4vw,3.75rem);
+      line-height:1.05;
+      letter-spacing:-.045em;
+      font-weight:750;
+    }
+
+    .hero-lead{
+      margin-top:22px;
+      max-width:760px;
+      font-size:1.02rem;
+      line-height:1.65;
+    }
+
+    .actions{
+      gap:12px;
+      margin-top:30px;
+    }
+
+    .btn{
+      min-height:46px;
+      padding:0 19px;
+      border-radius:8px;
+      font-size:.9rem;
+      box-shadow:none;
+    }
+
+    .hero-card{
+      padding:24px 26px;
+      border-radius:var(--radius-md);
+    }
+
+    .hero-card h3{
+      font-size:1rem;
+      margin-bottom:14px;
+    }
+
+    .fact{
+      padding:14px 0;
+    }
+
+    .fact small{
+      font-size:.65rem;
+      letter-spacing:.105em;
+      font-weight:700;
+    }
+
+    .fact strong{
+      margin-top:4px;
+      font-size:.96rem;
+      line-height:1.4;
+    }
+
+    .section{
+      padding:var(--section-space) 0;
+    }
+
+    .kicker{
+      margin-bottom:10px;
+      font-size:.7rem;
+      letter-spacing:.13em;
+    }
+
+    h2{
+      max-width:900px;
+      font-size:clamp(1.75rem,2.65vw,2.35rem);
+      line-height:1.16;
+      letter-spacing:-.035em;
+      font-weight:700;
+    }
+
+    .section-intro{
+      max-width:800px;
+      margin-top:16px;
+      font-size:.96rem;
+      line-height:1.72;
+    }
+
+    .challenge-grid,
+    .cap-grid,
+    .results{
+      margin-top:38px;
+      gap:16px;
+    }
+
+    .challenge,
+    .cap,
+    .platform-card,
+    .result{
+      border-radius:var(--radius-sm);
+      box-shadow:var(--card-shadow);
+    }
+
+    .challenge{
+      padding:22px;
+      min-height:196px;
+    }
+
+    .num{
+      width:36px;
+      height:36px;
+      border-radius:9px;
+      margin-bottom:17px;
+      font-size:.82rem;
+    }
+
+    .challenge h3,
+    .result h3{
+      font-size:1.02rem;
+      margin-bottom:8px;
+    }
+
+    .challenge p,
+    .result p{
+      font-size:.92rem;
+      line-height:1.62;
+    }
+
+    .cap{
+      padding:23px;
+    }
+
+    .cap .tag{
+      margin-bottom:14px;
+      padding:5px 9px;
+      font-size:.68rem;
+      letter-spacing:.015em;
+    }
+
+    .cap h3{
+      font-size:1.08rem;
+      margin-bottom:8px;
+    }
+
+    .cap p{
+      font-size:.93rem;
+      line-height:1.62;
+    }
+
+    .platform{
+      margin-top:38px;
+      gap:18px;
+    }
+
+    .platform-card{
+      padding:24px;
+    }
+
+    .platform-card h3{
+      font-size:1.05rem;
+      margin-bottom:15px;
+    }
+
+    .chips{
+      gap:8px;
+    }
+
+    .chip{
+      padding:7px 10px;
+      border-radius:8px;
+      font-size:.78rem;
+      font-weight:600;
+      line-height:1.45;
+    }
+
+    .ops{
+      margin-top:38px;
+      gap:38px;
+    }
+
+    .ops-panel{
+      padding:30px;
+      border-radius:var(--radius-md);
+    }
+
+    .ops-flow{
+      gap:10px;
+      margin-top:18px;
+    }
+
+    .ops-flow span{
+      padding:12px 6px;
+      border-radius:9px;
+      font-size:.79rem;
+      font-weight:700;
+    }
+
+    .ops-copy h3{
+      font-size:1.22rem;
+      margin:0 0 10px;
+    }
+
+    .ops-copy p{
+      margin:0;
+      line-height:1.7;
+    }
+
+    .result{
+      padding:22px;
+    }
+
+    .modern{
+      padding:44px;
+      border-radius:var(--radius-md);
+    }
+
+    .modern p{
+      line-height:1.7;
+    }
+
+    .modern-grid{
+      margin-top:24px;
+      gap:10px;
+    }
+
+    .modern-grid div{
+      border-radius:9px;
+      padding:13px 14px;
+      font-size:.82rem;
+      font-weight:650;
+    }
+
+    .cta p{
+      margin:16px auto 26px;
+      line-height:1.7;
+    }
+
+    .cta .actions{
+      justify-content:center;
+    }
+
+    .note{
+      margin-top:24px;
+      line-height:1.55;
+    }
+
+    .challenge:hover,
+    .cap:hover,
+    .platform-card:hover,
+    .result:hover{
+      transform:translateY(-2px);
+      box-shadow:var(--card-shadow-hover);
+    }
+
+    @media(max-width:960px){
+      .hero{
+        padding:58px 0;
+      }
+
+      .hero-grid{
+        gap:34px;
+      }
+
+      .hero-card{
+        max-width:none;
+      }
+
+      .section{
+        padding:64px 0;
+      }
+
+      .challenge-grid{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+      }
+
+      .cap-grid,
+      .results{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+      }
+    }
+
+    @media(max-width:640px){
+      .wrap{
+        width:calc(100% - 30px);
+      }
+
+      .hero{
+        padding:50px 0 48px;
+      }
+
+      .hero-grid{
+        gap:28px;
+      }
+
+      h1{
+        font-size:clamp(2rem,10vw,2.65rem);
+        line-height:1.08;
+      }
+
+      .hero-lead{
+        font-size:.96rem;
+      }
+
+      .hero-card{
+        padding:21px;
+      }
+
+      .section{
+        padding:54px 0;
+      }
+
+      h2{
+        font-size:clamp(1.55rem,7.5vw,2rem);
+      }
+
+      .challenge-grid,
+      .cap-grid,
+      .results,
+      .modern-grid{
+        grid-template-columns:1fr;
+      }
+
+      .challenge{
+        min-height:auto;
+      }
+
+      .platform{
+        gap:14px;
+      }
+
+      .ops{
+        gap:26px;
+      }
+
+      .ops-panel{
+        padding:23px 18px;
+      }
+
+      .ops-flow{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:8px;
+      }
+
+      .modern{
+        padding:28px 20px;
+      }
+
+      .actions{
+        flex-direction:column;
+        align-items:stretch;
+      }
+
+      .btn{
+        width:100%;
+      }
+
+      .note{
+        font-size:.76rem;
+      }
+    }
+  </style>
+<link rel="stylesheet" href="/assets/site.css?v=1.0.0"><script src="/assets/config.js?v=1.0.0" defer></script><script src="/assets/site.js?v=1.0.0" defer></script></head>
+<body><is-header class="stick"><template shadowrootmode="open"><style>:host{all:initial;display:block;font-family:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:15px;line-height:1.5;color:#dfe8ee;-webkit-font-smoothing:antialiased}*{box-sizing:border-box}a{color:inherit;text-decoration:none}ul{list-style:none;margin:0;padding:0}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}:focus-visible{outline:2px solid #5cc8d2;outline-offset:2px;border-radius:4px}.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;color:#14222c;padding:8px 14px;z-index:9}.bar{background:#14222c;border-bottom:1px solid #26394680}.in{max-width:1320px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;gap:12px}.logo{display:block;flex:none}.logo img{display:block;height:40px;width:auto}nav.main{margin-left:auto;height:100%}.menu{display:flex;height:100%;align-items:center;gap:2px}.menu>li{height:100%;display:flex;align-items:center}.menu>li>a{display:flex;align-items:center;height:100%;padding:0 12px;font-weight:550;font-size:14.5px;white-space:nowrap;border-bottom:3px solid transparent;border-top:3px solid transparent}.menu>li:hover>a,.menu>li.open>a{color:#fff;background:#1c2e3a}.menu>li>a[aria-current]{border-bottom-color:#5cc8d2;color:#fff}.tg{width:24px;height:36px;margin-left:-12px;display:grid;place-items:center;opacity:.7}.tg:hover{opacity:1}.tg svg{width:10px}.cta{background:#5cc8d2;color:#0d1b24!important;height:auto!important;padding:9px 16px!important;border-radius:7px;border:0!important;margin-left:8px}.menu>li:hover>a.cta{background:#7bd6de}.ic{width:40px;height:40px;display:grid;place-items:center;border-radius:7px}.ic:hover{background:#1c2e3a}.ic svg{width:19px}.panel{position:absolute;top:68px;left:0;right:0;background:#182834;border-bottom:1px solid #2b4050;box-shadow:0 22px 40px #0006;visibility:hidden;opacity:0;transition:opacity .14s;z-index:5;max-height:calc(100vh - 68px);overflow:auto}.wrap{position:relative}.menu>li:hover .panel,.menu>li.open .panel{visibility:visible;opacity:1}.pin{max-width:1320px;margin:0 auto;padding:26px 24px 30px;display:grid;grid-template-columns:210px 1fr;gap:34px}.pin h2{font-size:21px;line-height:1.25;margin:0 0 8px;color:#fff;font-weight:650;letter-spacing:-.01em}.all{color:#7bd6de;font-weight:600;font-size:14px}.all:hover{text-decoration:underline}.cols{columns:4;column-gap:22px}.cols.few{columns:2;max-width:560px}.cols li{break-inside:avoid}.cols a{display:block;padding:7px 10px;margin-left:-10px;border-radius:6px;font-size:14.5px;color:#cfdbe3}.cols a:hover{background:#243845;color:#fff}.cols a[aria-current]{color:#7bd6de}.grp{display:grid;grid-template-columns:1fr 2.6fr;gap:34px}.grp h3{margin:0 0 8px;font-size:14px;color:#fff}.grp h3 a:hover{text-decoration:underline}.grp>div:first-child .cols{columns:1}.grp .cols{columns:3}.burger,.drawer{display:none}.drawer{position:absolute;left:0;right:0;top:68px;background:#14222c;max-height:calc(100dvh - 68px);overflow:auto;padding:8px 20px 28px;border-top:1px solid #26394a;box-shadow:0 22px 40px #0006;z-index:6}.drawer details{border-bottom:1px solid #26394a}.drawer summary,.drawer .solo{display:block;padding:14px 4px;font-size:17px;font-weight:600;cursor:pointer;list-style:none}.drawer .solo{border-bottom:1px solid #26394a}.drawer summary::-webkit-details-marker{display:none}.drawer summary:after{content:"+";float:right;font-weight:400;opacity:.7}.drawer details[open]>summary:after{content:"–"}.drawer details details{margin-left:12px;border:0}.drawer details details summary{font-size:15.5px;padding:10px 4px}.drawer li a{display:block;padding:10px 12px;color:#cfdbe3}@media(max-width:1180px){nav.main{display:none}.burger{display:grid;margin-left:auto;width:44px;height:44px;place-items:center}.burger svg{width:24px}.search{margin-left:0}.wrap.dopen .drawer{display:block}.ic.search{order:3}}@media(max-width:1280px) and (min-width:1181px){.menu>li>a{padding:0 9px;font-size:14px}}@media(max-width:560px){.in{padding:0 14px}.logo img{height:34px}}.foot{background:#14222c;color:#b9c8d2;font-size:14.5px}.fin{max-width:1320px;margin:0 auto;padding:52px 24px 30px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:34px}.fin img{height:44px;display:block;margin-bottom:16px}.fin h2{margin:0 0 12px;color:#fff;font-size:15px;font-weight:650}.fin li a{display:block;padding:5px 0}.fin a:hover{color:#fff;text-decoration:underline}.fin address{font-style:normal;line-height:1.7}.k{color:#8fa3b0;display:block;font-size:13px;margin-top:10px}.base{border-top:1px solid #263946}.base>div{max-width:1320px;margin:0 auto;padding:18px 24px;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;font-size:13.5px;color:#9fb1bd}.base a{margin-left:18px}.base a:hover{color:#fff}@media(max-width:1000px){.fin{grid-template-columns:1fr 1fr}}@media(max-width:560px){.fin{grid-template-columns:1fr;padding:38px 20px 24px}.base a:first-child{margin-left:0}}@media(prefers-reduced-motion:reduce){.panel{transition:none}}@media print{:host{display:none}}</style><a class="skip" href="#content">Skip to content</a><header class="wrap"><div class="bar"><div class="in"><a class="logo" href="/" aria-label="Intellisoft Technologies home"><img src="/assets/img/logo.webp" width="168" height="40" alt="Intellisoft Technologies"></a><nav class="main" aria-label="Main"><ul class="menu"><li><a data-top="1" href="/">Home</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Home menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Company</h2><a class="all" href="/">Home page</a></div><ul class="cols few"><li><a href="/home/about/">About</a></li><li><a href="/home/clients/">Clients</a></li><li><a href="/home/partners/">Partners</a></li><li><a href="/home/what-we-do/">What We Do</a></li><li><a href="/home/certifications/">Certifications</a></li><li><a href="/home/vendors/">Vendors</a></li></ul></div></div></li><li><a data-top="1" href="/services/">Services</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Services menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Services</h2><a class="all" href="/services/">All services</a></div><ul class="cols"><li><a href="/services/enterprise-ai-services/">Enterprise AI Services</a></li><li><a href="/services/generative-ai-llms/">Generative AI &amp; LLMs</a></li><li><a href="/services/machine-learning-ai-gpt/">Machine Learning &amp; AI GPT</a></li><li><a href="/services/aiaas/">AI as a Service</a></li><li><a href="/services/ai-data-center/">AI Data Center</a></li><li><a href="/services/geo-services/">Geo Services</a></li><li><a href="/services/federal-services/">Federal Services</a></li><li><a href="/services/cloud-professional-services/">Cloud Professional Services</a></li><li><a href="/services/cloud-data-services/">Cloud Data Services</a></li><li><a href="/services/data-analytics/">Data Analytics</a></li><li><a href="/services/consumer-data-analytic-system/">Consumer Data Analytic System</a></li><li><a href="/services/cybersecurity-services/">Cybersecurity Services</a></li><li><a href="/services/application-development-services/">Application Development</a></li><li><a href="/services/digital-transformation-e-commerce/">Digital Transformation &amp; E-Commerce</a></li><li><a href="/services/project-and-program-management/">Project &amp; Program Management</a></li></ul></div></div></li><li><a data-top="1" href="/products/">Products</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Products menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Products</h2><a class="all" href="/products/">All products</a></div><ul class="cols"><li><a href="/products/intellisoft-arctic/">Intellisoft Arctic</a></li><li><a href="/products/intelligaurd/">IntelliGuard</a></li><li><a href="/products/intelliextract/">IntelliExtract</a></li><li><a href="/products/intellidocs/">IntelliDocs</a></li><li><a href="/products/intellicosql/">IntelliCoSQL</a></li><li><a href="/products/intellierp/">IntelliERP</a></li><li><a href="/products/intellibooks/">IntelliBooks</a></li><li><a href="/products/intellitax/">IntelliTax</a></li><li><a href="/products/intelliinsure/">IntelliInsure</a></li><li><a href="/products/intelliscc/">IntelliSCC</a></li><li><a href="/products/intellicommerce/">IntelliCommerce</a></li><li><a href="/products/intellirebate/">IntelliRebate</a></li><li><a href="/products/intelllidelivery-app/">IntelliDelivery</a></li><li><a href="/products/intellihire/">IntelliHire</a></li><li><a href="/products/intelliems/">IntellEMS</a></li><li><a href="/products/intelliestate/">IntelliEstate</a></li><li><a href="/products/intellibuild/">IntelliBuild</a></li><li><a href="/products/intellicmms/">IntelliCMMS</a></li><li><a href="/products/intelligeoai/">IntelliGeoAI</a></li><li><a href="/products/intellihydro/">IntelliHydro</a></li><li><a href="/products/intellinourish/">IntelliNourish</a></li><li><a href="/products/rescueme/">RescueMe</a></li></ul></div></div></li><li><a data-top="1" href="/case-studies/">Case Studies</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Case Studies menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Case Studies</h2><a class="all" href="/case-studies/">All case studies</a></div><div class="grp"><div><h3><a href="/case-studies/federal/">Federal</a></h3><ul class="cols"><li><a href="/case-studies/federal/irs-modernized-electronic-filing-support/">IRS — Modernized Electronic Filing</a></li><li><a href="/case-studies/federal/irs-nonfiler-identification-process-modernization/">IRS — Nonfiler Identification</a></li><li><a href="/case-studies/federal/irs-middleware-operational-and-maintainence-support/">IRS — Middleware Operations &amp; Maintenance</a></li><li><a href="/case-studies/federal/uscis-transformation-service/">USCIS — Transformation Service</a></li><li><a href="/case-studies/federal/census-bureau-elastic-search/">Census Bureau — Elastic Search</a></li><li><a href="/case-studies/federal/cms-securing-snowflake-data-lake/">CMS — Securing Snowflake Data Lake</a></li><li><a href="/case-studies/federal/cms-affordable-care-act/">CMS — Affordable Care Act</a></li><li><a href="/case-studies/federal/twcc-workflow-management/">TWCC — Workflow Management</a></li></ul></div><div><h3><a href="/case-studies/commercial/">Commercial</a></h3><ul class="cols"><li><a href="/case-studies/commercial/american-express/">American Express</a></li><li><a href="/case-studies/commercial/amgen/">Amgen</a></li><li><a href="/case-studies/commercial/apple/">Apple</a></li><li><a href="/case-studies/commercial/att/">AT&amp;T</a></li><li><a href="/case-studies/commercial/carefirst-bluecross-blueshield/">CareFirst BlueCross BlueShield</a></li><li><a href="/case-studies/commercial/chevron/">Chevron</a></li><li><a href="/case-studies/commercial/citibank/">Citibank</a></li><li><a href="/case-studies/commercial/cloud-federations/">Cloud Federations</a></li><li><a href="/case-studies/commercial/cvs/">CVS</a></li><li><a href="/case-studies/commercial/floridablue/">Florida Blue</a></li><li><a href="/case-studies/commercial/geico/">GEICO</a></li><li><a href="/case-studies/commercial/gilead/">Gilead</a></li><li><a href="/case-studies/commercial/heart-media/">Hearst Media</a></li><li><a href="/case-studies/commercial/keya-accounting/">Keya Accounting</a></li><li><a href="/case-studies/commercial/lululemon/">Lululemon</a></li><li><a href="/case-studies/commercial/marriott-international/">Marriott International</a></li><li><a href="/case-studies/commercial/master-card/">Mastercard</a></li><li><a href="/case-studies/commercial/meta/">Meta</a></li><li><a href="/case-studies/commercial/pseg/">PSEG</a></li><li><a href="/case-studies/commercial/tbc-corporation/">TBC Corporation</a></li><li><a href="/case-studies/commercial/valero-energy/">Valero Energy</a></li><li><a href="/case-studies/commercial/vanguard/">Vanguard</a></li><li><a href="/case-studies/commercial/verizon/">Verizon</a></li><li><a href="/case-studies/commercial/wells-fargo/">Wells Fargo</a></li><li><a href="/case-studies/commercial/zoll/">ZOLL</a></li></ul></div></div></div></div></li><li><a data-top="1" href="/live/">Live</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Live menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Live applications</h2><a class="all" href="/live/">All live apps</a></div><ul class="cols"><li><a href="/live/intelliarctic/">IntelliArctic</a></li><li><a href="/live/intellitax/">IntelliTax</a></li><li><a href="/live/intellidocs/">IntelliDocs</a></li><li><a href="/live/intelliextract/">IntelliExtract</a></li><li><a href="/live/intellicosql/">IntelliCoSQL</a></li><li><a href="/live/intellisam/">IntelliSAM</a></li><li><a href="/live/intellihire/">IntelliHire</a></li><li><a href="/live/intelllforce/">IntelliForce</a></li><li><a href="/live/intelliguard/">IntelliGuard</a></li><li><a href="/live/intelliinsure/">IntelliInsure</a></li><li><a href="/live/intelliscc/">IntelliSCC</a></li><li><a href="/live/intellibooks/">IntelliBooks</a></li><li><a href="/live/intellierp/">IntelliERP</a></li><li><a href="/live/intellicommerce/">IntelliCommerce</a></li><li><a href="/live/intellinourish/">IntelliNourish</a></li><li><a href="/live/intelliems/">IntellEMS</a></li><li><a href="/live/intelliestate/">IntelliEstate</a></li><li><a href="/live/intellibuild/">IntelliBuild</a></li><li><a href="/live/rescueme/">RescueMe</a></li><li><a href="/live/intellicorptaxanalyzer/">IntelliCorpTaxAnalyzer</a></li></ul></div></div></li><li><a data-top="1" href="/white-papers/">Insights</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Insights menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Insights</h2><a class="all" href="/white-papers/">White papers</a></div><ul class="cols few"><li><a href="/white-papers/ai-powered-up/">AI Powered Up</a></li><li><a href="/white-papers/blogs/">Blogs</a></li><li><a href="/white-papers/highlights/">Highlights</a></li></ul></div></div></li><li><a data-top="1" href="/jobs/">Jobs</a></li><li><a data-top="1" href="/contact-us/" class="cta">Contact Us</a><div class="panel"><div class="pin"><div><h2>Contact Us</h2><a class="all" href="/contact-us/">Contact form</a></div><ul class="cols few"><li><a href="/contact-us/upcoming-seminars/">Upcoming Seminars</a></li><li><a href="/contact-us/outsourcing/">Outsourcing</a></li></ul></div></div></li></ul></nav><a class="ic search" href="/search/" aria-label="Search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="5.8"/><path d="M13 13l5 5"/></svg></a><button class="burger" type="button" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div><nav class="drawer" aria-label="Mobile"><details><summary>Home</summary><ul><li><a href="/">Home page</a></li><li><a href="/home/about/">About</a></li><li><a href="/home/clients/">Clients</a></li><li><a href="/home/partners/">Partners</a></li><li><a href="/home/what-we-do/">What We Do</a></li><li><a href="/home/certifications/">Certifications</a></li><li><a href="/home/vendors/">Vendors</a></li></ul></details><details><summary>Services</summary><ul><li><a href="/services/">Overview</a></li><li><a href="/services/enterprise-ai-services/">Enterprise AI Services</a></li><li><a href="/services/generative-ai-llms/">Generative AI &amp; LLMs</a></li><li><a href="/services/machine-learning-ai-gpt/">Machine Learning &amp; AI GPT</a></li><li><a href="/services/aiaas/">AI as a Service</a></li><li><a href="/services/ai-data-center/">AI Data Center</a></li><li><a href="/services/geo-services/">Geo Services</a></li><li><a href="/services/federal-services/">Federal Services</a></li><li><a href="/services/cloud-professional-services/">Cloud Professional Services</a></li><li><a href="/services/cloud-data-services/">Cloud Data Services</a></li><li><a href="/services/data-analytics/">Data Analytics</a></li><li><a href="/services/consumer-data-analytic-system/">Consumer Data Analytic System</a></li><li><a href="/services/cybersecurity-services/">Cybersecurity Services</a></li><li><a href="/services/application-development-services/">Application Development</a></li><li><a href="/services/digital-transformation-e-commerce/">Digital Transformation &amp; E-Commerce</a></li><li><a href="/services/project-and-program-management/">Project &amp; Program Management</a></li></ul></details><details><summary>Products</summary><ul><li><a href="/products/">Overview</a></li><li><a href="/products/intellisoft-arctic/">Intellisoft Arctic</a></li><li><a href="/products/intelligaurd/">IntelliGuard</a></li><li><a href="/products/intelliextract/">IntelliExtract</a></li><li><a href="/products/intellidocs/">IntelliDocs</a></li><li><a href="/products/intellicosql/">IntelliCoSQL</a></li><li><a href="/products/intellierp/">IntelliERP</a></li><li><a href="/products/intellibooks/">IntelliBooks</a></li><li><a href="/products/intellitax/">IntelliTax</a></li><li><a href="/products/intelliinsure/">IntelliInsure</a></li><li><a href="/products/intelliscc/">IntelliSCC</a></li><li><a href="/products/intellicommerce/">IntelliCommerce</a></li><li><a href="/products/intellirebate/">IntelliRebate</a></li><li><a href="/products/intelllidelivery-app/">IntelliDelivery</a></li><li><a href="/products/intellihire/">IntelliHire</a></li><li><a href="/products/intelliems/">IntellEMS</a></li><li><a href="/products/intelliestate/">IntelliEstate</a></li><li><a href="/products/intellibuild/">IntelliBuild</a></li><li><a href="/products/intellicmms/">IntelliCMMS</a></li><li><a href="/products/intelligeoai/">IntelliGeoAI</a></li><li><a href="/products/intellihydro/">IntelliHydro</a></li><li><a href="/products/intellinourish/">IntelliNourish</a></li><li><a href="/products/rescueme/">RescueMe</a></li></ul></details><details><summary>Case Studies</summary><ul><li><a href="/case-studies/">All case studies</a></li></ul><details><summary>Federal</summary><ul><li><a href="/case-studies/federal/">Overview</a></li><li><a href="/case-studies/federal/irs-modernized-electronic-filing-support/">IRS — Modernized Electronic Filing</a></li><li><a href="/case-studies/federal/irs-nonfiler-identification-process-modernization/">IRS — Nonfiler Identification</a></li><li><a href="/case-studies/federal/irs-middleware-operational-and-maintainence-support/">IRS — Middleware Operations &amp; Maintenance</a></li><li><a href="/case-studies/federal/uscis-transformation-service/">USCIS — Transformation Service</a></li><li><a href="/case-studies/federal/census-bureau-elastic-search/">Census Bureau — Elastic Search</a></li><li><a href="/case-studies/federal/cms-securing-snowflake-data-lake/">CMS — Securing Snowflake Data Lake</a></li><li><a href="/case-studies/federal/cms-affordable-care-act/">CMS — Affordable Care Act</a></li><li><a href="/case-studies/federal/twcc-workflow-management/">TWCC — Workflow Management</a></li></ul></details><details><summary>Commercial</summary><ul><li><a href="/case-studies/commercial/">Overview</a></li><li><a href="/case-studies/commercial/american-express/">American Express</a></li><li><a href="/case-studies/commercial/amgen/">Amgen</a></li><li><a href="/case-studies/commercial/apple/">Apple</a></li><li><a href="/case-studies/commercial/att/">AT&amp;T</a></li><li><a href="/case-studies/commercial/carefirst-bluecross-blueshield/">CareFirst BlueCross BlueShield</a></li><li><a href="/case-studies/commercial/chevron/">Chevron</a></li><li><a href="/case-studies/commercial/citibank/">Citibank</a></li><li><a href="/case-studies/commercial/cloud-federations/">Cloud Federations</a></li><li><a href="/case-studies/commercial/cvs/">CVS</a></li><li><a href="/case-studies/commercial/floridablue/">Florida Blue</a></li><li><a href="/case-studies/commercial/geico/">GEICO</a></li><li><a href="/case-studies/commercial/gilead/">Gilead</a></li><li><a href="/case-studies/commercial/heart-media/">Hearst Media</a></li><li><a href="/case-studies/commercial/keya-accounting/">Keya Accounting</a></li><li><a href="/case-studies/commercial/lululemon/">Lululemon</a></li><li><a href="/case-studies/commercial/marriott-international/">Marriott International</a></li><li><a href="/case-studies/commercial/master-card/">Mastercard</a></li><li><a href="/case-studies/commercial/meta/">Meta</a></li><li><a href="/case-studies/commercial/pseg/">PSEG</a></li><li><a href="/case-studies/commercial/tbc-corporation/">TBC Corporation</a></li><li><a href="/case-studies/commercial/valero-energy/">Valero Energy</a></li><li><a href="/case-studies/commercial/vanguard/">Vanguard</a></li><li><a href="/case-studies/commercial/verizon/">Verizon</a></li><li><a href="/case-studies/commercial/wells-fargo/">Wells Fargo</a></li><li><a href="/case-studies/commercial/zoll/">ZOLL</a></li></ul></details></details><details><summary>Live</summary><ul><li><a href="/live/">Overview</a></li><li><a href="/live/intelliarctic/">IntelliArctic</a></li><li><a href="/live/intellitax/">IntelliTax</a></li><li><a href="/live/intellidocs/">IntelliDocs</a></li><li><a href="/live/intelliextract/">IntelliExtract</a></li><li><a href="/live/intellicosql/">IntelliCoSQL</a></li><li><a href="/live/intellisam/">IntelliSAM</a></li><li><a href="/live/intellihire/">IntelliHire</a></li><li><a href="/live/intelllforce/">IntelliForce</a></li><li><a href="/live/intelliguard/">IntelliGuard</a></li><li><a href="/live/intelliinsure/">IntelliInsure</a></li><li><a href="/live/intelliscc/">IntelliSCC</a></li><li><a href="/live/intellibooks/">IntelliBooks</a></li><li><a href="/live/intellierp/">IntelliERP</a></li><li><a href="/live/intellicommerce/">IntelliCommerce</a></li><li><a href="/live/intellinourish/">IntelliNourish</a></li><li><a href="/live/intelliems/">IntellEMS</a></li><li><a href="/live/intelliestate/">IntelliEstate</a></li><li><a href="/live/intellibuild/">IntelliBuild</a></li><li><a href="/live/rescueme/">RescueMe</a></li><li><a href="/live/intellicorptaxanalyzer/">IntelliCorpTaxAnalyzer</a></li></ul></details><details><summary>Insights</summary><ul><li><a href="/white-papers/">Overview</a></li><li><a href="/white-papers/ai-powered-up/">AI Powered Up</a></li><li><a href="/white-papers/blogs/">Blogs</a></li><li><a href="/white-papers/highlights/">Highlights</a></li></ul></details><a class="solo" href="/jobs/">Jobs</a><details><summary>Contact Us</summary><ul><li><a href="/contact-us/">Contact form</a></li><li><a href="/contact-us/upcoming-seminars/">Upcoming Seminars</a></li><li><a href="/contact-us/outsourcing/">Outsourcing</a></li></ul></details></nav></header></template></is-header>
+<div id="content"></div>
+<div class="page">
+
+  <!-- =======================================================
+       HERO
+       ======================================================= -->
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+
+      <div>
+        <div class="eyebrow">
+          Federal Case Study · U.S. Department of the Treasury
+        </div>
+
+        <h1>
+          IRS Enterprise Middleware Operations, Integration &amp; Modernization
+        </h1>
+
+        <p class="hero-lead">
+          Intellisoft Technologies supported mission-critical IRS middleware
+          and enterprise operations, helping keep complex application,
+          messaging, identity, data integration and portal services secure,
+          connected, available and scalable.
+        </p>
+
+        <div class="actions">
+          <button
+            class="btn btn-primary"
+            type="button"
+            id="exploreWorkBtn">
+            Explore the work ↓
+          </button>
+
+          <a
+            class="btn btn-secondary external-link"
+            href="/contact-us/"
+            data-url="/contact-us/">
+            Talk to Intellisoft →
+          </a>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="Engagement overview">
+        <h3>Engagement overview</h3>
+
+        <div class="facts">
+
+          <div class="fact">
+            <small>Customer</small>
+            <strong>Internal Revenue Service (IRS)</strong>
+          </div>
+
+          <div class="fact">
+            <small>Project period</small>
+            <strong>2009–2024</strong>
+          </div>
+
+          <div class="fact">
+            <small>Contract</small>
+            <strong>2032H520F00247</strong>
+          </div>
+
+          <div class="fact">
+            <small>Mission</small>
+            <strong>24×7×365 Enterprise Operations Support</strong>
+          </div>
+
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+  <main>
+
+    <!-- =====================================================
+         MISSION CONTEXT
+         ===================================================== -->
+
+    <section class="section" id="work">
+      <div class="wrap">
+
+        <div class="kicker">Mission context</div>
+
+        <h2>
+          Middleware at the center of a complex IRS technology ecosystem
+        </h2>
+
+        <p class="section-intro">
+          Enterprise middleware connects applications, databases, portals,
+          identity services, messaging platforms, reporting systems and
+          infrastructure. Intellisoft supported this critical integration
+          layer throughout the lifecycle of modernized IRS infrastructure.
+        </p>
+
+        <div class="challenge-grid">
+
+          <article class="challenge">
+            <div class="num">01</div>
+
+            <h3>Complex IT environment</h3>
+
+            <p>
+              Support across IBM and Unisys mainframes, Solaris, Windows,
+              Linux, Red Hat JBoss and multiple enterprise software platforms.
+            </p>
+          </article>
+
+          <article class="challenge">
+            <div class="num">02</div>
+
+            <h3>Integration &amp; customization</h3>
+
+            <p>
+              Configure and integrate COTS and custom middleware while
+              maintaining compatibility with existing IRS systems.
+            </p>
+          </article>
+
+          <article class="challenge">
+            <div class="num">03</div>
+
+            <h3>Availability &amp; performance</h3>
+
+            <p>
+              Maintain reliable, high-performing services supporting
+              round-the-clock enterprise operations.
+            </p>
+          </article>
+
+          <article class="challenge">
+            <div class="num">04</div>
+
+            <h3>Security &amp; scalability</h3>
+
+            <p>
+              Protect sensitive systems while building infrastructure that
+              can evolve with future mission requirements.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         INTELLISOFT ROLE
+         ===================================================== -->
+
+    <section class="section soft">
+      <div class="wrap">
+
+        <div class="kicker">Intellisoft's role</div>
+
+        <h2>
+          Operate, integrate, secure and continuously improve
+        </h2>
+
+        <p class="section-intro">
+          Intellisoft provided middleware engineering and operational support
+          spanning installation, configuration, integration, custom
+          infrastructure services, production support, monitoring, ETL and
+          performance optimization.
+        </p>
+
+        <div class="cap-grid">
+
+          <article class="cap">
+            <span class="tag">Application platform</span>
+
+            <h3>IBM WebSphere</h3>
+
+            <p>
+              Configuration, customization and operational support for
+              application server environments supporting IRS business
+              applications.
+            </p>
+          </article>
+
+          <!-- NEW: RED HAT JBOSS -->
+          <article class="cap">
+            <span class="tag">Application platform</span>
+
+            <h3>Red Hat JBoss</h3>
+
+            <p>
+              Engineering and operational support for JBoss application
+              server environments, including deployment, configuration,
+              integration, troubleshooting and enterprise application hosting.
+            </p>
+          </article>
+
+          <article class="cap">
+            <span class="tag">Identity &amp; access</span>
+
+            <h3>SiteMinder / SSO</h3>
+
+            <p>
+              Single Sign-On and authentication support to strengthen access
+              control and streamline user authentication.
+            </p>
+          </article>
+
+          <article class="cap">
+            <span class="tag">Messaging</span>
+
+            <h3>IBM MQ Series</h3>
+
+            <p>
+              Reliable enterprise messaging and communication between
+              distributed applications and systems.
+            </p>
+          </article>
+
+          <article class="cap">
+            <span class="tag">Data integration</span>
+
+            <h3>Informatica ETL</h3>
+
+            <p>
+              Data extraction, transformation and loading processes supporting
+              accurate and timely information movement.
+            </p>
+          </article>
+
+          <article class="cap">
+            <span class="tag">Analytics</span>
+
+            <h3>BusinessObjects</h3>
+
+            <p>
+              Enterprise reporting and ad-hoc business intelligence
+              capabilities supporting analysis and decision-making.
+            </p>
+          </article>
+
+          <article class="cap">
+            <span class="tag">Enterprise integration</span>
+
+            <h3>Custom middleware services</h3>
+
+            <p>
+              Support for reusable IRS infrastructure applications connecting
+              messaging, data access, directories, authentication and content
+              services.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         CUSTOM INFRASTRUCTURE
+         ===================================================== -->
+
+    <section class="section">
+      <div class="wrap">
+
+        <div class="kicker">Custom infrastructure</div>
+
+        <h2>
+          Reusable enterprise services built for integration
+        </h2>
+
+        <p class="section-intro">
+          Intellisoft supported custom IRS infrastructure capabilities that
+          helped applications interact through common enterprise services
+          instead of relying solely on tightly coupled point-to-point
+          connections.
+        </p>
+
+        <div class="platform">
+
+          <div class="platform-card">
+
+            <h3>Enterprise integration services</h3>
+
+            <div class="chips">
+              <span class="chip">
+                AMDAS · Application Messaging &amp; Data Access
+              </span>
+
+              <span class="chip">
+                EDAS · Directory &amp; Authentication
+              </span>
+
+              <span class="chip">
+                CDS · Content Delivery Services
+              </span>
+
+              <span class="chip">
+                EAIB · Enterprise Application Integration Broker
+              </span>
+            </div>
+
+          </div>
+
+          <div class="platform-card">
+
+            <h3>Portal &amp; security support</h3>
+
+            <div class="chips">
+              <span class="chip">Registered User Portal (RUP)</span>
+              <span class="chip">Employee User Portal (EUP)</span>
+              <span class="chip">
+                Security Audit &amp; Analysis System (SAAS)
+              </span>
+              <span class="chip">Error Store</span>
+              <span class="chip">
+                Authentication &amp; Authorization
+              </span>
+              <span class="chip">Security Monitoring</span>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         ENTERPRISE OPERATIONS
+         ===================================================== -->
+
+    <section class="section dark">
+      <div class="wrap">
+
+        <div class="kicker">Enterprise operations</div>
+
+        <h2>
+          24×7×365 operational discipline
+        </h2>
+
+        <p class="section-intro">
+          Production middleware requires more than uptime monitoring.
+          Intellisoft supported continuous operations, troubleshooting,
+          performance analysis and maintenance across interconnected
+          technology layers.
+        </p>
+
+        <div class="ops">
+
+          <div class="ops-panel">
+
+            <strong>Continuous service improvement</strong>
+
+            <div class="ops-flow">
+              <span>Monitor</span>
+              <span>Detect</span>
+              <span>Diagnose</span>
+              <span>Resolve</span>
+              <span>Optimize</span>
+              <span>Prevent</span>
+            </div>
+
+          </div>
+
+          <div class="ops-copy">
+
+            <h3>
+              From incident response to resilient operations
+            </h3>
+
+            <p>
+              Teams monitored middleware services, investigated application
+              and infrastructure issues, performed root-cause analysis,
+              maintained controlled configurations, tuned system performance
+              and coordinated across application and infrastructure teams to
+              restore and improve services.
+            </p>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         OUTCOMES
+         ===================================================== -->
+
+    <section class="section soft">
+      <div class="wrap">
+
+        <div class="kicker">Outcomes</div>
+
+        <h2>
+          Reliable enterprise infrastructure for mission-critical operations
+        </h2>
+
+        <div class="results">
+
+          <article class="result">
+            <h3>Higher availability</h3>
+
+            <p>
+              Supported continuous availability and reliability for critical
+              IRS systems and 24×7×365 operations.
+            </p>
+          </article>
+
+          <article class="result">
+            <h3>Stronger integration</h3>
+
+            <p>
+              Integrated heterogeneous applications and platforms through
+              standardized enterprise middleware capabilities.
+            </p>
+          </article>
+
+          <article class="result">
+            <h3>Improved security</h3>
+
+            <p>
+              Supported authentication, authorization, auditing, directory
+              services and secure enterprise access.
+            </p>
+          </article>
+
+          <article class="result">
+            <h3>Reliable data movement</h3>
+
+            <p>
+              Supported ETL and integration processes responsible for moving
+              information across IRS applications.
+            </p>
+          </article>
+
+          <article class="result">
+            <h3>Scalable infrastructure</h3>
+
+            <p>
+              Enabled middleware capabilities designed to evolve with changing
+              application and business requirements.
+            </p>
+          </article>
+
+          <article class="result">
+            <h3>Reduced complexity</h3>
+
+            <p>
+              Reusable middleware services helped reduce dependence on
+              isolated point-to-point integration patterns.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         MODERNIZATION
+         ===================================================== -->
+
+    <section class="section">
+      <div class="wrap">
+
+        <div class="modern">
+
+          <div class="kicker">
+            Modernization relevance
+          </div>
+
+          <h2>
+            From enterprise middleware to cloud-native digital platforms
+          </h2>
+
+          <p>
+            The same integration disciplines that supported large-scale IRS
+            middleware environments now underpin hybrid cloud, API-led,
+            event-driven, containerized and zero-trust architectures.
+            Intellisoft combines that enterprise experience with modern
+            cloud, data, AI and DevSecOps engineering.
+          </p>
+
+          <div class="modern-grid">
+
+            <div>Hybrid-cloud integration</div>
+            <div>API-led architecture</div>
+            <div>Microservices</div>
+            <div>Event-driven systems</div>
+
+            <div>Kafka &amp; streaming</div>
+            <div>Kubernetes</div>
+
+            <!-- NEW -->
+            <div>JBoss Containers</div>
+
+            <!-- NEW -->
+            <div>Red Hat OpenShift</div>
+
+            <div>Zero Trust</div>
+            <div>DevSecOps / CI/CD</div>
+            <div>Observability</div>
+            <div>Infrastructure as Code</div>
+
+            <div>Data platforms</div>
+            <div>AI integration</div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         CTA
+         ===================================================== -->
+
+    <section class="section cta">
+      <div class="wrap">
+
+        <div class="kicker">
+          Modernize without disrupting the mission
+        </div>
+
+        <h2>
+          Bring decades of federal integration experience to your next
+          modernization program
+        </h2>
+
+        <p>
+          Intellisoft helps organizations evolve legacy and traditional
+          middleware environments toward secure, API-driven, event-driven,
+          containerized and cloud-native architectures while maintaining
+          mission continuity.
+        </p>
+
+        <div class="actions">
+
+          <a
+            class="btn btn-primary external-link"
+            href="/contact-us/"
+            data-url="/contact-us/">
+            Contact Intellisoft →
+          </a>
+
+          <a
+            class="btn btn-secondary external-link"
+            href="/services/"
+            data-url="/services/">
+            Explore Services →
+          </a>
+
+        </div>
+
+        <div class="note">
+          Enterprise Integration · IBM WebSphere · Red Hat JBoss ·
+          JBoss Containers · Application Modernization · Cloud · Data ·
+          AI · Cybersecurity · DevSecOps
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  
+
+  document.querySelectorAll('.external-link').forEach(function(link){
+
+    link.addEventListener('click', function(e){
+
+      var url =
+        this.getAttribute('data-url') ||
+        this.href;
+
+      e.preventDefault();
+
+      try {
+
+        window.top.location.href = url;
+
+      } catch(err) {
+
+        window.open(
+          url,
+          '_blank',
+          'noopener,noreferrer'
+        );
+
+      }
+
+    });
+
+  });
+
+  /*
+   * Explore the work button
+   */
+
+  var exploreWorkBtn =
+    document.getElementById('exploreWorkBtn');
+
+  if (exploreWorkBtn) {
+
+    exploreWorkBtn.addEventListener(
+      'click',
+      function () {
+
+        var target =
+          document.getElementById('work');
+
+        if (target) {
+
+          target.scrollIntoView({
+            behavior:'smooth',
+            block:'start'
+          });
+
+        }
+
+      }
+    );
+
+  }
+</script>
+
+
+<is-footer><template shadowrootmode="open"><style>:host{all:initial;display:block;font-family:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:15px;line-height:1.5;color:#dfe8ee;-webkit-font-smoothing:antialiased}*{box-sizing:border-box}a{color:inherit;text-decoration:none}ul{list-style:none;margin:0;padding:0}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}:focus-visible{outline:2px solid #5cc8d2;outline-offset:2px;border-radius:4px}.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;color:#14222c;padding:8px 14px;z-index:9}.bar{background:#14222c;border-bottom:1px solid #26394680}.in{max-width:1320px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;gap:12px}.logo{display:block;flex:none}.logo img{display:block;height:40px;width:auto}nav.main{margin-left:auto;height:100%}.menu{display:flex;height:100%;align-items:center;gap:2px}.menu>li{height:100%;display:flex;align-items:center}.menu>li>a{display:flex;align-items:center;height:100%;padding:0 12px;font-weight:550;font-size:14.5px;white-space:nowrap;border-bottom:3px solid transparent;border-top:3px solid transparent}.menu>li:hover>a,.menu>li.open>a{color:#fff;background:#1c2e3a}.menu>li>a[aria-current]{border-bottom-color:#5cc8d2;color:#fff}.tg{width:24px;height:36px;margin-left:-12px;display:grid;place-items:center;opacity:.7}.tg:hover{opacity:1}.tg svg{width:10px}.cta{background:#5cc8d2;color:#0d1b24!important;height:auto!important;padding:9px 16px!important;border-radius:7px;border:0!important;margin-left:8px}.menu>li:hover>a.cta{background:#7bd6de}.ic{width:40px;height:40px;display:grid;place-items:center;border-radius:7px}.ic:hover{background:#1c2e3a}.ic svg{width:19px}.panel{position:absolute;top:68px;left:0;right:0;background:#182834;border-bottom:1px solid #2b4050;box-shadow:0 22px 40px #0006;visibility:hidden;opacity:0;transition:opacity .14s;z-index:5;max-height:calc(100vh - 68px);overflow:auto}.wrap{position:relative}.menu>li:hover .panel,.menu>li.open .panel{visibility:visible;opacity:1}.pin{max-width:1320px;margin:0 auto;padding:26px 24px 30px;display:grid;grid-template-columns:210px 1fr;gap:34px}.pin h2{font-size:21px;line-height:1.25;margin:0 0 8px;color:#fff;font-weight:650;letter-spacing:-.01em}.all{color:#7bd6de;font-weight:600;font-size:14px}.all:hover{text-decoration:underline}.cols{columns:4;column-gap:22px}.cols.few{columns:2;max-width:560px}.cols li{break-inside:avoid}.cols a{display:block;padding:7px 10px;margin-left:-10px;border-radius:6px;font-size:14.5px;color:#cfdbe3}.cols a:hover{background:#243845;color:#fff}.cols a[aria-current]{color:#7bd6de}.grp{display:grid;grid-template-columns:1fr 2.6fr;gap:34px}.grp h3{margin:0 0 8px;font-size:14px;color:#fff}.grp h3 a:hover{text-decoration:underline}.grp>div:first-child .cols{columns:1}.grp .cols{columns:3}.burger,.drawer{display:none}.drawer{position:absolute;left:0;right:0;top:68px;background:#14222c;max-height:calc(100dvh - 68px);overflow:auto;padding:8px 20px 28px;border-top:1px solid #26394a;box-shadow:0 22px 40px #0006;z-index:6}.drawer details{border-bottom:1px solid #26394a}.drawer summary,.drawer .solo{display:block;padding:14px 4px;font-size:17px;font-weight:600;cursor:pointer;list-style:none}.drawer .solo{border-bottom:1px solid #26394a}.drawer summary::-webkit-details-marker{display:none}.drawer summary:after{content:"+";float:right;font-weight:400;opacity:.7}.drawer details[open]>summary:after{content:"–"}.drawer details details{margin-left:12px;border:0}.drawer details details summary{font-size:15.5px;padding:10px 4px}.drawer li a{display:block;padding:10px 12px;color:#cfdbe3}@media(max-width:1180px){nav.main{display:none}.burger{display:grid;margin-left:auto;width:44px;height:44px;place-items:center}.burger svg{width:24px}.search{margin-left:0}.wrap.dopen .drawer{display:block}.ic.search{order:3}}@media(max-width:1280px) and (min-width:1181px){.menu>li>a{padding:0 9px;font-size:14px}}@media(max-width:560px){.in{padding:0 14px}.logo img{height:34px}}.foot{background:#14222c;color:#b9c8d2;font-size:14.5px}.fin{max-width:1320px;margin:0 auto;padding:52px 24px 30px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:34px}.fin img{height:44px;display:block;margin-bottom:16px}.fin h2{margin:0 0 12px;color:#fff;font-size:15px;font-weight:650}.fin li a{display:block;padding:5px 0}.fin a:hover{color:#fff;text-decoration:underline}.fin address{font-style:normal;line-height:1.7}.k{color:#8fa3b0;display:block;font-size:13px;margin-top:10px}.base{border-top:1px solid #263946}.base>div{max-width:1320px;margin:0 auto;padding:18px 24px;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;font-size:13.5px;color:#9fb1bd}.base a{margin-left:18px}.base a:hover{color:#fff}@media(max-width:1000px){.fin{grid-template-columns:1fr 1fr}}@media(max-width:560px){.fin{grid-template-columns:1fr;padding:38px 20px 24px}.base a:first-child{margin-left:0}}@media(prefers-reduced-motion:reduce){.panel{transition:none}}@media print{:host{display:none}}</style><footer class="foot"><div class="fin"><div><img src="/assets/img/logo.webp" width="185" height="44" alt="Intellisoft Technologies" loading="lazy"><address>Intellisoft Technologies, Inc.<br>3615 Chain Bridge Road, Suite D<br>Fairfax, VA 22030</address></div>
+<div><h2>Services</h2><ul><li><a href="/services/enterprise-ai-services/">Enterprise AI Services</a></li><li><a href="/services/federal-services/">Federal Services</a></li><li><a href="/services/cloud-professional-services/">Cloud Professional Services</a></li><li><a href="/services/cybersecurity-services/">Cybersecurity Services</a></li><li><a href="/services/geo-services/">Geo Services</a></li><li><a href="/services/">All services</a></li></ul></div>
+<div><h2>Products</h2><ul><li><a href="/products/intellisoft-arctic/">Intellisoft Arctic</a></li><li><a href="/products/intelligaurd/">IntelliGuard</a></li><li><a href="/products/intelliextract/">IntelliExtract</a></li><li><a href="/products/intellidocs/">IntelliDocs</a></li><li><a href="/products/intellitax/">IntelliTax</a></li><li><a href="/products/">All products</a></li></ul></div>
+<div><h2>Company</h2><ul><li><a href="/home/about/">About</a></li><li><a href="/home/certifications/">Certifications</a></li><li><a href="/case-studies/">Case studies</a></li><li><a href="/jobs/">Jobs</a></li><li><a href="/home/vendors/">Vendors</a></li><li><a href="/white-papers/">Insights</a></li></ul></div>
+<div><h2>Contact</h2><a href="tel:+17039429358">703-942-9358</a><br>Fax 888-487-7801<span class="k">Sales</span><a href="mailto:sales@intellisoft-tech.com">sales@intellisoft-tech.com</a><span class="k">Federal bids</span><a href="mailto:fedbids@intellisoft-tech.com">fedbids@intellisoft-tech.com</a><span class="k">General</span><a href="mailto:info@intellisoft-tech.com">info@intellisoft-tech.com</a></div></div>
+<div class="base"><div><span>© 1995–2026 Intellisoft Technologies, Inc.</span><span><a href="https://www.linkedin.com/company/intellisoft-tech" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/IntellisoftTechnologies/" rel="noopener">Facebook</a></span></div></div></footer></template></is-footer></body></html>

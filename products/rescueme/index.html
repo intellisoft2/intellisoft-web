@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RescueMe™ — Safety Intelligence, Not Just Location</title><meta name="description" content="AI/ML, geospatial risk, and configurable safety rules — turning raw location data into an operational picture your team can act on, before a situation…"><link rel="canonical" href="https://w3.intellisoft-tech.com/products/rescueme/"><meta property="og:type" content="website"><meta property="og:site_name" content="Intellisoft Technologies"><meta property="og:title" content="RescueMe™ — Safety Intelligence, Not Just Location"><meta property="og:description" content="AI/ML, geospatial risk, and configurable safety rules — turning raw location data into an operational picture your team can act on, before a situation…"><meta property="og:url" content="https://w3.intellisoft-tech.com/products/rescueme/"><meta property="og:image" content="https://w3.intellisoft-tech.com/assets/icon-512.png"><meta name="theme-color" content="#14222c"><link rel="icon" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A1826;
+    --bg-elev:#0F2436;
+    --bg-elev-2:#122c40;
+    --ink:#EAF1F6;
+    --ink-dim:#93ABBD;
+    --ink-faint:#5C7285;
+    --line:#1F3E55;
+    --line-bright:#2C5876;
+    --safe:#3ECF8E;
+    --risk:#F2A93B;
+    --danger:#EF5B5B;
+    --unknown:#7488A0;
+    --signal:#49D3C9;
+    --signal-dim: rgba(73,211,201,0.14);
+    --radius:2px;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.55;
+    overflow-x:hidden;
+    background-image:
+      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(73,211,201,0.06), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 100% 10%, rgba(242,169,59,0.05), transparent 60%);
+  }
+  a{color:inherit;}
+  img,svg{display:block; max-width:100%;}
+
+  ::selection{background:var(--signal); color:#04211E;}
+
+  :focus-visible{
+    outline:2px solid var(--signal);
+    outline-offset:3px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--signal);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:7px; height:7px;
+    background:var(--signal);
+    display:inline-block;
+    box-shadow:0 0 0 3px var(--signal-dim);
+  }
+
+  h1,h2,h3{font-family:var(--display); font-weight:600; letter-spacing:-0.01em; color:var(--ink);}
+
+  /* ---------- HUD PANEL ---------- */
+  .panel{
+    position:relative;
+    background:linear-gradient(180deg, var(--bg-elev), var(--bg-elev-2));
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:36px;
+  }
+  .panel::before, .panel::after,
+  .panel .cbl, .panel .cbr{
+    content:"";
+    position:absolute;
+    width:14px; height:14px;
+    border:1px solid var(--line-bright);
+    pointer-events:none;
+  }
+  .panel::before{ top:-1px; left:-1px; border-right:none; border-bottom:none; }
+  .panel::after{ top:-1px; right:-1px; border-left:none; border-bottom:none; }
+  .panel .cbl{ bottom:-1px; left:-1px; border-right:none; border-top:none; }
+  .panel .cbr{ bottom:-1px; right:-1px; border-left:none; border-top:none; }
+
+  .tag{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.08em;
+    padding:3px 9px;
+    border:1px solid var(--line-bright);
+    border-radius:20px;
+    color:var(--ink-dim);
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    white-space:nowrap;
+  }
+  .dot{width:6px; height:6px; border-radius:50%; flex:none;}
+  .dot.safe{background:var(--safe); box-shadow:0 0 8px var(--safe);}
+  .dot.risk{background:var(--risk); box-shadow:0 0 8px var(--risk);}
+  .dot.danger{background:var(--danger); box-shadow:0 0 8px var(--danger);}
+  .dot.unknown{background:var(--unknown);}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(9,20,32,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:68px;
+  }
+  .logo{
+    font-family:var(--mono); font-weight:600; font-size:15px;
+    letter-spacing:0.06em; display:flex; align-items:center; gap:10px;
+  }
+  .logo .mark{
+    width:20px; height:20px; position:relative; flex:none;
+  }
+  .logo .mark svg{width:100%; height:100%;}
+  nav ul{list-style:none; display:flex; gap:30px;}
+  nav ul a{
+    font-size:13px; color:var(--ink-dim); text-decoration:none;
+    font-family:var(--body);
+    transition:color .2s;
+  }
+  nav ul a:hover{color:var(--ink);}
+  .navlinks{display:flex; align-items:center; gap:34px;}
+  .btn{
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:0.04em;
+    padding:10px 18px;
+    border-radius:2px;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    border:1px solid var(--line-bright);
+    color:var(--ink);
+    transition:all .2s;
+  }
+  .btn.primary{
+    background:var(--signal);
+    color:#04211E;
+    border-color:var(--signal);
+    font-weight:600;
+  }
+  .btn.primary:hover{background:#6EE0D6;}
+  .btn.ghost:hover{border-color:var(--signal); color:var(--signal);}
+  .blink-cta{ animation:cta-blink 1.4s ease-in-out infinite; }
+  @keyframes cta-blink{
+    0%, 100%{ border-color:var(--line-bright); color:var(--ink); box-shadow:none; }
+    50%{ border-color:var(--signal); color:var(--signal); box-shadow:0 0 12px rgba(73,211,201,0.35); }
+  }
+  @media (prefers-reduced-motion: reduce){ .blink-cta{ animation:none; } }
+  @media (max-width:820px){ nav ul{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:88px 0 60px;
+    position:relative;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:52px;
+  }
+  .hero h1{
+    font-size:clamp(38px, 6vw, 66px);
+    line-height:1.02;
+    margin:18px 0 20px;
+  }
+  .hero h1 .accent{color:var(--signal);}
+  .hero p.lede{
+    font-size:17px;
+    color:var(--ink-dim);
+    max-width:600px;
+    margin-bottom:30px;
+  }
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:14px;}
+  .hero-note{
+    font-family:var(--mono); font-size:11.5px; color:var(--ink-faint);
+    letter-spacing:0.02em;
+  }
+
+  /* ---------- OPS MAP (signature element) ---------- */
+  .opsmap{
+    position:relative;
+    border:1px solid var(--line);
+    background:#081420;
+    border-radius:var(--radius);
+    aspect-ratio:16/11;
+    overflow:hidden;
+  }
+  .opsmap svg{width:100%; height:100%; display:block;}
+  .opsmap-hud{
+    position:absolute; inset:0; pointer-events:none;
+    display:flex; flex-direction:column; justify-content:space-between;
+    padding:16px;
+  }
+  .hud-row{display:flex; justify-content:space-between; align-items:flex-start;}
+  .hud-chip{
+    font-family:var(--mono); font-size:10.5px; color:var(--ink-dim);
+    background:rgba(8,20,32,0.72); border:1px solid var(--line-bright);
+    padding:5px 9px; letter-spacing:0.04em;
+  }
+  .hud-status{
+    display:flex; gap:8px; flex-wrap:wrap;
+    background:rgba(8,20,32,0.78);
+    border:1px solid var(--line-bright);
+    padding:8px 10px;
+  }
+  .hud-status .item{
+    font-family:var(--mono); font-size:10.5px; color:var(--ink-dim);
+    display:flex; align-items:center; gap:5px;
+  }
+  .hud-status .item b{color:var(--ink); font-weight:600;}
+
+  .geo-ring{
+    fill:none; stroke:var(--signal); stroke-width:1;
+    transform-origin:center;
+    animation:ring-pulse 3.6s ease-out infinite;
+  }
+  .geo-ring.r2{animation-delay:1.2s;}
+  .geo-ring.r3{animation-delay:2.4s;}
+  @keyframes ring-pulse{
+    0%{ opacity:0.85; transform:scale(0.3); }
+    75%{ opacity:0; transform:scale(1); }
+    100%{ opacity:0; transform:scale(1); }
+  }
+  .sweep{
+    transform-origin: 300px 200px;
+    animation:sweep-rotate 6s linear infinite;
+  }
+  @keyframes sweep-rotate{ to{ transform:rotate(360deg); } }
+
+  .pin-pulse{ animation:pin-blink 2.2s ease-in-out infinite; }
+  @keyframes pin-blink{ 0%,100%{opacity:1;} 50%{opacity:0.35;} }
+
+  .contour path{ stroke:var(--line); fill:none; stroke-width:1; }
+
+  /* ---------- SECTION SCAFFOLDING ---------- */
+  section{padding:86px 0;}
+  section.alt{background:rgba(255,255,255,0.012); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .section-head{max-width:640px; margin-bottom:48px;}
+  .section-head h2{font-size:clamp(26px,3.4vw,36px); margin-top:14px;}
+  .section-head p{color:var(--ink-dim); margin-top:14px; font-size:15.5px;}
+
+  /* capability grid */
+  .cap-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line);
+  }
+  .cap-item{
+    background:var(--bg-elev);
+    padding:22px 20px;
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--ink-dim);
+    display:flex; align-items:center; gap:10px;
+  }
+  .cap-item svg{width:16px; height:16px; flex:none; color:var(--signal);}
+  @media (max-width:900px){ .cap-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .cap-grid{grid-template-columns:1fr;} }
+
+  /* two-col engine */
+  .engine-grid{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line);}
+  .engine-col{background:var(--bg-elev); padding:34px;}
+  .engine-col h3{font-size:19px; margin-bottom:6px;}
+  .engine-col .sub{font-family:var(--mono); font-size:11px; color:var(--signal); letter-spacing:0.08em; margin-bottom:16px; text-transform:uppercase;}
+  .engine-col ul{list-style:none; display:flex; flex-direction:column; gap:11px;}
+  .engine-col li{
+    font-size:14px; color:var(--ink-dim);
+    padding-left:18px; position:relative;
+  }
+  .engine-col li::before{
+    content:""; position:absolute; left:0; top:8px;
+    width:8px; height:1px; background:var(--line-bright);
+  }
+  @media (max-width:760px){ .engine-grid{grid-template-columns:1fr;} }
+
+  /* geofence diagram */
+  .geofence-wrap{display:grid; grid-template-columns:0.9fr 1.1fr; gap:44px; align-items:center;}
+  @media (max-width:860px){ .geofence-wrap{grid-template-columns:1fr;} }
+  .rule-list{display:flex; flex-direction:column; gap:0;}
+  .rule{
+    display:flex; gap:14px; padding:16px 0; border-bottom:1px solid var(--line);
+  }
+  .rule:first-child{padding-top:0;}
+  .rule .idx{font-family:var(--mono); color:var(--signal); font-size:12px; padding-top:2px;}
+  .rule strong{display:block; font-size:14.5px; margin-bottom:3px;}
+  .rule span{font-size:13.5px; color:var(--ink-dim);}
+  .geo-diagram{aspect-ratio:1/1; border:1px solid var(--line); background:#081420;}
+  .geo-diagram svg{width:100%; height:100%;}
+
+  /* use case icon grid */
+  .use-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line);
+  }
+  @media (max-width:900px){ .use-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .use-grid{grid-template-columns:1fr;} }
+  .use-card{
+    background:var(--bg-elev); padding:28px 22px; position:relative;
+    transition:background .25s;
+  }
+  .use-card:hover{background:var(--bg-elev-2);}
+  .use-card .icon{
+    width:38px; height:38px; margin-bottom:18px; color:var(--signal);
+  }
+  .use-card h4{font-family:var(--display); font-size:15px; font-weight:600; margin-bottom:7px;}
+  .use-card p{font-size:12.8px; color:var(--ink-dim); line-height:1.5;}
+
+  /* mustering */
+  .muster-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px;}
+  @media (max-width:760px){ .muster-grid{grid-template-columns:repeat(2,1fr);} }
+  .muster-card{
+    border:1px solid var(--line); padding:22px 20px 24px;
+    background:var(--bg-elev);
+    border-top:3px solid var(--c);
+  }
+  .muster-card .lbl{font-family:var(--mono); font-size:13px; letter-spacing:0.06em; color:var(--c); font-weight:600; margin-bottom:10px;}
+  .muster-card p{font-size:13px; color:var(--ink-dim);}
+
+  /* command center mockup */
+  .console{
+    border:1px solid var(--line); background:#081420;
+    display:grid; grid-template-columns:1.5fr 1fr;
+  }
+  @media (max-width:820px){ .console{grid-template-columns:1fr;} }
+  .console-map{padding:0; border-right:1px solid var(--line); position:relative; min-height:360px;}
+  .console-map svg{width:100%; height:100%; position:absolute; inset:0;}
+  .console-side{display:flex; flex-direction:column;}
+  .console-block{padding:18px 20px; border-bottom:1px solid var(--line);}
+  .console-block:last-child{border-bottom:none;}
+  .console-block h5{
+    font-family:var(--mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--ink-faint); margin-bottom:12px;
+  }
+  .alert-row{display:flex; justify-content:space-between; align-items:center; padding:7px 0; font-size:12.5px;}
+  .alert-row + .alert-row{border-top:1px solid rgba(255,255,255,0.04);}
+  .alert-row .who{color:var(--ink); font-weight:500;}
+  .alert-row .what{color:var(--ink-faint); font-family:var(--mono); font-size:11px;}
+  .status-tally{display:flex; gap:16px; flex-wrap:wrap;}
+  .status-tally .cell{text-align:left;}
+  .status-tally .num{font-family:var(--display); font-size:26px; font-weight:700; line-height:1;}
+  .status-tally .lbl2{font-family:var(--mono); font-size:9.5px; color:var(--ink-faint); letter-spacing:0.06em; margin-top:4px;}
+
+  /* AI assistant mockup */
+  .assistant{border:1px solid var(--line); background:var(--bg-elev);}
+  .assistant-head{
+    display:flex; align-items:center; gap:10px;
+    padding:14px 20px; border-bottom:1px solid var(--line);
+    font-family:var(--mono); font-size:12px; color:var(--ink-dim);
+  }
+  .assistant-head .pulse{width:7px; height:7px; border-radius:50%; background:var(--signal); box-shadow:0 0 8px var(--signal); animation:pin-blink 2s infinite;}
+  .assistant-body{padding:22px 24px; display:flex; flex-direction:column; gap:16px;}
+  .q{
+    font-family:var(--mono); font-size:13.5px; color:var(--ink);
+    background:var(--bg-elev-2); border:1px solid var(--line-bright);
+    padding:10px 14px; display:inline-block; max-width:88%;
+  }
+  .a{
+    font-size:13.5px; color:var(--ink-dim);
+    border-left:2px solid var(--signal);
+    padding:2px 0 2px 14px; max-width:92%;
+  }
+
+  /* family section */
+  .family-wrap{display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center;}
+  @media (max-width:860px){ .family-wrap{grid-template-columns:1fr;} }
+  .route-diagram{border:1px solid var(--line); background:#081420; aspect-ratio:4/3;}
+  .route-diagram svg{width:100%; height:100%;}
+  .family-events{display:flex; flex-direction:column; gap:0;}
+  .fe{display:flex; gap:14px; padding:13px 0; border-bottom:1px solid var(--line); font-size:13.5px; color:var(--ink-dim);}
+  .fe:last-child{border-bottom:none;}
+  .fe .t{font-family:var(--mono); font-size:11px; color:var(--signal); flex:none; width:70px; padding-top:1px;}
+
+  /* transformation list */
+  .xform{display:flex; flex-direction:column; gap:0; max-width:640px;}
+  .xf-row{
+    display:flex; align-items:center; gap:16px;
+    padding:16px 0; border-bottom:1px solid var(--line);
+    font-size:15px;
+  }
+  .xf-row:first-child{padding-top:0;}
+  .xf-row .from{color:var(--ink-faint); width:190px; text-align:right; flex:none;}
+  .xf-row .arrow{color:var(--signal); font-family:var(--mono);}
+  .xf-row .to{color:var(--ink); font-weight:600; font-family:var(--display);}
+  @media (max-width:600px){
+    .xf-row{flex-wrap:wrap;}
+    .xf-row .from{width:auto; text-align:left;}
+  }
+
+  /* deployment cards */
+  .deploy-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px;}
+  @media (max-width:760px){ .deploy-grid{grid-template-columns:repeat(2,1fr);} }
+  .deploy-card{border:1px solid var(--line); padding:20px; background:var(--bg-elev);}
+  .deploy-card h5{font-family:var(--display); font-size:14.5px; margin-bottom:8px;}
+  .deploy-card p{font-size:12.5px; color:var(--ink-dim);}
+
+  /* CTA */
+  .cta-panel{
+    text-align:center; padding:70px 40px;
+    background:radial-gradient(ellipse at center, rgba(73,211,201,0.08), transparent 70%), var(--bg-elev);
+    border:1px solid var(--line);
+  }
+  .cta-panel h2{font-size:clamp(28px,4vw,42px); margin-bottom:16px;}
+  .cta-panel p{color:var(--ink-dim); max-width:520px; margin:0 auto 30px; font-size:15px;}
+  .cta-btns{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
+
+  footer{border-top:1px solid var(--line); padding:44px 0 40px;}
+  .foot-grid{display:flex; justify-content:space-between; flex-wrap:wrap; gap:24px; font-size:13px; color:var(--ink-faint);}
+  .foot-grid .fcol{display:flex; flex-direction:column; gap:8px;}
+  .foot-grid a{text-decoration:none; color:var(--ink-dim);}
+  .foot-grid a:hover{color:var(--signal);}
+  .foot-mono{font-family:var(--mono); font-size:11px;}
+
+  ::-webkit-scrollbar{width:10px;}
+  ::-webkit-scrollbar-track{background:var(--bg);}
+  ::-webkit-scrollbar-thumb{background:var(--line-bright);}
+
+  /* ===== AIaaS-aligned typography & vertical rhythm ===== */
+  :root{
+    --display: Arial, Helvetica, sans-serif;
+    --body: Arial, Helvetica, sans-serif;
+    --mono: Arial, Helvetica, sans-serif;
+  }
+  body{font-family:var(--body);font-size:16px;line-height:1.6;}
+  .wrap{max-width:1180px;padding-left:28px;padding-right:28px;}
+  h1,h2,h3,h4,h5,h6{font-family:var(--display);letter-spacing:-0.015em;}
+  .eyebrow{font-family:var(--body);font-size:12px;font-weight:700;line-height:1.35;letter-spacing:.10em;}
+  .hero{padding:72px 0 54px;}
+  .hero h1{font-size:clamp(38px,5vw,58px);line-height:1.08;margin:16px 0 18px;font-weight:700;}
+  .hero p.lede{font-size:18px;line-height:1.62;max-width:680px;margin-bottom:28px;}
+  .hero-note{font-family:var(--body);font-size:11px;line-height:1.45;font-weight:600;letter-spacing:.05em;}
+  section{padding:72px 0;}
+  .section-head{max-width:700px;margin-bottom:38px;}
+  .section-head h2{font-size:clamp(28px,3.2vw,38px);line-height:1.18;margin-top:12px;font-weight:700;}
+  .section-head p{margin-top:12px;font-size:16px;line-height:1.65;}
+  .engine-col h3{font-size:21px;line-height:1.3;font-weight:700;}
+  .use-card h4{font-family:var(--display);font-size:16px;line-height:1.3;font-weight:700;}
+  .deploy-card h5{font-family:var(--display);font-size:15px;line-height:1.35;font-weight:700;}
+  .cap-item,.engine-col li,.rule span,.muster-card p,.use-card p,.deploy-card p,.alert-row,.assistant-body,.fe{line-height:1.55;}
+  .btn{font-family:var(--body);font-size:14px;line-height:1.2;font-weight:600;letter-spacing:0;padding:11px 18px;}
+  .tag,.hud-chip,.hud-status .item,.engine-col .sub,.rule .idx,.muster-card .lbl,.console-block h5,.status-tally .lbl2,.assistant-head,.fe .t,.foot-mono{font-family:var(--body);}
+  .cta-panel{padding:62px 40px;}
+  .cta-panel h2{font-size:clamp(30px,3.6vw,40px);line-height:1.18;font-weight:700;margin-bottom:14px;}
+  .cta-panel p{font-size:16px;line-height:1.62;}
+  @media(max-width:760px){
+    .wrap{padding-left:20px;padding-right:20px;}
+    .hero{padding:54px 0 42px;}
+    .hero h1{font-size:clamp(34px,10vw,46px);}
+    section{padding:56px 0;}
+    .section-head{margin-bottom:30px;}
+  }
+
+</style>
+<link rel="stylesheet" href="/assets/site.css?v=1.0.0"><script src="/assets/config.js?v=1.0.0" defer></script><script src="/assets/site.js?v=1.0.0" defer></script></head>
+<body><is-header class="stick"><template shadowrootmode="open"><style>:host{all:initial;display:block;font-family:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:15px;line-height:1.5;color:#dfe8ee;-webkit-font-smoothing:antialiased}*{box-sizing:border-box}a{color:inherit;text-decoration:none}ul{list-style:none;margin:0;padding:0}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}:focus-visible{outline:2px solid #5cc8d2;outline-offset:2px;border-radius:4px}.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;color:#14222c;padding:8px 14px;z-index:9}.bar{background:#14222c;border-bottom:1px solid #26394680}.in{max-width:1320px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;gap:12px}.logo{display:block;flex:none}.logo img{display:block;height:40px;width:auto}nav.main{margin-left:auto;height:100%}.menu{display:flex;height:100%;align-items:center;gap:2px}.menu>li{height:100%;display:flex;align-items:center}.menu>li>a{display:flex;align-items:center;height:100%;padding:0 12px;font-weight:550;font-size:14.5px;white-space:nowrap;border-bottom:3px solid transparent;border-top:3px solid transparent}.menu>li:hover>a,.menu>li.open>a{color:#fff;background:#1c2e3a}.menu>li>a[aria-current]{border-bottom-color:#5cc8d2;color:#fff}.tg{width:24px;height:36px;margin-left:-12px;display:grid;place-items:center;opacity:.7}.tg:hover{opacity:1}.tg svg{width:10px}.cta{background:#5cc8d2;color:#0d1b24!important;height:auto!important;padding:9px 16px!important;border-radius:7px;border:0!important;margin-left:8px}.menu>li:hover>a.cta{background:#7bd6de}.ic{width:40px;height:40px;display:grid;place-items:center;border-radius:7px}.ic:hover{background:#1c2e3a}.ic svg{width:19px}.panel{position:absolute;top:68px;left:0;right:0;background:#182834;border-bottom:1px solid #2b4050;box-shadow:0 22px 40px #0006;visibility:hidden;opacity:0;transition:opacity .14s;z-index:5;max-height:calc(100vh - 68px);overflow:auto}.wrap{position:relative}.menu>li:hover .panel,.menu>li.open .panel{visibility:visible;opacity:1}.pin{max-width:1320px;margin:0 auto;padding:26px 24px 30px;display:grid;grid-template-columns:210px 1fr;gap:34px}.pin h2{font-size:21px;line-height:1.25;margin:0 0 8px;color:#fff;font-weight:650;letter-spacing:-.01em}.all{color:#7bd6de;font-weight:600;font-size:14px}.all:hover{text-decoration:underline}.cols{columns:4;column-gap:22px}.cols.few{columns:2;max-width:560px}.cols li{break-inside:avoid}.cols a{display:block;padding:7px 10px;margin-left:-10px;border-radius:6px;font-size:14.5px;color:#cfdbe3}.cols a:hover{background:#243845;color:#fff}.cols a[aria-current]{color:#7bd6de}.grp{display:grid;grid-template-columns:1fr 2.6fr;gap:34px}.grp h3{margin:0 0 8px;font-size:14px;color:#fff}.grp h3 a:hover{text-decoration:underline}.grp>div:first-child .cols{columns:1}.grp .cols{columns:3}.burger,.drawer{display:none}.drawer{position:absolute;left:0;right:0;top:68px;background:#14222c;max-height:calc(100dvh - 68px);overflow:auto;padding:8px 20px 28px;border-top:1px solid #26394a;box-shadow:0 22px 40px #0006;z-index:6}.drawer details{border-bottom:1px solid #26394a}.drawer summary,.drawer .solo{display:block;padding:14px 4px;font-size:17px;font-weight:600;cursor:pointer;list-style:none}.drawer .solo{border-bottom:1px solid #26394a}.drawer summary::-webkit-details-marker{display:none}.drawer summary:after{content:"+";float:right;font-weight:400;opacity:.7}.drawer details[open]>summary:after{content:"–"}.drawer details details{margin-left:12px;border:0}.drawer details details summary{font-size:15.5px;padding:10px 4px}.drawer li a{display:block;padding:10px 12px;color:#cfdbe3}@media(max-width:1180px){nav.main{display:none}.burger{display:grid;margin-left:auto;width:44px;height:44px;place-items:center}.burger svg{width:24px}.search{margin-left:0}.wrap.dopen .drawer{display:block}.ic.search{order:3}}@media(max-width:1280px) and (min-width:1181px){.menu>li>a{padding:0 9px;font-size:14px}}@media(max-width:560px){.in{padding:0 14px}.logo img{height:34px}}.foot{background:#14222c;color:#b9c8d2;font-size:14.5px}.fin{max-width:1320px;margin:0 auto;padding:52px 24px 30px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:34px}.fin img{height:44px;display:block;margin-bottom:16px}.fin h2{margin:0 0 12px;color:#fff;font-size:15px;font-weight:650}.fin li a{display:block;padding:5px 0}.fin a:hover{color:#fff;text-decoration:underline}.fin address{font-style:normal;line-height:1.7}.k{color:#8fa3b0;display:block;font-size:13px;margin-top:10px}.base{border-top:1px solid #263946}.base>div{max-width:1320px;margin:0 auto;padding:18px 24px;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;font-size:13.5px;color:#9fb1bd}.base a{margin-left:18px}.base a:hover{color:#fff}@media(max-width:1000px){.fin{grid-template-columns:1fr 1fr}}@media(max-width:560px){.fin{grid-template-columns:1fr;padding:38px 20px 24px}.base a:first-child{margin-left:0}}@media(prefers-reduced-motion:reduce){.panel{transition:none}}@media print{:host{display:none}}</style><a class="skip" href="#content">Skip to content</a><header class="wrap"><div class="bar"><div class="in"><a class="logo" href="/" aria-label="Intellisoft Technologies home"><img src="/assets/img/logo.webp" width="168" height="40" alt="Intellisoft Technologies"></a><nav class="main" aria-label="Main"><ul class="menu"><li><a data-top="1" href="/">Home</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Home menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Company</h2><a class="all" href="/">Home page</a></div><ul class="cols few"><li><a href="/home/about/">About</a></li><li><a href="/home/clients/">Clients</a></li><li><a href="/home/partners/">Partners</a></li><li><a href="/home/what-we-do/">What We Do</a></li><li><a href="/home/certifications/">Certifications</a></li><li><a href="/home/vendors/">Vendors</a></li></ul></div></div></li><li><a data-top="1" href="/services/">Services</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Services menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Services</h2><a class="all" href="/services/">All services</a></div><ul class="cols"><li><a href="/services/enterprise-ai-services/">Enterprise AI Services</a></li><li><a href="/services/generative-ai-llms/">Generative AI &amp; LLMs</a></li><li><a href="/services/machine-learning-ai-gpt/">Machine Learning &amp; AI GPT</a></li><li><a href="/services/aiaas/">AI as a Service</a></li><li><a href="/services/ai-data-center/">AI Data Center</a></li><li><a href="/services/geo-services/">Geo Services</a></li><li><a href="/services/federal-services/">Federal Services</a></li><li><a href="/services/cloud-professional-services/">Cloud Professional Services</a></li><li><a href="/services/cloud-data-services/">Cloud Data Services</a></li><li><a href="/services/data-analytics/">Data Analytics</a></li><li><a href="/services/consumer-data-analytic-system/">Consumer Data Analytic System</a></li><li><a href="/services/cybersecurity-services/">Cybersecurity Services</a></li><li><a href="/services/application-development-services/">Application Development</a></li><li><a href="/services/digital-transformation-e-commerce/">Digital Transformation &amp; E-Commerce</a></li><li><a href="/services/project-and-program-management/">Project &amp; Program Management</a></li></ul></div></div></li><li><a data-top="1" href="/products/">Products</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Products menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Products</h2><a class="all" href="/products/">All products</a></div><ul class="cols"><li><a href="/products/intellisoft-arctic/">Intellisoft Arctic</a></li><li><a href="/products/intelligaurd/">IntelliGuard</a></li><li><a href="/products/intelliextract/">IntelliExtract</a></li><li><a href="/products/intellidocs/">IntelliDocs</a></li><li><a href="/products/intellicosql/">IntelliCoSQL</a></li><li><a href="/products/intellierp/">IntelliERP</a></li><li><a href="/products/intellibooks/">IntelliBooks</a></li><li><a href="/products/intellitax/">IntelliTax</a></li><li><a href="/products/intelliinsure/">IntelliInsure</a></li><li><a href="/products/intelliscc/">IntelliSCC</a></li><li><a href="/products/intellicommerce/">IntelliCommerce</a></li><li><a href="/products/intellirebate/">IntelliRebate</a></li><li><a href="/products/intelllidelivery-app/">IntelliDelivery</a></li><li><a href="/products/intellihire/">IntelliHire</a></li><li><a href="/products/intelliems/">IntellEMS</a></li><li><a href="/products/intelliestate/">IntelliEstate</a></li><li><a href="/products/intellibuild/">IntelliBuild</a></li><li><a href="/products/intellicmms/">IntelliCMMS</a></li><li><a href="/products/intelligeoai/">IntelliGeoAI</a></li><li><a href="/products/intellihydro/">IntelliHydro</a></li><li><a href="/products/intellinourish/">IntelliNourish</a></li><li><a href="/products/rescueme/">RescueMe</a></li></ul></div></div></li><li><a data-top="1" href="/case-studies/">Case Studies</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Case Studies menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Case Studies</h2><a class="all" href="/case-studies/">All case studies</a></div><div class="grp"><div><h3><a href="/case-studies/federal/">Federal</a></h3><ul class="cols"><li><a href="/case-studies/federal/irs-modernized-electronic-filing-support/">IRS — Modernized Electronic Filing</a></li><li><a href="/case-studies/federal/irs-nonfiler-identification-process-modernization/">IRS — Nonfiler Identification</a></li><li><a href="/case-studies/federal/irs-middleware-operational-and-maintainence-support/">IRS — Middleware Operations &amp; Maintenance</a></li><li><a href="/case-studies/federal/uscis-transformation-service/">USCIS — Transformation Service</a></li><li><a href="/case-studies/federal/census-bureau-elastic-search/">Census Bureau — Elastic Search</a></li><li><a href="/case-studies/federal/cms-securing-snowflake-data-lake/">CMS — Securing Snowflake Data Lake</a></li><li><a href="/case-studies/federal/cms-affordable-care-act/">CMS — Affordable Care Act</a></li><li><a href="/case-studies/federal/twcc-workflow-management/">TWCC — Workflow Management</a></li></ul></div><div><h3><a href="/case-studies/commercial/">Commercial</a></h3><ul class="cols"><li><a href="/case-studies/commercial/american-express/">American Express</a></li><li><a href="/case-studies/commercial/amgen/">Amgen</a></li><li><a href="/case-studies/commercial/apple/">Apple</a></li><li><a href="/case-studies/commercial/att/">AT&amp;T</a></li><li><a href="/case-studies/commercial/carefirst-bluecross-blueshield/">CareFirst BlueCross BlueShield</a></li><li><a href="/case-studies/commercial/chevron/">Chevron</a></li><li><a href="/case-studies/commercial/citibank/">Citibank</a></li><li><a href="/case-studies/commercial/cloud-federations/">Cloud Federations</a></li><li><a href="/case-studies/commercial/cvs/">CVS</a></li><li><a href="/case-studies/commercial/floridablue/">Florida Blue</a></li><li><a href="/case-studies/commercial/geico/">GEICO</a></li><li><a href="/case-studies/commercial/gilead/">Gilead</a></li><li><a href="/case-studies/commercial/heart-media/">Hearst Media</a></li><li><a href="/case-studies/commercial/keya-accounting/">Keya Accounting</a></li><li><a href="/case-studies/commercial/lululemon/">Lululemon</a></li><li><a href="/case-studies/commercial/marriott-international/">Marriott International</a></li><li><a href="/case-studies/commercial/master-card/">Mastercard</a></li><li><a href="/case-studies/commercial/meta/">Meta</a></li><li><a href="/case-studies/commercial/pseg/">PSEG</a></li><li><a href="/case-studies/commercial/tbc-corporation/">TBC Corporation</a></li><li><a href="/case-studies/commercial/valero-energy/">Valero Energy</a></li><li><a href="/case-studies/commercial/vanguard/">Vanguard</a></li><li><a href="/case-studies/commercial/verizon/">Verizon</a></li><li><a href="/case-studies/commercial/wells-fargo/">Wells Fargo</a></li><li><a href="/case-studies/commercial/zoll/">ZOLL</a></li></ul></div></div></div></div></li><li><a data-top="1" href="/live/">Live</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Live menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Live applications</h2><a class="all" href="/live/">All live apps</a></div><ul class="cols"><li><a href="/live/intelliarctic/">IntelliArctic</a></li><li><a href="/live/intellitax/">IntelliTax</a></li><li><a href="/live/intellidocs/">IntelliDocs</a></li><li><a href="/live/intelliextract/">IntelliExtract</a></li><li><a href="/live/intellicosql/">IntelliCoSQL</a></li><li><a href="/live/intellisam/">IntelliSAM</a></li><li><a href="/live/intellihire/">IntelliHire</a></li><li><a href="/live/intelllforce/">IntelliForce</a></li><li><a href="/live/intelliguard/">IntelliGuard</a></li><li><a href="/live/intelliinsure/">IntelliInsure</a></li><li><a href="/live/intelliscc/">IntelliSCC</a></li><li><a href="/live/intellibooks/">IntelliBooks</a></li><li><a href="/live/intellierp/">IntelliERP</a></li><li><a href="/live/intellicommerce/">IntelliCommerce</a></li><li><a href="/live/intellinourish/">IntelliNourish</a></li><li><a href="/live/intelliems/">IntellEMS</a></li><li><a href="/live/intelliestate/">IntelliEstate</a></li><li><a href="/live/intellibuild/">IntelliBuild</a></li><li><a href="/live/rescueme/">RescueMe</a></li><li><a href="/live/intellicorptaxanalyzer/">IntelliCorpTaxAnalyzer</a></li></ul></div></div></li><li><a data-top="1" href="/white-papers/">Insights</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Insights menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Insights</h2><a class="all" href="/white-papers/">White papers</a></div><ul class="cols few"><li><a href="/white-papers/ai-powered-up/">AI Powered Up</a></li><li><a href="/white-papers/blogs/">Blogs</a></li><li><a href="/white-papers/highlights/">Highlights</a></li></ul></div></div></li><li><a data-top="1" href="/jobs/">Jobs</a></li><li><a data-top="1" href="/contact-us/" class="cta">Contact Us</a><div class="panel"><div class="pin"><div><h2>Contact Us</h2><a class="all" href="/contact-us/">Contact form</a></div><ul class="cols few"><li><a href="/contact-us/upcoming-seminars/">Upcoming Seminars</a></li><li><a href="/contact-us/outsourcing/">Outsourcing</a></li></ul></div></div></li></ul></nav><a class="ic search" href="/search/" aria-label="Search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="5.8"/><path d="M13 13l5 5"/></svg></a><button class="burger" type="button" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div><nav class="drawer" aria-label="Mobile"><details><summary>Home</summary><ul><li><a href="/">Home page</a></li><li><a href="/home/about/">About</a></li><li><a href="/home/clients/">Clients</a></li><li><a href="/home/partners/">Partners</a></li><li><a href="/home/what-we-do/">What We Do</a></li><li><a href="/home/certifications/">Certifications</a></li><li><a href="/home/vendors/">Vendors</a></li></ul></details><details><summary>Services</summary><ul><li><a href="/services/">Overview</a></li><li><a href="/services/enterprise-ai-services/">Enterprise AI Services</a></li><li><a href="/services/generative-ai-llms/">Generative AI &amp; LLMs</a></li><li><a href="/services/machine-learning-ai-gpt/">Machine Learning &amp; AI GPT</a></li><li><a href="/services/aiaas/">AI as a Service</a></li><li><a href="/services/ai-data-center/">AI Data Center</a></li><li><a href="/services/geo-services/">Geo Services</a></li><li><a href="/services/federal-services/">Federal Services</a></li><li><a href="/services/cloud-professional-services/">Cloud Professional Services</a></li><li><a href="/services/cloud-data-services/">Cloud Data Services</a></li><li><a href="/services/data-analytics/">Data Analytics</a></li><li><a href="/services/consumer-data-analytic-system/">Consumer Data Analytic System</a></li><li><a href="/services/cybersecurity-services/">Cybersecurity Services</a></li><li><a href="/services/application-development-services/">Application Development</a></li><li><a href="/services/digital-transformation-e-commerce/">Digital Transformation &amp; E-Commerce</a></li><li><a href="/services/project-and-program-management/">Project &amp; Program Management</a></li></ul></details><details><summary>Products</summary><ul><li><a href="/products/">Overview</a></li><li><a href="/products/intellisoft-arctic/">Intellisoft Arctic</a></li><li><a href="/products/intelligaurd/">IntelliGuard</a></li><li><a href="/products/intelliextract/">IntelliExtract</a></li><li><a href="/products/intellidocs/">IntelliDocs</a></li><li><a href="/products/intellicosql/">IntelliCoSQL</a></li><li><a href="/products/intellierp/">IntelliERP</a></li><li><a href="/products/intellibooks/">IntelliBooks</a></li><li><a href="/products/intellitax/">IntelliTax</a></li><li><a href="/products/intelliinsure/">IntelliInsure</a></li><li><a href="/products/intelliscc/">IntelliSCC</a></li><li><a href="/products/intellicommerce/">IntelliCommerce</a></li><li><a href="/products/intellirebate/">IntelliRebate</a></li><li><a href="/products/intelllidelivery-app/">IntelliDelivery</a></li><li><a href="/products/intellihire/">IntelliHire</a></li><li><a href="/products/intelliems/">IntellEMS</a></li><li><a href="/products/intelliestate/">IntelliEstate</a></li><li><a href="/products/intellibuild/">IntelliBuild</a></li><li><a href="/products/intellicmms/">IntelliCMMS</a></li><li><a href="/products/intelligeoai/">IntelliGeoAI</a></li><li><a href="/products/intellihydro/">IntelliHydro</a></li><li><a href="/products/intellinourish/">IntelliNourish</a></li><li><a href="/products/rescueme/">RescueMe</a></li></ul></details><details><summary>Case Studies</summary><ul><li><a href="/case-studies/">All case studies</a></li></ul><details><summary>Federal</summary><ul><li><a href="/case-studies/federal/">Overview</a></li><li><a href="/case-studies/federal/irs-modernized-electronic-filing-support/">IRS — Modernized Electronic Filing</a></li><li><a href="/case-studies/federal/irs-nonfiler-identification-process-modernization/">IRS — Nonfiler Identification</a></li><li><a href="/case-studies/federal/irs-middleware-operational-and-maintainence-support/">IRS — Middleware Operations &amp; Maintenance</a></li><li><a href="/case-studies/federal/uscis-transformation-service/">USCIS — Transformation Service</a></li><li><a href="/case-studies/federal/census-bureau-elastic-search/">Census Bureau — Elastic Search</a></li><li><a href="/case-studies/federal/cms-securing-snowflake-data-lake/">CMS — Securing Snowflake Data Lake</a></li><li><a href="/case-studies/federal/cms-affordable-care-act/">CMS — Affordable Care Act</a></li><li><a href="/case-studies/federal/twcc-workflow-management/">TWCC — Workflow Management</a></li></ul></details><details><summary>Commercial</summary><ul><li><a href="/case-studies/commercial/">Overview</a></li><li><a href="/case-studies/commercial/american-express/">American Express</a></li><li><a href="/case-studies/commercial/amgen/">Amgen</a></li><li><a href="/case-studies/commercial/apple/">Apple</a></li><li><a href="/case-studies/commercial/att/">AT&amp;T</a></li><li><a href="/case-studies/commercial/carefirst-bluecross-blueshield/">CareFirst BlueCross BlueShield</a></li><li><a href="/case-studies/commercial/chevron/">Chevron</a></li><li><a href="/case-studies/commercial/citibank/">Citibank</a></li><li><a href="/case-studies/commercial/cloud-federations/">Cloud Federations</a></li><li><a href="/case-studies/commercial/cvs/">CVS</a></li><li><a href="/case-studies/commercial/floridablue/">Florida Blue</a></li><li><a href="/case-studies/commercial/geico/">GEICO</a></li><li><a href="/case-studies/commercial/gilead/">Gilead</a></li><li><a href="/case-studies/commercial/heart-media/">Hearst Media</a></li><li><a href="/case-studies/commercial/keya-accounting/">Keya Accounting</a></li><li><a href="/case-studies/commercial/lululemon/">Lululemon</a></li><li><a href="/case-studies/commercial/marriott-international/">Marriott International</a></li><li><a href="/case-studies/commercial/master-card/">Mastercard</a></li><li><a href="/case-studies/commercial/meta/">Meta</a></li><li><a href="/case-studies/commercial/pseg/">PSEG</a></li><li><a href="/case-studies/commercial/tbc-corporation/">TBC Corporation</a></li><li><a href="/case-studies/commercial/valero-energy/">Valero Energy</a></li><li><a href="/case-studies/commercial/vanguard/">Vanguard</a></li><li><a href="/case-studies/commercial/verizon/">Verizon</a></li><li><a href="/case-studies/commercial/wells-fargo/">Wells Fargo</a></li><li><a href="/case-studies/commercial/zoll/">ZOLL</a></li></ul></details></details><details><summary>Live</summary><ul><li><a href="/live/">Overview</a></li><li><a href="/live/intelliarctic/">IntelliArctic</a></li><li><a href="/live/intellitax/">IntelliTax</a></li><li><a href="/live/intellidocs/">IntelliDocs</a></li><li><a href="/live/intelliextract/">IntelliExtract</a></li><li><a href="/live/intellicosql/">IntelliCoSQL</a></li><li><a href="/live/intellisam/">IntelliSAM</a></li><li><a href="/live/intellihire/">IntelliHire</a></li><li><a href="/live/intelllforce/">IntelliForce</a></li><li><a href="/live/intelliguard/">IntelliGuard</a></li><li><a href="/live/intelliinsure/">IntelliInsure</a></li><li><a href="/live/intelliscc/">IntelliSCC</a></li><li><a href="/live/intellibooks/">IntelliBooks</a></li><li><a href="/live/intellierp/">IntelliERP</a></li><li><a href="/live/intellicommerce/">IntelliCommerce</a></li><li><a href="/live/intellinourish/">IntelliNourish</a></li><li><a href="/live/intelliems/">IntellEMS</a></li><li><a href="/live/intelliestate/">IntelliEstate</a></li><li><a href="/live/intellibuild/">IntelliBuild</a></li><li><a href="/live/rescueme/">RescueMe</a></li><li><a href="/live/intellicorptaxanalyzer/">IntelliCorpTaxAnalyzer</a></li></ul></details><details><summary>Insights</summary><ul><li><a href="/white-papers/">Overview</a></li><li><a href="/white-papers/ai-powered-up/">AI Powered Up</a></li><li><a href="/white-papers/blogs/">Blogs</a></li><li><a href="/white-papers/highlights/">Highlights</a></li></ul></details><a class="solo" href="/jobs/">Jobs</a><details><summary>Contact Us</summary><ul><li><a href="/contact-us/">Contact form</a></li><li><a href="/contact-us/upcoming-seminars/">Upcoming Seminars</a></li><li><a href="/contact-us/outsourcing/">Outsourcing</a></li></ul></details></nav></header></template></is-header>
+<div id="content"></div>
+<section class="hero">
+  <div class="wrap" style="padding-bottom:28px;">
+    <div style="font-family:var(--display);font-size:clamp(28px,4vw,46px);font-weight:600;letter-spacing:-.02em;color:var(--ink);line-height:1.1;">RescueMe<sup style="font-size:.38em;vertical-align:top;position:relative;top:.08em;">™</sup> <span style="color:var(--signal);">Safety Intelligence</span></div>
+  </div>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">GEOSPATIAL SAFETY INTELLIGENCE</div>
+      <h1>GPS shows where.<br>RescueMe<sup style="font-size:0.4em; top:-0.6em;">™</sup> knows if <span class="accent">someone needs help.</span></h1>
+      <p class="lede">AI/ML, geospatial risk, and configurable safety rules — turning raw location data into an operational picture your team can act on, before a situation becomes an emergency.</p>
+      <div class="hero-ctas">
+        <a class="btn primary" href="/contact-us/">Request a demonstration</a>
+        <a class="btn ghost" href="#engine" onclick="event.preventDefault(); document.getElementById('engine').scrollIntoView({behavior:'smooth', block:'start'});">See how it thinks →</a>
+        <a class="btn ghost blink-cta" href="#live-proto" onclick="event.preventDefault(); document.getElementById('live-proto').scrollIntoView({behavior:'smooth', block:'start'});">Try the live RescueMe™ →</a>
+      </div>
+      <div class="hero-note">// AWS · AZURE · GOOGLE CLOUD · PRIVATE · GOVERNMENT DEPLOYMENTS</div>
+    </div>
+
+    <div class="opsmap" role="img" aria-label="Live operational map showing personnel status, geofence rings, and a radar sweep over a contour terrain">
+      <svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="sweepGrad" cx="0" cy="0" r="1">
+            <stop offset="0%" stop-color="#49D3C9" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#49D3C9" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="600" height="400" fill="#081420"/>
+        <g class="contour" opacity="0.6">
+          <path d="M-20,60 C120,30 200,90 320,55 C420,25 520,70 620,40"/>
+          <path d="M-20,110 C100,80 220,140 340,100 C440,70 540,120 620,95"/>
+          <path d="M-20,170 C140,140 210,200 330,165 C450,130 520,180 620,150"/>
+          <path d="M-20,230 C120,200 240,255 360,220 C460,195 540,235 620,210"/>
+          <path d="M-20,290 C150,260 230,320 350,285 C450,255 540,300 620,270"/>
+          <path d="M-20,350 C130,325 260,375 380,340 C470,315 540,355 620,335"/>
+        </g>
+        <g class="sweep" opacity="0.9">
+          <path d="M300,200 L300,60 A140,140 0 0 1 421,270 Z" fill="url(#sweepGrad)"/>
+        </g>
+        <circle cx="300" cy="200" r="140" fill="none" stroke="#1F3E55" stroke-width="1"/>
+        <circle cx="300" cy="200" r="90" fill="none" stroke="#1F3E55" stroke-width="1"/>
+        <circle class="geo-ring" cx="300" cy="200" r="40"/>
+        <circle class="geo-ring r2" cx="300" cy="200" r="40"/>
+        <circle class="geo-ring r3" cx="300" cy="200" r="40"/>
+        <circle cx="300" cy="200" r="4.5" fill="#49D3C9"/>
+        <circle cx="300" cy="200" r="9" fill="none" stroke="#49D3C9" stroke-width="1"/>
+
+        <circle class="pin-pulse" cx="180" cy="130" r="4" fill="#3ECF8E"/>
+        <circle class="pin-pulse" cx="410" cy="150" r="4" fill="#3ECF8E" style="animation-delay:.4s"/>
+        <circle class="pin-pulse" cx="230" cy="290" r="4" fill="#3ECF8E" style="animation-delay:.8s"/>
+        <circle class="pin-pulse" cx="470" cy="250" r="4" fill="#F2A93B" style="animation-delay:.2s"/>
+        <circle class="pin-pulse" cx="130" cy="230" r="5" fill="#EF5B5B" style="animation-delay:.6s"/>
+        <circle cx="130" cy="230" r="10" fill="none" stroke="#EF5B5B" stroke-width="1" opacity="0.6"/>
+        <circle class="pin-pulse" cx="350" cy="90" r="4" fill="#7488A0" style="animation-delay:1s"/>
+      </svg>
+      <div class="opsmap-hud">
+        <div class="hud-row">
+          <span class="hud-chip">SITE · MERIDIAN FIELD OPS</span>
+          <span class="hud-chip">38.9012° N, 77.2653° W</span>
+        </div>
+        <div class="hud-status">
+          <span class="item"><span class="dot safe"></span>SAFE <b>214</b></span>
+          <span class="item"><span class="dot risk"></span>AT&nbsp;RISK <b>3</b></span>
+          <span class="item"><span class="dot danger"></span>SOS <b>1</b></span>
+          <span class="item"><span class="dot unknown"></span>UNCONFIRMED <b>6</b></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tracking-intel">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">FROM TRACKING TO INTELLIGENCE</div>
+      <h2>Location alone doesn't tell you what to do next.</h2>
+      <p>RescueMe™ combines position, movement, historical activity, geographic risk, and organizational policy — so the platform can flag what actually needs attention.</p>
+    </div>
+    <div class="cap-grid">
+      <div class="cap-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>Real-time personnel location</div>
+      <div class="cap-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="16" height="16" rx="1" stroke-dasharray="3 3"/></svg>Geofencing &amp; zone monitoring</div>
+      <div class="cap-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h5l2-7 4 14 2-7h5"/></svg>Route deviation detection</div>
+      <div class="cap-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v6l4 2"/><circle cx="12" cy="12" r="9"/></svg>Safety check-ins</div>
+      <div class="cap-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2 2 20h20L12 2Z"/><path d="M12 9v5M12 17h.01"/></svg>Emergency / SOS alerts</div>
+      <div class="cap-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c1.5-4 4-5.5 7-5.5S18.5 16 20 20"/></svg>Lone-worker protection</div>
+      <div class="cap-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 20h18M6 20V10l6-5 6 5v10"/></svg>Workforce accountability</div>
+      <div class="cap-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19V5m0 14 6-3 6 3 4-2V4l-4 2-6-3-6 3Z"/></svg>Historical movement analysis</div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="engine">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">RESCUEME™ AI SAFETY ENGINE</div>
+      <h2>Evaluates events automatically, so no one has to stare at a map.</h2>
+    </div>
+    <div class="engine-grid">
+      <div class="engine-col">
+        <div class="sub">Intelligent anomaly detection</div>
+        <h3>What looks wrong today?</h3>
+        <ul>
+          <li>Unexpected route changes</li>
+          <li>Unusual stops or extended inactivity</li>
+          <li>Entry into restricted areas</li>
+          <li>Failure to arrive at a destination</li>
+          <li>Missed safety check-ins</li>
+          <li>Unexpected after-hours activity</li>
+        </ul>
+      </div>
+      <div class="engine-col">
+        <div class="sub">Predictive risk intelligence</div>
+        <h3>What's likely to go wrong?</h3>
+        <ul>
+          <li>Geographic risk zones</li>
+          <li>Weather conditions</li>
+          <li>Facility &amp; operational hazards</li>
+          <li>Active emergency incidents</li>
+          <li>Historical safety events</li>
+          <li>Organizational security rules</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="geofencing">
+  <div class="wrap geofence-wrap">
+    <div>
+      <div class="eyebrow">INTELLIGENT GEOFENCING</div>
+      <h2 style="margin:14px 0 26px; font-size:clamp(24px,3vw,32px);">Draw the boundary once. RescueMe™ watches it continuously.</h2>
+      <div class="rule-list">
+        <div class="rule"><span class="idx">01</span><div><strong>Enters a restricted area</strong><span>Instant alert to the assigned safety contact.</span></div></div>
+        <div class="rule"><span class="idx">02</span><div><strong>Leaves an approved zone</strong><span>Flags personnel operating outside policy.</span></div></div>
+        <div class="rule"><span class="idx">03</span><div><strong>Dwells past a hazard threshold</strong><span>Time-based alerting inside high-risk zones.</span></div></div>
+        <div class="rule"><span class="idx">04</span><div><strong>Fails to arrive</strong><span>No-show detection against an expected destination.</span></div></div>
+      </div>
+    </div>
+    <div class="geo-diagram" role="img" aria-label="Diagram of nested geofence zones with a route deviation marker">
+      <svg viewBox="0 0 400 400">
+        <rect width="400" height="400" fill="#081420"/>
+        <g class="contour" opacity="0.4">
+          <path d="M0,80 C90,60 140,100 220,75 C300,55 360,90 400,70"/>
+          <path d="M0,330 C90,310 150,350 230,325 C310,300 360,335 400,315"/>
+        </g>
+        <rect x="40" y="40" width="320" height="320" fill="none" stroke="#2C5876" stroke-dasharray="4 4"/>
+        <circle cx="200" cy="200" r="150" fill="none" stroke="#1F3E55"/>
+        <circle cx="200" cy="200" r="100" fill="none" stroke="#F2A93B" stroke-opacity="0.5"/>
+        <circle cx="200" cy="200" r="55" fill="none" stroke="#EF5B5B" stroke-opacity="0.6"/>
+        <circle cx="200" cy="200" r="4" fill="#49D3C9"/>
+        <path d="M60,340 Q140,280 170,230" fill="none" stroke="#3ECF8E" stroke-width="1.4" stroke-dasharray="5 4"/>
+        <circle cx="60" cy="340" r="4" fill="#3ECF8E"/>
+        <circle class="pin-pulse" cx="170" cy="230" r="4.5" fill="#3ECF8E"/>
+        <path d="M340,70 Q290,130 240,150" fill="none" stroke="#EF5B5B" stroke-width="1.4" stroke-dasharray="5 4"/>
+        <circle class="pin-pulse" cx="240" cy="150" r="5" fill="#EF5B5B"/>
+        <text x="205" y="55" fill="#5C7285" font-family="IBM Plex Mono" font-size="9">RESTRICTED</text>
+        <text x="205" y="105" fill="#5C7285" font-family="IBM Plex Mono" font-size="9">HAZARD DWELL</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="usecases">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">HIGH-RISK &amp; LONE-WORKER PROTECTION</div>
+      <h2>Built for people who work away from an office.</h2>
+      <p>Managers keep visibility across large geographic areas while automated rules continuously watch for dangerous situations.</p>
+    </div>
+    <div class="use-grid">
+      <div class="use-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2v6M12 16v6M4 12h4M16 12h4M6 6l3 3M18 6l-3 3M6 18l3-3M18 18l-3-3"/><circle cx="12" cy="12" r="3"/></svg>
+        <h4>Utilities &amp; Energy</h4><p>Technicians around electrical infrastructure, pipelines, substations, and remote facilities.</p>
+      </div>
+      <div class="use-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 20 9 6l3 6 2-4 7 12Z"/><path d="M9 20 12 12"/></svg>
+        <h4>Mining &amp; Geological Exploration</h4><p>Field and survey teams in remote terrain where response can be difficult.</p>
+      </div>
+      <div class="use-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6M4 13h16"/></svg>
+        <h4>Construction &amp; Infrastructure</h4><p>Hazardous zone entry monitoring and stronger emergency accountability.</p>
+      </div>
+      <div class="use-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="9" width="14" height="8" rx="1"/><path d="M16 11h4l2 3v3h-6"/><circle cx="6.5" cy="19" r="1.6"/><circle cx="17.5" cy="19" r="1.6"/></svg>
+        <h4>Transportation &amp; Logistics</h4><p>Visibility and safety for drivers and distributed field personnel.</p>
+      </div>
+      <div class="use-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9Z"/><path d="M9 12h2l1-2 2 4 1-2h2"/></svg>
+        <h4>Healthcare</h4><p>Home-health and field personnel working alone across large territories.</p>
+      </div>
+      <div class="use-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5Z"/></svg>
+        <h4>Corporate Security</h4><p>Executives and traveling employees in elevated-risk regions.</p>
+      </div>
+      <div class="use-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-5h6v5"/></svg>
+        <h4>Government &amp; Public Safety</h4><p>Inspectors, investigators, emergency and infrastructure personnel.</p>
+      </div>
+      <div class="use-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="4" width="18" height="14" rx="1"/><path d="M3 9h18M8 4v14"/></svg>
+        <h4>Campus &amp; Education</h4><p>Opt-in safety monitoring and emergency communication for authorized users.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="mustering">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">EMERGENCY MUSTERING</div>
+      <h2>During an incident, knowing who's safe shouldn't take long.</h2>
+    </div>
+    <div class="muster-grid">
+      <div class="muster-card" style="--c:#3ECF8E"><div class="lbl">● SAFE</div><p>Confirmed outside the affected area.</p></div>
+      <div class="muster-card" style="--c:#F2A93B"><div class="lbl">● AT RISK</div><p>Potentially inside or approaching the affected area.</p></div>
+      <div class="muster-card" style="--c:#EF5B5B"><div class="lbl">● ASSISTANCE REQUESTED</div><p>Employee has actively requested help.</p></div>
+      <div class="muster-card" style="--c:#7488A0"><div class="lbl">● UNCONFIRMED</div><p>Status has not yet been established.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="console">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">RESCUEME™ COMMAND CENTER</div>
+      <h2>One operational picture for the whole safety team.</h2>
+    </div>
+    <div class="console">
+      <div class="console-map">
+        <svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice">
+          <rect width="500" height="400" fill="#081420"/>
+          <g class="contour" opacity="0.5">
+            <path d="M-20,50 C100,20 200,70 320,40 C400,20 480,55 520,35"/>
+            <path d="M-20,120 C100,90 220,150 340,110 C420,85 480,125 520,100"/>
+            <path d="M-20,200 C120,170 220,225 340,190 C430,165 480,205 520,180"/>
+            <path d="M-20,280 C120,255 230,310 350,275 C430,250 480,290 520,265"/>
+            <path d="M-20,355 C120,330 240,375 360,345 C440,325 480,360 520,340"/>
+          </g>
+          <circle cx="250" cy="200" r="70" fill="none" stroke="#2C5876" stroke-dasharray="3 3"/>
+          <circle class="pin-pulse" cx="140" cy="120" r="4" fill="#3ECF8E"/>
+          <circle class="pin-pulse" cx="190" cy="260" r="4" fill="#3ECF8E" style="animation-delay:.3s"/>
+          <circle class="pin-pulse" cx="330" cy="140" r="4" fill="#3ECF8E" style="animation-delay:.5s"/>
+          <circle class="pin-pulse" cx="370" cy="270" r="4" fill="#F2A93B" style="animation-delay:.2s"/>
+          <circle class="pin-pulse" cx="250" cy="200" r="5" fill="#EF5B5B" style="animation-delay:.7s"/>
+          <circle cx="250" cy="200" r="11" fill="none" stroke="#EF5B5B" opacity="0.6"/>
+          <circle class="pin-pulse" cx="90" cy="220" r="4" fill="#7488A0" style="animation-delay:.9s"/>
+        </svg>
+      </div>
+      <div class="console-side">
+        <div class="console-block">
+          <h5>Personnel Status</h5>
+          <div class="status-tally">
+            <div class="cell"><div class="num" style="color:#3ECF8E">214</div><div class="lbl2">SAFE</div></div>
+            <div class="cell"><div class="num" style="color:#F2A93B">3</div><div class="lbl2">AT RISK</div></div>
+            <div class="cell"><div class="num" style="color:#EF5B5B">1</div><div class="lbl2">SOS</div></div>
+            <div class="cell"><div class="num" style="color:#7488A0">6</div><div class="lbl2">UNCONF.</div></div>
+          </div>
+        </div>
+        <div class="console-block">
+          <h5>Active Alerts</h5>
+          <div class="alert-row"><span class="who">J. Rutherford</span><span class="what">SOS · Sector 4</span></div>
+          <div class="alert-row"><span class="who">M. Alavi</span><span class="what">Missed check-in</span></div>
+          <div class="alert-row"><span class="who">Crew 12</span><span class="what">Zone entry</span></div>
+          <div class="alert-row"><span class="who">R. Devine</span><span class="what">Route deviation</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="live-proto">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">TRY IT LIVE</div>
+      <h2>Operate the RescueMe™ Command Center live.</h2>
+      <p>Click a pin, resolve an alert, run an emergency drill, or ask the AI assistant a question. Every screen below is fully interactive and shares a live in-browser sample operational state for Fairfax County, VA — including incidents, dispatch, communications, device health, analytics, and audit activity.</p>
+    </div>
+    <iframe srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1.0&quot;&gt;
+&lt;title&gt;RescueMe™ — Enterprise Safety Command Center&lt;/title&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css&quot;&gt;
+&lt;style&gt;
+:root{
+ --bg:#071521;--panel:#0d2233;--panel2:#112c41;--panel3:#15364f;--ink:#f0f7fb;--dim:#b6cad8;--muted:#7891a5;
+ --line:#21465f;--line2:#357195;--safe:#43d799;--risk:#f6b846;--danger:#ff6b6b;--unknown:#90a2b5;--signal:#52e0d6;
+ --signalbg:rgba(82,224,214,.14);--blue:#68aef7;--purple:#be95ff;--font:&#x27;IBM Plex Sans&#x27;,sans-serif;--display:&#x27;Space Grotesk&#x27;,sans-serif;--mono:&#x27;IBM Plex Mono&#x27;,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;overflow:hidden}
+button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+.app{height:100vh;display:grid;grid-template-columns:232px 1fr;min-width:0}.sidebar{background:#0a1d2c;border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0}.brand{height:62px;padding:0 17px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.brandmark{width:25px;height:25px;border:2px solid var(--signal);border-radius:50%;display:grid;place-items:center;color:var(--signal);font-family:var(--mono);font-size:11px;font-weight:700}.brand b{font-family:var(--mono);font-size:15px;letter-spacing:.07em}.brand small{display:block;color:var(--muted);font-family:var(--mono);font-size:9px;margin-top:2px;letter-spacing:.05em}
+.nav{padding:12px 9px;display:flex;flex-direction:column;gap:3px;overflow:auto;flex:1}.nav button{border:1px solid transparent;background:transparent;color:var(--dim);padding:9px 10px;border-radius:4px;display:flex;align-items:center;gap:10px;text-align:left;font-size:13px;min-height:39px}.nav button:hover{background:var(--panel);color:var(--ink)}.nav button.active{background:var(--panel2);border-color:var(--line);color:var(--ink);position:relative}.nav button.active:before{content:&quot;&quot;;position:absolute;left:-10px;width:2px;top:7px;bottom:7px;background:var(--signal)}.ico{width:18px;text-align:center;color:var(--signal);font-family:var(--mono)}.badge{margin-left:auto;background:var(--danger);color:#240a0a;border-radius:20px;min-width:20px;text-align:center;padding:1px 5px;font:600 10px var(--mono)}
+.sidefoot{padding:12px 15px;border-top:1px solid var(--line);font:10px var(--mono);color:var(--muted);line-height:1.55}.online{color:var(--safe)}
+.main{display:flex;flex-direction:column;min-width:0;overflow:hidden}.topbar{height:62px;flex:none;border-bottom:1px solid var(--line);background:rgba(10,29,44,.96);display:flex;align-items:center;gap:14px;padding:0 22px}.topbar h1{font:600 16px var(--display);white-space:nowrap}.topstats{display:flex;gap:16px;margin-left:auto}.topstat{font:11px var(--mono);color:var(--dim);display:flex;align-items:center;gap:6px}.topstat b{font-size:12px;color:var(--ink)}.dot{width:7px;height:7px;border-radius:50%;display:inline-block}.safe{background:var(--safe)}.risk{background:var(--risk)}.danger{background:var(--danger)}.unknown{background:var(--unknown)}
+.emergency{border:1px solid var(--danger);background:rgba(255,107,107,.10);color:#ffd8d8;padding:8px 11px;border-radius:4px;font:600 10.5px var(--mono);letter-spacing:.04em}.emergency:hover{background:rgba(255,107,107,.18)}.clock{font:10.5px var(--mono);color:var(--muted);min-width:112px;text-align:right}.view{flex:1;overflow:auto;padding:22px 24px 38px}.page{display:none}.page.active{display:block}.pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:18px}.pagehead h2{font:600 21px var(--display);margin-bottom:4px}.pagehead p{color:var(--dim);font-size:13px}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line2);background:var(--panel);color:var(--ink);padding:8px 12px;border-radius:4px;font:500 11.5px var(--mono);min-height:34px}.btn:hover{border-color:var(--signal);color:var(--signal)}.btn.primary{background:var(--signal);border-color:var(--signal);color:#05211f;font-weight:700}.btn.dangerbtn{border-color:var(--danger);color:#ffc3c3;background:rgba(255,107,107,.08)}.btn.small{padding:5px 8px;min-height:29px;font-size:10px}.btn:disabled{opacity:.4;cursor:not-allowed}
+.grid{display:grid;gap:12px}.kpis{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:14px}.card{background:linear-gradient(180deg,var(--panel),#0c2030);border:1px solid var(--line);border-radius:4px;min-width:0}.kpi{padding:15px 16px}.kpi .label{font:10px var(--mono);letter-spacing:.07em;color:var(--muted);text-transform:uppercase}.kpi .value{font:700 28px var(--display);margin-top:5px;line-height:1}.kpi .hint{font-size:11px;color:var(--dim);margin-top:7px}.kpi.alert .value{color:var(--danger)}
+.sectiontitle{font:600 12px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--dim);padding:12px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.sectionbody{padding:14px}.twocol{grid-template-columns:minmax(0,1.55fr) minmax(280px,.8fr)}.threecol{grid-template-columns:repeat(3,minmax(0,1fr))}.incidenthero{border-left:3px solid var(--danger);padding:15px 16px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}.incidenthero h3{font:600 16px var(--display);margin:3px 0 4px}.eyebrow{font:10px var(--mono);letter-spacing:.08em;color:var(--danger)}.meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--dim);font-size:11.5px}.stage{font:600 10px var(--mono);padding:4px 7px;border:1px solid var(--line2);border-radius:20px;color:var(--signal)}
+.timeline{display:flex;gap:0;overflow:auto;padding:4px 0 3px}.step{position:relative;min-width:130px;padding:0 12px 0 18px;color:var(--muted);font-size:10.5px}.step:before{content:&quot;&quot;;position:absolute;left:0;top:4px;width:9px;height:9px;border-radius:50%;background:var(--line2)}.step:not(:last-child):after{content:&quot;&quot;;position:absolute;left:9px;right:-1px;top:8px;height:1px;background:var(--line2)}.step.done{color:var(--dim)}.step.done:before{background:var(--safe)}.step.current{color:var(--ink)}.step.current:before{background:var(--signal);box-shadow:0 0 0 4px var(--signalbg)}.step b{display:block;margin-top:10px;font:600 10px var(--mono)}
+.queue{display:flex;flex-direction:column}.qrow{display:grid;grid-template-columns:46px 1fr auto;gap:9px;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.05);align-items:center}.qrow:last-child{border-bottom:0}.priority{font:700 10px var(--mono);text-align:center;padding:3px 4px;border-radius:3px}.p1{background:rgba(255,107,107,.15);color:#ffb4b4;border:1px solid rgba(255,107,107,.35)}.p2{background:rgba(246,184,70,.13);color:#ffd789;border:1px solid rgba(246,184,70,.3)}.p3{background:rgba(104,174,247,.12);color:#a9d3ff;border:1px solid rgba(104,174,247,.3)}.qrow b{font-size:12.5px}.qrow small{color:var(--muted);display:block;margin-top:2px;font-size:10.5px}.qtime{font:10px var(--mono);color:var(--muted)}
+.metriclist{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.metric{padding:10px;border:1px solid var(--line);background:rgba(255,255,255,.015)}.metric b{font:700 19px var(--display)}.metric span{display:block;color:var(--muted);font-size:10.5px;margin-top:2px}
+.maptoolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:10px}.filterbtn{border:1px solid var(--line2);background:#0d2233;color:#d7e6f0;border-radius:22px;padding:8px 13px;font:500 11px var(--mono);min-height:36px}.filterbtn:hover{border-color:var(--signal);color:#fff}.filterbtn.active{border-color:var(--signal);color:var(--signal);background:rgba(82,224,214,.10)}.filterbtn.mapstyle{margin-left:auto;border:2px solid var(--signal);color:var(--signal);background:#0d343b;padding:7px 14px;box-shadow:0 0 0 2px rgba(82,224,214,.10)}
+#liveMap{height:540px;border:1px solid var(--line);border-radius:4px;background:#d9e0e4}.maplegend{display:flex;gap:14px;flex-wrap:wrap;padding:9px 11px;border:1px solid var(--line);border-top:0;background:var(--panel);font:10.5px var(--mono);color:var(--dim)}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#0d2233;color:#eff8fc;border:1px solid #2d5a77}.leaflet-popup-content{margin:11px 13px;font-family:var(--font);min-width:190px}.leaflet-control-zoom a{background:#0d2233!important;color:#fff!important;border-color:#21465f!important}.personmarker{width:18px;height:18px;border-radius:50%;border:3px solid rgba(255,255,255,.92);box-shadow:0 1px 7px rgba(0,0,0,.45)}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:4px}table{width:100%;border-collapse:collapse;min-width:760px;background:var(--panel)}th{position:sticky;top:0;background:#10283b;color:var(--muted);font:600 9.5px var(--mono);text-align:left;text-transform:uppercase;letter-spacing:.06em;padding:9px 10px;border-bottom:1px solid var(--line);z-index:2}td{padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.05);font-size:12px;color:var(--dim)}tr:last-child td{border-bottom:0}tbody tr:hover{background:rgba(255,255,255,.025)}.name{color:var(--ink);font-weight:600}.statuspill{display:inline-flex;align-items:center;gap:5px;font:600 9.5px var(--mono);padding:3px 6px;border-radius:20px;border:1px solid var(--line2)}.statuspill.safeT{color:var(--safe)}.statuspill.riskT{color:var(--risk)}.statuspill.dangerT{color:var(--danger)}.statuspill.unknownT{color:var(--unknown)}
+.searchbar{display:flex;gap:8px;margin-bottom:10px}.input,.select,.textarea{background:#091c2b;color:var(--ink);border:1px solid var(--line2);border-radius:4px;padding:8px 10px;min-height:36px}.input::placeholder,.textarea::placeholder{color:#688397}.input{flex:1}.select{min-width:150px}.textarea{width:100%;min-height:84px;resize:vertical}
+.alertitem,.incidentitem,.zoneitem,.dispatchitem,.deviceitem{padding:12px 13px;border-bottom:1px solid rgba(255,255,255,.055)}.alertitem:last-child,.incidentitem:last-child,.zoneitem:last-child,.dispatchitem:last-child,.deviceitem:last-child{border-bottom:0}.rowtop{display:flex;align-items:center;gap:8px}.rowtop b{font-size:12.5px}.grow{flex:1}.smallmuted{font-size:10.5px;color:var(--muted)}.rowmeta{font-size:11.5px;color:var(--dim);margin:5px 0 8px}.sev{font:700 9px var(--mono);padding:3px 6px;border-radius:3px}.sev.critical{background:rgba(255,107,107,.14);color:#ffc0c0}.sev.high{background:rgba(246,184,70,.13);color:#ffd783}.sev.medium{background:rgba(104,174,247,.12);color:#b6daff}.resolved{opacity:.55}.toolbarline{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:5px}.field label{font:10px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}.field.full{grid-column:1/-1}.formcard{padding:14px}.divider{height:1px;background:var(--line);margin:12px 0}.helper{font-size:10.5px;color:var(--muted);line-height:1.45}.checkboxes{display:flex;gap:12px;flex-wrap:wrap}.checkboxes label{display:flex;align-items:center;gap:6px;color:var(--dim);font-size:12px}
+.progress{height:8px;border-radius:10px;background:#081722;overflow:hidden;border:1px solid var(--line)}.progress&gt;span{display:block;height:100%;background:var(--safe);transition:width .25s}.musterstats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:11px 0}.mstat{border:1px solid var(--line);padding:10px;text-align:center}.mstat b{display:block;font:700 20px var(--display)}.mstat span{font:9px var(--mono);color:var(--muted)}.musteractions{display:flex;gap:5px;flex-wrap:wrap}.statebtn{font:600 9px var(--mono);padding:4px 6px;border:1px solid var(--line2);background:#0a1c2b;color:var(--dim);border-radius:3px}.statebtn:hover{color:#fff}.statebtn.active{border-color:var(--signal);color:var(--signal)}
+.battery{display:flex;align-items:center;gap:6px}.batterybar{width:54px;height:8px;border:1px solid var(--line2);padding:1px}.batterybar span{display:block;height:100%;background:var(--safe)}.warn .batterybar span{background:var(--risk)}.crit .batterybar span{background:var(--danger)}
+.chart{padding:12px}.barrow{display:grid;grid-template-columns:105px 1fr 38px;gap:9px;align-items:center;margin:9px 0;font-size:11px;color:var(--dim)}.bartrack{height:9px;background:#081722;border:1px solid var(--line);border-radius:8px;overflow:hidden}.barfill{height:100%;background:var(--blue)}.barfill.riskbar{background:var(--risk)}.barfill.safebar{background:var(--safe)}.barval{font:10px var(--mono);color:var(--ink);text-align:right}.bigmetric{padding:16px;text-align:center}.bigmetric b{font:700 30px var(--display);display:block}.bigmetric span{color:var(--muted);font-size:11px}
+.chat{display:flex;flex-direction:column;min-height:430px}.messages{flex:1;padding:14px;display:flex;flex-direction:column;gap:10px;max-height:430px;overflow:auto}.msg{max-width:84%;padding:9px 11px;border-radius:4px;font-size:12px;line-height:1.45}.msg.user{align-self:flex-end;background:var(--panel3);border:1px solid var(--line2)}.msg.ai{align-self:flex-start;background:#0a1c2b;border-left:2px solid var(--signal);color:var(--dim)}.msg.ai b{color:var(--ink)}.chatinput{display:flex;gap:7px;padding:11px;border-top:1px solid var(--line)}.quickprompts{display:flex;gap:6px;flex-wrap:wrap;padding:0 11px 10px}.quickprompts button{border:1px solid var(--line2);background:transparent;color:var(--dim);padding:5px 7px;border-radius:20px;font-size:10px}.quickprompts button:hover{color:var(--signal);border-color:var(--signal)}
+.audit{font:10.5px var(--mono);color:var(--dim)}.auditrow{display:grid;grid-template-columns:145px 110px 1fr;gap:10px;padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.05)}.auditrow:last-child{border-bottom:0}.auditrow .atype{color:var(--signal)}
+.toast{position:fixed;right:18px;bottom:18px;background:#102a3e;color:#fff;border:1px solid var(--line2);border-left:3px solid var(--signal);padding:10px 13px;border-radius:4px;box-shadow:0 10px 30px rgba(0,0,0,.3);font-size:12px;z-index:9999;opacity:0;transform:translateY(8px);pointer-events:none;transition:.2s;max-width:330px}.toast.show{opacity:1;transform:none}.toast.error{border-left-color:var(--danger)}
+
+.zonecreator{display:none;margin-bottom:14px;border-color:var(--line2)}
+.zonecreator.show{display:block}
+.zonecreator .sectionbody{padding:16px}
+.zonecreator-note{font-size:11.5px;color:var(--dim);margin-bottom:12px;line-height:1.5}
+.zonecreator-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.leaflet-tooltip.zone-tooltip{background:#0d2233!important;color:#eef7fb!important;border:1px solid #3b718f!important;box-shadow:0 4px 14px rgba(0,0,0,.35)!important;border-radius:4px!important;padding:7px 9px!important;font:11px var(--mono)!important;line-height:1.45!important}
+.leaflet-tooltip.zone-tooltip:before{border-top-color:#3b718f!important}
+.zone-tooltip b{color:#52e0d6;font-weight:700}
+
+.modalback{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:9998;padding:18px}.modalback.show{display:flex}.modal{width:min(560px,100%);max-height:90vh;overflow:auto;background:#0d2233;border:1px solid var(--line2);border-radius:5px}.modalhead{padding:13px 15px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.modalhead h3{font:600 15px var(--display)}.modalbody{padding:15px}.closex{border:0;background:transparent;color:var(--dim);font-size:20px}
+.mobilemenu{display:none;border:1px solid var(--line2);background:var(--panel);color:var(--ink);padding:7px 9px;border-radius:4px}
+@media(max-width:1050px){.app{grid-template-columns:190px 1fr}.kpis{grid-template-columns:repeat(3,1fr)}.twocol{grid-template-columns:1fr}.threecol{grid-template-columns:1fr 1fr}.topstats .topstat:nth-child(-n+2){display:none}}
+@media(max-width:760px){body{overflow:auto}.app{display:block;height:auto;min-height:100vh}.sidebar{display:none}.main{min-height:100vh}.mobilemenu{display:inline-block}.topbar{position:sticky;top:0;z-index:900;padding:0 12px}.topbar h1{font-size:14px}.clock,.topstats{display:none}.emergency{margin-left:auto}.view{padding:15px 12px}.kpis{grid-template-columns:repeat(2,1fr)}.threecol,.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.musterstats{grid-template-columns:repeat(2,1fr)}#liveMap{height:470px}.filterbtn.mapstyle{margin-left:0}.incidenthero{grid-template-columns:1fr}.auditrow{grid-template-columns:1fr;gap:2px}.pagehead{flex-direction:column}.app.mobile-nav .sidebar{display:flex;position:fixed;inset:62px auto 0 0;width:235px;z-index:899;box-shadow:20px 0 40px rgba(0,0,0,.45)}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;app&quot; id=&quot;app&quot;&gt;
+ &lt;aside class=&quot;sidebar&quot;&gt;
+  &lt;div class=&quot;brand&quot;&gt;&lt;div class=&quot;brandmark&quot;&gt;R&lt;/div&gt;&lt;div&gt;&lt;b&gt;RESCUEME™&lt;/b&gt;&lt;small&gt;SAFETY OPERATIONS&lt;/small&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;nav class=&quot;nav&quot; id=&quot;nav&quot;&gt;
+   &lt;button class=&quot;active&quot; data-page=&quot;command&quot;&gt;&lt;span class=&quot;ico&quot;&gt;▦&lt;/span&gt;Command Center&lt;/button&gt;
+   &lt;button data-page=&quot;map&quot;&gt;&lt;span class=&quot;ico&quot;&gt;⌖&lt;/span&gt;Live Map&lt;/button&gt;
+   &lt;button data-page=&quot;incidents&quot;&gt;&lt;span class=&quot;ico&quot;&gt;⚠&lt;/span&gt;Incidents &lt;span class=&quot;badge&quot; id=&quot;incidentBadge&quot;&gt;1&lt;/span&gt;&lt;/button&gt;
+   &lt;button data-page=&quot;personnel&quot;&gt;&lt;span class=&quot;ico&quot;&gt;◎&lt;/span&gt;Personnel&lt;/button&gt;
+   &lt;button data-page=&quot;alerts&quot;&gt;&lt;span class=&quot;ico&quot;&gt;!&lt;/span&gt;Alerts &lt;span class=&quot;badge&quot; id=&quot;alertBadge&quot;&gt;4&lt;/span&gt;&lt;/button&gt;
+   &lt;button data-page=&quot;dispatch&quot;&gt;&lt;span class=&quot;ico&quot;&gt;↗&lt;/span&gt;Dispatch&lt;/button&gt;
+   &lt;button data-page=&quot;geofences&quot;&gt;&lt;span class=&quot;ico&quot;&gt;⬡&lt;/span&gt;Geofences&lt;/button&gt;
+   &lt;button data-page=&quot;mustering&quot;&gt;&lt;span class=&quot;ico&quot;&gt;✓&lt;/span&gt;Mustering&lt;/button&gt;
+   &lt;button data-page=&quot;comms&quot;&gt;&lt;span class=&quot;ico&quot;&gt;✉&lt;/span&gt;Communications&lt;/button&gt;
+   &lt;button data-page=&quot;devices&quot;&gt;&lt;span class=&quot;ico&quot;&gt;▣&lt;/span&gt;Device Health&lt;/button&gt;
+   &lt;button data-page=&quot;analytics&quot;&gt;&lt;span class=&quot;ico&quot;&gt;▥&lt;/span&gt;Analytics&lt;/button&gt;
+   &lt;button data-page=&quot;ai&quot;&gt;&lt;span class=&quot;ico&quot;&gt;✦&lt;/span&gt;AI Copilot&lt;/button&gt;
+   &lt;button data-page=&quot;audit&quot;&gt;&lt;span class=&quot;ico&quot;&gt;≡&lt;/span&gt;Audit Trail&lt;/button&gt;
+  &lt;/nav&gt;
+  &lt;div class=&quot;sidefoot&quot;&gt;&lt;span class=&quot;online&quot;&gt;● CONNECTED&lt;/span&gt;&lt;br&gt;Demo tenant · Fairfax Operations&lt;br&gt;Data refresh: simulated live&lt;/div&gt;
+ &lt;/aside&gt;
+ &lt;main class=&quot;main&quot;&gt;
+  &lt;header class=&quot;topbar&quot;&gt;
+   &lt;button class=&quot;mobilemenu&quot; id=&quot;mobileMenu&quot; aria-label=&quot;Open navigation&quot;&gt;☰&lt;/button&gt;
+   &lt;h1 id=&quot;topTitle&quot;&gt;Command Center&lt;/h1&gt;
+   &lt;div class=&quot;topstats&quot; id=&quot;topStats&quot;&gt;&lt;/div&gt;
+   &lt;button class=&quot;emergency&quot; id=&quot;declareBtn&quot;&gt;+ DECLARE INCIDENT&lt;/button&gt;
+   &lt;div class=&quot;clock&quot; id=&quot;clock&quot;&gt;&lt;/div&gt;
+  &lt;/header&gt;
+  &lt;div class=&quot;view&quot;&gt;
+   &lt;section class=&quot;page active&quot; id=&quot;page-command&quot;&gt;
+    &lt;div class=&quot;pagehead&quot;&gt;&lt;div&gt;&lt;h2&gt;Executive Command Center&lt;/h2&gt;&lt;p&gt;Real-time safety posture, active incidents, accountability, and response coordination.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;actions&quot;&gt;&lt;button class=&quot;btn&quot; id=&quot;refreshBtn&quot;&gt;↻ Refresh telemetry&lt;/button&gt;&lt;button class=&quot;btn primary&quot; data-goto=&quot;map&quot;&gt;Open Live Map&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;grid kpis&quot; id=&quot;commandKpis&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;card incidenthero&quot; id=&quot;activeIncidentHero&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;grid twocol&quot; style=&quot;margin-top:12px&quot;&gt;
+     &lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;sectiontitle&quot;&gt;Response Timeline &lt;span id=&quot;incidentStage&quot; class=&quot;stage&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;sectionbody&quot;&gt;&lt;div class=&quot;timeline&quot; id=&quot;responseTimeline&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+     &lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;sectiontitle&quot;&gt;Response Performance&lt;/div&gt;&lt;div class=&quot;sectionbody&quot;&gt;&lt;div class=&quot;metriclist&quot; id=&quot;responseMetrics&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;grid twocol&quot; style=&quot;margin-top:12px&quot;&gt;
+     &lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;sectiontitle&quot;&gt;Priority Queue &lt;button class=&quot;btn small&quot; data-goto=&quot;incidents&quot;&gt;Manage&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;queue&quot; id=&quot;priorityQueue&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+     &lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;sectiontitle&quot;&gt;Operational Readiness&lt;/div&gt;&lt;div class=&quot;sectionbody&quot; id=&quot;readiness&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;/div&gt;
+   &lt;/section&gt;
+
+   &lt;section class=&quot;page&quot; id=&quot;page-map&quot;&gt;
+    &lt;div class=&quot;pagehead&quot;&gt;&lt;div&gt;&lt;h2&gt;Live Safety Map&lt;/h2&gt;&lt;p&gt;Personnel, incidents, geofences, and operational hazards in one geospatial view.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;maptoolbar&quot;&gt;
+      &lt;button class=&quot;filterbtn active&quot; data-mapfilter=&quot;all&quot;&gt;All&lt;/button&gt;&lt;button class=&quot;filterbtn&quot; data-mapfilter=&quot;safe&quot;&gt;Safe&lt;/button&gt;&lt;button class=&quot;filterbtn&quot; data-mapfilter=&quot;risk&quot;&gt;At Risk&lt;/button&gt;&lt;button class=&quot;filterbtn&quot; data-mapfilter=&quot;sos&quot;&gt;SOS&lt;/button&gt;&lt;button class=&quot;filterbtn&quot; data-mapfilter=&quot;unknown&quot;&gt;Unconfirmed&lt;/button&gt;
+      &lt;button class=&quot;filterbtn&quot; id=&quot;addZoneMap&quot;&gt;＋ Add Zone&lt;/button&gt;&lt;button class=&quot;filterbtn mapstyle&quot; id=&quot;mapStyleBtn&quot;&gt;◐ Map: Color&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div id=&quot;liveMap&quot; aria-label=&quot;Interactive Fairfax County safety map&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;maplegend&quot;&gt;&lt;span&gt;&lt;i class=&quot;dot safe&quot;&gt;&lt;/i&gt; Safe&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;dot risk&quot;&gt;&lt;/i&gt; At Risk&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;dot danger&quot;&gt;&lt;/i&gt; SOS&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;dot unknown&quot;&gt;&lt;/i&gt; Unconfirmed&lt;/span&gt;&lt;span&gt;⬡ Active Geofence&lt;/span&gt;&lt;span&gt;★ HQ&lt;/span&gt;&lt;/div&gt;
+   &lt;/section&gt;
+
+   &lt;section class=&quot;page&quot; id=&quot;page-incidents&quot;&gt;
+    &lt;div class=&quot;pagehead&quot;&gt;&lt;div&gt;&lt;h2&gt;Incident Management&lt;/h2&gt;&lt;p&gt;Create, coordinate, escalate, and close safety incidents with a complete response trail.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;actions&quot;&gt;&lt;button class=&quot;btn primary&quot; id=&quot;newIncidentBtn&quot;&gt;+ New Incident&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;grid twocol&quot;&gt;&lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;sectiontitle&quot;&gt;Incident Queue&lt;/div&gt;&lt;div id=&quot;incidentList&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;sectiontitle&quot;&gt;Selected Incident&lt;/div&gt;&lt;div class=&quot;sectionbody&quot; id=&quot;incidentDetail&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+   &lt;/section&gt;
+
+   &lt;section class=&quot;page&quot; id=&quot;page-personnel&quot;&gt;
+    &lt;div class=&quot;pagehead&quot;&gt;&lt;div&gt;&lt;h2&gt;Personnel&lt;/h2&gt;&lt;p&gt;Search workforce status, assignments, last check-in, location, and device readiness.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;actions&quot;&gt;&lt;button class=&quot;btn&quot; id=&quot;exportRosterBtn&quot;&gt;Export CSV&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;searchbar&quot;&gt;&lt;input class=&quot;input&quot; id=&quot;personSearch&quot; placeholder=&quot;Search name, team, location, role…&quot;&gt;&lt;select class=&quot;select&quot; id=&quot;personFilter&quot;&gt;&lt;option value=&quot;all&quot;&gt;All statuses&lt;/option&gt;&lt;option value=&quot;safe&quot;&gt;Safe&lt;/option&gt;&lt;option value=&quot;risk&quot;&gt;At Risk&lt;/option&gt;&lt;option value=&quot;sos&quot;&gt;SOS&lt;/option&gt;&lt;option value=&quot;unknown&quot;&gt;Unconfirmed&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
+    &lt;div class=&quot;tablewrap&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Person&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;th&gt;Team / Role&lt;/th&gt;&lt;th&gt;Location&lt;/th&gt;&lt;th&gt;Last check-in&lt;/th&gt;&lt;th&gt;Battery&lt;/th&gt;&lt;th&gt;Action&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;personTable&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+   &lt;/section&gt;
+
+   &lt;section class=&quot;page&quot; id=&quot;page-alerts&quot;&gt;
+    &lt;div class=&quot;pagehead&quot;&gt;&lt;div&gt;&lt;h2&gt;Alerts&lt;/h2&gt;&lt;p&gt;Prioritize, acknowledge, investigate, and resolve safety alerts.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;actions&quot;&gt;&lt;button class=&quot;btn&quot; id=&quot;simulateAlertBtn&quot;&gt;+ Simulate Alert&lt;/button&gt;&lt;button class=&quot;btn&quot; id=&quot;resolveAllBtn&quot;&gt;Resolve non-critical&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;grid twocol&quot;&gt;&lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;sectiontitle&quot;&gt;Active &amp; Recent Alerts&lt;/div&gt;&lt;div id=&quot;alertList&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;sectiontitle&quot;&gt;Alert Policy Snapshot&lt;/div&gt;&lt;div class=&quot;sectionbody&quot; id=&quot;alertPolicy&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+   &lt;/section&gt;
+
+   &lt;section class=&quot;page&quot; id=&quot;page-dispatch&quot;&gt;
+    &lt;div class=&quot;pagehead&quot;&gt;&lt;div&gt;&lt;h2&gt;Responder Dispatch&lt;/h2&gt;&lt;p&gt;Rank available responders by distance, skill, readiness, and incident priority.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;grid twocol&quot;&gt;&lt;div class=&quot;card formcard&quot;&gt;&lt;div class=&quot;sectiontitle&quot; style=&quot;margin:-14px -14px 14px&quot;&gt;Dispatch Planner&lt;/div&gt;&lt;div class=&quot;formgrid&quot;&gt;&lt;div class=&quot;field full&quot;&gt;&lt;label&gt;Incident&lt;/label&gt;&lt;select class=&quot;select&quot; id=&quot;dispatchIncident&quot;&gt;&lt;/select&gt;&lt;/div&gt;&lt;div class=&quot;field full&quot;&gt;&lt;label&gt;Required skill&lt;/label&gt;&lt;select class=&quot;select&quot; id=&quot;dispatchSkill&quot;&gt;&lt;option value=&quot;Any&quot;&gt;Any qualified responder&lt;/option&gt;&lt;option value=&quot;Medical&quot;&gt;Medical&lt;/option&gt;&lt;option value=&quot;Electrical&quot;&gt;Electrical&lt;/option&gt;&lt;option value=&quot;Security&quot;&gt;Security&lt;/option&gt;&lt;option value=&quot;Supervisor&quot;&gt;Supervisor&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;divider&quot;&gt;&lt;/div&gt;&lt;p class=&quot;helper&quot;&gt;Scoring uses demo distance, availability, device health, and skill match. In production this can be backed by live routing and workforce credentials.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;sectiontitle&quot;&gt;Recommended Responders&lt;/div&gt;&lt;div id=&quot;dispatchList&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+   &lt;/section&gt;
+
+   &lt;section class=&quot;page&quot; id=&quot;page-geofences&quot;&gt;
+    &lt;div class=&quot;pagehead&quot;&gt;&lt;div&gt;&lt;h2&gt;Geofences&lt;/h2&gt;&lt;p&gt;Manage restricted zones, hazard perimeters, muster areas, and site boundaries.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;actions&quot;&gt;&lt;button class=&quot;btn primary&quot; id=&quot;zoneModalBtn&quot;&gt;+ Create Geofence&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;card zonecreator&quot; id=&quot;zoneCreator&quot; aria-hidden=&quot;true&quot;&gt;
+      &lt;div class=&quot;sectiontitle&quot;&gt;Create Geofence &lt;span class=&quot;smallmuted&quot;&gt;Stable inline editor — typing will not move the page&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;sectionbody&quot;&gt;
+        &lt;p class=&quot;zonecreator-note&quot;&gt;Enter a name and coordinates below, or choose &lt;b&gt;＋ Add Zone&lt;/b&gt; on the Live Map and click the desired map location. RescueMe™ will use that point as the center of the new zone.&lt;/p&gt;
+        &lt;form id=&quot;zoneForm&quot; class=&quot;formgrid&quot;&gt;
+          &lt;div class=&quot;field full&quot;&gt;&lt;label for=&quot;zoneName&quot;&gt;Zone name&lt;/label&gt;&lt;input class=&quot;input&quot; id=&quot;zoneName&quot; required maxlength=&quot;80&quot; placeholder=&quot;e.g., Substation 12 restricted perimeter&quot; autocomplete=&quot;off&quot;&gt;&lt;/div&gt;
+          &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;zoneType&quot;&gt;Type&lt;/label&gt;&lt;select class=&quot;select&quot; id=&quot;zoneType&quot;&gt;&lt;option&gt;Restricted&lt;/option&gt;&lt;option&gt;Hazard&lt;/option&gt;&lt;option&gt;Site&lt;/option&gt;&lt;option&gt;Muster&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
+          &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;zoneRadius&quot;&gt;Radius (meters)&lt;/label&gt;&lt;input class=&quot;input&quot; id=&quot;zoneRadius&quot; type=&quot;number&quot; min=&quot;50&quot; max=&quot;5000&quot; value=&quot;400&quot; inputmode=&quot;numeric&quot;&gt;&lt;/div&gt;
+          &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;zoneLat&quot;&gt;Latitude&lt;/label&gt;&lt;input class=&quot;input&quot; id=&quot;zoneLat&quot; type=&quot;number&quot; step=&quot;.0001&quot; value=&quot;38.8463&quot; inputmode=&quot;decimal&quot;&gt;&lt;/div&gt;
+          &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;zoneLng&quot;&gt;Longitude&lt;/label&gt;&lt;input class=&quot;input&quot; id=&quot;zoneLng&quot; type=&quot;number&quot; step=&quot;.0001&quot; value=&quot;-77.3066&quot; inputmode=&quot;decimal&quot;&gt;&lt;/div&gt;
+          &lt;div class=&quot;field full zonecreator-actions&quot;&gt;&lt;button class=&quot;btn primary&quot; type=&quot;submit&quot;&gt;Create Geofence&lt;/button&gt;&lt;button class=&quot;btn&quot; id=&quot;cancelZoneCreate&quot; type=&quot;button&quot;&gt;Cancel&lt;/button&gt;&lt;span class=&quot;smallmuted&quot;&gt;50–5,000 meter radius&lt;/span&gt;&lt;/div&gt;
+        &lt;/form&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;grid twocol&quot;&gt;&lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;sectiontitle&quot;&gt;Configured Zones&lt;/div&gt;&lt;div id=&quot;zoneList&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;sectiontitle&quot;&gt;Geofence Rules&lt;/div&gt;&lt;div class=&quot;sectionbody&quot; id=&quot;zoneRules&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+   &lt;/section&gt;
+
+   &lt;section class=&quot;page&quot; id=&quot;page-mustering&quot;&gt;
+    &lt;div class=&quot;pagehead&quot;&gt;&lt;div&gt;&lt;h2&gt;Emergency Mustering&lt;/h2&gt;&lt;p&gt;Account for everyone during an emergency and rapidly identify who still needs assistance.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;actions&quot;&gt;&lt;button class=&quot;btn dangerbtn&quot; id=&quot;startMusterBtn&quot;&gt;Start Emergency Muster&lt;/button&gt;&lt;button class=&quot;btn&quot; id=&quot;notifyUnconfirmedBtn&quot;&gt;Notify Unconfirmed&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;sectiontitle&quot;&gt;Muster Progress &lt;span id=&quot;musterLabel&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;sectionbody&quot;&gt;&lt;div class=&quot;progress&quot;&gt;&lt;span id=&quot;musterProgress&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;musterstats&quot; id=&quot;musterStats&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;tablewrap&quot; style=&quot;margin-top:12px&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Person&lt;/th&gt;&lt;th&gt;Team&lt;/th&gt;&lt;th&gt;Current Safety&lt;/th&gt;&lt;th&gt;Muster State&lt;/th&gt;&lt;th&gt;Last contact&lt;/th&gt;&lt;th&gt;Set Status&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;musterTable&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+   &lt;/section&gt;
+
+   &lt;section class=&quot;page&quot; id=&quot;page-comms&quot;&gt;
+    &lt;div class=&quot;pagehead&quot;&gt;&lt;div&gt;&lt;h2&gt;Emergency Communications&lt;/h2&gt;&lt;p&gt;Send targeted safety broadcasts and track acknowledgement in the operational record.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;grid twocol&quot;&gt;&lt;div class=&quot;card formcard&quot;&gt;&lt;div class=&quot;sectiontitle&quot; style=&quot;margin:-14px -14px 14px&quot;&gt;New Broadcast&lt;/div&gt;&lt;form id=&quot;commForm&quot;&gt;&lt;div class=&quot;formgrid&quot;&gt;&lt;div class=&quot;field&quot;&gt;&lt;label&gt;Audience&lt;/label&gt;&lt;select class=&quot;select&quot; id=&quot;commAudience&quot;&gt;&lt;option&gt;All Personnel&lt;/option&gt;&lt;option&gt;At Risk + SOS&lt;/option&gt;&lt;option&gt;Unconfirmed&lt;/option&gt;&lt;option&gt;Field Operations&lt;/option&gt;&lt;option&gt;Responders&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;div class=&quot;field&quot;&gt;&lt;label&gt;Priority&lt;/label&gt;&lt;select class=&quot;select&quot; id=&quot;commPriority&quot;&gt;&lt;option&gt;Emergency&lt;/option&gt;&lt;option&gt;Urgent&lt;/option&gt;&lt;option&gt;Advisory&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;div class=&quot;field full&quot;&gt;&lt;label&gt;Channels&lt;/label&gt;&lt;div class=&quot;checkboxes&quot;&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; value=&quot;Push&quot; checked&gt; Push&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; value=&quot;SMS&quot; checked&gt; SMS&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; value=&quot;Email&quot;&gt; Email&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; value=&quot;Voice&quot;&gt; Voice&lt;/label&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;field full&quot;&gt;&lt;label&gt;Message&lt;/label&gt;&lt;textarea class=&quot;textarea&quot; id=&quot;commMessage&quot; required&gt;Emergency safety check: confirm your status in RescueMe™ and follow supervisor instructions.&lt;/textarea&gt;&lt;/div&gt;&lt;div class=&quot;field full&quot;&gt;&lt;button class=&quot;btn primary&quot; type=&quot;submit&quot;&gt;Send Broadcast&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;/form&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;sectiontitle&quot;&gt;Message History&lt;/div&gt;&lt;div id=&quot;commHistory&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+   &lt;/section&gt;
+
+   &lt;section class=&quot;page&quot; id=&quot;page-devices&quot;&gt;
+    &lt;div class=&quot;pagehead&quot;&gt;&lt;div&gt;&lt;h2&gt;Device &amp; Telemetry Health&lt;/h2&gt;&lt;p&gt;Identify weak batteries, stale GPS, poor signal, and devices that may compromise worker visibility.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;actions&quot;&gt;&lt;button class=&quot;btn&quot; id=&quot;pingDevicesBtn&quot;&gt;Ping All Devices&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;grid kpis&quot; id=&quot;deviceKpis&quot;&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;sectiontitle&quot;&gt;Device Fleet&lt;/div&gt;&lt;div id=&quot;deviceList&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+   &lt;/section&gt;
+
+   &lt;section class=&quot;page&quot; id=&quot;page-analytics&quot;&gt;
+    &lt;div class=&quot;pagehead&quot;&gt;&lt;div&gt;&lt;h2&gt;Safety Analytics&lt;/h2&gt;&lt;p&gt;Operational trends, response performance, alert concentration, and readiness indicators.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;actions&quot;&gt;&lt;button class=&quot;btn&quot; id=&quot;analyticsExportBtn&quot;&gt;Export Summary&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;grid threecol&quot; id=&quot;analyticMetrics&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;grid twocol&quot; style=&quot;margin-top:12px&quot;&gt;&lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;sectiontitle&quot;&gt;Alerts by Type&lt;/div&gt;&lt;div class=&quot;chart&quot; id=&quot;alertChart&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;sectiontitle&quot;&gt;Workforce Status&lt;/div&gt;&lt;div class=&quot;chart&quot; id=&quot;statusChart&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;grid twocol&quot; style=&quot;margin-top:12px&quot;&gt;&lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;sectiontitle&quot;&gt;Risk Concentration by Site&lt;/div&gt;&lt;div class=&quot;chart&quot; id=&quot;siteChart&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;sectiontitle&quot;&gt;Program Insights&lt;/div&gt;&lt;div class=&quot;sectionbody&quot; id=&quot;insights&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+   &lt;/section&gt;
+
+   &lt;section class=&quot;page&quot; id=&quot;page-ai&quot;&gt;
+    &lt;div class=&quot;pagehead&quot;&gt;&lt;div&gt;&lt;h2&gt;AI Safety Copilot&lt;/h2&gt;&lt;p&gt;Natural-language operational assistance grounded in the current demo incident and personnel state.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;grid twocol&quot;&gt;&lt;div class=&quot;card chat&quot;&gt;&lt;div class=&quot;sectiontitle&quot;&gt;RescueMe™ Copilot &lt;span style=&quot;color:var(--safe)&quot;&gt;● ONLINE&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;messages&quot; id=&quot;messages&quot;&gt;&lt;div class=&quot;msg ai&quot;&gt;&lt;b&gt;RescueMe™ Copilot:&lt;/b&gt; I can summarize active risk, identify missed check-ins, recommend responders, explain device issues, and navigate operational views.&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;quickprompts&quot;&gt;&lt;button data-prompt=&quot;Summarize the active incident&quot;&gt;Summarize incident&lt;/button&gt;&lt;button data-prompt=&quot;Who is closest to the SOS?&quot;&gt;Nearest responders&lt;/button&gt;&lt;button data-prompt=&quot;Who missed check-in?&quot;&gt;Missed check-ins&lt;/button&gt;&lt;button data-prompt=&quot;Show device risks&quot;&gt;Device risks&lt;/button&gt;&lt;button data-prompt=&quot;How many are safe?&quot;&gt;Safety count&lt;/button&gt;&lt;/div&gt;&lt;form class=&quot;chatinput&quot; id=&quot;aiForm&quot;&gt;&lt;input class=&quot;input&quot; id=&quot;aiInput&quot; placeholder=&quot;Ask about personnel, incidents, alerts, zones, or response…&quot; autocomplete=&quot;off&quot;&gt;&lt;button class=&quot;btn primary&quot;&gt;Ask&lt;/button&gt;&lt;/form&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;sectiontitle&quot;&gt;Suggested Actions&lt;/div&gt;&lt;div class=&quot;sectionbody&quot; id=&quot;aiActions&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+   &lt;/section&gt;
+
+   &lt;section class=&quot;page&quot; id=&quot;page-audit&quot;&gt;
+    &lt;div class=&quot;pagehead&quot;&gt;&lt;div&gt;&lt;h2&gt;Audit Trail&lt;/h2&gt;&lt;p&gt;Chronological operational record of alerts, response changes, dispatch actions, broadcasts, and user activity.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;actions&quot;&gt;&lt;button class=&quot;btn&quot; id=&quot;exportAuditBtn&quot;&gt;Export CSV&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;sectiontitle&quot;&gt;Activity Log&lt;/div&gt;&lt;div class=&quot;audit&quot; id=&quot;auditList&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+   &lt;/section&gt;
+  &lt;/div&gt;
+ &lt;/main&gt;
+&lt;/div&gt;
+&lt;div class=&quot;toast&quot; id=&quot;toast&quot; role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;modalback&quot; id=&quot;incidentModal&quot;&gt;&lt;div class=&quot;modal&quot;&gt;&lt;div class=&quot;modalhead&quot;&gt;&lt;h3&gt;Declare New Incident&lt;/h3&gt;&lt;button class=&quot;closex&quot; data-close=&quot;incidentModal&quot;&gt;×&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;modalbody&quot;&gt;&lt;form id=&quot;incidentForm&quot; class=&quot;formgrid&quot;&gt;&lt;div class=&quot;field&quot;&gt;&lt;label&gt;Priority&lt;/label&gt;&lt;select class=&quot;select&quot; id=&quot;incPriority&quot;&gt;&lt;option&gt;P1&lt;/option&gt;&lt;option&gt;P2&lt;/option&gt;&lt;option&gt;P3&lt;/option&gt;&lt;option&gt;P4&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;div class=&quot;field&quot;&gt;&lt;label&gt;Type&lt;/label&gt;&lt;select class=&quot;select&quot; id=&quot;incType&quot;&gt;&lt;option&gt;SOS / Person in distress&lt;/option&gt;&lt;option&gt;Medical&lt;/option&gt;&lt;option&gt;Hazard exposure&lt;/option&gt;&lt;option&gt;Security&lt;/option&gt;&lt;option&gt;Weather&lt;/option&gt;&lt;option&gt;Operational&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;div class=&quot;field full&quot;&gt;&lt;label&gt;Incident title&lt;/label&gt;&lt;input class=&quot;input&quot; id=&quot;incTitle&quot; required placeholder=&quot;e.g., Worker SOS near Substation 12&quot;&gt;&lt;/div&gt;&lt;div class=&quot;field&quot;&gt;&lt;label&gt;Latitude&lt;/label&gt;&lt;input class=&quot;input&quot; id=&quot;incLat&quot; type=&quot;number&quot; step=&quot;.0001&quot; value=&quot;38.8782&quot;&gt;&lt;/div&gt;&lt;div class=&quot;field&quot;&gt;&lt;label&gt;Longitude&lt;/label&gt;&lt;input class=&quot;input&quot; id=&quot;incLng&quot; type=&quot;number&quot; step=&quot;.0001&quot; value=&quot;-77.2297&quot;&gt;&lt;/div&gt;&lt;div class=&quot;field full&quot;&gt;&lt;label&gt;Description&lt;/label&gt;&lt;textarea class=&quot;textarea&quot; id=&quot;incDesc&quot; placeholder=&quot;Initial incident details&quot;&gt;&lt;/textarea&gt;&lt;/div&gt;&lt;div class=&quot;field full&quot;&gt;&lt;button class=&quot;btn primary&quot; type=&quot;submit&quot;&gt;Declare Incident&lt;/button&gt;&lt;/div&gt;&lt;/form&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;script src=&quot;https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+
+(function(){
+  if(window.L) return;
+  var s=document.createElement(&#x27;script&#x27;);
+  s.src=&#x27;https://unpkg.com/leaflet@1.9.4/dist/leaflet.js&#x27;;
+  s.crossOrigin=&#x27;anonymous&#x27;;
+  document.head.appendChild(s);
+})();
+&lt;/script&gt;
+&lt;script&gt;
+(()=&gt;{
+const $=s=&gt;document.querySelector(s), $$=s=&gt;[...document.querySelectorAll(s)];
+const now=()=&gt;new Date(); const fmt=t=&gt;new Date(t).toLocaleTimeString([], {hour:&#x27;2-digit&#x27;,minute:&#x27;2-digit&#x27;});
+const statusColor={safe:&#x27;#43d799&#x27;,risk:&#x27;#f6b846&#x27;,sos:&#x27;#ff6b6b&#x27;,unknown:&#x27;#90a2b5&#x27;};
+const people=[
+ {id:1,name:&#x27;J. Rutherford&#x27;,status:&#x27;sos&#x27;,team:&#x27;Field Ops&#x27;,role:&#x27;Electrical Technician&#x27;,location:&#x27;Merrifield · Substation 12&#x27;,lat:38.8782,lng:-77.2297,check:2,battery:62,signal:4,gps:1,skills:[&#x27;Electrical&#x27;],available:false,muster:&#x27;Need Help&#x27;},
+ {id:2,name:&#x27;M. Alavi&#x27;,status:&#x27;unknown&#x27;,team:&#x27;Field Ops&#x27;,role:&#x27;Inspector&#x27;,location:&#x27;Chantilly · Pipeline 4&#x27;,lat:38.8943,lng:-77.4311,check:47,battery:21,signal:2,gps:16,skills:[&#x27;Supervisor&#x27;],available:true,muster:&#x27;No Response&#x27;},
+ {id:3,name:&#x27;R. Devine&#x27;,status:&#x27;risk&#x27;,team:&#x27;Response Team&#x27;,role:&#x27;Safety Specialist&#x27;,location:&#x27;Merrifield · Sector 4&#x27;,lat:38.8827,lng:-77.2441,check:6,battery:84,signal:4,gps:2,skills:[&#x27;Medical&#x27;,&#x27;Security&#x27;],available:true,muster:&#x27;Evacuating&#x27;},
+ {id:4,name:&#x27;A. Chen&#x27;,status:&#x27;safe&#x27;,team:&#x27;Response Team&#x27;,role:&#x27;EMT&#x27;,location:&#x27;Falls Church&#x27;,lat:38.8839,lng:-77.1711,check:4,battery:91,signal:5,gps:1,skills:[&#x27;Medical&#x27;],available:true,muster:&#x27;Safe&#x27;},
+ {id:5,name:&#x27;S. Patel&#x27;,status:&#x27;safe&#x27;,team:&#x27;Field Ops&#x27;,role:&#x27;Engineer&#x27;,location:&#x27;Tysons&#x27;,lat:38.9187,lng:-77.2311,check:7,battery:73,signal:4,gps:3,skills:[&#x27;Electrical&#x27;],available:true,muster:&#x27;Safe&#x27;},
+ {id:6,name:&#x27;L. Brooks&#x27;,status:&#x27;safe&#x27;,team:&#x27;Security&#x27;,role:&#x27;Security Officer&#x27;,location:&#x27;Vienna&#x27;,lat:38.9012,lng:-77.2653,check:3,battery:88,signal:5,gps:1,skills:[&#x27;Security&#x27;],available:true,muster:&#x27;Safe&#x27;},
+ {id:7,name:&#x27;K. Nguyen&#x27;,status:&#x27;safe&#x27;,team:&#x27;Field Ops&#x27;,role:&#x27;Survey Lead&#x27;,location:&#x27;Oakton&#x27;,lat:38.8809,lng:-77.3008,check:9,battery:67,signal:3,gps:4,skills:[&#x27;Supervisor&#x27;],available:true,muster:&#x27;Safe&#x27;},
+ {id:8,name:&#x27;D. Morales&#x27;,status:&#x27;safe&#x27;,team:&#x27;Response Team&#x27;,role:&#x27;Field Medic&#x27;,location:&#x27;Fairfax&#x27;,lat:38.8462,lng:-77.3064,check:5,battery:95,signal:5,gps:1,skills:[&#x27;Medical&#x27;],available:true,muster:&#x27;Safe&#x27;},
+ {id:9,name:&#x27;T. Wilson&#x27;,status:&#x27;risk&#x27;,team:&#x27;Field Ops&#x27;,role:&#x27;Pipeline Tech&#x27;,location:&#x27;Reston&#x27;,lat:38.9586,lng:-77.3570,check:18,battery:33,signal:2,gps:8,skills:[&#x27;Electrical&#x27;],available:true,muster:&#x27;Evacuating&#x27;},
+ {id:10,name:&#x27;N. Shah&#x27;,status:&#x27;safe&#x27;,team:&#x27;Operations&#x27;,role:&#x27;Supervisor&#x27;,location:&#x27;Fairfax HQ&#x27;,lat:38.8467,lng:-77.3058,check:2,battery:78,signal:5,gps:1,skills:[&#x27;Supervisor&#x27;],available:true,muster:&#x27;Safe&#x27;},
+ {id:11,name:&#x27;E. King&#x27;,status:&#x27;safe&#x27;,team:&#x27;Security&#x27;,role:&#x27;Security Officer&#x27;,location:&#x27;Annandale&#x27;,lat:38.8304,lng:-77.1964,check:11,battery:58,signal:4,gps:5,skills:[&#x27;Security&#x27;],available:true,muster:&#x27;Safe&#x27;},
+ {id:12,name:&#x27;P. Singh&#x27;,status:&#x27;unknown&#x27;,team:&#x27;Field Ops&#x27;,role:&#x27;Surveyor&#x27;,location:&#x27;Herndon&#x27;,lat:38.9696,lng:-77.3861,check:35,battery:15,signal:1,gps:22,skills:[&#x27;Supervisor&#x27;],available:true,muster:&#x27;No Response&#x27;},
+ {id:13,name:&#x27;C. Adams&#x27;,status:&#x27;safe&#x27;,team:&#x27;Operations&#x27;,role:&#x27;Coordinator&#x27;,location:&#x27;Fairfax HQ&#x27;,lat:38.8457,lng:-77.3071,check:1,battery:99,signal:5,gps:1,skills:[&#x27;Supervisor&#x27;],available:true,muster:&#x27;Safe&#x27;},
+ {id:14,name:&#x27;B. Lewis&#x27;,status:&#x27;safe&#x27;,team:&#x27;Field Ops&#x27;,role:&#x27;Technician&#x27;,location:&#x27;Centreville&#x27;,lat:38.8404,lng:-77.4289,check:8,battery:64,signal:3,gps:4,skills:[&#x27;Electrical&#x27;],available:true,muster:&#x27;Safe&#x27;}
+];
+let incidents=[
+ {id:&#x27;INC-1047&#x27;,priority:&#x27;P1&#x27;,type:&#x27;SOS&#x27;,title:&#x27;Worker SOS — Substation 12&#x27;,desc:&#x27;Manual SOS received from J. Rutherford near the east service yard.&#x27;,lat:38.8782,lng:-77.2297,status:&#x27;Responding&#x27;,owner:&#x27;N. Shah&#x27;,started:Date.now()-11*60000,personId:1,assigned:&#x27;R. Devine&#x27;,stage:3},
+ {id:&#x27;INC-1046&#x27;,priority:&#x27;P2&#x27;,type:&#x27;Check-in&#x27;,title:&#x27;Missed safety check-in — Pipeline 4&#x27;,desc:&#x27;M. Alavi exceeded 30-minute check-in policy.&#x27;,lat:38.8943,lng:-77.4311,status:&#x27;Investigating&#x27;,owner:&#x27;C. Adams&#x27;,started:Date.now()-18*60000,personId:2,assigned:&#x27;&#x27;,stage:2},
+ {id:&#x27;INC-1045&#x27;,priority:&#x27;P3&#x27;,type:&#x27;Route&#x27;,title:&#x27;Route deviation — Reston survey&#x27;,desc:&#x27;T. Wilson deviated from expected corridor by approximately 0.6 miles.&#x27;,lat:38.9586,lng:-77.3570,status:&#x27;Monitoring&#x27;,owner:&#x27;C. Adams&#x27;,started:Date.now()-32*60000,personId:9,assigned:&#x27;&#x27;,stage:1}
+];
+let alerts=[
+ {id:&#x27;ALT-2201&#x27;,severity:&#x27;critical&#x27;,type:&#x27;SOS&#x27;,person:1,title:&#x27;SOS request&#x27;,detail:&#x27;Manual SOS received near Substation 12.&#x27;,time:Date.now()-11*60000,state:&#x27;Active&#x27;},
+ {id:&#x27;ALT-2202&#x27;,severity:&#x27;high&#x27;,type:&#x27;Missed check-in&#x27;,person:2,title:&#x27;Missed check-in&#x27;,detail:&#x27;47 minutes since last confirmation; policy is 30 minutes.&#x27;,time:Date.now()-17*60000,state:&#x27;Acknowledged&#x27;},
+ {id:&#x27;ALT-2203&#x27;,severity:&#x27;high&#x27;,type:&#x27;Route deviation&#x27;,person:9,title:&#x27;Route deviation&#x27;,detail:&#x27;Outside assigned pipeline corridor.&#x27;,time:Date.now()-23*60000,state:&#x27;Active&#x27;},
+ {id:&#x27;ALT-2204&#x27;,severity:&#x27;medium&#x27;,type:&#x27;Zone entry&#x27;,person:3,title:&#x27;Hazard zone entry&#x27;,detail:&#x27;Entered Substation 12 perimeter during active incident.&#x27;,time:Date.now()-7*60000,state:&#x27;Active&#x27;}
+];
+let zones=[
+ {id:1,name:&#x27;Substation 12 Perimeter&#x27;,type:&#x27;Restricted&#x27;,lat:38.8782,lng:-77.2297,radius:600,active:true},
+ {id:2,name:&#x27;Pipeline 4 Corridor&#x27;,type:&#x27;Hazard&#x27;,lat:38.8943,lng:-77.4311,radius:900,active:true},
+ {id:3,name:&#x27;Ridge Survey Hazard Zone&#x27;,type:&#x27;Hazard&#x27;,lat:38.9586,lng:-77.3570,radius:700,active:true},
+ {id:4,name:&#x27;HQ Campus&#x27;,type:&#x27;Site&#x27;,lat:38.8463,lng:-77.3066,radius:350,active:true},
+ {id:5,name:&#x27;Disaster Staging Area&#x27;,type:&#x27;Muster&#x27;,lat:38.9012,lng:-77.2653,radius:500,active:false}
+];
+let communications=[{time:Date.now()-9*60000,audience:&#x27;Response Team&#x27;,priority:&#x27;Emergency&#x27;,channels:[&#x27;Push&#x27;,&#x27;SMS&#x27;],message:&#x27;P1 incident at Substation 12. Response Team report status.&#x27;,acks:3,total:4}];
+let audit=[
+ {time:Date.now()-11*60000,type:&#x27;ALERT&#x27;,text:&#x27;SOS received from J. Rutherford near Substation 12.&#x27;},
+ {time:Date.now()-10*60000,type:&#x27;INCIDENT&#x27;,text:&#x27;INC-1047 created automatically from SOS alert.&#x27;},
+ {time:Date.now()-8*60000,type:&#x27;DISPATCH&#x27;,text:&#x27;R. Devine assigned to INC-1047.&#x27;},
+ {time:Date.now()-6*60000,type:&#x27;COMMS&#x27;,text:&#x27;Emergency broadcast sent to Response Team.&#x27;}
+];
+let selectedIncident=&#x27;INC-1047&#x27;, musterActive=false, mapFilter=&#x27;all&#x27;, mapMode=&#x27;color&#x27;, map=null, markers=[], zoneLayers=[], incidentLayers=[], addZoneMode=false;
+function addAudit(type,text){audit.unshift({time:Date.now(),type,text});renderAudit()}
+function toast(text,error=false){const t=$(&#x27;#toast&#x27;);t.textContent=text;t.className=&#x27;toast show&#x27;+(error?&#x27; error&#x27;:&#x27;&#x27;);clearTimeout(toast.timer);toast.timer=setTimeout(()=&gt;t.className=&#x27;toast&#x27;,2600)}
+function statusText(s){return ({safe:&#x27;SAFE&#x27;,risk:&#x27;AT RISK&#x27;,sos:&#x27;SOS&#x27;,unknown:&#x27;UNCONFIRMED&#x27;})[s]||s}
+function statusClass(s){return ({safe:&#x27;safeT&#x27;,risk:&#x27;riskT&#x27;,sos:&#x27;dangerT&#x27;,unknown:&#x27;unknownT&#x27;})[s]||&#x27;&#x27;}
+function counts(){return people.reduce((a,p)=&gt;(a[p.status]++,a),{safe:0,risk:0,sos:0,unknown:0})}
+function minutesAgo(t){return Math.max(0,Math.round((Date.now()-t)/60000))+&#x27;m ago&#x27;}
+function hav(a,b,c,d){const R=3958.8,rad=x=&gt;x*Math.PI/180;const dlat=rad(c-a),dlng=rad(d-b);const q=Math.sin(dlat/2)**2+Math.cos(rad(a))*Math.cos(rad(c))*Math.sin(dlng/2)**2;return R*2*Math.atan2(Math.sqrt(q),Math.sqrt(1-q))}
+function renderTop(){const c=counts();$(&#x27;#topStats&#x27;).innerHTML=`&lt;div class=&quot;topstat&quot;&gt;&lt;i class=&quot;dot safe&quot;&gt;&lt;/i&gt;SAFE &lt;b&gt;${c.safe}&lt;/b&gt;&lt;/div&gt;&lt;div class=&quot;topstat&quot;&gt;&lt;i class=&quot;dot risk&quot;&gt;&lt;/i&gt;RISK &lt;b&gt;${c.risk}&lt;/b&gt;&lt;/div&gt;&lt;div class=&quot;topstat&quot;&gt;&lt;i class=&quot;dot danger&quot;&gt;&lt;/i&gt;SOS &lt;b&gt;${c.sos}&lt;/b&gt;&lt;/div&gt;&lt;div class=&quot;topstat&quot;&gt;&lt;i class=&quot;dot unknown&quot;&gt;&lt;/i&gt;UNCONF. &lt;b&gt;${c.unknown}&lt;/b&gt;&lt;/div&gt;`;$(&#x27;#alertBadge&#x27;).textContent=alerts.filter(a=&gt;a.state!==&#x27;Resolved&#x27;).length;$(&#x27;#incidentBadge&#x27;).textContent=incidents.filter(i=&gt;i.status!==&#x27;Closed&#x27;).filter(i=&gt;i.priority===&#x27;P1&#x27;||i.priority===&#x27;P2&#x27;).length}
+function setPage(name){$$(&#x27;.page&#x27;).forEach(p=&gt;p.classList.remove(&#x27;active&#x27;));$(&#x27;#page-&#x27;+name).classList.add(&#x27;active&#x27;);$$(&#x27;#nav button&#x27;).forEach(b=&gt;b.classList.toggle(&#x27;active&#x27;,b.dataset.page===name));$(&#x27;#topTitle&#x27;).textContent=({command:&#x27;Command Center&#x27;,map:&#x27;Live Map&#x27;,incidents:&#x27;Incident Management&#x27;,personnel:&#x27;Personnel&#x27;,alerts:&#x27;Alerts&#x27;,dispatch:&#x27;Responder Dispatch&#x27;,geofences:&#x27;Geofences&#x27;,mustering:&#x27;Emergency Mustering&#x27;,comms:&#x27;Communications&#x27;,devices:&#x27;Device Health&#x27;,analytics:&#x27;Analytics&#x27;,ai:&#x27;AI Safety Copilot&#x27;,audit:&#x27;Audit Trail&#x27;})[name]||name;$(&#x27;#app&#x27;).classList.remove(&#x27;mobile-nav&#x27;);if(name===&#x27;map&#x27;){setTimeout(()=&gt;{initMap();map.invalidateSize();renderMap()},80)} if(name===&#x27;dispatch&#x27;)renderDispatch(); if(name===&#x27;analytics&#x27;)renderAnalytics();}
+function renderCommand(){const c=counts(),open=incidents.filter(i=&gt;i.status!==&#x27;Closed&#x27;).length,crit=alerts.filter(a=&gt;a.severity===&#x27;critical&#x27;&amp;&amp;a.state!==&#x27;Resolved&#x27;).length;$(&#x27;#commandKpis&#x27;).innerHTML=`&lt;div class=&quot;card kpi&quot;&gt;&lt;div class=&quot;label&quot;&gt;Personnel&lt;/div&gt;&lt;div class=&quot;value&quot;&gt;${people.length}&lt;/div&gt;&lt;div class=&quot;hint&quot;&gt;${people.filter(p=&gt;p.check&lt;=10).length} recently confirmed&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;card kpi&quot;&gt;&lt;div class=&quot;label&quot;&gt;Safe&lt;/div&gt;&lt;div class=&quot;value&quot; style=&quot;color:var(--safe)&quot;&gt;${c.safe}&lt;/div&gt;&lt;div class=&quot;hint&quot;&gt;${Math.round(c.safe/people.length*100)}% workforce&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;card kpi&quot;&gt;&lt;div class=&quot;label&quot;&gt;At Risk&lt;/div&gt;&lt;div class=&quot;value&quot; style=&quot;color:var(--risk)&quot;&gt;${c.risk}&lt;/div&gt;&lt;div class=&quot;hint&quot;&gt;Needs monitoring&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;card kpi alert&quot;&gt;&lt;div class=&quot;label&quot;&gt;SOS&lt;/div&gt;&lt;div class=&quot;value&quot;&gt;${c.sos}&lt;/div&gt;&lt;div class=&quot;hint&quot;&gt;${crit} critical alert&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;card kpi&quot;&gt;&lt;div class=&quot;label&quot;&gt;Open Incidents&lt;/div&gt;&lt;div class=&quot;value&quot;&gt;${open}&lt;/div&gt;&lt;div class=&quot;hint&quot;&gt;P1/P2: ${incidents.filter(i=&gt;i.status!==&#x27;Closed&#x27;&amp;&amp;(i.priority===&#x27;P1&#x27;||i.priority===&#x27;P2&#x27;)).length}&lt;/div&gt;&lt;/div&gt;`;
+ const inc=incidents.find(i=&gt;i.id===selectedIncident)||incidents[0];const person=people.find(p=&gt;p.id===inc.personId);$(&#x27;#activeIncidentHero&#x27;).innerHTML=`&lt;div&gt;&lt;div class=&quot;eyebrow&quot;&gt;ACTIVE ${inc.priority} INCIDENT · ${inc.id}&lt;/div&gt;&lt;h3&gt;${inc.title}&lt;/h3&gt;&lt;div class=&quot;meta&quot;&gt;&lt;span&gt;Started ${minutesAgo(inc.started)}&lt;/span&gt;&lt;span&gt;Owner: ${inc.owner}&lt;/span&gt;&lt;span&gt;Affected: ${person?person.name:&#x27;—&#x27;}&lt;/span&gt;&lt;span&gt;Responder: ${inc.assigned||&#x27;Not assigned&#x27;}&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;actions&quot;&gt;&lt;button class=&quot;btn&quot; onclick=&quot;window.rm.gotoIncident(&#x27;${inc.id}&#x27;)&quot;&gt;Open Incident&lt;/button&gt;&lt;button class=&quot;btn primary&quot; onclick=&quot;window.rm.advance(&#x27;${inc.id}&#x27;)&quot;&gt;Advance Response&lt;/button&gt;&lt;/div&gt;`;
+ const labels=[&#x27;Detected&#x27;,&#x27;Acknowledged&#x27;,&#x27;Responder Assigned&#x27;,&#x27;En Route&#x27;,&#x27;On Scene&#x27;,&#x27;Resolved&#x27;];$(&#x27;#incidentStage&#x27;).textContent=inc.status;$(&#x27;#responseTimeline&#x27;).innerHTML=labels.map((x,i)=&gt;`&lt;div class=&quot;step ${i&lt;inc.stage?&#x27;done&#x27;:i===inc.stage?&#x27;current&#x27;:&#x27;&#x27;}&quot;&gt;&lt;b&gt;${x}&lt;/b&gt;${i===0?&#x27;SOS &#x27;+minutesAgo(inc.started):i&lt;inc.stage?&#x27;Completed&#x27;:i===inc.stage?&#x27;Current&#x27;:&#x27;Pending&#x27;}&lt;/div&gt;`).join(&#x27;&#x27;);
+ $(&#x27;#responseMetrics&#x27;).innerHTML=`&lt;div class=&quot;metric&quot;&gt;&lt;b&gt;0:42&lt;/b&gt;&lt;span&gt;Mean acknowledge&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;metric&quot;&gt;&lt;b&gt;4:18&lt;/b&gt;&lt;span&gt;Mean dispatch&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;metric&quot;&gt;&lt;b&gt;8:36&lt;/b&gt;&lt;span&gt;Est. response&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;metric&quot;&gt;&lt;b&gt;96%&lt;/b&gt;&lt;span&gt;Telemetry coverage&lt;/span&gt;&lt;/div&gt;`;
+ $(&#x27;#priorityQueue&#x27;).innerHTML=incidents.filter(i=&gt;i.status!==&#x27;Closed&#x27;).map(i=&gt;`&lt;div class=&quot;qrow&quot;&gt;&lt;span class=&quot;priority ${i.priority.toLowerCase()}&quot;&gt;${i.priority}&lt;/span&gt;&lt;div&gt;&lt;b&gt;${i.title}&lt;/b&gt;&lt;small&gt;${i.status} · ${i.owner}&lt;/small&gt;&lt;/div&gt;&lt;span class=&quot;qtime&quot;&gt;${minutesAgo(i.started)}&lt;/span&gt;&lt;/div&gt;`).join(&#x27;&#x27;);
+ const weak=people.filter(p=&gt;p.battery&lt;25||p.gps&gt;15||p.signal&lt;2).length;$(&#x27;#readiness&#x27;).innerHTML=`&lt;div class=&quot;metriclist&quot;&gt;&lt;div class=&quot;metric&quot;&gt;&lt;b style=&quot;color:var(--safe)&quot;&gt;${people.length-weak}/${people.length}&lt;/b&gt;&lt;span&gt;Devices healthy&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;metric&quot;&gt;&lt;b&gt;${zones.filter(z=&gt;z.active).length}&lt;/b&gt;&lt;span&gt;Active zones&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;metric&quot;&gt;&lt;b&gt;${people.filter(p=&gt;p.available).length}&lt;/b&gt;&lt;span&gt;Responders available&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;metric&quot;&gt;&lt;b&gt;${communications.reduce((a,c)=&gt;a+c.acks,0)}&lt;/b&gt;&lt;span&gt;Broadcast acknowledgements&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;`;
+}
+function initMap(){
+ if(map){setTimeout(()=&gt;{try{map.invalidateSize()}catch(e){}},60);return;}
+ const el=document.getElementById(&#x27;liveMap&#x27;);
+ if(!window.L){
+   if(el){el.innerHTML=&#x27;&lt;div style=&quot;height:100%;min-height:470px;display:grid;place-items:center;padding:28px;text-align:center;background:#0b1d2b;color:#b6cad8;font:13px Arial,sans-serif&quot;&gt;&lt;div&gt;&lt;b style=&quot;display:block;color:#eef7fb;font-size:16px;margin-bottom:8px&quot;&gt;Loading Live Safety Map…&lt;/b&gt;Map library is being initialized. If your browser blocks the primary map service, RescueMe™ will retry automatically.&lt;/div&gt;&lt;/div&gt;&#x27;;}
+   clearTimeout(window.__rmMapRetry); window.__rmMapRetry=setTimeout(initMap,700); return;
+ }
+ if(el) el.innerHTML=&#x27;&#x27;;
+ map=L.map(&#x27;liveMap&#x27;,{zoomControl:true}).setView([38.895,-77.285],11);window.colorLayer=L.tileLayer(&#x27;https://tile.openstreetmap.org/{z}/{x}/{y}.png&#x27;,{maxZoom:19,attribution:&#x27;© OpenStreetMap contributors&#x27;,crossOrigin:true});window.grayLayer=L.tileLayer(&#x27;https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}&#x27;,{maxZoom:16,attribution:&#x27;Tiles © Esri&#x27;,crossOrigin:true});window.colorLayer.addTo(map);setTimeout(()=&gt;{try{map.invalidateSize()}catch(e){}},120);map.on(&#x27;click&#x27;,e=&gt;{if(!addZoneMode)return;addZoneMode=false;const lat=e.latlng.lat.toFixed(4),lng=e.latlng.lng.toFixed(4);$(&#x27;#addZoneMap&#x27;).textContent=&#x27;＋ Add Zone&#x27;;setPage(&#x27;geofences&#x27;);showZoneCreator(true);$(&#x27;#zoneLat&#x27;).value=lat;$(&#x27;#zoneLng&#x27;).value=lng;requestAnimationFrame(()=&gt;$(&#x27;#zoneName&#x27;).focus({preventScroll:true}));toast(&#x27;Map location captured. Name the geofence and create it.&#x27;)})}
+function markerIcon(status){return L.divIcon({className:&#x27;&#x27;,html:`&lt;div class=&quot;personmarker&quot; style=&quot;background:${statusColor[status]}&quot;&gt;&lt;/div&gt;`,iconSize:[18,18],iconAnchor:[9,9]})}
+function escapeHtml(v){return String(v).replace(/[&amp;&lt;&gt;\&quot;]/g,ch=&gt;({&#x27;&amp;&#x27;:&#x27;&amp;amp;&#x27;,&#x27;&lt;&#x27;:&#x27;&amp;lt;&#x27;,&#x27;&gt;&#x27;:&#x27;&amp;gt;&#x27;,&#x27;\&quot;&#x27;:&#x27;&amp;quot;&#x27;}[ch]))}
+function renderMap(){if(!map)return;markers.forEach(m=&gt;m.remove());zoneLayers.forEach(z=&gt;z.remove());incidentLayers.forEach(i=&gt;i.remove());markers=[];zoneLayers=[];incidentLayers=[];people.filter(p=&gt;mapFilter===&#x27;all&#x27;||p.status===mapFilter).forEach(p=&gt;{const m=L.marker([p.lat,p.lng],{icon:markerIcon(p.status)}).addTo(map).bindPopup(`&lt;b&gt;${p.name}&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:${statusColor[p.status]}&quot;&gt;${statusText(p.status)}&lt;/span&gt;&lt;br&gt;${p.role}&lt;br&gt;${p.location}&lt;br&gt;&lt;small&gt;Check-in ${p.check}m · Battery ${p.battery}% · GPS ${p.gps}m&lt;/small&gt;&lt;br&gt;&lt;button style=&quot;margin-top:7px;padding:5px 7px;background:#15364f;color:#fff;border:1px solid #357195&quot; onclick=&quot;parent.postMessage({type:&#x27;rmPerson&#x27;,id:${p.id}},&#x27;*&#x27;)&quot;&gt;View details&lt;/button&gt;`);markers.push(m)});zones.filter(z=&gt;z.active).forEach(z=&gt;{const color=z.type===&#x27;Hazard&#x27;?&#x27;#f6b846&#x27;:z.type===&#x27;Restricted&#x27;?&#x27;#ff6b6b&#x27;:z.type===&#x27;Muster&#x27;?&#x27;#43d799&#x27;:&#x27;#52e0d6&#x27;;const c=L.circle([z.lat,z.lng],{radius:z.radius,color,weight:1.7,fillColor:color,fillOpacity:.10,dashArray:&#x27;6 5&#x27;}).addTo(map).bindTooltip(`&lt;b&gt;${escapeHtml(z.name)}&lt;/b&gt;&lt;br&gt;${z.type} zone · ${z.radius}m radius`,{sticky:true,direction:&#x27;top&#x27;,opacity:1,className:&#x27;zone-tooltip&#x27;});zoneLayers.push(c)});incidents.filter(i=&gt;i.status!==&#x27;Closed&#x27;).forEach(i=&gt;{const c=L.circleMarker([i.lat,i.lng],{radius:10,color:i.priority===&#x27;P1&#x27;?&#x27;#ff6b6b&#x27;:&#x27;#f6b846&#x27;,weight:2,fillOpacity:.15}).addTo(map).bindTooltip(`${i.priority} · ${i.title}`);incidentLayers.push(c)});const hq=L.marker([38.8463,-77.3066],{icon:L.divIcon({className:&#x27;&#x27;,html:&#x27;&lt;div style=&quot;font-size:21px;filter:drop-shadow(0 1px 2px #000)&quot;&gt;★&lt;/div&gt;&#x27;,iconSize:[24,24],iconAnchor:[12,12]})}).addTo(map).bindPopup(&#x27;&lt;b&gt;Intellisoft Technologies HQ&lt;/b&gt;&lt;br&gt;3615 Chain Bridge Rd, Fairfax, VA&#x27;);markers.push(hq)}
+function toggleMapStyle(){initMap();if(mapMode===&#x27;color&#x27;){map.removeLayer(window.colorLayer);window.grayLayer.addTo(map);mapMode=&#x27;gray&#x27;;$(&#x27;#mapStyleBtn&#x27;).textContent=&#x27;◐ Map: Gray&#x27;}else{map.removeLayer(window.grayLayer);window.colorLayer.addTo(map);mapMode=&#x27;color&#x27;;$(&#x27;#mapStyleBtn&#x27;).textContent=&#x27;◐ Map: Color&#x27;}toast(`Map switched to ${mapMode} mode.`)}
+function renderIncidents(){const list=$(&#x27;#incidentList&#x27;);list.innerHTML=incidents.map(i=&gt;`&lt;div class=&quot;incidentitem ${i.status===&#x27;Closed&#x27;?&#x27;resolved&#x27;:&#x27;&#x27;}&quot; data-inc=&quot;${i.id}&quot;&gt;&lt;div class=&quot;rowtop&quot;&gt;&lt;span class=&quot;priority ${i.priority.toLowerCase()}&quot;&gt;${i.priority}&lt;/span&gt;&lt;b class=&quot;grow&quot;&gt;${i.title}&lt;/b&gt;&lt;span class=&quot;smallmuted&quot;&gt;${minutesAgo(i.started)}&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;rowmeta&quot;&gt;${i.id} · ${i.status} · Owner ${i.owner}${i.assigned?&#x27; · Responder &#x27;+i.assigned:&#x27;&#x27;}&lt;/div&gt;&lt;div class=&quot;toolbarline&quot;&gt;&lt;button class=&quot;btn small&quot; onclick=&quot;window.rm.selectIncident(&#x27;${i.id}&#x27;)&quot;&gt;Open&lt;/button&gt;${i.status!==&#x27;Closed&#x27;?`&lt;button class=&quot;btn small&quot; onclick=&quot;window.rm.advance(&#x27;${i.id}&#x27;)&quot;&gt;Advance&lt;/button&gt;&lt;button class=&quot;btn small dangerbtn&quot; onclick=&quot;window.rm.closeIncident(&#x27;${i.id}&#x27;)&quot;&gt;Close&lt;/button&gt;`:&#x27;&#x27;}&lt;/div&gt;&lt;/div&gt;`).join(&#x27;&#x27;);renderIncidentDetail()}
+function renderIncidentDetail(){const i=incidents.find(x=&gt;x.id===selectedIncident)||incidents[0];if(!i){$(&#x27;#incidentDetail&#x27;).innerHTML=&#x27;&lt;p class=&quot;helper&quot;&gt;No incidents.&lt;/p&gt;&#x27;;return}const p=people.find(p=&gt;p.id===i.personId);$(&#x27;#incidentDetail&#x27;).innerHTML=`&lt;div class=&quot;eyebrow&quot;&gt;${i.priority} · ${i.id}&lt;/div&gt;&lt;h3 style=&quot;font:600 17px var(--display);margin:6px 0&quot;&gt;${i.title}&lt;/h3&gt;&lt;p style=&quot;color:var(--dim);font-size:12px;line-height:1.5&quot;&gt;${i.desc}&lt;/p&gt;&lt;div class=&quot;divider&quot;&gt;&lt;/div&gt;&lt;div class=&quot;metriclist&quot;&gt;&lt;div class=&quot;metric&quot;&gt;&lt;b&gt;${i.status}&lt;/b&gt;&lt;span&gt;Status&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;metric&quot;&gt;&lt;b&gt;${i.owner}&lt;/b&gt;&lt;span&gt;Owner&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;metric&quot;&gt;&lt;b&gt;${p?p.name:&#x27;—&#x27;}&lt;/b&gt;&lt;span&gt;Affected person&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;metric&quot;&gt;&lt;b&gt;${i.assigned||&#x27;—&#x27;}&lt;/b&gt;&lt;span&gt;Responder&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;divider&quot;&gt;&lt;/div&gt;&lt;div class=&quot;toolbarline&quot;&gt;&lt;button class=&quot;btn&quot; onclick=&quot;window.rm.gotoMap(${i.lat},${i.lng})&quot;&gt;Locate on Map&lt;/button&gt;&lt;button class=&quot;btn&quot; onclick=&quot;window.rm.gotoDispatch(&#x27;${i.id}&#x27;)&quot;&gt;Open Dispatch&lt;/button&gt;${i.status!==&#x27;Closed&#x27;?`&lt;button class=&quot;btn primary&quot; onclick=&quot;window.rm.advance(&#x27;${i.id}&#x27;)&quot;&gt;Advance Response&lt;/button&gt;`:&#x27;&#x27;}&lt;/div&gt;`}
+function advanceIncident(id){const i=incidents.find(x=&gt;x.id===id);if(!i||i.status===&#x27;Closed&#x27;)return;const stages=[&#x27;New&#x27;,&#x27;Acknowledged&#x27;,&#x27;Responding&#x27;,&#x27;En Route&#x27;,&#x27;On Scene&#x27;,&#x27;Resolved&#x27;];i.stage=Math.min(5,(i.stage||0)+1);i.status=stages[i.stage];if(i.stage===5)i.status=&#x27;Closed&#x27;;addAudit(&#x27;INCIDENT&#x27;,`${i.id} advanced to ${i.status}.`);toast(`${i.id} advanced to ${i.status}.`);renderAll()}
+function closeIncident(id){const i=incidents.find(x=&gt;x.id===id);if(!i)return;i.status=&#x27;Closed&#x27;;i.stage=5;addAudit(&#x27;INCIDENT&#x27;,`${i.id} closed.`);toast(`${i.id} closed.`);renderAll()}
+function renderPersonnel(){const q=$(&#x27;#personSearch&#x27;).value.toLowerCase(),f=$(&#x27;#personFilter&#x27;).value;const arr=people.filter(p=&gt;(f===&#x27;all&#x27;||p.status===f)&amp;&amp;(`${p.name} ${p.team} ${p.location} ${p.role}`.toLowerCase().includes(q)));$(&#x27;#personTable&#x27;).innerHTML=arr.map(p=&gt;`&lt;tr&gt;&lt;td&gt;&lt;span class=&quot;name&quot;&gt;${p.name}&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;smallmuted&quot;&gt;${p.role}&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;statuspill ${statusClass(p.status)}&quot;&gt;&lt;i class=&quot;dot&quot; style=&quot;background:${statusColor[p.status]}&quot;&gt;&lt;/i&gt;${statusText(p.status)}&lt;/span&gt;&lt;/td&gt;&lt;td&gt;${p.team}&lt;/td&gt;&lt;td&gt;${p.location}&lt;/td&gt;&lt;td&gt;${p.check} min ago&lt;/td&gt;&lt;td&gt;${p.battery}%&lt;/td&gt;&lt;td&gt;&lt;button class=&quot;btn small&quot; onclick=&quot;window.rm.gotoPersonMap(${p.id})&quot;&gt;Map&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;`).join(&#x27;&#x27;)||&#x27;&lt;tr&gt;&lt;td colspan=&quot;7&quot;&gt;No matching personnel.&lt;/td&gt;&lt;/tr&gt;&#x27;}
+function exportCSV(name,rows){const csv=rows.map(r=&gt;r.map(v=&gt;&#x27;&quot;&#x27;+String(v??&#x27;&#x27;).replace(/&quot;/g,&#x27;&quot;&quot;&#x27;)+&#x27;&quot;&#x27;).join(&#x27;,&#x27;)).join(&#x27;\n&#x27;);const b=new Blob([csv],{type:&#x27;text/csv&#x27;}),a=document.createElement(&#x27;a&#x27;);a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=&gt;URL.revokeObjectURL(a.href),500);toast(`${name} exported.`)}
+function renderAlerts(){const active=alerts.filter(a=&gt;a.state!==&#x27;Resolved&#x27;),resolved=alerts.filter(a=&gt;a.state===&#x27;Resolved&#x27;);$(&#x27;#alertList&#x27;).innerHTML=[...active,...resolved].map(a=&gt;{const p=people.find(p=&gt;p.id===a.person);return `&lt;div class=&quot;alertitem ${a.state===&#x27;Resolved&#x27;?&#x27;resolved&#x27;:&#x27;&#x27;}&quot;&gt;&lt;div class=&quot;rowtop&quot;&gt;&lt;span class=&quot;sev ${a.severity}&quot;&gt;${a.severity.toUpperCase()}&lt;/span&gt;&lt;b class=&quot;grow&quot;&gt;${a.title}&lt;/b&gt;&lt;span class=&quot;smallmuted&quot;&gt;${minutesAgo(a.time)}&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;rowmeta&quot;&gt;${p?p.name:&#x27;System&#x27;} · ${a.detail}&lt;/div&gt;&lt;div class=&quot;toolbarline&quot;&gt;&lt;span class=&quot;stage&quot;&gt;${a.state}&lt;/span&gt;${a.state===&#x27;Active&#x27;?`&lt;button class=&quot;btn small&quot; onclick=&quot;window.rm.ackAlert(&#x27;${a.id}&#x27;)&quot;&gt;Acknowledge&lt;/button&gt;`:&#x27;&#x27;}${a.state!==&#x27;Resolved&#x27;?`&lt;button class=&quot;btn small&quot; onclick=&quot;window.rm.resolveAlert(&#x27;${a.id}&#x27;)&quot;&gt;Resolve&lt;/button&gt;`:&#x27;&#x27;}${p?`&lt;button class=&quot;btn small&quot; onclick=&quot;window.rm.gotoPersonMap(${p.id})&quot;&gt;Locate&lt;/button&gt;`:&#x27;&#x27;}&lt;/div&gt;&lt;/div&gt;`}).join(&#x27;&#x27;);$(&#x27;#alertPolicy&#x27;).innerHTML=`&lt;div class=&quot;metriclist&quot;&gt;&lt;div class=&quot;metric&quot;&gt;&lt;b&gt;30m&lt;/b&gt;&lt;span&gt;Check-in threshold&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;metric&quot;&gt;&lt;b&gt;0m&lt;/b&gt;&lt;span&gt;SOS escalation delay&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;metric&quot;&gt;&lt;b&gt;5m&lt;/b&gt;&lt;span&gt;Route dwell tolerance&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;metric&quot;&gt;&lt;b&gt;24×7&lt;/b&gt;&lt;span&gt;Critical monitoring&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;divider&quot;&gt;&lt;/div&gt;&lt;p class=&quot;helper&quot;&gt;Policies are configurable by tenant, site, employee group, role, schedule, and incident type.&lt;/p&gt;`}
+function ackAlert(id){const a=alerts.find(x=&gt;x.id===id);if(!a)return;a.state=&#x27;Acknowledged&#x27;;addAudit(&#x27;ALERT&#x27;,`${id} acknowledged.`);toast(&#x27;Alert acknowledged.&#x27;);renderAll()}
+function resolveAlert(id){const a=alerts.find(x=&gt;x.id===id);if(!a)return;a.state=&#x27;Resolved&#x27;;addAudit(&#x27;ALERT&#x27;,`${id} resolved.`);toast(&#x27;Alert resolved.&#x27;);renderAll()}
+function simulateAlert(){const candidates=people.filter(p=&gt;p.status===&#x27;safe&#x27;),p=candidates[Math.floor(Math.random()*candidates.length)];const types=[&#x27;Missed check-in&#x27;,&#x27;Route deviation&#x27;,&#x27;Zone entry&#x27;,&#x27;Inactivity&#x27;];const type=types[Math.floor(Math.random()*types.length)];alerts.unshift({id:&#x27;ALT-&#x27;+(2200+alerts.length+1),severity:type===&#x27;Zone entry&#x27;?&#x27;high&#x27;:&#x27;medium&#x27;,type,person:p.id,title:type,detail:`Simulated ${type.toLowerCase()} alert for demonstration.`,time:Date.now(),state:&#x27;Active&#x27;});if(type!==&#x27;Zone entry&#x27;)p.status=&#x27;risk&#x27;;addAudit(&#x27;ALERT&#x27;,`${type} simulated for ${p.name}.`);toast(`New ${type} alert for ${p.name}.`);renderAll()}
+function renderDispatch(){const sel=$(&#x27;#dispatchIncident&#x27;);const old=sel.value||selectedIncident;sel.innerHTML=incidents.filter(i=&gt;i.status!==&#x27;Closed&#x27;).map(i=&gt;`&lt;option value=&quot;${i.id}&quot;&gt;${i.priority} · ${i.id} · ${i.title}&lt;/option&gt;`).join(&#x27;&#x27;);if([...sel.options].some(o=&gt;o.value===old))sel.value=old;const i=incidents.find(x=&gt;x.id===sel.value)||incidents.find(x=&gt;x.status!==&#x27;Closed&#x27;);if(!i){$(&#x27;#dispatchList&#x27;).innerHTML=&#x27;&lt;div class=&quot;sectionbody helper&quot;&gt;No open incidents.&lt;/div&gt;&#x27;;return}const skill=$(&#x27;#dispatchSkill&#x27;).value;const ranked=people.filter(p=&gt;p.available&amp;&amp;p.status!==&#x27;sos&#x27;).map(p=&gt;{const d=hav(i.lat,i.lng,p.lat,p.lng),skillMatch=skill===&#x27;Any&#x27;||p.skills.includes(skill),health=(p.battery&gt;=25&amp;&amp;p.signal&gt;=2&amp;&amp;p.gps&lt;=15),score=Math.max(0,100-d*8)+(skillMatch?20:-15)+(health?10:-12);return {...p,d,skillMatch,health,score}}).sort((a,b)=&gt;b.score-a.score).slice(0,6);$(&#x27;#dispatchList&#x27;).innerHTML=ranked.map((p,n)=&gt;`&lt;div class=&quot;dispatchitem&quot;&gt;&lt;div class=&quot;rowtop&quot;&gt;&lt;b class=&quot;grow&quot;&gt;#${n+1} ${p.name}&lt;/b&gt;&lt;span class=&quot;stage&quot;&gt;${p.d.toFixed(1)} mi&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;rowmeta&quot;&gt;${p.role} · ${p.skills.join(&#x27;, &#x27;)} · Battery ${p.battery}% · Signal ${p.signal}/5 ${p.skillMatch?&#x27;· Skill match&#x27;:&#x27;&#x27;}&lt;/div&gt;&lt;button class=&quot;btn small ${n===0?&#x27;primary&#x27;:&#x27;&#x27;}&quot; onclick=&quot;window.rm.assign(&#x27;${i.id}&#x27;,${p.id})&quot;&gt;Assign Responder&lt;/button&gt;&lt;/div&gt;`).join(&#x27;&#x27;)}
+function assignResponder(incId,pid){const i=incidents.find(x=&gt;x.id===incId),p=people.find(x=&gt;x.id===pid);if(!i||!p)return;i.assigned=p.name;i.status=&#x27;Responding&#x27;;i.stage=Math.max(i.stage,2);p.available=false;selectedIncident=i.id;addAudit(&#x27;DISPATCH&#x27;,`${p.name} assigned to ${i.id}.`);toast(`${p.name} dispatched to ${i.id}.`);renderAll();setPage(&#x27;incidents&#x27;)}
+function renderZones(){const colors={Restricted:&#x27;var(--danger)&#x27;,Hazard:&#x27;var(--risk)&#x27;,Site:&#x27;var(--signal)&#x27;,Muster:&#x27;var(--safe)&#x27;};$(&#x27;#zoneList&#x27;).innerHTML=zones.map(z=&gt;`&lt;div class=&quot;zoneitem&quot;&gt;&lt;div class=&quot;rowtop&quot;&gt;&lt;span class=&quot;dot&quot; style=&quot;background:${colors[z.type]}&quot;&gt;&lt;/span&gt;&lt;b class=&quot;grow&quot;&gt;${z.name}&lt;/b&gt;&lt;span class=&quot;stage&quot;&gt;${z.type}&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;rowmeta&quot;&gt;${z.radius}m radius · ${z.lat.toFixed(4)}, ${z.lng.toFixed(4)}&lt;/div&gt;&lt;div class=&quot;toolbarline&quot;&gt;&lt;button class=&quot;btn small&quot; onclick=&quot;window.rm.toggleZone(${z.id})&quot;&gt;${z.active?&#x27;Disable&#x27;:&#x27;Enable&#x27;}&lt;/button&gt;&lt;button class=&quot;btn small&quot; onclick=&quot;window.rm.zoneMap(${z.id})&quot;&gt;Show on Map&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;`).join(&#x27;&#x27;);$(&#x27;#zoneRules&#x27;).innerHTML=`&lt;div class=&quot;metriclist&quot;&gt;&lt;div class=&quot;metric&quot;&gt;&lt;b&gt;${zones.filter(z=&gt;z.active).length}&lt;/b&gt;&lt;span&gt;Active zones&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;metric&quot;&gt;&lt;b&gt;${zones.filter(z=&gt;z.type===&#x27;Hazard&#x27;).length}&lt;/b&gt;&lt;span&gt;Hazard zones&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;divider&quot;&gt;&lt;/div&gt;&lt;p class=&quot;helper&quot;&gt;Active rules can trigger zone entry/exit alerts, dwell-time alerts, after-hours access events, route deviation logic, and incident-specific evacuation instructions.&lt;/p&gt;`}
+function toggleZone(id){const z=zones.find(x=&gt;x.id===id);z.active=!z.active;addAudit(&#x27;GEOFENCE&#x27;,`${z.name} ${z.active?&#x27;enabled&#x27;:&#x27;disabled&#x27;}.`);toast(`${z.name} ${z.active?&#x27;enabled&#x27;:&#x27;disabled&#x27;}.`);renderAll()}
+function renderMuster(){const states=[&#x27;Safe&#x27;,&#x27;Need Help&#x27;,&#x27;Evacuating&#x27;,&#x27;No Response&#x27;];const tally=Object.fromEntries(states.map(s=&gt;[s,people.filter(p=&gt;p.muster===s).length]));const accounted=people.length-tally[&#x27;No Response&#x27;];$(&#x27;#musterLabel&#x27;).textContent=musterActive?&#x27;ACTIVE&#x27;:&#x27;STANDBY&#x27;;$(&#x27;#musterProgress&#x27;).style.width=(accounted/people.length*100)+&#x27;%&#x27;;$(&#x27;#musterStats&#x27;).innerHTML=`&lt;div class=&quot;mstat&quot;&gt;&lt;b style=&quot;color:var(--safe)&quot;&gt;${tally.Safe}&lt;/b&gt;&lt;span&gt;SAFE&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;mstat&quot;&gt;&lt;b style=&quot;color:var(--danger)&quot;&gt;${tally[&#x27;Need Help&#x27;]}&lt;/b&gt;&lt;span&gt;NEED HELP&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;mstat&quot;&gt;&lt;b style=&quot;color:var(--risk)&quot;&gt;${tally.Evacuating}&lt;/b&gt;&lt;span&gt;EVACUATING&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;mstat&quot;&gt;&lt;b style=&quot;color:var(--unknown)&quot;&gt;${tally[&#x27;No Response&#x27;]}&lt;/b&gt;&lt;span&gt;NO RESPONSE&lt;/span&gt;&lt;/div&gt;`;$(&#x27;#musterTable&#x27;).innerHTML=people.map(p=&gt;`&lt;tr&gt;&lt;td class=&quot;name&quot;&gt;${p.name}&lt;/td&gt;&lt;td&gt;${p.team}&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;statuspill ${statusClass(p.status)}&quot;&gt;${statusText(p.status)}&lt;/span&gt;&lt;/td&gt;&lt;td&gt;${p.muster}&lt;/td&gt;&lt;td&gt;${p.check}m ago&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;musteractions&quot;&gt;${states.map(s=&gt;`&lt;button class=&quot;statebtn ${p.muster===s?&#x27;active&#x27;:&#x27;&#x27;}&quot; onclick=&quot;window.rm.muster(${p.id},&#x27;${s}&#x27;)&quot;&gt;${s}&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;`).join(&#x27;&#x27;)}
+function setMuster(pid,state){const p=people.find(x=&gt;x.id===pid);p.muster=state;if(state===&#x27;Safe&#x27;)p.status=&#x27;safe&#x27;;if(state===&#x27;Need Help&#x27;)p.status=&#x27;sos&#x27;;if(state===&#x27;Evacuating&#x27;&amp;&amp;p.status===&#x27;safe&#x27;)p.status=&#x27;risk&#x27;;addAudit(&#x27;MUSTER&#x27;,`${p.name} marked ${state}.`);renderAll()}
+function startMuster(){musterActive=true;people.forEach(p=&gt;{if(p.status===&#x27;sos&#x27;)p.muster=&#x27;Need Help&#x27;;else if(p.status===&#x27;risk&#x27;)p.muster=&#x27;Evacuating&#x27;;else p.muster=&#x27;No Response&#x27;});addAudit(&#x27;MUSTER&#x27;,&#x27;Emergency muster initiated for all personnel.&#x27;);communications.unshift({time:Date.now(),audience:&#x27;All Personnel&#x27;,priority:&#x27;Emergency&#x27;,channels:[&#x27;Push&#x27;,&#x27;SMS&#x27;],message:&#x27;Emergency muster initiated. Confirm your status immediately.&#x27;,acks:0,total:people.length});toast(&#x27;Emergency muster started and broadcast queued.&#x27;);renderAll()}
+function renderComms(){if(!communications.length){$(&#x27;#commHistory&#x27;).innerHTML=&#x27;&lt;div class=&quot;sectionbody helper&quot;&gt;No messages sent.&lt;/div&gt;&#x27;;return}$(&#x27;#commHistory&#x27;).innerHTML=communications.map(c=&gt;`&lt;div class=&quot;alertitem&quot;&gt;&lt;div class=&quot;rowtop&quot;&gt;&lt;span class=&quot;sev ${c.priority===&#x27;Emergency&#x27;?&#x27;critical&#x27;:c.priority===&#x27;Urgent&#x27;?&#x27;high&#x27;:&#x27;medium&#x27;}&quot;&gt;${c.priority.toUpperCase()}&lt;/span&gt;&lt;b class=&quot;grow&quot;&gt;${c.audience}&lt;/b&gt;&lt;span class=&quot;smallmuted&quot;&gt;${minutesAgo(c.time)}&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;rowmeta&quot;&gt;${c.message}&lt;/div&gt;&lt;div class=&quot;toolbarline&quot;&gt;&lt;span class=&quot;stage&quot;&gt;${c.channels.join(&#x27; + &#x27;)}&lt;/span&gt;&lt;span class=&quot;smallmuted&quot;&gt;Acknowledged ${c.acks}/${c.total}&lt;/span&gt;${c.acks&lt;c.total?`&lt;button class=&quot;btn small&quot; onclick=&quot;window.rm.simAcks(${communications.indexOf(c)})&quot;&gt;Simulate acknowledgements&lt;/button&gt;`:&#x27;&#x27;}&lt;/div&gt;&lt;/div&gt;`).join(&#x27;&#x27;)}
+function simAcks(idx){const c=communications[idx];c.acks=Math.min(c.total,c.acks+Math.max(1,Math.ceil((c.total-c.acks)*.6)));addAudit(&#x27;COMMS&#x27;,`Acknowledgements updated for ${c.audience}: ${c.acks}/${c.total}.`);renderAll();toast(`Acknowledgements: ${c.acks}/${c.total}`)}
+function renderDevices(){const critical=people.filter(p=&gt;p.battery&lt;20||p.gps&gt;20||p.signal&lt;=1).length,warning=people.filter(p=&gt;(p.battery&lt;35||p.gps&gt;10||p.signal&lt;=2)&amp;&amp;!(p.battery&lt;20||p.gps&gt;20||p.signal&lt;=1)).length;$(&#x27;#deviceKpis&#x27;).innerHTML=`&lt;div class=&quot;card kpi&quot;&gt;&lt;div class=&quot;label&quot;&gt;Devices&lt;/div&gt;&lt;div class=&quot;value&quot;&gt;${people.length}&lt;/div&gt;&lt;div class=&quot;hint&quot;&gt;Assigned workforce&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;card kpi&quot;&gt;&lt;div class=&quot;label&quot;&gt;Healthy&lt;/div&gt;&lt;div class=&quot;value&quot; style=&quot;color:var(--safe)&quot;&gt;${people.length-critical-warning}&lt;/div&gt;&lt;div class=&quot;hint&quot;&gt;Normal telemetry&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;card kpi&quot;&gt;&lt;div class=&quot;label&quot;&gt;Warning&lt;/div&gt;&lt;div class=&quot;value&quot; style=&quot;color:var(--risk)&quot;&gt;${warning}&lt;/div&gt;&lt;div class=&quot;hint&quot;&gt;Needs attention&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;card kpi alert&quot;&gt;&lt;div class=&quot;label&quot;&gt;Critical&lt;/div&gt;&lt;div class=&quot;value&quot;&gt;${critical}&lt;/div&gt;&lt;div class=&quot;hint&quot;&gt;Visibility risk&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;card kpi&quot;&gt;&lt;div class=&quot;label&quot;&gt;Avg Battery&lt;/div&gt;&lt;div class=&quot;value&quot;&gt;${Math.round(people.reduce((a,p)=&gt;a+p.battery,0)/people.length)}%&lt;/div&gt;&lt;div class=&quot;hint&quot;&gt;Fleet average&lt;/div&gt;&lt;/div&gt;`;$(&#x27;#deviceList&#x27;).innerHTML=people.slice().sort((a,b)=&gt;Math.min(a.battery,a.signal*20,100-a.gps)-Math.min(b.battery,b.signal*20,100-b.gps)).map(p=&gt;{const cls=p.battery&lt;20||p.signal&lt;=1||p.gps&gt;20?&#x27;crit&#x27;:p.battery&lt;35||p.signal&lt;=2||p.gps&gt;10?&#x27;warn&#x27;:&#x27;&#x27;;return `&lt;div class=&quot;deviceitem ${cls}&quot;&gt;&lt;div class=&quot;rowtop&quot;&gt;&lt;b class=&quot;grow&quot;&gt;${p.name}&lt;/b&gt;&lt;span class=&quot;stage&quot;&gt;GPS ${p.gps}m&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;rowmeta&quot;&gt;${p.role} · Signal ${p.signal}/5 · Last check-in ${p.check}m&lt;/div&gt;&lt;div class=&quot;battery&quot;&gt;&lt;span class=&quot;smallmuted&quot;&gt;Battery&lt;/span&gt;&lt;div class=&quot;batterybar&quot;&gt;&lt;span style=&quot;width:${p.battery}%&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;b&gt;${p.battery}%&lt;/b&gt;&lt;button class=&quot;btn small&quot; style=&quot;margin-left:auto&quot; onclick=&quot;window.rm.ping(${p.id})&quot;&gt;Ping&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;`}).join(&#x27;&#x27;)}
+function ping(pid){const p=people.find(x=&gt;x.id===pid);p.gps=Math.max(1,p.gps-5);p.signal=Math.min(5,p.signal+1);addAudit(&#x27;DEVICE&#x27;,`Telemetry ping completed for ${p.name}.`);toast(`${p.name} responded to telemetry ping.`);renderAll()}
+function renderAnalytics(){const c=counts(),types={};alerts.forEach(a=&gt;types[a.type]=(types[a.type]||0)+1);$(&#x27;#analyticMetrics&#x27;).innerHTML=`&lt;div class=&quot;card bigmetric&quot;&gt;&lt;b&gt;0:42&lt;/b&gt;&lt;span&gt;Mean alert acknowledgement&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;card bigmetric&quot;&gt;&lt;b&gt;4:18&lt;/b&gt;&lt;span&gt;Mean responder assignment&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;card bigmetric&quot;&gt;&lt;b&gt;${Math.round(c.safe/people.length*100)}%&lt;/b&gt;&lt;span&gt;Current workforce safe&lt;/span&gt;&lt;/div&gt;`;const bars=(obj,cls=&#x27;&#x27;)=&gt;{const max=Math.max(1,...Object.values(obj));return Object.entries(obj).map(([k,v])=&gt;`&lt;div class=&quot;barrow&quot;&gt;&lt;span&gt;${k}&lt;/span&gt;&lt;div class=&quot;bartrack&quot;&gt;&lt;div class=&quot;barfill ${cls}&quot; style=&quot;width:${v/max*100}%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;barval&quot;&gt;${v}&lt;/span&gt;&lt;/div&gt;`).join(&#x27;&#x27;)};$(&#x27;#alertChart&#x27;).innerHTML=bars(types,&#x27;riskbar&#x27;);$(&#x27;#statusChart&#x27;).innerHTML=bars({&#x27;Safe&#x27;:c.safe,&#x27;At Risk&#x27;:c.risk,&#x27;SOS&#x27;:c.sos,&#x27;Unconfirmed&#x27;:c.unknown},&#x27;safebar&#x27;);const site={Merrifield:people.filter(p=&gt;p.location.includes(&#x27;Merrifield&#x27;)&amp;&amp;p.status!==&#x27;safe&#x27;).length,Chantilly:people.filter(p=&gt;p.location.includes(&#x27;Chantilly&#x27;)&amp;&amp;p.status!==&#x27;safe&#x27;).length,Reston:people.filter(p=&gt;p.location.includes(&#x27;Reston&#x27;)&amp;&amp;p.status!==&#x27;safe&#x27;).length,Fairfax:people.filter(p=&gt;p.location.includes(&#x27;Fairfax&#x27;)&amp;&amp;p.status!==&#x27;safe&#x27;).length};$(&#x27;#siteChart&#x27;).innerHTML=bars(site,&#x27;riskbar&#x27;);const weak=people.filter(p=&gt;p.battery&lt;25||p.signal&lt;=1||p.gps&gt;20);$(&#x27;#insights&#x27;).innerHTML=`&lt;p style=&quot;color:var(--dim);line-height:1.6;font-size:12px&quot;&gt;• Merrifield has the highest current operational urgency because the P1 SOS and one at-risk responder are concentrated near Substation 12.&lt;br&gt;&lt;br&gt;• ${weak.length} device(s) currently present elevated telemetry risk: ${weak.map(p=&gt;p.name).join(&#x27;, &#x27;)||&#x27;none&#x27;}.&lt;br&gt;&lt;br&gt;• ${alerts.filter(a=&gt;a.state!==&#x27;Resolved&#x27;).length} alerts remain open; ${alerts.filter(a=&gt;a.severity===&#x27;critical&#x27;&amp;&amp;a.state!==&#x27;Resolved&#x27;).length} is critical.&lt;br&gt;&lt;br&gt;• Emergency mustering is ${musterActive?&#x27;active&#x27;:&#x27;not currently active&#x27;}.&lt;/p&gt;`}
+function renderAI(){const open=incidents.filter(i=&gt;i.status!==&#x27;Closed&#x27;),critical=alerts.filter(a=&gt;a.severity===&#x27;critical&#x27;&amp;&amp;a.state!==&#x27;Resolved&#x27;);$(&#x27;#aiActions&#x27;).innerHTML=`&lt;div class=&quot;metriclist&quot;&gt;&lt;div class=&quot;metric&quot;&gt;&lt;b&gt;${open.length}&lt;/b&gt;&lt;span&gt;Open incidents&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;metric&quot;&gt;&lt;b&gt;${critical.length}&lt;/b&gt;&lt;span&gt;Critical alerts&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;divider&quot;&gt;&lt;/div&gt;&lt;div class=&quot;toolbarline&quot;&gt;&lt;button class=&quot;btn&quot; data-goto=&quot;incidents&quot;&gt;Review incidents&lt;/button&gt;&lt;button class=&quot;btn&quot; data-goto=&quot;dispatch&quot;&gt;Recommend responder&lt;/button&gt;&lt;button class=&quot;btn&quot; data-goto=&quot;devices&quot;&gt;Review weak devices&lt;/button&gt;&lt;button class=&quot;btn&quot; data-goto=&quot;mustering&quot;&gt;Run muster&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;divider&quot;&gt;&lt;/div&gt;&lt;p class=&quot;helper&quot;&gt;This demo Copilot uses the current in-browser RescueMe™ sample state. Production deployments can connect this experience to governed enterprise AI and operational data services.&lt;/p&gt;`}
+function aiAnswer(q){const s=q.toLowerCase(),c=counts(),inc=incidents.find(i=&gt;i.status!==&#x27;Closed&#x27;&amp;&amp;i.priority===&#x27;P1&#x27;)||incidents.find(i=&gt;i.status!==&#x27;Closed&#x27;);if(/closest|nearest|responder/.test(s)){if(!inc)return &#x27;There are no open incidents requiring dispatch.&#x27;;const rs=people.filter(p=&gt;p.available&amp;&amp;p.status!==&#x27;sos&#x27;).map(p=&gt;({p,d:hav(inc.lat,inc.lng,p.lat,p.lng)})).sort((a,b)=&gt;a.d-b.d).slice(0,3);return `&lt;b&gt;Nearest available responders to ${inc.id}:&lt;/b&gt;&lt;br&gt;${rs.map((x,i)=&gt;`${i+1}. ${x.p.name} — ${x.d.toFixed(1)} mi · ${x.p.role}`).join(&#x27;&lt;br&gt;&#x27;)}.`}
+ if(/missed|check.?in/.test(s)){const arr=people.filter(p=&gt;p.check&gt;30);return arr.length?`&lt;b&gt;Missed check-ins:&lt;/b&gt;&lt;br&gt;${arr.map(p=&gt;`${p.name} — ${p.check} minutes since confirmation (${p.location})`).join(&#x27;&lt;br&gt;&#x27;)}.`:&#x27;No one currently exceeds the 30-minute demo policy.&#x27;}
+ if(/device|battery|signal|gps/.test(s)){const arr=people.filter(p=&gt;p.battery&lt;25||p.gps&gt;15||p.signal&lt;=1);return arr.length?`&lt;b&gt;Elevated device risk:&lt;/b&gt;&lt;br&gt;${arr.map(p=&gt;`${p.name}: ${p.battery}% battery, signal ${p.signal}/5, GPS age ${p.gps}m`).join(&#x27;&lt;br&gt;&#x27;)}.`:&#x27;No critical device-health issues are present.&#x27;}
+ if(/safe|account/.test(s))return `&lt;b&gt;${c.safe} of ${people.length}&lt;/b&gt; personnel are currently marked safe. ${c.risk} are at risk, ${c.sos} are SOS, and ${c.unknown} are unconfirmed.`;
+ if(/incident|summary|sos/.test(s)){if(!inc)return &#x27;No open incidents.&#x27;;const p=people.find(p=&gt;p.id===inc.personId);return `&lt;b&gt;${inc.priority} ${inc.id}: ${inc.title}&lt;/b&gt;&lt;br&gt;Status: ${inc.status}. Affected person: ${p?p.name:&#x27;unknown&#x27;}. Owner: ${inc.owner}. Responder: ${inc.assigned||&#x27;not assigned&#x27;}. Started ${minutesAgo(inc.started)}.`}
+ if(/alert/.test(s))return `&lt;b&gt;Alert summary:&lt;/b&gt; ${alerts.filter(a=&gt;a.state!==&#x27;Resolved&#x27;).length} open alerts; ${alerts.filter(a=&gt;a.severity===&#x27;critical&#x27;&amp;&amp;a.state!==&#x27;Resolved&#x27;).length} critical, ${alerts.filter(a=&gt;a.severity===&#x27;high&#x27;&amp;&amp;a.state!==&#x27;Resolved&#x27;).length} high priority.`;
+ if(/zone|geofence/.test(s))return `&lt;b&gt;Geofences:&lt;/b&gt; ${zones.filter(z=&gt;z.active).length} are active. Hazard zones: ${zones.filter(z=&gt;z.type===&#x27;Hazard&#x27;&amp;&amp;z.active).map(z=&gt;z.name).join(&#x27;, &#x27;)}.`;
+ return `I can help with the current RescueMe™ demo state. Try asking for an &lt;b&gt;incident summary&lt;/b&gt;, &lt;b&gt;nearest responders&lt;/b&gt;, &lt;b&gt;missed check-ins&lt;/b&gt;, &lt;b&gt;device risks&lt;/b&gt;, &lt;b&gt;alert summary&lt;/b&gt;, or &lt;b&gt;safety count&lt;/b&gt;.`}
+function askAI(q){if(!q.trim())return;const m=$(&#x27;#messages&#x27;);m.insertAdjacentHTML(&#x27;beforeend&#x27;,`&lt;div class=&quot;msg user&quot;&gt;${escapeHTML(q)}&lt;/div&gt;`);m.insertAdjacentHTML(&#x27;beforeend&#x27;,`&lt;div class=&quot;msg ai&quot;&gt;&lt;b&gt;RescueMe™ Copilot:&lt;/b&gt; ${aiAnswer(q)}&lt;/div&gt;`);m.scrollTop=m.scrollHeight}
+function escapeHTML(s){return s.replace(/[&amp;&lt;&gt;&#x27;&quot;]/g,c=&gt;({&#x27;&amp;&#x27;:&#x27;&amp;amp;&#x27;,&#x27;&lt;&#x27;:&#x27;&amp;lt;&#x27;,&#x27;&gt;&#x27;:&#x27;&amp;gt;&#x27;,&quot;&#x27;&quot;:&#x27;&amp;#39;&#x27;,&#x27;&quot;&#x27;:&#x27;&amp;quot;&#x27;}[c]))}
+function renderAudit(){$(&#x27;#auditList&#x27;).innerHTML=audit.map(a=&gt;`&lt;div class=&quot;auditrow&quot;&gt;&lt;span&gt;${new Date(a.time).toLocaleString()}&lt;/span&gt;&lt;span class=&quot;atype&quot;&gt;${a.type}&lt;/span&gt;&lt;span&gt;${a.text}&lt;/span&gt;&lt;/div&gt;`).join(&#x27;&#x27;)}
+function renderAll(){renderTop();renderCommand();renderIncidents();renderPersonnel();renderAlerts();renderDispatch();renderZones();renderMuster();renderComms();renderDevices();renderAnalytics();renderAI();renderAudit();if(map)renderMap()}
+function openModal(id){$(&#x27;#&#x27;+id).classList.add(&#x27;show&#x27;)}
+function closeModal(id){$(&#x27;#&#x27;+id).classList.remove(&#x27;show&#x27;)}
+function showZoneCreator(show=true){const box=$(&#x27;#zoneCreator&#x27;);if(!box)return;box.classList.toggle(&#x27;show&#x27;,show);box.setAttribute(&#x27;aria-hidden&#x27;,show?&#x27;false&#x27;:&#x27;true&#x27;);$(&#x27;#zoneModalBtn&#x27;).textContent=show?&#x27;− Close Creator&#x27;:&#x27;+ Create Geofence&#x27;;if(show)requestAnimationFrame(()=&gt;$(&#x27;#zoneName&#x27;).focus({preventScroll:true}))}
+
+function tick(){const d=now();$(&#x27;#clock&#x27;).textContent=d.toLocaleTimeString([], {hour:&#x27;2-digit&#x27;,minute:&#x27;2-digit&#x27;,second:&#x27;2-digit&#x27;});}
+window.rm={
+ advance:advanceIncident,closeIncident,ackAlert,resolveAlert,assign:assignResponder,toggleZone,muster:setMuster,simAcks,ping,
+ selectIncident:id=&gt;{selectedIncident=id;renderIncidentDetail();renderCommand()},
+ gotoIncident:id=&gt;{selectedIncident=id;renderIncidents();setPage(&#x27;incidents&#x27;)},
+ gotoDispatch:id=&gt;{selectedIncident=id;setPage(&#x27;dispatch&#x27;);$(&#x27;#dispatchIncident&#x27;).value=id;renderDispatch()},
+ gotoMap:(lat,lng)=&gt;{setPage(&#x27;map&#x27;);setTimeout(()=&gt;map&amp;&amp;map.setView([lat,lng],14),120)},
+ gotoPersonMap:id=&gt;{const p=people.find(x=&gt;x.id===id);setPage(&#x27;map&#x27;);setTimeout(()=&gt;map&amp;&amp;map.setView([p.lat,p.lng],14),120)},
+ zoneMap:id=&gt;{const z=zones.find(x=&gt;x.id===id);setPage(&#x27;map&#x27;);setTimeout(()=&gt;map&amp;&amp;map.setView([z.lat,z.lng],14),120)}
+};
+$(&#x27;#nav&#x27;).addEventListener(&#x27;click&#x27;,e=&gt;{const b=e.target.closest(&#x27;button[data-page]&#x27;);if(b)setPage(b.dataset.page)});document.addEventListener(&#x27;click&#x27;,e=&gt;{const g=e.target.closest(&#x27;[data-goto]&#x27;);if(g)setPage(g.dataset.goto);const c=e.target.closest(&#x27;[data-close]&#x27;);if(c)closeModal(c.dataset.close)});
+$(&#x27;#mobileMenu&#x27;).onclick=()=&gt;$(&#x27;#app&#x27;).classList.toggle(&#x27;mobile-nav&#x27;);$(&#x27;#declareBtn&#x27;).onclick=()=&gt;openModal(&#x27;incidentModal&#x27;);$(&#x27;#newIncidentBtn&#x27;).onclick=()=&gt;openModal(&#x27;incidentModal&#x27;);$(&#x27;#zoneModalBtn&#x27;).onclick=()=&gt;showZoneCreator(!$(&#x27;#zoneCreator&#x27;).classList.contains(&#x27;show&#x27;));$(&#x27;#cancelZoneCreate&#x27;).onclick=()=&gt;showZoneCreator(false);
+$(&#x27;#refreshBtn&#x27;).onclick=()=&gt;{people.forEach(p=&gt;{p.gps=Math.max(1,p.gps-(Math.random()&gt;.35?1:0));p.check=Math.max(1,p.check-(Math.random()&gt;.55?1:0))});addAudit(&#x27;TELEMETRY&#x27;,&#x27;Manual telemetry refresh completed.&#x27;);toast(&#x27;Telemetry refreshed.&#x27;);renderAll()};
+$(&#x27;#mapStyleBtn&#x27;).onclick=toggleMapStyle;$$(&#x27;[data-mapfilter]&#x27;).forEach(b=&gt;b.onclick=()=&gt;{$$(&#x27;[data-mapfilter]&#x27;).forEach(x=&gt;x.classList.remove(&#x27;active&#x27;));b.classList.add(&#x27;active&#x27;);mapFilter=b.dataset.mapfilter;renderMap()});$(&#x27;#addZoneMap&#x27;).onclick=()=&gt;{initMap();addZoneMode=!addZoneMode;$(&#x27;#addZoneMap&#x27;).textContent=addZoneMode?&#x27;Click map to place…&#x27;:&#x27;＋ Add Zone&#x27;;toast(addZoneMode?&#x27;Click a point on the map to place the geofence.&#x27;:&#x27;Zone placement cancelled.&#x27;)};
+$(&#x27;#personSearch&#x27;).oninput=renderPersonnel;$(&#x27;#personFilter&#x27;).onchange=renderPersonnel;$(&#x27;#exportRosterBtn&#x27;).onclick=()=&gt;exportCSV(&#x27;rescueme-roster.csv&#x27;,[[&#x27;Name&#x27;,&#x27;Status&#x27;,&#x27;Team&#x27;,&#x27;Role&#x27;,&#x27;Location&#x27;,&#x27;Check-in min&#x27;,&#x27;Battery&#x27;,&#x27;Signal&#x27;,&#x27;GPS age&#x27;],...people.map(p=&gt;[p.name,statusText(p.status),p.team,p.role,p.location,p.check,p.battery,p.signal,p.gps])]);
+$(&#x27;#simulateAlertBtn&#x27;).onclick=simulateAlert;$(&#x27;#resolveAllBtn&#x27;).onclick=()=&gt;{alerts.filter(a=&gt;a.severity!==&#x27;critical&#x27;).forEach(a=&gt;a.state=&#x27;Resolved&#x27;);addAudit(&#x27;ALERT&#x27;,&#x27;All non-critical alerts resolved in bulk.&#x27;);toast(&#x27;Non-critical alerts resolved.&#x27;);renderAll()};
+$(&#x27;#dispatchIncident&#x27;).onchange=renderDispatch;$(&#x27;#dispatchSkill&#x27;).onchange=renderDispatch;$(&#x27;#startMusterBtn&#x27;).onclick=startMuster;$(&#x27;#notifyUnconfirmedBtn&#x27;).onclick=()=&gt;{const n=people.filter(p=&gt;p.muster===&#x27;No Response&#x27;).length;communications.unshift({time:Date.now(),audience:&#x27;Unconfirmed&#x27;,priority:&#x27;Urgent&#x27;,channels:[&#x27;Push&#x27;,&#x27;SMS&#x27;],message:&#x27;Muster status required. Confirm your safety immediately.&#x27;,acks:0,total:n});addAudit(&#x27;COMMS&#x27;,`Muster reminder sent to ${n} unconfirmed personnel.`);toast(`Reminder sent to ${n} unconfirmed personnel.`);renderAll()};
+$(&#x27;#commForm&#x27;).onsubmit=e=&gt;{e.preventDefault();const channels=$$(&#x27;#commForm input[type=checkbox]:checked&#x27;).map(x=&gt;x.value);if(!channels.length){toast(&#x27;Select at least one communication channel.&#x27;,true);return}const aud=$(&#x27;#commAudience&#x27;).value,total=aud===&#x27;All Personnel&#x27;?people.length:aud===&#x27;At Risk + SOS&#x27;?people.filter(p=&gt;p.status===&#x27;risk&#x27;||p.status===&#x27;sos&#x27;).length:aud===&#x27;Unconfirmed&#x27;?people.filter(p=&gt;p.status===&#x27;unknown&#x27;).length:aud===&#x27;Responders&#x27;?people.filter(p=&gt;p.team===&#x27;Response Team&#x27;).length:people.filter(p=&gt;p.team===&#x27;Field Ops&#x27;).length;communications.unshift({time:Date.now(),audience:aud,priority:$(&#x27;#commPriority&#x27;).value,channels,message:$(&#x27;#commMessage&#x27;).value.trim(),acks:0,total});addAudit(&#x27;COMMS&#x27;,`${$(&#x27;#commPriority&#x27;).value} broadcast sent to ${aud} through ${channels.join(&#x27;, &#x27;)}.`);toast(`Broadcast sent to ${total} recipients.`);renderAll()};
+$(&#x27;#pingDevicesBtn&#x27;).onclick=()=&gt;{people.forEach(p=&gt;{p.gps=Math.max(1,p.gps-5);p.signal=Math.min(5,p.signal+1)});addAudit(&#x27;DEVICE&#x27;,&#x27;Fleet telemetry ping completed.&#x27;);toast(&#x27;All devices pinged.&#x27;);renderAll()};
+$(&#x27;#analyticsExportBtn&#x27;).onclick=()=&gt;{const c=counts();exportCSV(&#x27;rescueme-analytics.csv&#x27;,[[&#x27;Metric&#x27;,&#x27;Value&#x27;],[&#x27;Personnel&#x27;,people.length],[&#x27;Safe&#x27;,c.safe],[&#x27;At Risk&#x27;,c.risk],[&#x27;SOS&#x27;,c.sos],[&#x27;Unconfirmed&#x27;,c.unknown],[&#x27;Open Incidents&#x27;,incidents.filter(i=&gt;i.status!==&#x27;Closed&#x27;).length],[&#x27;Open Alerts&#x27;,alerts.filter(a=&gt;a.state!==&#x27;Resolved&#x27;).length]])};
+$(&#x27;#exportAuditBtn&#x27;).onclick=()=&gt;exportCSV(&#x27;rescueme-audit.csv&#x27;,[[&#x27;Time&#x27;,&#x27;Type&#x27;,&#x27;Event&#x27;],...audit.map(a=&gt;[new Date(a.time).toISOString(),a.type,a.text])]);
+$(&#x27;#aiForm&#x27;).onsubmit=e=&gt;{e.preventDefault();const q=$(&#x27;#aiInput&#x27;).value;askAI(q);$(&#x27;#aiInput&#x27;).value=&#x27;&#x27;};$$(&#x27;[data-prompt]&#x27;).forEach(b=&gt;b.onclick=()=&gt;askAI(b.dataset.prompt));
+$(&#x27;#incidentForm&#x27;).onsubmit=e=&gt;{e.preventDefault();const id=&#x27;INC-&#x27;+(1048+incidents.length);const title=$(&#x27;#incTitle&#x27;).value.trim(),lat=parseFloat($(&#x27;#incLat&#x27;).value),lng=parseFloat($(&#x27;#incLng&#x27;).value);if(!title||!Number.isFinite(lat)||!Number.isFinite(lng)){toast(&#x27;Enter a valid title and coordinates.&#x27;,true);return}const inc={id,priority:$(&#x27;#incPriority&#x27;).value,type:$(&#x27;#incType&#x27;).value,title,desc:$(&#x27;#incDesc&#x27;).value.trim()||&#x27;Manually declared safety incident.&#x27;,lat,lng,status:&#x27;New&#x27;,owner:&#x27;N. Shah&#x27;,started:Date.now(),personId:null,assigned:&#x27;&#x27;,stage:0};incidents.unshift(inc);selectedIncident=id;addAudit(&#x27;INCIDENT&#x27;,`${id} declared: ${title}.`);closeModal(&#x27;incidentModal&#x27;);e.target.reset();$(&#x27;#incLat&#x27;).value=&#x27;38.8782&#x27;;$(&#x27;#incLng&#x27;).value=&#x27;-77.2297&#x27;;toast(`${id} declared.`);renderAll();setPage(&#x27;incidents&#x27;)};
+$(&#x27;#zoneForm&#x27;).onsubmit=e=&gt;{e.preventDefault();const name=$(&#x27;#zoneName&#x27;).value.trim(),lat=parseFloat($(&#x27;#zoneLat&#x27;).value),lng=parseFloat($(&#x27;#zoneLng&#x27;).value),radius=Math.max(50,Math.min(5000,parseInt($(&#x27;#zoneRadius&#x27;).value)||400));if(!name||!Number.isFinite(lat)||!Number.isFinite(lng)||lat&lt;-90||lat&gt;90||lng&lt;-180||lng&gt;180){toast(&#x27;Enter a valid geofence name, latitude, and longitude.&#x27;,true);return}zones.push({id:Math.max(0,...zones.map(z=&gt;z.id))+1,name,type:$(&#x27;#zoneType&#x27;).value,lat,lng,radius,active:true});addAudit(&#x27;GEOFENCE&#x27;,`${name} created (${radius}m).`);e.target.reset();$(&#x27;#zoneRadius&#x27;).value=&#x27;400&#x27;;$(&#x27;#zoneLat&#x27;).value=&#x27;38.8463&#x27;;$(&#x27;#zoneLng&#x27;).value=&#x27;-77.3066&#x27;;showZoneCreator(false);toast(`${name} created and enabled.`);renderAll();setPage(&#x27;map&#x27;);setTimeout(()=&gt;{if(map){map.setView([lat,lng],14);renderMap()}},120)};
+$$(&#x27;.modalback&#x27;).forEach(m=&gt;m.addEventListener(&#x27;click&#x27;,e=&gt;{if(e.target===m)m.classList.remove(&#x27;show&#x27;)}));
+window.addEventListener(&#x27;message&#x27;,e=&gt;{if(e.data&amp;&amp;e.data.type===&#x27;rmPerson&#x27;)window.rm.gotoPersonMap(e.data.id)});
+setInterval(tick,1000);tick();renderAll();
+})();
+&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;"
+      title="RescueMe™ Enterprise Safety Command Center — interactive product demo"
+      style="width:100%; height:980px; border:1px solid var(--line); border-radius:2px; background:#081420;"
+      loading="lazy"></iframe>
+  </div>
+</section>
+
+<section id="assistant">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">AI ASSISTANT FOR SAFETY OPERATIONS</div>
+      <h2>Ask, instead of navigating dashboards.</h2>
+    </div>
+    <div class="assistant">
+      <div class="assistant-head"><span class="pulse"></span> RESCUEME™ ASSISTANT — AUTHORIZED SESSION</div>
+      <div class="assistant-body">
+        <div><span class="q">Which field workers are currently inside high-risk zones?</span></div>
+        <div class="a">4 personnel in Zone C (Substation 12) — all within approved dwell time.</div>
+        <div><span class="q">Who has missed their safety check-in?</span></div>
+        <div class="a">M. Alavi — last confirmed 47 minutes ago, outside the 30-minute policy window.</div>
+        <div><span class="q">Which team members are closest to the incident?</span></div>
+        <div class="a">Crew 12 (0.4 mi) and R. Devine (0.9 mi) are the nearest authorized responders.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="family">
+  <div class="wrap family-wrap">
+    <div class="route-diagram" role="img" aria-label="Diagram of a route from school to home with a checkpoint marker">
+      <svg viewBox="0 0 400 300">
+        <rect width="400" height="300" fill="#081420"/>
+        <g class="contour" opacity="0.35">
+          <path d="M-20,50 C100,25 200,65 320,40 C380,25 420,45 440,35"/>
+          <path d="M-20,250 C100,225 220,270 340,240 C400,225 430,250 450,235"/>
+        </g>
+        <path d="M60,60 C120,110 160,130 200,150 C260,175 300,210 340,240" fill="none" stroke="#49D3C9" stroke-width="1.6" stroke-dasharray="6 5"/>
+        <circle cx="60" cy="60" r="6" fill="#F2A93B"/>
+        <text x="72" y="55" fill="#93ABBD" font-family="IBM Plex Mono" font-size="10">SCHOOL</text>
+        <circle cx="340" cy="240" r="6" fill="#3ECF8E"/>
+        <text x="300" y="262" fill="#93ABBD" font-family="IBM Plex Mono" font-size="10">HOME</text>
+        <circle class="pin-pulse" cx="200" cy="150" r="5" fill="#49D3C9"/>
+      </svg>
+    </div>
+    <div>
+      <div class="eyebrow">FAMILY &amp; PERSONAL SAFETY</div>
+      <h2 style="margin:14px 0 22px; font-size:clamp(24px,3vw,32px);">Event-driven, not constantly-checking.</h2>
+      <p style="color:var(--ink-dim); margin-bottom:26px;">Opt-in notifications for authorized family members — only when something actually needs attention.</p>
+      <div class="family-events">
+        <div class="fe"><span class="t">3:14 PM</span>Arrived at school, on the usual bus route.</div>
+        <div class="fe"><span class="t">5:02 PM</span>Route deviation flagged on the way home.</div>
+        <div class="fe"><span class="t">5:40 PM</span>Sitter running late — nearby trusted contact notified.</div>
+        <div class="fe"><span class="t">6:15 PM</span>Extended stop beyond the usual window.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="different">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">WHAT MAKES RESCUEME™ DIFFERENT</div>
+      <h2>GPS tells you where. RescueMe™ helps you decide what to do.</h2>
+    </div>
+    <div class="xform">
+      <div class="xf-row"><span class="from">Passive Tracking</span><span class="arrow">→</span><span class="to">Intelligent Monitoring</span></div>
+      <div class="xf-row"><span class="from">Manual Observation</span><span class="arrow">→</span><span class="to">Automated Risk Detection</span></div>
+      <div class="xf-row"><span class="from">Location Data</span><span class="arrow">→</span><span class="to">Safety Intelligence</span></div>
+      <div class="xf-row"><span class="from">Reactive Response</span><span class="arrow">→</span><span class="to">Earlier Intervention</span></div>
+      <div class="xf-row"><span class="from">Separate Systems</span><span class="arrow">→</span><span class="to">Integrated Safety Operations</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="deploy">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">SECURE CLOUD ARCHITECTURE</div>
+      <h2>Deployed where your data needs to live.</h2>
+    </div>
+    <div class="deploy-grid">
+      <div class="deploy-card"><h5>Public Cloud</h5><p>AWS, Microsoft Azure, or Google Cloud environments.</p></div>
+      <div class="deploy-card"><h5>Private Cloud</h5><p>Dedicated environments for organizations needing greater control.</p></div>
+      <div class="deploy-card"><h5>Hybrid Cloud</h5><p>Integrates with existing systems while keeping select data controlled.</p></div>
+      <div class="deploy-card"><h5>Government</h5><p>Configurable to government security, identity, and audit requirements.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <div class="cta-panel">
+      <div class="eyebrow" style="justify-content:center;">REQUEST A DEMONSTRATION</div>
+      <h2>See safety intelligence in action.</h2>
+      <p>Talk to Intellisoft Technologies about a pilot, an enterprise deployment, a government implementation, or integrating RescueMe™ with your existing safety infrastructure.</p>
+      <div class="cta-btns">
+        <a class="btn primary" href="/contact-us/">Contact Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="text-align:center; padding:26px 20px 40px; font-family:var(--mono); font-size:11px; color:var(--ink-faint);">
+  RescueMe™ is a trademark of Intellisoft Technologies, Inc. &nbsp;·&nbsp; © 1995 Intellisoft Technologies, Inc. All rights reserved.
+</div>
+
+
+<is-footer><template shadowrootmode="open"><style>:host{all:initial;display:block;font-family:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:15px;line-height:1.5;color:#dfe8ee;-webkit-font-smoothing:antialiased}*{box-sizing:border-box}a{color:inherit;text-decoration:none}ul{list-style:none;margin:0;padding:0}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}:focus-visible{outline:2px solid #5cc8d2;outline-offset:2px;border-radius:4px}.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;color:#14222c;padding:8px 14px;z-index:9}.bar{background:#14222c;border-bottom:1px solid #26394680}.in{max-width:1320px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;gap:12px}.logo{display:block;flex:none}.logo img{display:block;height:40px;width:auto}nav.main{margin-left:auto;height:100%}.menu{display:flex;height:100%;align-items:center;gap:2px}.menu>li{height:100%;display:flex;align-items:center}.menu>li>a{display:flex;align-items:center;height:100%;padding:0 12px;font-weight:550;font-size:14.5px;white-space:nowrap;border-bottom:3px solid transparent;border-top:3px solid transparent}.menu>li:hover>a,.menu>li.open>a{color:#fff;background:#1c2e3a}.menu>li>a[aria-current]{border-bottom-color:#5cc8d2;color:#fff}.tg{width:24px;height:36px;margin-left:-12px;display:grid;place-items:center;opacity:.7}.tg:hover{opacity:1}.tg svg{width:10px}.cta{background:#5cc8d2;color:#0d1b24!important;height:auto!important;padding:9px 16px!important;border-radius:7px;border:0!important;margin-left:8px}.menu>li:hover>a.cta{background:#7bd6de}.ic{width:40px;height:40px;display:grid;place-items:center;border-radius:7px}.ic:hover{background:#1c2e3a}.ic svg{width:19px}.panel{position:absolute;top:68px;left:0;right:0;background:#182834;border-bottom:1px solid #2b4050;box-shadow:0 22px 40px #0006;visibility:hidden;opacity:0;transition:opacity .14s;z-index:5;max-height:calc(100vh - 68px);overflow:auto}.wrap{position:relative}.menu>li:hover .panel,.menu>li.open .panel{visibility:visible;opacity:1}.pin{max-width:1320px;margin:0 auto;padding:26px 24px 30px;display:grid;grid-template-columns:210px 1fr;gap:34px}.pin h2{font-size:21px;line-height:1.25;margin:0 0 8px;color:#fff;font-weight:650;letter-spacing:-.01em}.all{color:#7bd6de;font-weight:600;font-size:14px}.all:hover{text-decoration:underline}.cols{columns:4;column-gap:22px}.cols.few{columns:2;max-width:560px}.cols li{break-inside:avoid}.cols a{display:block;padding:7px 10px;margin-left:-10px;border-radius:6px;font-size:14.5px;color:#cfdbe3}.cols a:hover{background:#243845;color:#fff}.cols a[aria-current]{color:#7bd6de}.grp{display:grid;grid-template-columns:1fr 2.6fr;gap:34px}.grp h3{margin:0 0 8px;font-size:14px;color:#fff}.grp h3 a:hover{text-decoration:underline}.grp>div:first-child .cols{columns:1}.grp .cols{columns:3}.burger,.drawer{display:none}.drawer{position:absolute;left:0;right:0;top:68px;background:#14222c;max-height:calc(100dvh - 68px);overflow:auto;padding:8px 20px 28px;border-top:1px solid #26394a;box-shadow:0 22px 40px #0006;z-index:6}.drawer details{border-bottom:1px solid #26394a}.drawer summary,.drawer .solo{display:block;padding:14px 4px;font-size:17px;font-weight:600;cursor:pointer;list-style:none}.drawer .solo{border-bottom:1px solid #26394a}.drawer summary::-webkit-details-marker{display:none}.drawer summary:after{content:"+";float:right;font-weight:400;opacity:.7}.drawer details[open]>summary:after{content:"–"}.drawer details details{margin-left:12px;border:0}.drawer details details summary{font-size:15.5px;padding:10px 4px}.drawer li a{display:block;padding:10px 12px;color:#cfdbe3}@media(max-width:1180px){nav.main{display:none}.burger{display:grid;margin-left:auto;width:44px;height:44px;place-items:center}.burger svg{width:24px}.search{margin-left:0}.wrap.dopen .drawer{display:block}.ic.search{order:3}}@media(max-width:1280px) and (min-width:1181px){.menu>li>a{padding:0 9px;font-size:14px}}@media(max-width:560px){.in{padding:0 14px}.logo img{height:34px}}.foot{background:#14222c;color:#b9c8d2;font-size:14.5px}.fin{max-width:1320px;margin:0 auto;padding:52px 24px 30px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:34px}.fin img{height:44px;display:block;margin-bottom:16px}.fin h2{margin:0 0 12px;color:#fff;font-size:15px;font-weight:650}.fin li a{display:block;padding:5px 0}.fin a:hover{color:#fff;text-decoration:underline}.fin address{font-style:normal;line-height:1.7}.k{color:#8fa3b0;display:block;font-size:13px;margin-top:10px}.base{border-top:1px solid #263946}.base>div{max-width:1320px;margin:0 auto;padding:18px 24px;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;font-size:13.5px;color:#9fb1bd}.base a{margin-left:18px}.base a:hover{color:#fff}@media(max-width:1000px){.fin{grid-template-columns:1fr 1fr}}@media(max-width:560px){.fin{grid-template-columns:1fr;padding:38px 20px 24px}.base a:first-child{margin-left:0}}@media(prefers-reduced-motion:reduce){.panel{transition:none}}@media print{:host{display:none}}</style><footer class="foot"><div class="fin"><div><img src="/assets/img/logo.webp" width="185" height="44" alt="Intellisoft Technologies" loading="lazy"><address>Intellisoft Technologies, Inc.<br>3615 Chain Bridge Road, Suite D<br>Fairfax, VA 22030</address></div>
+<div><h2>Services</h2><ul><li><a href="/services/enterprise-ai-services/">Enterprise AI Services</a></li><li><a href="/services/federal-services/">Federal Services</a></li><li><a href="/services/cloud-professional-services/">Cloud Professional Services</a></li><li><a href="/services/cybersecurity-services/">Cybersecurity Services</a></li><li><a href="/services/geo-services/">Geo Services</a></li><li><a href="/services/">All services</a></li></ul></div>
+<div><h2>Products</h2><ul><li><a href="/products/intellisoft-arctic/">Intellisoft Arctic</a></li><li><a href="/products/intelligaurd/">IntelliGuard</a></li><li><a href="/products/intelliextract/">IntelliExtract</a></li><li><a href="/products/intellidocs/">IntelliDocs</a></li><li><a href="/products/intellitax/">IntelliTax</a></li><li><a href="/products/">All products</a></li></ul></div>
+<div><h2>Company</h2><ul><li><a href="/home/about/">About</a></li><li><a href="/home/certifications/">Certifications</a></li><li><a href="/case-studies/">Case studies</a></li><li><a href="/jobs/">Jobs</a></li><li><a href="/home/vendors/">Vendors</a></li><li><a href="/white-papers/">Insights</a></li></ul></div>
+<div><h2>Contact</h2><a href="tel:+17039429358">703-942-9358</a><br>Fax 888-487-7801<span class="k">Sales</span><a href="mailto:sales@intellisoft-tech.com">sales@intellisoft-tech.com</a><span class="k">Federal bids</span><a href="mailto:fedbids@intellisoft-tech.com">fedbids@intellisoft-tech.com</a><span class="k">General</span><a href="mailto:info@intellisoft-tech.com">info@intellisoft-tech.com</a></div></div>
+<div class="base"><div><span>© 1995–2026 Intellisoft Technologies, Inc.</span><span><a href="https://www.linkedin.com/company/intellisoft-tech" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/IntellisoftTechnologies/" rel="noopener">Facebook</a></span></div></div></footer></template></is-footer></body></html>

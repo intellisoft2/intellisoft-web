@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /admin/
+Sitemap: https://w3.intellisoft-tech.com/sitemap.xml

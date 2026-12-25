@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IntelliDelivery — Intelligent Delivery from Order to Doorstep | Intellisoft Technologies</title><meta name="description" content="IntelliDelivery™ is an AI-powered delivery and field-operations platform that connects order intake, intelligent dispatch, route optimization, mobile…"><link rel="canonical" href="https://w3.intellisoft-tech.com/products/intelllidelivery-app/"><meta property="og:type" content="website"><meta property="og:site_name" content="Intellisoft Technologies"><meta property="og:title" content="IntelliDelivery — Intelligent Delivery from Order to Doorstep | Intellisoft Technologies"><meta property="og:description" content="IntelliDelivery™ is an AI-powered delivery and field-operations platform that connects order intake, intelligent dispatch, route optimization, mobile…"><meta property="og:url" content="https://w3.intellisoft-tech.com/products/intelllidelivery-app/"><meta property="og:image" content="https://w3.intellisoft-tech.com/assets/icon-512.png"><meta name="theme-color" content="#14222c"><link rel="icon" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/maplibre-gl@5.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #101826;
+    --bg-deep: #0B121D;
+    --panel: #172236;
+    --panel-2: #1D2A42;
+    --panel-hover: #22324f;
+    --line: rgba(237,239,243,0.09);
+    --line-strong: rgba(237,239,243,0.16);
+    --ink: #EDEFF3;
+    --muted: #93A0B8;
+    --muted-dim: #5E6B84;
+    --route: #3FC7DE;
+    --route-dim: rgba(63,199,222,0.35);
+    --beacon: #FF7A45;
+    --beacon-dim: rgba(255,122,69,0.35);
+    --ok: #5FD9A4;
+    --radius: 6px;
+    --radius-lg: 12px;
+    --display:'Source Serif 4', Georgia, serif;
+    --body:'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+    --mono:'IBM Plex Mono', ui-monospace, monospace;
+    --shadow-glow: 0 0 30px rgba(63,199,222,0.12);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: var(--bg-deep); }
+  ::-webkit-scrollbar-thumb { background: var(--panel-2); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--muted-dim); }
+
+  a{color:inherit;}
+  img,svg{display:block; max-width:100%;}
+
+  .wrap{max-width:1160px; margin:0 auto; padding:0 32px;}
+  @media (max-width:640px){ .wrap{padding:0 20px;} }
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--route);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:20px; height:1px;
+    background:var(--route);
+    display:inline-block;
+  }
+
+  h1,h2,h3,h4{ font-family:var(--display); font-weight:600; letter-spacing:-0.01em; color:var(--ink); }
+  h2{ font-size:clamp(28px,4vw,40px); margin-bottom:16px; line-height:1.2; }
+  h3{ font-size:19px; margin-bottom:10px; font-weight:600; }
+  p{ color:var(--muted); }
+  .section-lead{ max-width:640px; font-size:17px; }
+
+  ::selection{ background:var(--route); color:var(--bg-deep); }
+
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--route); outline-offset:3px; }
+
+  /* ---------- HEADER ---------- */
+  header.site{
+    position:sticky; top:0; z-index:50;
+    background:rgba(16,24,38,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    height:72px; gap:24px;
+  }
+  .brand-link{
+    display:flex; align-items:center; gap:12px;
+    text-decoration:none;
+  }
+  .brand-link img{
+    height:32px; width:32px; object-fit:contain;
+    border-radius:6px; background:#fff; padding:3px;
+  }
+  .brand-text{ display:flex; flex-direction:column; line-height:1.25; }
+  .brand-text .brand-name{
+    font-family:var(--display); font-weight:700; font-size:16.5px; color:var(--ink);
+  }
+  .brand-text .brand-name .accent{ color:var(--route); }
+  .brand-text .brand-sub{ font-family:var(--body); font-size:11.5px; color:var(--muted-dim); }
+  .header-contact{
+    display:flex; align-items:center; gap:22px;
+    font-family:var(--mono); font-size:12.5px; color:var(--muted);
+  }
+  .header-contact a{ text-decoration:none; transition:color .15s; }
+  .header-contact a:hover{ color:var(--route); }
+  .header-contact .divider{ width:1px; height:14px; background:var(--line-strong); }
+  @media (max-width:760px){ .header-contact{ display:none; } }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:80px 0;
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse at 15% -5%, rgba(63,199,222,0.12), transparent 50%),
+      radial-gradient(ellipse at 85% 10%, rgba(255,122,69,0.09), transparent 45%),
+      var(--bg);
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:56px;
+    align-items:center;
+  }
+  @media (max-width:900px){ .hero-grid{ grid-template-columns:1fr; gap:48px; } }
+
+  .hero h1{
+    font-size:clamp(36px, 5.2vw, 56px);
+    line-height:1.08;
+    margin-bottom:22px;
+  }
+  .hero h1 .accent{ 
+    color:transparent;
+    background:linear-gradient(135deg, var(--route), #8BE4F2);
+    -webkit-background-clip:text;
+    background-clip:text;
+  }
+  .hero p.sub{
+    font-size:18px;
+    max-width:490px;
+    margin-bottom:36px;
+    line-height:1.6;
+  }
+  .hero-ctas{ display:flex; gap:16px; flex-wrap:wrap; }
+  .btn{
+    font-family:var(--mono); font-size:13.5px;
+    padding:14px 24px; border-radius:var(--radius);
+    text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+    transition:all .2s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor:pointer;
+  }
+  .btn-primary{ background:var(--beacon); color:#1A0E08; font-weight:600; box-shadow:0 4px 14px rgba(255,122,69,0.2); }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 8px 24px rgba(255,122,69,0.35); background:#ff8754; }
+  .btn-ghost{ border:1px solid var(--line-strong); color:var(--ink); background:rgba(237,239,243,0.02); }
+  .btn-ghost:hover{ border-color:var(--route); color:var(--route); background:rgba(63,199,222,0.05); transform:translateY(-2px); }
+
+  .hero-stats{ display:flex; gap:36px; margin-top:48px; flex-wrap:wrap; border-top:1px solid var(--line); padding-top:28px; }
+  .hero-stat .num{ font-family:var(--mono); font-size:22px; color:var(--route); font-weight:600; }
+  .hero-stat .label{ font-size:12px; color:var(--muted-dim); text-transform:uppercase; letter-spacing:0.06em; margin-top:2px; }
+
+  /* Map Visual Card */
+  .map-card{
+    position:relative;
+    background:var(--panel);
+    border:1px solid var(--line-strong);
+    border-radius:var(--radius-lg);
+    padding:22px;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.6), var(--shadow-glow);
+  }
+  .map-card .map-head{
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:var(--mono); font-size:11.5px; color:var(--muted-dim);
+    margin-bottom:14px; letter-spacing:0.05em; text-transform:uppercase;
+  }
+  .map-head .live{ color:var(--ok); display:flex; align-items:center; gap:6px; background:rgba(95,217,164,0.1); padding:4px 8px; border-radius:4px; border:1px solid rgba(95,217,164,0.2); }
+  .live::before{ content:""; width:6px; height:6px; border-radius:50%; background:var(--ok); animation:pulse 1.6s infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1; transform:scale(1);} 50%{opacity:0.3; transform:scale(0.8);} }
+
+  .map-svg-wrap{ border-radius:8px; overflow:hidden; background:var(--bg-deep); border:1px solid var(--line); }
+  .map-foot{
+    display:flex; justify-content:space-between; margin-top:16px;
+    font-family:var(--mono); font-size:12px; color:var(--muted);
+    background:var(--bg-deep); padding:10px 14px; border-radius:6px; border:1px solid var(--line);
+  }
+  .map-foot span b{ color:var(--ink); font-weight:600; }
+
+  .route-path{ fill:none; stroke:var(--route); stroke-width:2.2; stroke-dasharray:6 7; opacity:0.85; }
+  .route-glow{ fill:none; stroke:var(--route); stroke-width:6; opacity:0.15; }
+  .pin{ fill:var(--panel-2); stroke:var(--line-strong); stroke-width:1.5; }
+  .pin-dot{ fill:var(--beacon); }
+  .pin-dot.done{ fill:var(--ok); }
+  .grid-dot{ fill:rgba(237,239,243,0.06); }
+
+  /* ---------- PIPELINE ---------- */
+  .pipeline{ padding:90px 0 60px; border-bottom:1px solid var(--line); }
+  .pipeline-steps{
+    display:grid; grid-template-columns:repeat(7,1fr); gap:12px; margin-top:56px; position:relative;
+  }
+  .pipeline-steps::before{
+    content:""; position:absolute; top:20px; left:7%; right:7%; height:1px;
+    background:repeating-linear-gradient(90deg, var(--route-dim) 0 8px, transparent 8px 14px); z-index:1;
+  }
+  .p-step{ 
+    text-align:center; padding:20px 12px; position:relative; z-index:2; 
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    transition:all .2s ease;
+  }
+  .p-step:hover{ transform:translateY(-4px); border-color:var(--route-dim); background:var(--panel-hover); }
+  .p-step .p-icon-wrap {
+    width:40px; height:40px; border-radius:50%;
+    background:var(--bg-deep); border:1px solid var(--route-dim);
+    display:flex; align-items:center; justify-content:center;
+    margin:0 auto 14px; position:relative; z-index:2; box-shadow:0 0 12px rgba(63,199,222,0.1);
+  }
+  .p-step .p-icon-wrap svg { width: 18px; height: 18px; fill: none; stroke: var(--route); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .p-step .p-label{ font-family:var(--display); font-size:15px; font-weight:600; margin-bottom:6px; color:var(--ink); }
+  .p-step .p-desc{ font-size:12px; color:var(--muted-dim); line-height:1.4; }
+  @media (max-width:960px){
+    .pipeline-steps{ grid-template-columns:repeat(4,1fr); gap:16px; }
+    .pipeline-steps::before{ display:none; }
+  }
+  @media (max-width:560px){
+    .pipeline-steps{ grid-template-columns:repeat(2,1fr); }
+  }
+
+  /* ---------- GENERIC SECTIONS & VISUAL CARDS ---------- */
+  section{ padding:96px 0; border-bottom:1px solid var(--line); }
+  section:last-of-type{ border-bottom:none; }
+  .two-col{ display:grid; grid-template-columns:0.85fr 1.15fr; gap:60px; align-items:start; }
+  @media (max-width:860px){ .two-col{ grid-template-columns:1fr; gap:40px; } }
+
+  .tag-list{ list-style:none; margin-top:12px; }
+  .tag-list li{
+    font-size:14.5px; color:var(--ink); padding:12px 0; border-bottom:1px solid var(--line);
+    display:flex; gap:12px; align-items:center;
+  }
+  .tag-list li:last-child{ border-bottom:none; }
+  .tag-list li::before{ content:"→"; color:var(--route); font-family:var(--mono); font-size:14px; flex-shrink:0; transition:transform .15s; }
+  .tag-list li:hover::before{ transform:translateX(3px); }
+
+  .card-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+  @media (max-width:640px){ .card-grid{ grid-template-columns:1fr; } }
+  .card{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:26px 24px;
+    transition:all .2s ease;
+  }
+  .card:hover{ border-color:var(--line-strong); transform:translateY(-3px); background:var(--panel-hover); box-shadow:0 12px 24px -10px rgba(0,0,0,0.3); }
+  .card-header-flex { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .card-header-flex svg { width: 18px; height: 18px; fill: none; stroke: var(--beacon); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .card .card-icon{ color:var(--beacon); font-family:var(--mono); font-size:11.5px; letter-spacing:0.08em; font-weight:600; }
+  .card p{ font-size:14.5px; line-height:1.55; }
+
+  /* Dynamic Visual Frame Component */
+  .visual-frame {
+    background: var(--bg-deep);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Dispatch dashboard mock */
+  .dash-mock{
+    background:var(--panel); border:1px solid var(--line-strong); border-radius:var(--radius-lg); overflow:hidden;
+    box-shadow:0 20px 40px -15px rgba(0,0,0,0.5);
+  }
+  .dash-top{
+    display:flex; gap:0; border-bottom:1px solid var(--line); font-family:var(--mono); font-size:12px; color:var(--muted-dim); background:var(--bg-deep);
+  }
+  .dash-top div{ padding:14px 20px; cursor:pointer; transition:color .15s; }
+  .dash-top div:hover{ color:var(--ink); }
+  .dash-top .active{ color:var(--route); border-bottom:2px solid var(--route); background:var(--panel); font-weight:600; }
+  .dash-body{ padding:24px; display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  @media (max-width:640px){ .dash-body{ grid-template-columns:repeat(2,1fr); } }
+  .dash-metric{ background:var(--bg-deep); border-radius:var(--radius); padding:16px 18px; border:1px solid var(--line); }
+  .dash-metric .m-label{ font-family:var(--mono); font-size:10.5px; color:var(--muted-dim); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px; }
+  .dash-metric .m-val{ font-family:var(--mono); font-size:24px; color:var(--ink); font-weight:600; }
+  .dash-metric .m-val.up{ color:var(--ok); }
+  .dash-metric .m-val.warn{ color:var(--beacon); }
+
+  /* Assistant chat mock */
+  .chat-mock{
+    background:var(--panel); border:1px solid var(--line-strong); border-radius:var(--radius-lg); padding:22px; font-size:14px;
+    box-shadow:0 10px 30px -10px rgba(0,0,0,0.3);
+  }
+  .chat-row{ display:flex; gap:10px; margin-bottom:16px; }
+  .chat-row:last-child{ margin-bottom:0; }
+  .chat-bubble{ padding:12px 16px; border-radius:8px; max-width:85%; line-height:1.5; }
+  .chat-row.user{ justify-content:flex-end; }
+  .chat-row.user .chat-bubble{ background:var(--beacon); color:#1A0E08; font-weight:500; border-bottom-right-radius:2px; }
+  .chat-row.ai .chat-bubble{ background:var(--bg-deep); border:1px solid var(--line-strong); color:var(--ink); font-family:var(--mono); font-size:12.5px; border-bottom-left-radius:2px; }
+
+  /* Driver Mobile App Mock */
+  .app-mock {
+    background: var(--bg-deep); border: 2px solid var(--line-strong); border-radius: 20px; padding: 16px; max-width: 340px; margin: 0 auto;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5); width: 100%;
+  }
+  .app-header {
+    display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--line);
+    font-family: var(--mono); font-size: 11px; color: var(--muted);
+  }
+  .app-card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px; margin-top: 12px; }
+  .app-card-title { font-weight: 600; font-size: 13px; color: var(--ink); }
+  .app-card-sub { font-size: 11px; color: var(--muted-dim); margin-top: 2px; }
+  .app-btn {
+    background: var(--route); color: var(--bg-deep); font-family: var(--mono); font-size: 11px; font-weight: 600; text-align: center;
+    padding: 10px; border-radius: 4px; margin-top: 12px; text-transform: uppercase; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+    width:100%; border:0; appearance:none; -webkit-appearance:none;
+  }
+  .app-btn:hover{filter:brightness(1.08)} .app-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+  /* Industries */
+  .industry-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line-strong); border:1px solid var(--line-strong);
+    border-radius:var(--radius-lg); overflow:hidden; margin-top:44px; box-shadow:0 20px 40px rgba(0,0,0,0.2);
+  }
+  @media (max-width:860px){ .industry-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:480px){ .industry-grid{ grid-template-columns:1fr; } }
+  .industry{ background:var(--panel); padding:28px 24px; transition:background .2s ease; }
+  .industry:hover{ background:var(--panel-hover); }
+  .industry-icon-wrap { margin-bottom: 12px; width: 32px; height: 32px; border-radius: 6px; background: rgba(63,199,222,0.1); display: flex; align-items: center; justify-content: center; }
+  .industry-icon-wrap svg { width: 18px; height: 18px; stroke: var(--route); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+  .industry h3{ font-size:16px; margin-bottom:8px; color:var(--ink); }
+  .industry p{ font-size:13.5px; line-height:1.5; color:var(--muted); }
+
+  /* Ecosystem flow */
+  .flow{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:48px; font-family:var(--mono); font-size:12.5px; }
+  .flow-node{ background:var(--panel); border:1px solid var(--line-strong); border-radius:var(--radius); padding:12px 18px; color:var(--ink); transition:all .2s ease; display:flex; align-items:center; gap:8px; }
+  .flow-node svg { width: 14px; height: 14px; stroke: var(--muted); stroke-width: 2; fill: none; }
+  .flow-node:hover{ border-color:var(--route); transform:translateY(-2px); }
+  .flow-arrow{ color:var(--route); padding:0 4px; font-weight:bold; }
+
+  /* CTA / footer */
+  .cta-band{
+    background:linear-gradient(135deg, var(--panel-2), var(--bg-deep)); border:1px solid var(--line-strong); border-radius:16px; padding:64px 48px; text-align:center; position:relative; overflow:hidden; box-shadow:0 30px 60px -20px rgba(0,0,0,0.5);
+  }
+  @media (max-width:640px){ .cta-band{ padding:44px 24px; } }
+  .cta-band h2{ margin-bottom:16px; font-size:clamp(28px,4vw,36px); }
+  .cta-band p{ max-width:540px; margin:0 auto 32px; font-size:17px; }
+  .cta-row{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+
+  /* Interactive Delivery Operations Control Tower POC */
+  .poc-shell{margin-top:34px;background:var(--bg-deep);border:1px solid var(--line-strong);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-glow)}
+  .poc-top{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:18px 20px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.025)}
+  .poc-title{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--route)}
+  .poc-actions{display:flex;gap:8px;flex-wrap:wrap}.poc-btn{border:1px solid var(--line-strong);background:var(--panel);color:var(--ink);padding:8px 11px;border-radius:5px;font:600 11px var(--mono);cursor:pointer}.poc-btn.active,.poc-btn:hover{border-color:var(--route);color:var(--route)}
+  .poc-grid{display:grid;grid-template-columns:1.45fr .85fr;min-height:430px}.poc-main{padding:20px;border-right:1px solid var(--line)}.poc-side{padding:20px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}.kpi{background:var(--panel);border:1px solid var(--line);padding:13px;border-radius:6px}.kpi b{display:block;font:600 20px var(--display);color:var(--ink)}.kpi span{font:500 10px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+  .map-poc{position:relative;height:275px;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:linear-gradient(135deg,#132238,#0e1725)}.map-poc:before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:28px 28px}.route-line{position:absolute;left:12%;top:55%;width:72%;height:3px;background:linear-gradient(90deg,var(--route),var(--beacon));transform:rotate(-12deg);transform-origin:left center;box-shadow:0 0 12px rgba(63,199,222,.45)}.stop{position:absolute;width:14px;height:14px;border:3px solid var(--bg-deep);border-radius:50%;background:var(--route);box-shadow:0 0 0 2px var(--route-dim)}.stop.warn{background:var(--beacon);box-shadow:0 0 0 2px var(--beacon-dim)}.s1{left:14%;top:57%}.s2{left:34%;top:46%}.s3{left:54%;top:39%}.s4{left:73%;top:30%}.s5{left:84%;top:25%}
+  .vehicle{position:absolute;left:45%;top:40%;font-size:20px;filter:drop-shadow(0 0 7px rgba(63,199,222,.7));transition:.6s ease}.map-label{position:absolute;left:14px;bottom:12px;font:500 10px var(--mono);color:var(--muted)}
+  .feed{display:grid;gap:10px}.event{padding:12px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}.event strong{display:flex;justify-content:space-between;gap:10px;font-size:13px}.event small{color:var(--muted);font-family:var(--mono)}.event p{font-size:12.5px;margin:6px 0 0}.risk{color:var(--beacon)}.good{color:var(--ok)}
+  .ai-box{margin-top:14px;padding:14px;border:1px solid var(--route-dim);background:rgba(63,199,222,.055);border-radius:6px}.ai-box b{font:600 11px var(--mono);color:var(--route);text-transform:uppercase}.ai-box p{font-size:13px;margin:7px 0 0;color:var(--ink)}
+  @media(max-width:850px){.poc-grid{grid-template-columns:1fr}.poc-main{border-right:0;border-bottom:1px solid var(--line)}.kpis{grid-template-columns:1fr 1fr}}
+
+
+  /* OpenStreetMap + MapLibre live ROUTE-14 map — no Google Maps API key */
+  .osm-route-map{position:relative;height:520px;background:#dce5eb;overflow:hidden}
+  #route14Map{position:absolute;inset:0}
+  .osm-route-label{position:absolute;left:14px;top:14px;z-index:5;padding:9px 11px;border:1px solid rgba(255,255,255,.34);border-radius:6px;background:rgba(7,20,33,.90);color:#fff;font:600 10px var(--mono);letter-spacing:.07em;box-shadow:0 8px 24px rgba(0,0,0,.20);pointer-events:none}
+  .osm-route-label span{display:block;margin-top:3px;color:var(--route);font-size:9px;font-weight:500}
+  .osm-route-status{position:absolute;right:14px;top:14px;z-index:5;padding:8px 10px;border-radius:999px;background:rgba(7,20,33,.90);border:1px solid rgba(63,199,222,.45);color:#77e4f4;font:600 9px var(--mono);letter-spacing:.08em;pointer-events:none}
+  .route14-vehicle{width:28px;height:28px;border-radius:50%;background:#ff7a45;border:3px solid #fff;box-shadow:0 0 0 5px rgba(255,122,69,.22),0 4px 12px rgba(0,0,0,.35);display:grid;place-items:center;color:#071421;font-size:14px}
+  .route14-stop{width:25px;height:25px;border-radius:50%;background:#4fd6b5;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.28);display:grid;place-items:center;color:#071421;font:700 9px var(--mono)}
+  .route14-stop.start{background:#27d5ef}.route14-stop.end{background:#ff7a45}
+  .route14-stop.priority{background:#ffd166}.route14-stop.window{box-shadow:0 0 0 4px rgba(255,209,102,.28),0 2px 8px rgba(0,0,0,.28)}
+  .route14-vehicle.v2{background:#8b7cff;box-shadow:0 0 0 5px rgba(139,124,255,.22),0 4px 12px rgba(0,0,0,.35)}
+  .route-legend{position:absolute;right:14px;bottom:14px;z-index:5;padding:9px 10px;border-radius:7px;background:rgba(7,20,33,.92);border:1px solid rgba(255,255,255,.2);color:#fff;font:500 9px var(--mono);line-height:1.7}.route-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.route-legend .a{background:#27d5ef}.route-legend .b{background:#8b7cff}.route-legend .p{background:#ffd166}
+  .route-efficiency{position:absolute;left:14px;bottom:14px;z-index:5;width:min(330px,calc(100% - 80px));padding:11px 12px;border-radius:7px;background:rgba(7,20,33,.92);border:1px solid rgba(255,255,255,.22);box-shadow:0 8px 24px rgba(0,0,0,.20);color:#fff;font:500 10px var(--mono)}
+  .route-efficiency .eff-head{display:flex;justify-content:space-between;gap:12px;margin-bottom:7px}.route-efficiency b{color:#77e4f4}.eff-bar{height:5px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden}.eff-bar i{display:block;height:100%;width:0;background:#27d5ef;border-radius:inherit;transition:width .25s}.eff-meta{display:flex;justify-content:space-between;gap:8px;margin-top:7px;color:#c7d4df;font-size:9px}
+  .maplibregl-ctrl-attrib{font-size:10px!important}
+  @media(max-width:640px){.osm-route-map{height:390px}.osm-route-label{max-width:70%}}
+
+
+  /* Network optimization POC */
+  .network-demo{margin-top:28px;background:linear-gradient(145deg,#0b1626,#13253b);border:1px solid var(--line-strong);border-radius:14px;padding:22px;box-shadow:0 20px 55px rgba(0,0,0,.18)}
+  .network-bar{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:18px}.network-bar h3{margin:0;font-size:18px}.network-bar p{margin:3px 0 0;font-size:12px;color:var(--muted)}
+  .opt-btn{border:0;border-radius:7px;padding:11px 16px;background:var(--route);color:#07131e;font:700 11px var(--mono);letter-spacing:.05em;cursor:pointer}.opt-btn:hover{filter:brightness(1.08)}
+  .compare-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch}.compare-card{padding:16px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.035)}.compare-card.good{border-color:rgba(95,217,164,.3);background:rgba(95,217,164,.045)}.compare-title{font:600 10px var(--mono);letter-spacing:.08em;color:var(--muted);margin-bottom:12px}.compare-kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.compare-kpi b{display:block;font-size:20px}.compare-kpi span{font-size:10px;color:var(--muted)}.compare-arrow{align-self:center;color:var(--route);font-size:26px}.sim-note{margin-top:12px;color:var(--muted-dim);font-size:10px}
+  .strategy-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}.strategy{padding:18px;border:1px solid var(--line);border-radius:9px;background:var(--panel)}.strategy b{display:block;margin-bottom:6px}.strategy p{font-size:12px;margin:0;color:var(--muted)}
+  .event-strip{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:14px}.event-card{padding:16px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.03)}.event-card.warn{border-color:rgba(232,163,61,.35)}.event-card.ok{border-color:rgba(95,217,164,.3)}.event-card small{font:600 9px var(--mono);letter-spacing:.08em;color:var(--muted)}.event-card b{display:block;margin:5px 0}.event-card p{font-size:11px;margin:0;color:var(--muted)}
+  @media(max-width:850px){.compare-grid{grid-template-columns:1fr}.compare-arrow{transform:rotate(90deg);justify-self:center}.strategy-grid{grid-template-columns:1fr 1fr}.event-strip{grid-template-columns:1fr}}@media(max-width:540px){.strategy-grid{grid-template-columns:1fr}}
+
+/* Market adoption, network integrations & monetization */
+.market-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}.market-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}.market-card .market-tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--route);font-weight:800}.market-card h3{margin:10px 0 8px}.market-card p{margin:0}.network-stack{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:18px;align-items:stretch;margin-top:32px}.network-col,.network-core{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--panel)}.network-core{border-color:rgba(58,210,180,.45);box-shadow:0 0 0 1px rgba(58,210,180,.08) inset}.network-item{padding:11px 12px;margin-top:9px;border:1px solid var(--line);border-radius:9px;font-size:13px}.network-core .network-item{border-color:rgba(58,210,180,.22)}.money-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}.money{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--panel)}.money b{display:block;color:var(--route);margin-bottom:7px}.poc-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.poc-tab{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 13px;border-radius:8px;cursor:pointer;font:inherit;font-size:12px;font-weight:800}.poc-tab.active{border-color:var(--route);color:var(--route)}.adoption-demo{margin-top:28px;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:22px}.quote-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.quote-card{border:1px solid var(--line);border-radius:10px;padding:16px}.quote-card.selected{border-color:var(--route);background:rgba(58,210,180,.06)}.quote-card small{display:block;color:var(--muted);margin-bottom:6px}.quote-card b{font-size:19px}.quote-card span{display:block;font-size:12px;color:var(--muted);margin-top:5px}.decision{margin-top:14px;padding:15px;border-left:3px solid var(--route);background:rgba(58,210,180,.05);font-size:13px}.consumer-box{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:16px}.consumer-box>div{border:1px solid var(--line);border-radius:10px;padding:16px}.source-note{font-size:12px;color:var(--muted);margin-top:18px}@media(max-width:900px){.market-grid,.money-grid{grid-template-columns:1fr 1fr}.network-stack{grid-template-columns:1fr}.quote-grid{grid-template-columns:1fr}.consumer-box{grid-template-columns:1fr}}@media(max-width:620px){.market-grid,.money-grid{grid-template-columns:1fr}}
+
+
+/* ===== 2026 layout/performance optimization — content unchanged ===== */
+:root{--content-max:1180px}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+body{min-width:0;text-rendering:optimizeLegibility}
+.wrap{width:min(var(--content-max),calc(100% - 48px));padding-left:0;padding-right:0}
+section{content-visibility:auto;contain-intrinsic-size:1px 760px}
+.hero,header,.poc-shell{content-visibility:visible}
+img,svg,video,canvas,iframe{max-width:100%}
+button,a{-webkit-tap-highlight-color:transparent}
+.card,.market-card,.money,.network-col,.network-core,.quote-card,.consumer-box>div,.event,.dash-metric{min-width:0}
+.card p,.market-card p,.money,.network-item,.decision,.event p{overflow-wrap:anywhere}
+.osm-route-map{isolation:isolate;contain:layout paint}
+.maplibregl-map{font-family:var(--body)}
+.maplibregl-canvas{outline:none}
+.maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right{z-index:4}
+.poc-tabs{scrollbar-width:thin}
+.poc-tab{min-height:42px}
+#driverNavBtn{min-height:44px;touch-action:manipulation}
+
+@media (max-width:900px){
+  .wrap{width:min(var(--content-max),calc(100% - 36px))}
+  .network-stack,.market-grid,.money-grid,.quote-grid,.consumer-box{min-width:0}
+}
+@media (max-width:640px){
+  .wrap{width:calc(100% - 32px);padding:0}
+  section{padding-left:0;padding-right:0}
+  .hero-grid,.two-col,.poc-grid{min-width:0}
+  .osm-route-map{height:420px}
+  .poc-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;overscroll-behavior-inline:contain;scroll-snap-type:x proximity}
+  .poc-tab{flex:0 0 auto;scroll-snap-align:start}
+  .dash-body,.kpis{grid-template-columns:1fr 1fr}
+  .cta-row,.actions{gap:10px}
+  .btn{max-width:100%;white-space:normal;text-align:center}
+}
+@media (max-width:420px){
+  .wrap{width:calc(100% - 24px)}
+  .dash-body,.kpis{grid-template-columns:1fr}
+  .osm-route-map{height:360px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+
+</style>
+<link rel="stylesheet" href="/assets/site.css?v=1.0.0"><script src="/assets/config.js?v=1.0.0" defer></script><script src="/assets/site.js?v=1.0.0" defer></script></head>
+<body><is-header><template shadowrootmode="open"><style>:host{all:initial;display:block;font-family:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:15px;line-height:1.5;color:#dfe8ee;-webkit-font-smoothing:antialiased}*{box-sizing:border-box}a{color:inherit;text-decoration:none}ul{list-style:none;margin:0;padding:0}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}:focus-visible{outline:2px solid #5cc8d2;outline-offset:2px;border-radius:4px}.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;color:#14222c;padding:8px 14px;z-index:9}.bar{background:#14222c;border-bottom:1px solid #26394680}.in{max-width:1320px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;gap:12px}.logo{display:block;flex:none}.logo img{display:block;height:40px;width:auto}nav.main{margin-left:auto;height:100%}.menu{display:flex;height:100%;align-items:center;gap:2px}.menu>li{height:100%;display:flex;align-items:center}.menu>li>a{display:flex;align-items:center;height:100%;padding:0 12px;font-weight:550;font-size:14.5px;white-space:nowrap;border-bottom:3px solid transparent;border-top:3px solid transparent}.menu>li:hover>a,.menu>li.open>a{color:#fff;background:#1c2e3a}.menu>li>a[aria-current]{border-bottom-color:#5cc8d2;color:#fff}.tg{width:24px;height:36px;margin-left:-12px;display:grid;place-items:center;opacity:.7}.tg:hover{opacity:1}.tg svg{width:10px}.cta{background:#5cc8d2;color:#0d1b24!important;height:auto!important;padding:9px 16px!important;border-radius:7px;border:0!important;margin-left:8px}.menu>li:hover>a.cta{background:#7bd6de}.ic{width:40px;height:40px;display:grid;place-items:center;border-radius:7px}.ic:hover{background:#1c2e3a}.ic svg{width:19px}.panel{position:absolute;top:68px;left:0;right:0;background:#182834;border-bottom:1px solid #2b4050;box-shadow:0 22px 40px #0006;visibility:hidden;opacity:0;transition:opacity .14s;z-index:5;max-height:calc(100vh - 68px);overflow:auto}.wrap{position:relative}.menu>li:hover .panel,.menu>li.open .panel{visibility:visible;opacity:1}.pin{max-width:1320px;margin:0 auto;padding:26px 24px 30px;display:grid;grid-template-columns:210px 1fr;gap:34px}.pin h2{font-size:21px;line-height:1.25;margin:0 0 8px;color:#fff;font-weight:650;letter-spacing:-.01em}.all{color:#7bd6de;font-weight:600;font-size:14px}.all:hover{text-decoration:underline}.cols{columns:4;column-gap:22px}.cols.few{columns:2;max-width:560px}.cols li{break-inside:avoid}.cols a{display:block;padding:7px 10px;margin-left:-10px;border-radius:6px;font-size:14.5px;color:#cfdbe3}.cols a:hover{background:#243845;color:#fff}.cols a[aria-current]{color:#7bd6de}.grp{display:grid;grid-template-columns:1fr 2.6fr;gap:34px}.grp h3{margin:0 0 8px;font-size:14px;color:#fff}.grp h3 a:hover{text-decoration:underline}.grp>div:first-child .cols{columns:1}.grp .cols{columns:3}.burger,.drawer{display:none}.drawer{position:absolute;left:0;right:0;top:68px;background:#14222c;max-height:calc(100dvh - 68px);overflow:auto;padding:8px 20px 28px;border-top:1px solid #26394a;box-shadow:0 22px 40px #0006;z-index:6}.drawer details{border-bottom:1px solid #26394a}.drawer summary,.drawer .solo{display:block;padding:14px 4px;font-size:17px;font-weight:600;cursor:pointer;list-style:none}.drawer .solo{border-bottom:1px solid #26394a}.drawer summary::-webkit-details-marker{display:none}.drawer summary:after{content:"+";float:right;font-weight:400;opacity:.7}.drawer details[open]>summary:after{content:"–"}.drawer details details{margin-left:12px;border:0}.drawer details details summary{font-size:15.5px;padding:10px 4px}.drawer li a{display:block;padding:10px 12px;color:#cfdbe3}@media(max-width:1180px){nav.main{display:none}.burger{display:grid;margin-left:auto;width:44px;height:44px;place-items:center}.burger svg{width:24px}.search{margin-left:0}.wrap.dopen .drawer{display:block}.ic.search{order:3}}@media(max-width:1280px) and (min-width:1181px){.menu>li>a{padding:0 9px;font-size:14px}}@media(max-width:560px){.in{padding:0 14px}.logo img{height:34px}}.foot{background:#14222c;color:#b9c8d2;font-size:14.5px}.fin{max-width:1320px;margin:0 auto;padding:52px 24px 30px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:34px}.fin img{height:44px;display:block;margin-bottom:16px}.fin h2{margin:0 0 12px;color:#fff;font-size:15px;font-weight:650}.fin li a{display:block;padding:5px 0}.fin a:hover{color:#fff;text-decoration:underline}.fin address{font-style:normal;line-height:1.7}.k{color:#8fa3b0;display:block;font-size:13px;margin-top:10px}.base{border-top:1px solid #263946}.base>div{max-width:1320px;margin:0 auto;padding:18px 24px;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;font-size:13.5px;color:#9fb1bd}.base a{margin-left:18px}.base a:hover{color:#fff}@media(max-width:1000px){.fin{grid-template-columns:1fr 1fr}}@media(max-width:560px){.fin{grid-template-columns:1fr;padding:38px 20px 24px}.base a:first-child{margin-left:0}}@media(prefers-reduced-motion:reduce){.panel{transition:none}}@media print{:host{display:none}}</style><a class="skip" href="#content">Skip to content</a><header class="wrap"><div class="bar"><div class="in"><a class="logo" href="/" aria-label="Intellisoft Technologies home"><img src="/assets/img/logo.webp" width="168" height="40" alt="Intellisoft Technologies"></a><nav class="main" aria-label="Main"><ul class="menu"><li><a data-top="1" href="/">Home</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Home menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Company</h2><a class="all" href="/">Home page</a></div><ul class="cols few"><li><a href="/home/about/">About</a></li><li><a href="/home/clients/">Clients</a></li><li><a href="/home/partners/">Partners</a></li><li><a href="/home/what-we-do/">What We Do</a></li><li><a href="/home/certifications/">Certifications</a></li><li><a href="/home/vendors/">Vendors</a></li></ul></div></div></li><li><a data-top="1" href="/services/">Services</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Services menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Services</h2><a class="all" href="/services/">All services</a></div><ul class="cols"><li><a href="/services/enterprise-ai-services/">Enterprise AI Services</a></li><li><a href="/services/generative-ai-llms/">Generative AI &amp; LLMs</a></li><li><a href="/services/machine-learning-ai-gpt/">Machine Learning &amp; AI GPT</a></li><li><a href="/services/aiaas/">AI as a Service</a></li><li><a href="/services/ai-data-center/">AI Data Center</a></li><li><a href="/services/geo-services/">Geo Services</a></li><li><a href="/services/federal-services/">Federal Services</a></li><li><a href="/services/cloud-professional-services/">Cloud Professional Services</a></li><li><a href="/services/cloud-data-services/">Cloud Data Services</a></li><li><a href="/services/data-analytics/">Data Analytics</a></li><li><a href="/services/consumer-data-analytic-system/">Consumer Data Analytic System</a></li><li><a href="/services/cybersecurity-services/">Cybersecurity Services</a></li><li><a href="/services/application-development-services/">Application Development</a></li><li><a href="/services/digital-transformation-e-commerce/">Digital Transformation &amp; E-Commerce</a></li><li><a href="/services/project-and-program-management/">Project &amp; Program Management</a></li></ul></div></div></li><li><a data-top="1" href="/products/">Products</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Products menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Products</h2><a class="all" href="/products/">All products</a></div><ul class="cols"><li><a href="/products/intellisoft-arctic/">Intellisoft Arctic</a></li><li><a href="/products/intelligaurd/">IntelliGuard</a></li><li><a href="/products/intelliextract/">IntelliExtract</a></li><li><a href="/products/intellidocs/">IntelliDocs</a></li><li><a href="/products/intellicosql/">IntelliCoSQL</a></li><li><a href="/products/intellierp/">IntelliERP</a></li><li><a href="/products/intellibooks/">IntelliBooks</a></li><li><a href="/products/intellitax/">IntelliTax</a></li><li><a href="/products/intelliinsure/">IntelliInsure</a></li><li><a href="/products/intelliscc/">IntelliSCC</a></li><li><a href="/products/intellicommerce/">IntelliCommerce</a></li><li><a href="/products/intellirebate/">IntelliRebate</a></li><li><a href="/products/intelllidelivery-app/">IntelliDelivery</a></li><li><a href="/products/intellihire/">IntelliHire</a></li><li><a href="/products/intelliems/">IntellEMS</a></li><li><a href="/products/intelliestate/">IntelliEstate</a></li><li><a href="/products/intellibuild/">IntelliBuild</a></li><li><a href="/products/intellicmms/">IntelliCMMS</a></li><li><a href="/products/intelligeoai/">IntelliGeoAI</a></li><li><a href="/products/intellihydro/">IntelliHydro</a></li><li><a href="/products/intellinourish/">IntelliNourish</a></li><li><a href="/products/rescueme/">RescueMe</a></li></ul></div></div></li><li><a data-top="1" href="/case-studies/">Case Studies</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Case Studies menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Case Studies</h2><a class="all" href="/case-studies/">All case studies</a></div><div class="grp"><div><h3><a href="/case-studies/federal/">Federal</a></h3><ul class="cols"><li><a href="/case-studies/federal/irs-modernized-electronic-filing-support/">IRS — Modernized Electronic Filing</a></li><li><a href="/case-studies/federal/irs-nonfiler-identification-process-modernization/">IRS — Nonfiler Identification</a></li><li><a href="/case-studies/federal/irs-middleware-operational-and-maintainence-support/">IRS — Middleware Operations &amp; Maintenance</a></li><li><a href="/case-studies/federal/uscis-transformation-service/">USCIS — Transformation Service</a></li><li><a href="/case-studies/federal/census-bureau-elastic-search/">Census Bureau — Elastic Search</a></li><li><a href="/case-studies/federal/cms-securing-snowflake-data-lake/">CMS — Securing Snowflake Data Lake</a></li><li><a href="/case-studies/federal/cms-affordable-care-act/">CMS — Affordable Care Act</a></li><li><a href="/case-studies/federal/twcc-workflow-management/">TWCC — Workflow Management</a></li></ul></div><div><h3><a href="/case-studies/commercial/">Commercial</a></h3><ul class="cols"><li><a href="/case-studies/commercial/american-express/">American Express</a></li><li><a href="/case-studies/commercial/amgen/">Amgen</a></li><li><a href="/case-studies/commercial/apple/">Apple</a></li><li><a href="/case-studies/commercial/att/">AT&amp;T</a></li><li><a href="/case-studies/commercial/carefirst-bluecross-blueshield/">CareFirst BlueCross BlueShield</a></li><li><a href="/case-studies/commercial/chevron/">Chevron</a></li><li><a href="/case-studies/commercial/citibank/">Citibank</a></li><li><a href="/case-studies/commercial/cloud-federations/">Cloud Federations</a></li><li><a href="/case-studies/commercial/cvs/">CVS</a></li><li><a href="/case-studies/commercial/floridablue/">Florida Blue</a></li><li><a href="/case-studies/commercial/geico/">GEICO</a></li><li><a href="/case-studies/commercial/gilead/">Gilead</a></li><li><a href="/case-studies/commercial/heart-media/">Hearst Media</a></li><li><a href="/case-studies/commercial/keya-accounting/">Keya Accounting</a></li><li><a href="/case-studies/commercial/lululemon/">Lululemon</a></li><li><a href="/case-studies/commercial/marriott-international/">Marriott International</a></li><li><a href="/case-studies/commercial/master-card/">Mastercard</a></li><li><a href="/case-studies/commercial/meta/">Meta</a></li><li><a href="/case-studies/commercial/pseg/">PSEG</a></li><li><a href="/case-studies/commercial/tbc-corporation/">TBC Corporation</a></li><li><a href="/case-studies/commercial/valero-energy/">Valero Energy</a></li><li><a href="/case-studies/commercial/vanguard/">Vanguard</a></li><li><a href="/case-studies/commercial/verizon/">Verizon</a></li><li><a href="/case-studies/commercial/wells-fargo/">Wells Fargo</a></li><li><a href="/case-studies/commercial/zoll/">ZOLL</a></li></ul></div></div></div></div></li><li><a data-top="1" href="/live/">Live</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Live menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Live applications</h2><a class="all" href="/live/">All live apps</a></div><ul class="cols"><li><a href="/live/intelliarctic/">IntelliArctic</a></li><li><a href="/live/intellitax/">IntelliTax</a></li><li><a href="/live/intellidocs/">IntelliDocs</a></li><li><a href="/live/intelliextract/">IntelliExtract</a></li><li><a href="/live/intellicosql/">IntelliCoSQL</a></li><li><a href="/live/intellisam/">IntelliSAM</a></li><li><a href="/live/intellihire/">IntelliHire</a></li><li><a href="/live/intelllforce/">IntelliForce</a></li><li><a href="/live/intelliguard/">IntelliGuard</a></li><li><a href="/live/intelliinsure/">IntelliInsure</a></li><li><a href="/live/intelliscc/">IntelliSCC</a></li><li><a href="/live/intellibooks/">IntelliBooks</a></li><li><a href="/live/intellierp/">IntelliERP</a></li><li><a href="/live/intellicommerce/">IntelliCommerce</a></li><li><a href="/live/intellinourish/">IntelliNourish</a></li><li><a href="/live/intelliems/">IntellEMS</a></li><li><a href="/live/intelliestate/">IntelliEstate</a></li><li><a href="/live/intellibuild/">IntelliBuild</a></li><li><a href="/live/rescueme/">RescueMe</a></li><li><a href="/live/intellicorptaxanalyzer/">IntelliCorpTaxAnalyzer</a></li></ul></div></div></li><li><a data-top="1" href="/white-papers/">Insights</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Insights menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Insights</h2><a class="all" href="/white-papers/">White papers</a></div><ul class="cols few"><li><a href="/white-papers/ai-powered-up/">AI Powered Up</a></li><li><a href="/white-papers/blogs/">Blogs</a></li><li><a href="/white-papers/highlights/">Highlights</a></li></ul></div></div></li><li><a data-top="1" href="/jobs/">Jobs</a></li><li><a data-top="1" href="/contact-us/" class="cta">Contact Us</a><div class="panel"><div class="pin"><div><h2>Contact Us</h2><a class="all" href="/contact-us/">Contact form</a></div><ul class="cols few"><li><a href="/contact-us/upcoming-seminars/">Upcoming Seminars</a></li><li><a href="/contact-us/outsourcing/">Outsourcing</a></li></ul></div></div></li></ul></nav><a class="ic search" href="/search/" aria-label="Search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="5.8"/><path d="M13 13l5 5"/></svg></a><button class="burger" type="button" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div><nav class="drawer" aria-label="Mobile"><details><summary>Home</summary><ul><li><a href="/">Home page</a></li><li><a href="/home/about/">About</a></li><li><a href="/home/clients/">Clients</a></li><li><a href="/home/partners/">Partners</a></li><li><a href="/home/what-we-do/">What We Do</a></li><li><a href="/home/certifications/">Certifications</a></li><li><a href="/home/vendors/">Vendors</a></li></ul></details><details><summary>Services</summary><ul><li><a href="/services/">Overview</a></li><li><a href="/services/enterprise-ai-services/">Enterprise AI Services</a></li><li><a href="/services/generative-ai-llms/">Generative AI &amp; LLMs</a></li><li><a href="/services/machine-learning-ai-gpt/">Machine Learning &amp; AI GPT</a></li><li><a href="/services/aiaas/">AI as a Service</a></li><li><a href="/services/ai-data-center/">AI Data Center</a></li><li><a href="/services/geo-services/">Geo Services</a></li><li><a href="/services/federal-services/">Federal Services</a></li><li><a href="/services/cloud-professional-services/">Cloud Professional Services</a></li><li><a href="/services/cloud-data-services/">Cloud Data Services</a></li><li><a href="/services/data-analytics/">Data Analytics</a></li><li><a href="/services/consumer-data-analytic-system/">Consumer Data Analytic System</a></li><li><a href="/services/cybersecurity-services/">Cybersecurity Services</a></li><li><a href="/services/application-development-services/">Application Development</a></li><li><a href="/services/digital-transformation-e-commerce/">Digital Transformation &amp; E-Commerce</a></li><li><a href="/services/project-and-program-management/">Project &amp; Program Management</a></li></ul></details><details><summary>Products</summary><ul><li><a href="/products/">Overview</a></li><li><a href="/products/intellisoft-arctic/">Intellisoft Arctic</a></li><li><a href="/products/intelligaurd/">IntelliGuard</a></li><li><a href="/products/intelliextract/">IntelliExtract</a></li><li><a href="/products/intellidocs/">IntelliDocs</a></li><li><a href="/products/intellicosql/">IntelliCoSQL</a></li><li><a href="/products/intellierp/">IntelliERP</a></li><li><a href="/products/intellibooks/">IntelliBooks</a></li><li><a href="/products/intellitax/">IntelliTax</a></li><li><a href="/products/intelliinsure/">IntelliInsure</a></li><li><a href="/products/intelliscc/">IntelliSCC</a></li><li><a href="/products/intellicommerce/">IntelliCommerce</a></li><li><a href="/products/intellirebate/">IntelliRebate</a></li><li><a href="/products/intelllidelivery-app/">IntelliDelivery</a></li><li><a href="/products/intellihire/">IntelliHire</a></li><li><a href="/products/intelliems/">IntellEMS</a></li><li><a href="/products/intelliestate/">IntelliEstate</a></li><li><a href="/products/intellibuild/">IntelliBuild</a></li><li><a href="/products/intellicmms/">IntelliCMMS</a></li><li><a href="/products/intelligeoai/">IntelliGeoAI</a></li><li><a href="/products/intellihydro/">IntelliHydro</a></li><li><a href="/products/intellinourish/">IntelliNourish</a></li><li><a href="/products/rescueme/">RescueMe</a></li></ul></details><details><summary>Case Studies</summary><ul><li><a href="/case-studies/">All case studies</a></li></ul><details><summary>Federal</summary><ul><li><a href="/case-studies/federal/">Overview</a></li><li><a href="/case-studies/federal/irs-modernized-electronic-filing-support/">IRS — Modernized Electronic Filing</a></li><li><a href="/case-studies/federal/irs-nonfiler-identification-process-modernization/">IRS — Nonfiler Identification</a></li><li><a href="/case-studies/federal/irs-middleware-operational-and-maintainence-support/">IRS — Middleware Operations &amp; Maintenance</a></li><li><a href="/case-studies/federal/uscis-transformation-service/">USCIS — Transformation Service</a></li><li><a href="/case-studies/federal/census-bureau-elastic-search/">Census Bureau — Elastic Search</a></li><li><a href="/case-studies/federal/cms-securing-snowflake-data-lake/">CMS — Securing Snowflake Data Lake</a></li><li><a href="/case-studies/federal/cms-affordable-care-act/">CMS — Affordable Care Act</a></li><li><a href="/case-studies/federal/twcc-workflow-management/">TWCC — Workflow Management</a></li></ul></details><details><summary>Commercial</summary><ul><li><a href="/case-studies/commercial/">Overview</a></li><li><a href="/case-studies/commercial/american-express/">American Express</a></li><li><a href="/case-studies/commercial/amgen/">Amgen</a></li><li><a href="/case-studies/commercial/apple/">Apple</a></li><li><a href="/case-studies/commercial/att/">AT&amp;T</a></li><li><a href="/case-studies/commercial/carefirst-bluecross-blueshield/">CareFirst BlueCross BlueShield</a></li><li><a href="/case-studies/commercial/chevron/">Chevron</a></li><li><a href="/case-studies/commercial/citibank/">Citibank</a></li><li><a href="/case-studies/commercial/cloud-federations/">Cloud Federations</a></li><li><a href="/case-studies/commercial/cvs/">CVS</a></li><li><a href="/case-studies/commercial/floridablue/">Florida Blue</a></li><li><a href="/case-studies/commercial/geico/">GEICO</a></li><li><a href="/case-studies/commercial/gilead/">Gilead</a></li><li><a href="/case-studies/commercial/heart-media/">Hearst Media</a></li><li><a href="/case-studies/commercial/keya-accounting/">Keya Accounting</a></li><li><a href="/case-studies/commercial/lululemon/">Lululemon</a></li><li><a href="/case-studies/commercial/marriott-international/">Marriott International</a></li><li><a href="/case-studies/commercial/master-card/">Mastercard</a></li><li><a href="/case-studies/commercial/meta/">Meta</a></li><li><a href="/case-studies/commercial/pseg/">PSEG</a></li><li><a href="/case-studies/commercial/tbc-corporation/">TBC Corporation</a></li><li><a href="/case-studies/commercial/valero-energy/">Valero Energy</a></li><li><a href="/case-studies/commercial/vanguard/">Vanguard</a></li><li><a href="/case-studies/commercial/verizon/">Verizon</a></li><li><a href="/case-studies/commercial/wells-fargo/">Wells Fargo</a></li><li><a href="/case-studies/commercial/zoll/">ZOLL</a></li></ul></details></details><details><summary>Live</summary><ul><li><a href="/live/">Overview</a></li><li><a href="/live/intelliarctic/">IntelliArctic</a></li><li><a href="/live/intellitax/">IntelliTax</a></li><li><a href="/live/intellidocs/">IntelliDocs</a></li><li><a href="/live/intelliextract/">IntelliExtract</a></li><li><a href="/live/intellicosql/">IntelliCoSQL</a></li><li><a href="/live/intellisam/">IntelliSAM</a></li><li><a href="/live/intellihire/">IntelliHire</a></li><li><a href="/live/intelllforce/">IntelliForce</a></li><li><a href="/live/intelliguard/">IntelliGuard</a></li><li><a href="/live/intelliinsure/">IntelliInsure</a></li><li><a href="/live/intelliscc/">IntelliSCC</a></li><li><a href="/live/intellibooks/">IntelliBooks</a></li><li><a href="/live/intellierp/">IntelliERP</a></li><li><a href="/live/intellicommerce/">IntelliCommerce</a></li><li><a href="/live/intellinourish/">IntelliNourish</a></li><li><a href="/live/intelliems/">IntellEMS</a></li><li><a href="/live/intelliestate/">IntelliEstate</a></li><li><a href="/live/intellibuild/">IntelliBuild</a></li><li><a href="/live/rescueme/">RescueMe</a></li><li><a href="/live/intellicorptaxanalyzer/">IntelliCorpTaxAnalyzer</a></li></ul></details><details><summary>Insights</summary><ul><li><a href="/white-papers/">Overview</a></li><li><a href="/white-papers/ai-powered-up/">AI Powered Up</a></li><li><a href="/white-papers/blogs/">Blogs</a></li><li><a href="/white-papers/highlights/">Highlights</a></li></ul></details><a class="solo" href="/jobs/">Jobs</a><details><summary>Contact Us</summary><ul><li><a href="/contact-us/">Contact form</a></li><li><a href="/contact-us/upcoming-seminars/">Upcoming Seminars</a></li><li><a href="/contact-us/outsourcing/">Outsourcing</a></li></ul></details></nav></header></template></is-header>
+<div id="content"></div>
+<header class="site">
+  <div class="wrap nav-inner">
+    <a class="brand-link" href="/">
+      <img src="https://lh3.googleusercontent.com/sitesv/AG8ngQUCoiBQC1xmAS1LKKocKxoCDpp75gnoIO4gY7Ip0ULgHMVX80UY9KLu0m59R7ML18sFaA_aCH528KKYfWERIjMGZuTtUicOXo09vs583tq9bAVLf8A4D8mtmk_IXqJodXoZz3Y729W-LVyi8o1JItySb3o8akLJmSRCxTM_gGR4jtgb3NKYek5QtJbs=w200" alt="Intellisoft Technologies logo">
+      <span class="brand-text">
+        <span class="brand-name">Intelli<span class="accent">Delivery</span></span>
+        <span class="brand-sub">by Intellisoft Technologies</span>
+      </span>
+    </a>
+    <div class="header-contact">
+      <a href="/contact-us/">Request a Demo</a>
+      <span class="divider"></span>
+      <span>Fairfax, VA</span>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">AI-Powered Delivery &amp; Field Operations</div>
+      <h1>Intelligent delivery,<br><span class="accent">from order to doorstep.</span></h1>
+      <p class="sub">IntelliDelivery™ is an AI-powered delivery and field-operations platform that connects order intake, intelligent dispatch, route optimization, mobile execution, live tracking, proof of delivery, exception management, and operational analytics in one enterprise control plane.</p>
+      <p class="sub" style="margin-top:-10px;font-size:15px;opacity:.9">Behind every delivery, IntelliDelivery continuously coordinates orders, drivers, vehicles, pickup readiness, delivery windows and service promises—optimizing the network across peak-hour local delivery and long-distance multi-stop operations.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="/contact-us/">Request a Demo</a>
+        <a class="btn btn-ghost" href="#poc">Try the Control Tower</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num">10 → 10,000+</div><div class="label">drivers, one platform</div></div>
+        <div class="hero-stat"><div class="num">Predict · Batch · Route</div><div class="label">continuous optimization</div></div>
+        <div class="hero-stat"><div class="num">AWS · Azure · GCP</div><div class="label">cloud-native</div></div>
+      </div>
+    </div>
+
+    <!-- Live OpenStreetMap / MapLibre Route Card -->
+    <div class="map-card">
+      <div class="map-head">
+        <span>PEAK NETWORK · FAIRFAX / RESTON</span>
+        <span class="live">LIVE</span>
+      </div>
+      <div class="osm-route-map" aria-label="Interactive OpenStreetMap route for PEAK NETWORK · FAIRFAX / RESTON">
+        <div id="route14Map"></div>
+        <div class="osm-route-label">PEAK NETWORK · FAIRFAX / RESTON<span>12 orders · 4 coordinated routes · road-synchronized live simulation</span></div>
+        <div class="osm-route-status" id="route14Status">ROUTE SYNCING…</div>
+        <div class="route-efficiency"><div class="eff-head"><span>NETWORK EFFICIENCY</span><b id="route14Efficiency">68%</b></div><div class="eff-bar"><i id="route14EffBar"></i></div><div class="eff-meta"><span id="route14Delivered">0 / 12 delivered</span><span id="route14Savings">POC · waiting for optimization</span></div></div>
+      <div class="route-legend"><div><i class="a"></i>4 coordinated vehicles</div><div><i class="b"></i>12 deliveries</div><div><i class="p"></i>Priority / time-window stops</div></div></div>
+      <div class="map-foot">
+        <span>ETA <b id="route14Eta">12:41 PM</b></span>
+        <span>12 deliveries · 4 vehicles · <b id="route14Remaining">12 remaining</b></span>
+        <span><b id="route14Progress">0%</b> complete</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="network-optimization">
+  <div class="wrap">
+    <div class="eyebrow">Peak-Time Network Orchestration</div>
+    <h2>Optimize the delivery network—not one trip at a time.</h2>
+    <p class="section-lead">During demand spikes, IntelliDelivery can evaluate the whole order pool before committing capacity: batch compatible stops, protect time windows, reduce empty miles, balance drivers, and reserve capacity for predicted demand.</p>
+    <div class="network-demo">
+      <div class="network-bar"><div><h3>Fairfax Metro · 5:15 PM Peak Simulation</h3><p>12 new orders · mixed SLAs · local + corridor deliveries · changing traffic</p></div><button class="opt-btn" id="optimizeNetwork">OPTIMIZE NETWORK</button></div>
+      <div class="compare-grid">
+        <div class="compare-card"><div class="compare-title">UNOPTIMIZED DISPATCH</div><div class="compare-kpis"><div class="compare-kpi"><b>8</b><span>vehicles</span></div><div class="compare-kpi"><b>126 mi</b><span>planned miles</span></div><div class="compare-kpi"><b>6.1 hr</b><span>route time</span></div><div class="compare-kpi"><b>3</b><span>SLA risks</span></div></div></div>
+        <div class="compare-arrow">→</div>
+        <div class="compare-card good"><div class="compare-title">INTELLIDELIVERY OPTIMIZED · POC</div><div class="compare-kpis"><div class="compare-kpi"><b id="simVehicles">—</b><span>vehicles</span></div><div class="compare-kpi"><b id="simMiles">—</b><span>planned miles</span></div><div class="compare-kpi"><b id="simTime">—</b><span>route time</span></div><div class="compare-kpi"><b id="simRisk">—</b><span>SLA risks</span></div></div></div>
+      </div><div class="sim-note">Illustrative POC simulation values demonstrate optimization behavior; they are not customer performance claims.</div>
+      <div class="event-strip"><div class="event-card warn"><small>LIVE DISRUPTION</small><b>I-66 congestion · Route 2 ETA +17 min</b><p>Priority and time-window stops are projected to breach service targets.</p></div><div class="event-card ok"><small>AI RE-OPTIMIZATION</small><b>Transfer 2 stops · rebalance Routes 2 & 4</b><p>Protect service windows while minimizing incremental mileage and driver overtime.</p></div></div>
+    </div>
+    <div class="strategy-grid"><div class="strategy"><b>Peak-Time Orchestrator</b><p>Forecast near-term demand, pre-position capacity and dynamically rebalance overloaded zones.</p></div><div class="strategy"><b>Smart Multi-Order Batching</b><p>Score route overlap, pickup readiness, product sensitivity, capacity, traffic and SLA compatibility.</p></div><div class="strategy"><b>Long-Distance Corridor Fill</b><p>Add compatible pickups and drops along a long-haul path to reduce dedicated and empty miles.</p></div><div class="strategy"><b>Continuous Recovery</b><p>Re-optimize when traffic, cancellations, late pickups, new priority orders or vehicle issues change the plan.</p></div></div>
+  </div>
+</section>
+
+
+<section id="adoption">
+  <div class="wrap">
+    <div class="eyebrow">Adoption Strategy · Network of Networks</div>
+    <h2>Do not replace delivery networks. Orchestrate them.</h2>
+    <p class="section-lead">The fastest path to adoption is to sit above the delivery ecosystem businesses already use. IntelliDelivery can optimize a merchant's own fleet first, then route overflow or specialized jobs to connected third-party networks based on serviceability, ETA, price, SLA, distance and capacity.</p>
+    <div class="market-grid">
+      <div class="market-card"><div class="market-tag">01 · Own Fleet</div><h3>Optimize capacity you already pay for.</h3><p>Batch orders, sequence stops, reduce empty miles, balance drivers and protect delivery windows before buying outside capacity.</p></div>
+      <div class="market-card"><div class="market-tag">02 · Delivery Networks</div><h3>Broker overflow intelligently.</h3><p>When internal capacity is constrained, compare eligible delivery providers and dispatch to the best available network instead of forcing every order through one carrier.</p></div>
+      <div class="market-card"><div class="market-tag">03 · Hybrid</div><h3>One control plane across both.</h3><p>Give operations one view of owned drivers, contracted couriers, third-party delivery status, exceptions, proof of delivery and cost.</p></div>
+    </div>
+    <div class="network-stack">
+      <div class="network-col"><div class="market-tag">ORDER SOURCES</div><div class="network-item">eCommerce / mobile app</div><div class="network-item">POS / OMS / ERP</div><div class="network-item">Marketplace orders</div><div class="network-item">Bulk / scheduled jobs</div></div>
+      <div class="network-core"><div class="market-tag">INTELLIDELIVERY ORCHESTRATION</div><div class="network-item">Demand prediction + capacity planning</div><div class="network-item">Batch compatibility + route optimization</div><div class="network-item">Provider selection + cost / SLA scoring</div><div class="network-item">Continuous re-optimization + exception recovery</div><div class="network-item">Unified tracking, proof, analytics + settlement</div></div>
+      <div class="network-col"><div class="market-tag">FULFILLMENT CAPACITY</div><div class="network-item">Merchant / enterprise fleet</div><div class="network-item">Uber Direct connector*</div><div class="network-item">DoorDash Drive connector*</div><div class="network-item">Roadie / regional couriers*</div></div>
+    </div>
+    <p class="source-note">*Connector availability depends on provider approval, commercial terms and production API access. Uber Direct supports merchant delivery creation, quotes and tracking; DoorDash Drive offers on-demand logistics APIs but currently restricts production access; Roadie markets public-API integration and consolidated same-day delivery.</p>
+  </div>
+</section>
+
+<section id="revenue">
+  <div class="wrap">
+    <div class="eyebrow">Where IntelliDelivery Makes Money</div>
+    <h2>Monetize the intelligence layer—not the driver network.</h2>
+    <p class="section-lead">A capital-light entry strategy is enterprise software plus orchestration. IntelliDelivery earns from businesses that need better delivery economics while existing networks continue to provide courier capacity where needed.</p>
+    <div class="money-grid">
+      <div class="money"><b>Platform SaaS</b><p>Subscription by location, delivery volume, active vehicle or enterprise tier for the control tower, optimization and analytics.</p></div>
+      <div class="money"><b>Per-Delivery Orchestration</b><p>A transaction fee for optimized dispatch, provider selection, tracking and exception management across external delivery networks.</p></div>
+      <div class="money"><b>Optimization Premium</b><p>Higher-value modules for peak forecasting, multi-order batching, long-distance corridor fill, SLA optimization and simulation.</p></div>
+      <div class="money"><b>Enterprise Integration</b><p>Implementation, APIs, data integration, custom optimization policies, managed operations and white-label deployments.</p></div>
+    </div>
+    <div class="consumer-box"><div><div class="market-tag">B2B · PRIMARY ENTRY</div><h3>Businesses pay for measurable operating value.</h3><p>Retailers, restaurants, pharmacies, distributors and field-service organizations can reduce manual dispatch and gain one operating view across internal and outsourced delivery.</p></div><div><div class="market-tag">B2B2C · LATER</div><h3>Consumers get choice without becoming the initial customer.</h3><p>Expose delivery choices such as lowest cost, fastest, scheduled or greener consolidated delivery inside a merchant experience. Consumer value drives conversion and loyalty while the merchant remains the paying customer.</p></div></div>
+  </div>
+</section>
+
+<section id="network-poc">
+  <div class="wrap">
+    <div class="eyebrow">Working POC · Capacity Broker</div>
+    <h2>See IntelliDelivery choose how an order should move.</h2>
+    <p class="section-lead">This browser POC simulates the decision layer that can sit between a merchant and multiple delivery options. Change the operating condition and IntelliDelivery re-scores owned fleet and external networks.</p>
+    <div class="adoption-demo">
+      <div class="poc-tabs"><button class="poc-tab active" data-broker="normal">Normal Capacity</button><button class="poc-tab" data-broker="peak">Peak 6:00 PM</button><button class="poc-tab" data-broker="long">Long Distance</button><button class="poc-tab" data-broker="sla">Priority SLA</button></div>
+      <div class="quote-grid">
+        <div class="quote-card selected" id="qOwn"><small>OWN FLEET</small><b id="ownScore">92 score</b><span id="ownMeta">$8.40 modeled cost · 34 min ETA</span></div>
+        <div class="quote-card" id="qUber"><small>UBER DIRECT · CONNECTOR</small><b id="uberScore">81 score</b><span id="uberMeta">External quote/API adapter · simulated</span></div>
+        <div class="quote-card" id="qDash"><small>DOORDASH DRIVE · CONNECTOR</small><b id="dashScore">78 score</b><span id="dashMeta">External quote/API adapter · simulated</span></div>
+      </div>
+      <div class="decision"><b id="brokerDecision">Decision: dispatch on owned fleet.</b> <span id="brokerReason">Capacity is available and batching this stop onto Route 14 has the best modeled cost/SLA score.</span></div>
+    </div>
+    <p class="source-note">POC provider scores and costs are illustrative simulation values—not live Uber, DoorDash or customer pricing. Production connectors require approved credentials and provider access.</p>
+  </div>
+</section>
+
+<section id="pipeline" class="pipeline">
+  <div class="wrap">
+    <div class="eyebrow">The delivery lifecycle</div>
+    <h2>One connected sequence, not seven disconnected tools.</h2>
+    <p class="section-lead">Every delivery moves through the same seven stages. IntelliDelivery keeps all of them visible in one place, so nothing falls through the gaps between order and doorstep.</p>
+
+    <!-- Pipeline Steps with Visual SVG Icons -->
+    <div class="pipeline-steps">
+      <div class="p-step">
+        <div class="p-icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        </div>
+        <div class="p-label">Order</div>
+        <div class="p-desc">Captured from any connected system</div>
+      </div>
+      <div class="p-step">
+        <div class="p-icon-wrap">
+          <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <div class="p-label">Dispatch</div>
+        <div class="p-desc">Matched to the right driver</div>
+      </div>
+      <div class="p-step">
+        <div class="p-icon-wrap">
+          <svg viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+        </div>
+        <div class="p-label">Route</div>
+        <div class="p-desc">Sequenced for efficiency</div>
+      </div>
+      <div class="p-step">
+        <div class="p-icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="p-label">Track</div>
+        <div class="p-desc">Followed in real time</div>
+      </div>
+      <div class="p-step">
+        <div class="p-icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div class="p-label">Deliver</div>
+        <div class="p-desc">Completed at the door</div>
+      </div>
+      <div class="p-step">
+        <div class="p-icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <div class="p-label">Verify</div>
+        <div class="p-desc">Confirmed with proof</div>
+      </div>
+      <div class="p-step">
+        <div class="p-icon-wrap">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </div>
+        <div class="p-label">Analyze</div>
+        <div class="p-desc">Turned into insight</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="optimize">
+  <div class="wrap two-col">
+    <div>
+      <div class="eyebrow">AI-Powered Optimization</div>
+      <h2>Routes and dispatch that adjust as fast as the day changes.</h2>
+      <p style="margin-bottom:24px;">Traffic shifts, orders get added, drivers run late. IntelliDelivery re-evaluates continuously instead of locking in a plan at 8&nbsp;a.m. and hoping it holds.</p>
+      
+      <!-- Optimization Vector Artwork -->
+      <div class="visual-frame">
+        <svg viewBox="0 0 340 160" width="100%" height="auto">
+          <rect width="340" height="160" fill="var(--panel)" rx="8"/>
+          <!-- Grid lines -->
+          <line x1="20" y1="40" x2="320" y2="40" stroke="var(--line)" stroke-width="1"/>
+          <line x1="20" y1="80" x2="320" y2="80" stroke="var(--line)" stroke-width="1"/>
+          <line x1="20" y1="120" x2="320" y2="120" stroke="var(--line)" stroke-width="1"/>
+          <!-- Original inefficient path -->
+          <path d="M 40,130 C 80,30 140,150 200,40 S 280,120 300,30" fill="none" stroke="var(--muted-dim)" stroke-width="2" stroke-dasharray="4"/>
+          <!-- Optimized route -->
+          <path d="M 40,130 C 90,90 150,70 210,45 S 260,50 300,30" fill="none" stroke="var(--route)" stroke-width="3"/>
+          <circle cx="210" cy="45" r="5" fill="var(--beacon)"/>
+          <text x="210" y="30" fill="var(--ink)" font-size="10" font-family="var(--mono)" text-anchor="middle">Dynamic Reroute Active</text>
+        </svg>
+      </div>
+    </div>
+    <div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-header-flex">
+            <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            <div class="card-icon">ROUTE OPTIMIZATION</div>
+          </div>
+          <h3>Intelligent routing</h3>
+          <p>Plans around delivery locations, driver availability, vehicle capacity, time windows, and historical performance — then recalculates as conditions change.</p>
+        </div>
+        <div class="card">
+          <div class="card-header-flex">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <div class="card-icon">DISPATCHING</div>
+          </div>
+          <h3>Automated assignment</h3>
+          <p>Recommends or assigns orders based on driver location, workload, and priority, while dispatchers keep full visibility to step in manually.</p>
+        </div>
+        <div class="card">
+          <div class="card-header-flex">
+            <svg viewBox="0 0 24 24"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <div class="card-icon">RE-OPTIMIZATION</div>
+          </div>
+          <h3>Adaptive orchestration</h3>
+          <p>Congestion, cancellations, and new priority orders trigger a revised sequence automatically — moving from static plans to live orchestration.</p>
+        </div>
+        <div class="card">
+          <div class="card-header-flex">
+            <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            <div class="card-icon">MULTI-STOP</div>
+          </div>
+          <h3>Complex routing</h3>
+          <p>Handles multiple pickups, hub-and-spoke networks, return pickups, and scheduled or on-demand deliveries in a single route.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tracking">
+  <div class="wrap">
+    <div class="eyebrow">Delivery Command Center</div>
+    <h2>Every order, driver, and route — one dashboard.</h2>
+    <p class="section-lead" style="margin-bottom:44px;">Operations teams get a live view of the entire network instead of switching between reports.</p>
+
+    <!-- Command Center Mock Visual -->
+    <div class="dash-mock">
+      <div class="dash-top">
+        <div class="active">Orders</div>
+        <div>Drivers</div>
+        <div>Routes</div>
+        <div>Customers</div>
+        <div>Performance</div>
+      </div>
+      <div class="dash-body">
+        <div class="dash-metric"><div class="m-label">Active Deliveries</div><div class="m-val">184</div></div>
+        <div class="dash-metric"><div class="m-label">On-Time Rate</div><div class="m-val up">96.2%</div></div>
+        <div class="dash-metric"><div class="m-label">Drivers Available</div><div class="m-val">27</div></div>
+        <div class="dash-metric"><div class="m-label">Exceptions</div><div class="m-val warn">3</div></div>
+      </div>
+    </div>
+
+    <div class="card-grid" style="margin-top:24px;">
+      <div class="card">
+        <div class="card-header-flex">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <div class="card-icon">PREDICTIVE ETA</div>
+        </div>
+        <h3>ETAs that stay accurate</h3>
+        <p>Calculated from driver position, route sequence, distance, and historical delivery duration — and updated continuously as the delivery progresses.</p>
+      </div>
+      <div class="card">
+        <div class="card-header-flex">
+          <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <div class="card-icon">EXCEPTION MANAGEMENT</div>
+        </div>
+        <h3>Problems surface immediately</h3>
+        <p>Unavailable customers, incorrect addresses, refused deliveries, and vehicle issues become visible to dispatch and customer service the moment they happen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="customer">
+  <div class="wrap two-col">
+    <div>
+      <div class="eyebrow">Customer Experience</div>
+      <h2>Keep customers informed without a single phone call.</h2>
+      <p>Notifications and secure tracking let customers follow their order from confirmation to completion, on their own terms.</p>
+      
+      <!-- Proof of Delivery Visual Graphic -->
+      <div class="visual-frame" style="margin-top: 24px;">
+        <svg viewBox="0 0 280 120" width="100%" height="auto">
+          <rect width="280" height="120" fill="var(--panel)" rx="6" stroke="var(--line-strong)"/>
+          <path d="M 30,70 Q 60,30 90,60 T 150,50" fill="none" stroke="var(--route)" stroke-width="2"/>
+          <circle cx="210" cy="50" r="18" fill="rgba(95,217,164,0.15)" stroke="var(--ok)" stroke-width="2"/>
+          <path d="M 202,50 L 208,56 L 218,44" fill="none" stroke="var(--ok)" stroke-width="2"/>
+          <text x="140" y="100" fill="var(--muted)" font-size="11" font-family="var(--mono)" text-anchor="middle">Digital Signature &amp; Photo Verified</text>
+        </svg>
+      </div>
+
+      <ul class="tag-list">
+        <li>Order confirmed</li>
+        <li>Driver assigned</li>
+        <li>Order dispatched</li>
+        <li>Delivery approaching</li>
+        <li>Delivery completed</li>
+      </ul>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:20px;">
+        <div class="card-header-flex">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M16 13H8"/><path d="M16 17H8"/><polyline points="10 9 9 9 8 9"/></svg>
+          <div class="card-icon">ELECTRONIC PROOF OF DELIVERY</div>
+        </div>
+        <h3>A permanent record, every time</h3>
+        <p>Signature, delivery photo, GPS location, timestamp, and driver ID are captured at the door and stored for auditing, disputes, and support — no paperwork required.</p>
+      </div>
+      <div class="chat-mock">
+        <div class="chat-row user"><div class="chat-bubble">Which deliveries are currently delayed?</div></div>
+        <div class="chat-row ai"><div class="chat-bubble">3 deliveries on Route-14 are running 12–18 min behind due to traffic on Route 50. Dispatch has been notified.</div></div>
+        <div class="chat-row user"><div class="chat-bubble">What caused most failed deliveries this week?</div></div>
+        <div class="chat-row ai"><div class="chat-bubble">62% customer unavailable, 21% incorrect address, 17% access issues.</div></div>
+      </div>
+      <p style="font-size:12.5px; margin-top:10px; color:var(--muted-dim);">The IntelliDelivery AI assistant — ask operational questions in plain language instead of building a report.</p>
+    </div>
+  </div>
+</section>
+
+<section id="drivers">
+  <div class="wrap two-col">
+    <div>
+      <div class="eyebrow">Driver Mobile App</div>
+      <h2>Everything a driver needs, in one pocket.</h2>
+      <p style="margin-bottom: 24px;">Delivery personnel manage their entire workload from a single mobile app — no separate tools for navigation, status, and reporting.</p>
+      
+      <!-- Driver App Mock Graphics -->
+      <div class="app-mock">
+        <div class="app-header">
+          <span>STOP 3 OF 8</span>
+          <span style="color:var(--ok)">● ONLINE</span>
+        </div>
+        <div class="app-card">
+          <div class="app-card-title">1049 Park Heights Ave</div>
+          <div class="app-card-sub">Package #88492 • Signature Required</div>
+          <button class="app-btn" id="startDriverNav" type="button" aria-controls="driverNavPanel" aria-expanded="false">
+            <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+            <span id="driverNavBtnText">Start Navigation</span>
+          </button>
+          <div id="driverNavPanel" style="display:none;margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg-deep);">
+            <div style="font-family:var(--mono);font-size:10px;color:var(--ok);margin-bottom:6px;">● GPS ACTIVE · ROUTE GUIDANCE</div>
+            <div id="driverNavInstruction" style="font-weight:600;font-size:13px;color:var(--ink);">Head northwest toward Park Heights Ave</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:4px;"><span id="driverNavDistance">2.8 mi</span> · <span id="driverNavEta">8 min</span> to Stop 3</div>
+            <div style="height:5px;background:var(--line);border-radius:999px;margin-top:10px;overflow:hidden;"><div id="driverNavProgress" style="height:100%;width:4%;background:var(--route);transition:width .6s ease;"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <ul class="tag-list">
+      <li>Delivery queue with live priorities</li>
+      <li>One-tap navigation to the next stop</li>
+      <li>Status updates through the full delivery workflow</li>
+      <li>In-app customer contact, when business rules allow it</li>
+      <li>Proof of delivery capture — signature, photo, notes, location</li>
+      <li>Exception reporting the moment something goes wrong</li>
+      <li>Online / offline availability toggle</li>
+    </ul>
+  </div>
+</section>
+
+<section id="ecosystem">
+  <div class="wrap">
+    <div class="eyebrow">IntelliDelivery + IntelliCommerce</div>
+    <h2>The delivery intelligence layer for your entire commerce stack.</h2>
+    <p class="section-lead">IntelliDelivery runs on its own — or as the fulfillment and delivery layer beneath IntelliCommerce, IntelliSoft's multi-warehouse eCommerce platform. Together, they connect the moment an order is placed to the moment it's confirmed delivered.</p>
+
+    <!-- Architecture Flow Visual with Icons -->
+    <div class="flow">
+      <div class="flow-node">
+        <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/></svg>
+        Customer Order
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node">
+        <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        Inventory Selection
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        Store / Warehouse
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        AI Driver Assignment
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node">
+        <svg viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+        Route Optimization
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/></svg>
+        Real-Time Tracking
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node">
+        <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/></svg>
+        Proof of Delivery
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node" style="border-color:var(--route); color:var(--route);">
+        <svg viewBox="0 0 24 24" style="stroke:var(--route)"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        Delivery Analytics
+      </div>
+    </div>
+
+    <div class="card-grid" style="margin-top:44px;">
+      <div class="card">
+        <div class="card-header-flex">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <div class="card-icon">FULFILLMENT LOGIC</div>
+        </div>
+        <h3>Right order, right location</h3>
+        <p>When integrated with eCommerce and inventory systems, IntelliDelivery helps determine the best fulfillment point based on product availability, customer distance, and capacity.</p>
+      </div>
+      <div class="card">
+        <div class="card-header-flex">
+          <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <div class="card-icon">INTEGRATION</div>
+        </div>
+        <h3>Fits your existing stack</h3>
+        <p>REST APIs, webhooks, event-driven interfaces, and batch integration connect to your OMS, WMS, ERP, CRM, payment, and mapping systems — no rip-and-replace required.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="poc">
+  <div class="wrap">
+    <div class="eyebrow">Interactive POC</div>
+    <h2>Delivery Operations Control Tower</h2>
+    <p class="section-lead">Explore a representative enterprise operations view. Switch scenarios to see how IntelliDelivery™ surfaces service risk, dispatch decisions, ETA changes, and AI-assisted recommendations.</p>
+    <div class="poc-shell">
+      <div class="poc-top"><div class="poc-title">LIVE OPERATIONS · DEMO ENVIRONMENT</div><div class="poc-actions"><button class="poc-btn active" data-scenario="normal">Normal</button><button class="poc-btn" data-scenario="traffic">Traffic Delay</button><button class="poc-btn" data-scenario="priority">Priority Order</button></div></div>
+      <div class="poc-grid">
+        <div class="poc-main">
+          <div class="kpis"><div class="kpi"><b id="kOrders">248</b><span>Orders today</span></div><div class="kpi"><b id="kOnTime">96.8%</b><span>On-time</span></div><div class="kpi"><b id="kDrivers">42</b><span>Active drivers</span></div><div class="kpi"><b id="kRisk">7</b><span>At risk</span></div></div>
+          <div class="map-poc"><div class="route-line"></div><span class="stop s1"></span><span class="stop s2"></span><span class="stop s3"></span><span class="stop s4 warn" id="riskStop"></span><span class="stop s5"></span><div class="vehicle" id="vehicle">●</div><div class="map-label" id="mapLabel">Route 17A · 5 stops · ETA 3:42 PM</div></div>
+        </div>
+        <aside class="poc-side">
+          <div class="feed">
+            <div class="event"><strong>Route 17A <small class="good" id="routeState">ON TRACK</small></strong><p id="routeMsg">Driver is 4 minutes ahead of planned sequence.</p></div>
+            <div class="event"><strong>Order #ID-18427 <small id="orderEta">ETA 3:18 PM</small></strong><p id="orderMsg">Customer notification queued for arrival window.</p></div>
+            <div class="event"><strong>Exception Queue <small class="risk" id="exceptionCount">7 OPEN</small></strong><p id="exceptionMsg">2 address issues · 3 timing risks · 2 customer changes.</p></div>
+          </div>
+          <div class="ai-box"><b>IntelliDelivery AI Assistant</b><p id="aiAdvice">Operations are stable. Recommend keeping Route 17A sequence unchanged and pre-alerting Stop 4 at 3:22 PM.</p></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="industries">
+  <div class="wrap">
+    <div class="eyebrow">Built for how you deliver</div>
+    <h2>One platform, tuned to your industry.</h2>
+    <div class="industry-grid">
+      <div class="industry">
+        <div class="industry-icon-wrap"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg></div>
+        <h3>Retail &amp; eCommerce</h3>
+        <p>Same-day and scheduled delivery across stores, warehouses, and customers.</p>
+      </div>
+      <div class="industry">
+        <div class="industry-icon-wrap"><svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div>
+        <h3>Grocery</h3>
+        <p>High-volume local deliveries across multiple orders and delivery windows.</p>
+      </div>
+      <div class="industry">
+        <div class="industry-icon-wrap"><svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div>
+        <h3>Restaurants</h3>
+        <p>Coordinated prep, pickup, driver assignment, and customer notification.</p>
+      </div>
+      <div class="industry">
+        <div class="industry-icon-wrap"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+        <h3>Pharmacy &amp; Healthcare</h3>
+        <p>Controlled delivery workflows with electronic, auditable confirmation.</p>
+      </div>
+      <div class="industry">
+        <div class="industry-icon-wrap"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+        <h3>Courier &amp; Package</h3>
+        <p>Pickup-to-delivery operations at scale, across large customer bases.</p>
+      </div>
+      <div class="industry">
+        <div class="industry-icon-wrap"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+        <h3>Distribution</h3>
+        <p>Optimized delivery from warehouses and distribution centers outward.</p>
+      </div>
+      <div class="industry">
+        <div class="industry-icon-wrap"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+        <h3>Field Services</h3>
+        <p>Technician dispatch, equipment delivery, inspection, and installation.</p>
+      </div>
+      <div class="industry">
+        <div class="industry-icon-wrap"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <h3>Logistics Providers</h3>
+        <p>A connected network view across multiple clients and regions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="security">
+  <div class="wrap two-col">
+    <div>
+      <div class="eyebrow">Architecture &amp; Security</div>
+      <h2>Cloud-native, and built to be trusted with your data.</h2>
+      <p>IntelliDelivery scales from a local delivery operation to a distributed enterprise network — on AWS, Azure, or Google Cloud, with a microservices, event-driven architecture.</p>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-header-flex">
+          <svg viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+          <div class="card-icon">PLATFORM</div>
+        </div>
+        <h3>Cloud-native by design</h3>
+        <p>Containerized microservices, real-time data streaming, and relational and NoSQL databases support enterprise-scale delivery networks.</p>
+      </div>
+      <div class="card">
+        <div class="card-header-flex">
+          <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <div class="card-icon">SECURITY</div>
+        </div>
+        <h3>Privacy by design</h3>
+        <p>Role-based access control, encryption in transit and at rest, API security, audit logging, and configurable data retention keep customer and location data fully protected.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="border-bottom:none; padding-bottom:60px;">
+  <div class="wrap">
+    <div class="cta-band">
+      <div class="eyebrow" style="justify-content: center; margin-bottom: 12px;">Get Started</div>
+      <h2>Ready to orchestrate delivery and field operations end to end?</h2>
+      <p>See how IntelliDelivery™ can connect orders, dispatch, routes, drivers, customers, proof of delivery, exceptions, and AI-assisted operations across your enterprise.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/contact-us/">Request a Demo</a>
+        <a class="btn btn-ghost" href="/contact-us/">Talk to Our Team</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="https://unpkg.com/maplibre-gl@5.7.1/dist/maplibre-gl.js"></script>
+<script>
+(function(){
+  var el=document.getElementById('route14Map'); if(!el || !window.maplibregl) return;
+  var depot=[-77.306,38.846];
+  var stops=[[-77.315,38.858],[-77.342,38.868],[-77.374,38.879],[-77.407,38.887],[-77.331,38.838],[-77.361,38.845],[-77.395,38.851],[-77.428,38.866],[-77.289,38.875],[-77.323,38.892],[-77.356,38.905],[-77.389,38.918]];
+  var groups=[[0,1,2],[3,7,11],[4,5,6],[8,9,10]];
+  var colors=['#27d5ef','#8b7cff','#5fd9a4','#f2b35d'];
+  var map=new maplibregl.Map({container:'route14Map',center:[-77.36,38.88],zoom:10.8,attributionControl:true,style:{version:8,sources:{osm:{type:'raster',tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],tileSize:256,attribution:'© OpenStreetMap contributors'}},layers:[{id:'osm',type:'raster',source:'osm'}]}}); map.addControl(new maplibregl.NavigationControl({showCompass:false}),'bottom-right');
+  function lf(c){return {type:'Feature',properties:{},geometry:{type:'LineString',coordinates:c}}} function interp(a,b,t){return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]} function point(c,p){var n=c.length-1,x=p*n,i=Math.min(n-1,Math.floor(x));return interp(c[i],c[i+1],x-i)} function partial(c,p){if(p<=0)return[c[0],c[0]];if(p>=1)return c.slice();var n=c.length-1,x=p*n,i=Math.floor(x),o=c.slice(0,i+1);o.push(interp(c[i],c[Math.min(i+1,n)],x-i));return o}
+  function route(w){var q=w.map(function(c){return c.join(',')}).join(';');return fetch('https://router.project-osrm.org/route/v1/driving/'+q+'?overview=full&geometries=geojson').then(function(r){return r.json()}).then(function(d){return d.routes&&d.routes[0]?d.routes[0].geometry.coordinates:w}).catch(function(){return w})}
+  map.on('load',function(){Promise.all(groups.map(function(g){return route([depot].concat(g.map(function(i){return stops[i]}))) })).then(function(routes){var bounds=new maplibregl.LngLatBounds();routes.forEach(function(r,k){r.forEach(function(c){bounds.extend(c)});map.addSource('r'+k,{type:'geojson',data:lf(r)});map.addLayer({id:'remain'+k,type:'line',source:'r'+k,paint:{'line-color':colors[k],'line-width':4,'line-opacity':.32,'line-dasharray':[2,1.4]}});map.addSource('p'+k,{type:'geojson',data:lf([r[0],r[0]])});map.addLayer({id:'prog'+k,type:'line',source:'p'+k,paint:{'line-color':colors[k],'line-width':5,'line-opacity':1}})}); map.fitBounds(bounds,{padding:55,duration:0});
+    stops.forEach(function(c,i){var d=document.createElement('div');d.className='route14-stop '+((i===2||i===7)?'priority':(i===5||i===10)?'window':'normal');d.textContent=i+1;d.title='Delivery '+(i+1)+((i===2||i===7)?' · Priority SLA':'');new maplibregl.Marker({element:d,anchor:'center'}).setLngLat(c).addTo(map)}); var dh=document.createElement('div');dh.className='route14-stop start';dh.textContent='H';dh.title='Dispatch hub';new maplibregl.Marker({element:dh}).setLngLat(depot).addTo(map);
+    var vehicles=routes.map(function(r,k){var v=document.createElement('div');v.className='route14-vehicle'+(k?' v2':'');v.style.background=colors[k];v.innerHTML='➤';return new maplibregl.Marker({element:v,anchor:'center'}).setLngLat(r[0]).addTo(map)}); var t0=performance.now(),dur=52000,status=document.getElementById('route14Status'),eff=document.getElementById('route14Efficiency'),bar=document.getElementById('route14EffBar'),del=document.getElementById('route14Delivered'),rem=document.getElementById('route14Remaining'),prog=document.getElementById('route14Progress'),eta=document.getElementById('route14Eta'),sav=document.getElementById('route14Savings');status.textContent='LIVE · 4 VEHICLES · 12 ORDERS';
+    function anim(now){var base=((now-t0)%dur)/dur,done=0,sum=0;routes.forEach(function(r,k){var p=Math.min(1,Math.max(0,(base-k*.035)*1.13));sum+=p;vehicles[k].setLngLat(point(r,p));map.getSource('p'+k).setData(lf(partial(r,p)));done+=Math.min(3,Math.floor(p*3.15))});var overall=Math.round(sum/routes.length*100);del.textContent=done+' / 12 delivered';rem.textContent=(12-done)+' remaining';prog.textContent=overall+'%';var e=overall<10?68:Math.min(96,86+Math.round(overall/10));eff.textContent=e+'%';bar.style.width=e+'%';sav.textContent=overall<10?'POC · awaiting optimization':'POC · 27.8% fewer planned miles';eta.textContent=overall<45?'6:42 PM':overall<80?'6:31 PM':'6:24 PM';requestAnimationFrame(anim)} requestAnimationFrame(anim);
+  })});
+  var btn=document.getElementById('optimizeNetwork'); if(btn)btn.addEventListener('click',function(){btn.textContent='NETWORK OPTIMIZED ✓';document.getElementById('simVehicles').textContent='4';document.getElementById('simMiles').textContent='91 mi';document.getElementById('simTime').textContent='4.7 hr';document.getElementById('simRisk').textContent='0';document.getElementById('route14Efficiency').textContent='94%';document.getElementById('route14EffBar').style.width='94%';document.getElementById('route14Savings').textContent='POC · 27.8% fewer planned miles'});
+})();
+</script>
+
+<script>
+  document.addEventListener('click', function(e){
+    var link = e.target.closest('a[href^="#"]');
+    if(!link) return;
+    var id = link.getAttribute('href').slice(1);
+    var target = document.getElementById(id);
+    if(target){
+      e.preventDefault();
+      target.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  });
+
+  var scenarios={
+    normal:{orders:'248',onTime:'96.8%',drivers:'42',risk:'7',label:'Route 17A · 5 stops · ETA 3:42 PM',state:'ON TRACK',route:'Driver is 4 minutes ahead of planned sequence.',eta:'ETA 3:18 PM',order:'Customer notification queued for arrival window.',exc:'7 OPEN',excmsg:'2 address issues · 3 timing risks · 2 customer changes.',ai:'Operations are stable. Recommend keeping Route 17A sequence unchanged and pre-alerting Stop 4 at 3:22 PM.',left:'45%',top:'40%'},
+    traffic:{orders:'251',onTime:'91.4%',drivers:'42',risk:'18',label:'Route 17A · traffic disruption · +14 min',state:'AT RISK',route:'Congestion detected ahead; current sequence will miss Stop 4 window.',eta:'ETA 3:32 PM',order:'ETA changed by +14 minutes; customer alert recommended.',exc:'18 OPEN',excmsg:'9 timing risks · 4 address issues · 5 customer changes.',ai:'Re-sequence Stops 3 and 4, shift Order #ID-18427 to Driver 28, and notify three customers of revised ETAs.',left:'52%',top:'36%'},
+    priority:{orders:'252',onTime:'95.9%',drivers:'43',risk:'9',label:'Priority medical order inserted · route recalculated',state:'RE-OPTIMIZED',route:'New priority stop inserted with minimal impact to committed windows.',eta:'ETA 3:11 PM',order:'Priority handling active; signature and GPS proof required.',exc:'9 OPEN',excmsg:'Priority order accepted · 8 other exceptions remain.',ai:'Assign priority order to Driver 17, insert before Stop 4, preserve cold-chain handling flag, and require electronic proof of delivery.',left:'60%',top:'33%'}
+  };
+  document.querySelectorAll('.poc-btn').forEach(function(btn){btn.addEventListener('click',function(){document.querySelectorAll('.poc-btn').forEach(function(b){b.classList.remove('active')});btn.classList.add('active');var x=scenarios[btn.dataset.scenario];document.getElementById('kOrders').textContent=x.orders;document.getElementById('kOnTime').textContent=x.onTime;document.getElementById('kDrivers').textContent=x.drivers;document.getElementById('kRisk').textContent=x.risk;document.getElementById('mapLabel').textContent=x.label;document.getElementById('routeState').textContent=x.state;document.getElementById('routeState').className=btn.dataset.scenario==='traffic'?'risk':'good';document.getElementById('routeMsg').textContent=x.route;document.getElementById('orderEta').textContent=x.eta;document.getElementById('orderMsg').textContent=x.order;document.getElementById('exceptionCount').textContent=x.exc;document.getElementById('exceptionMsg').textContent=x.excmsg;document.getElementById('aiAdvice').textContent=x.ai;document.getElementById('vehicle').style.left=x.left;document.getElementById('vehicle').style.top=x.top;});});
+
+</script>
+
+<script>
+(function(){
+ const states={
+  normal:{own:['92 score','$8.40 modeled cost · 34 min ETA'],uber:['81 score','External quote/API adapter · simulated'],dash:['78 score','External quote/API adapter · simulated'],pick:'qOwn',d:'Decision: dispatch on owned fleet.',r:'Capacity is available and batching this stop onto Route 14 has the best modeled cost/SLA score.'},
+  peak:{own:['61 score','Fleet utilization 97% · SLA risk'],uber:['90 score','Modeled overflow option · 29 min ETA'],dash:['86 score','Modeled overflow option · 33 min ETA'],pick:'qUber',d:'Decision: broker overflow to external capacity.',r:'Peak utilization makes another owned-fleet stop risky; the simulated provider score protects the delivery window.'},
+  long:{own:['68 score','41 mi dedicated route · empty-return risk'],uber:['72 score','Modeled on-demand option'],dash:['70 score','Modeled on-demand option'],pick:'qOwn',d:'Decision: hold briefly and corridor-batch.',r:'IntelliDelivery searches for compatible orders along the corridor before committing a long dedicated trip; external capacity remains a fallback.'},
+  sla:{own:['74 score','Driver 18 min away'],uber:['94 score','Modeled fastest eligible option'],dash:['88 score','Modeled alternate option'],pick:'qUber',d:'Decision: prioritize SLA over lowest cost.',r:'The priority order is scored for fastest feasible fulfillment; orchestration policy can pay more when service risk outweighs savings.'}
+ };
+ document.querySelectorAll('[data-broker]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-broker]').forEach(x=>x.classList.remove('active'));b.classList.add('active');let x=states[b.dataset.broker];document.getElementById('ownScore').textContent=x.own[0];document.getElementById('ownMeta').textContent=x.own[1];document.getElementById('uberScore').textContent=x.uber[0];document.getElementById('uberMeta').textContent=x.uber[1];document.getElementById('dashScore').textContent=x.dash[0];document.getElementById('dashMeta').textContent=x.dash[1];['qOwn','qUber','qDash'].forEach(id=>document.getElementById(id).classList.toggle('selected',id===x.pick));document.getElementById('brokerDecision').textContent=x.d;document.getElementById('brokerReason').textContent=x.r;}));
+})();
+</script>
+
+
+<script>
+(function(){
+  var btn=document.getElementById('startDriverNav'), panel=document.getElementById('driverNavPanel');
+  if(!btn||!panel) return;
+  var timer=null, step=0;
+  var instructions=['Head northwest toward Park Heights Ave','Turn right onto Fairfax Blvd','Continue straight for 1.4 mi','Keep left at the fork','Destination is on your right'];
+  btn.addEventListener('click',function(){
+    var active=panel.style.display!=='none';
+    if(active){ panel.style.display='none'; btn.setAttribute('aria-expanded','false'); document.getElementById('driverNavBtnText').textContent='Start Navigation'; if(timer) clearInterval(timer); return; }
+    panel.style.display='block'; btn.setAttribute('aria-expanded','true'); document.getElementById('driverNavBtnText').textContent='Navigation Active'; step=0;
+    if(timer) clearInterval(timer);
+    timer=setInterval(function(){ step++; var pct=Math.min(100,4+step*12); document.getElementById('driverNavProgress').style.width=pct+'%'; document.getElementById('driverNavDistance').textContent=Math.max(0.1,2.8-step*.34).toFixed(1)+' mi'; document.getElementById('driverNavEta').textContent=Math.max(1,8-step)+' min'; document.getElementById('driverNavInstruction').textContent=instructions[Math.min(instructions.length-1,Math.floor(step/2))]; if(pct>=100){clearInterval(timer);document.getElementById('driverNavInstruction').textContent='Arrived at Stop 3 · capture proof of delivery';document.getElementById('driverNavBtnText').textContent='Arrived';}
+    },1200);
+  });
+})();
+</script>
+
+
+<is-footer><template shadowrootmode="open"><style>:host{all:initial;display:block;font-family:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:15px;line-height:1.5;color:#dfe8ee;-webkit-font-smoothing:antialiased}*{box-sizing:border-box}a{color:inherit;text-decoration:none}ul{list-style:none;margin:0;padding:0}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}:focus-visible{outline:2px solid #5cc8d2;outline-offset:2px;border-radius:4px}.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;color:#14222c;padding:8px 14px;z-index:9}.bar{background:#14222c;border-bottom:1px solid #26394680}.in{max-width:1320px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;gap:12px}.logo{display:block;flex:none}.logo img{display:block;height:40px;width:auto}nav.main{margin-left:auto;height:100%}.menu{display:flex;height:100%;align-items:center;gap:2px}.menu>li{height:100%;display:flex;align-items:center}.menu>li>a{display:flex;align-items:center;height:100%;padding:0 12px;font-weight:550;font-size:14.5px;white-space:nowrap;border-bottom:3px solid transparent;border-top:3px solid transparent}.menu>li:hover>a,.menu>li.open>a{color:#fff;background:#1c2e3a}.menu>li>a[aria-current]{border-bottom-color:#5cc8d2;color:#fff}.tg{width:24px;height:36px;margin-left:-12px;display:grid;place-items:center;opacity:.7}.tg:hover{opacity:1}.tg svg{width:10px}.cta{background:#5cc8d2;color:#0d1b24!important;height:auto!important;padding:9px 16px!important;border-radius:7px;border:0!important;margin-left:8px}.menu>li:hover>a.cta{background:#7bd6de}.ic{width:40px;height:40px;display:grid;place-items:center;border-radius:7px}.ic:hover{background:#1c2e3a}.ic svg{width:19px}.panel{position:absolute;top:68px;left:0;right:0;background:#182834;border-bottom:1px solid #2b4050;box-shadow:0 22px 40px #0006;visibility:hidden;opacity:0;transition:opacity .14s;z-index:5;max-height:calc(100vh - 68px);overflow:auto}.wrap{position:relative}.menu>li:hover .panel,.menu>li.open .panel{visibility:visible;opacity:1}.pin{max-width:1320px;margin:0 auto;padding:26px 24px 30px;display:grid;grid-template-columns:210px 1fr;gap:34px}.pin h2{font-size:21px;line-height:1.25;margin:0 0 8px;color:#fff;font-weight:650;letter-spacing:-.01em}.all{color:#7bd6de;font-weight:600;font-size:14px}.all:hover{text-decoration:underline}.cols{columns:4;column-gap:22px}.cols.few{columns:2;max-width:560px}.cols li{break-inside:avoid}.cols a{display:block;padding:7px 10px;margin-left:-10px;border-radius:6px;font-size:14.5px;color:#cfdbe3}.cols a:hover{background:#243845;color:#fff}.cols a[aria-current]{color:#7bd6de}.grp{display:grid;grid-template-columns:1fr 2.6fr;gap:34px}.grp h3{margin:0 0 8px;font-size:14px;color:#fff}.grp h3 a:hover{text-decoration:underline}.grp>div:first-child .cols{columns:1}.grp .cols{columns:3}.burger,.drawer{display:none}.drawer{position:absolute;left:0;right:0;top:68px;background:#14222c;max-height:calc(100dvh - 68px);overflow:auto;padding:8px 20px 28px;border-top:1px solid #26394a;box-shadow:0 22px 40px #0006;z-index:6}.drawer details{border-bottom:1px solid #26394a}.drawer summary,.drawer .solo{display:block;padding:14px 4px;font-size:17px;font-weight:600;cursor:pointer;list-style:none}.drawer .solo{border-bottom:1px solid #26394a}.drawer summary::-webkit-details-marker{display:none}.drawer summary:after{content:"+";float:right;font-weight:400;opacity:.7}.drawer details[open]>summary:after{content:"–"}.drawer details details{margin-left:12px;border:0}.drawer details details summary{font-size:15.5px;padding:10px 4px}.drawer li a{display:block;padding:10px 12px;color:#cfdbe3}@media(max-width:1180px){nav.main{display:none}.burger{display:grid;margin-left:auto;width:44px;height:44px;place-items:center}.burger svg{width:24px}.search{margin-left:0}.wrap.dopen .drawer{display:block}.ic.search{order:3}}@media(max-width:1280px) and (min-width:1181px){.menu>li>a{padding:0 9px;font-size:14px}}@media(max-width:560px){.in{padding:0 14px}.logo img{height:34px}}.foot{background:#14222c;color:#b9c8d2;font-size:14.5px}.fin{max-width:1320px;margin:0 auto;padding:52px 24px 30px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:34px}.fin img{height:44px;display:block;margin-bottom:16px}.fin h2{margin:0 0 12px;color:#fff;font-size:15px;font-weight:650}.fin li a{display:block;padding:5px 0}.fin a:hover{color:#fff;text-decoration:underline}.fin address{font-style:normal;line-height:1.7}.k{color:#8fa3b0;display:block;font-size:13px;margin-top:10px}.base{border-top:1px solid #263946}.base>div{max-width:1320px;margin:0 auto;padding:18px 24px;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;font-size:13.5px;color:#9fb1bd}.base a{margin-left:18px}.base a:hover{color:#fff}@media(max-width:1000px){.fin{grid-template-columns:1fr 1fr}}@media(max-width:560px){.fin{grid-template-columns:1fr;padding:38px 20px 24px}.base a:first-child{margin-left:0}}@media(prefers-reduced-motion:reduce){.panel{transition:none}}@media print{:host{display:none}}</style><footer class="foot"><div class="fin"><div><img src="/assets/img/logo.webp" width="185" height="44" alt="Intellisoft Technologies" loading="lazy"><address>Intellisoft Technologies, Inc.<br>3615 Chain Bridge Road, Suite D<br>Fairfax, VA 22030</address></div>
+<div><h2>Services</h2><ul><li><a href="/services/enterprise-ai-services/">Enterprise AI Services</a></li><li><a href="/services/federal-services/">Federal Services</a></li><li><a href="/services/cloud-professional-services/">Cloud Professional Services</a></li><li><a href="/services/cybersecurity-services/">Cybersecurity Services</a></li><li><a href="/services/geo-services/">Geo Services</a></li><li><a href="/services/">All services</a></li></ul></div>
+<div><h2>Products</h2><ul><li><a href="/products/intellisoft-arctic/">Intellisoft Arctic</a></li><li><a href="/products/intelligaurd/">IntelliGuard</a></li><li><a href="/products/intelliextract/">IntelliExtract</a></li><li><a href="/products/intellidocs/">IntelliDocs</a></li><li><a href="/products/intellitax/">IntelliTax</a></li><li><a href="/products/">All products</a></li></ul></div>
+<div><h2>Company</h2><ul><li><a href="/home/about/">About</a></li><li><a href="/home/certifications/">Certifications</a></li><li><a href="/case-studies/">Case studies</a></li><li><a href="/jobs/">Jobs</a></li><li><a href="/home/vendors/">Vendors</a></li><li><a href="/white-papers/">Insights</a></li></ul></div>
+<div><h2>Contact</h2><a href="tel:+17039429358">703-942-9358</a><br>Fax 888-487-7801<span class="k">Sales</span><a href="mailto:sales@intellisoft-tech.com">sales@intellisoft-tech.com</a><span class="k">Federal bids</span><a href="mailto:fedbids@intellisoft-tech.com">fedbids@intellisoft-tech.com</a><span class="k">General</span><a href="mailto:info@intellisoft-tech.com">info@intellisoft-tech.com</a></div></div>
+<div class="base"><div><span>© 1995–2026 Intellisoft Technologies, Inc.</span><span><a href="https://www.linkedin.com/company/intellisoft-tech" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/IntellisoftTechnologies/" rel="noopener">Facebook</a></span></div></div></footer></template></is-footer></body></html>

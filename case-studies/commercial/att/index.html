@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AT&amp;T Mobility Case Study | Intellisoft Technologies</title><meta name="description" content="See how Intellisoft Technologies supported AT&amp;T Mobility with enterprise quality engineering, test automation, release governance, and global delivery for…"><link rel="canonical" href="https://w3.intellisoft-tech.com/case-studies/commercial/att/"><meta property="og:type" content="website"><meta property="og:site_name" content="Intellisoft Technologies"><meta property="og:title" content="AT&amp;T Mobility Case Study | Intellisoft Technologies"><meta property="og:description" content="See how Intellisoft Technologies supported AT&amp;T Mobility with enterprise quality engineering, test automation, release governance, and global delivery for…"><meta property="og:url" content="https://w3.intellisoft-tech.com/case-studies/commercial/att/"><meta property="og:image" content="https://w3.intellisoft-tech.com/assets/icon-512.png"><meta name="theme-color" content="#14222c"><link rel="icon" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+  <style>
+   :root{
+    --navy:#071b34;
+    --navy2:#0b2d50;
+    --blue:#009fdb;
+    --blue2:#31c3f3;
+    --ink:#10243a;
+    --text:#4b5f73;
+    --muted:#6e8092;
+    --bg:#f5f9fc;
+    --line:#dce7ef;
+    --white:#fff;
+    --shadow:0 20px 60px rgba(6,32,59,.12);
+    --radius:22px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    color:var(--ink);
+    background:#fff;
+    line-height:1.65;
+  }
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  .wrap{width:min(1160px,calc(100% - 40px));margin:0 auto}
+
+  .hero{
+    min-height:720px;
+    position:relative;
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+    background:
+      linear-gradient(90deg,rgba(4,24,46,.96) 0%,rgba(4,24,46,.90) 44%,rgba(4,24,46,.48) 72%,rgba(4,24,46,.28) 100%),
+      url("https://investors.att.com/~/media/Images/A/ATT-IR-V2/content-images/presentation-112024.png?h=730&iar=0&w=790") center/cover no-repeat;
+  }
+  .hero:after{
+    content:"";
+    position:absolute;inset:auto -10% -220px auto;width:560px;height:560px;border-radius:50%;
+    border:1px solid rgba(49,195,243,.25);box-shadow:0 0 0 90px rgba(49,195,243,.05),0 0 0 180px rgba(49,195,243,.035);
+  }
+  .hero-inner{position:relative;z-index:2;max-width:780px;padding:96px 0}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:8px 13px;border:1px solid rgba(255,255,255,.22);border-radius:999px;
+    color:#d9f6ff;background:rgba(255,255,255,.07);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    backdrop-filter:blur(8px)
+  }
+  .eyebrow:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue2);box-shadow:0 0 0 5px rgba(49,195,243,.14)}
+  .hero h1{font-size:clamp(46px,6vw,82px);line-height:1.02;letter-spacing:-.045em;color:#fff;margin:24px 0 18px}
+  .hero h1 span{color:#60d9ff}
+  .hero p{font-size:clamp(18px,2vw,22px);color:#d8e8f5;max-width:720px;margin:0 0 34px}
+  .actions{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;
+    font-weight:750;border-radius:11px;padding:14px 20px;border:1px solid transparent;transition:.2s ease;cursor:pointer
+  }
+  .btn-primary{background:var(--blue);color:#fff;box-shadow:0 12px 30px rgba(0,159,219,.25)}
+  .btn-primary:hover{transform:translateY(-2px);background:#04a9e7}
+  .btn-secondary{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28);color:#fff}
+  .btn-secondary:hover{background:rgba(255,255,255,.14)}
+
+  .quickbar{position:relative;z-index:4;margin-top:-58px}
+  .quickgrid{
+    display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:18px;box-shadow:var(--shadow);
+    overflow:hidden;border:1px solid rgba(221,233,242,.8)
+  }
+  .quick{padding:25px 27px;border-right:1px solid var(--line)}
+  .quick:last-child{border-right:0}
+  .quick b{display:block;font-size:14px;color:var(--blue);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+  .quick span{font-size:17px;font-weight:750;color:var(--ink)}
+
+  section{padding:92px 0}
+  .soft{background:var(--bg)}
+  .kicker{font-size:13px;color:var(--blue);font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+  h2{font-size:clamp(34px,4.3vw,56px);line-height:1.08;letter-spacing:-.035em;margin:0 0 22px}
+  h3{font-size:22px;line-height:1.25;margin:0 0 11px}
+  .lead{font-size:19px;color:var(--text);max-width:800px;margin:0}
+  .two{display:grid;grid-template-columns:1.05fr .95fr;gap:65px;align-items:center}
+  .photo{
+    min-height:500px;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);position:relative;background:#cfe8f5
+  }
+  .photo img{width:100%;height:100%;min-height:500px;object-fit:cover}
+  .photo-cap{
+    position:absolute;left:22px;right:22px;bottom:22px;padding:18px 20px;border-radius:14px;
+    background:rgba(5,28,51,.84);backdrop-filter:blur(10px);color:#fff
+  }
+  .photo-cap b{display:block;margin-bottom:2px}.photo-cap span{font-size:14px;color:#d7ebf7}
+  .checklist{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+  .check{padding:14px 15px;border:1px solid var(--line);border-radius:12px;background:#fff;font-weight:650}
+  .check:before{content:"✓";color:var(--blue);font-weight:900;margin-right:9px}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:38px}
+  .card{
+    padding:28px;border:1px solid var(--line);border-radius:18px;background:#fff;transition:.2s ease;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:0 18px 42px rgba(10,42,72,.09)}
+  .num{
+    width:42px;height:42px;border-radius:12px;background:#e7f7fd;color:#007da8;display:grid;place-items:center;
+    font-weight:850;margin-bottom:20px
+  }
+  .card p{margin:0;color:var(--text)}
+
+  .band{
+    padding:86px 0;background:linear-gradient(135deg,#061a31,#0c365d);color:#fff;position:relative;overflow:hidden
+  }
+  .band:before{
+    content:"";position:absolute;width:440px;height:440px;right:-110px;top:-180px;border-radius:50%;
+    background:radial-gradient(circle,rgba(49,195,243,.28),rgba(49,195,243,0) 68%)
+  }
+  .band .kicker{color:#62ddff}.band h2{color:#fff}.band .lead{color:#d7e7f4}
+  .flow{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:36px}
+  .step{position:relative;padding:21px 15px;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:rgba(255,255,255,.06);text-align:center;font-weight:700}
+  .step:not(:last-child):after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:#62ddff;z-index:2}
+
+  .impact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+  .impact{
+    background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;
+    box-shadow:0 10px 32px rgba(10,42,72,.05)
+  }
+  .impact .icon{font-size:25px;margin-bottom:16px}
+  .impact p{margin:0;color:var(--text)}
+
+  .quote{
+    border-radius:22px;background:linear-gradient(135deg,#e9f8fe,#f8fcff);border:1px solid #cdeaf6;padding:40px;
+    display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start
+  }
+  .quote-mark{font-size:68px;line-height:.9;color:var(--blue);font-family:Georgia,serif}
+  .quote p{font-size:24px;line-height:1.45;margin:0;color:#17344e;font-weight:650}
+
+  .cta{
+    padding:84px 0;background:#fff
+  }
+  .cta-box{
+    border-radius:24px;padding:55px;background:
+      linear-gradient(120deg,rgba(4,25,48,.97),rgba(9,66,104,.92)),
+      radial-gradient(circle at 80% 20%,#11b7ef,transparent 32%);
+    color:#fff;display:flex;justify-content:space-between;align-items:center;gap:35px;box-shadow:var(--shadow)
+  }
+  .cta-box h2{font-size:clamp(32px,4vw,48px);margin-bottom:12px}
+  .cta-box p{margin:0;color:#dcebf5;max-width:650px;font-size:18px}
+  .cta-actions{display:flex;gap:12px;flex-wrap:wrap;min-width:max-content}
+
+  .disclaimer{font-size:12px;color:#8191a0;margin-top:24px}
+  @media(max-width:900px){
+    .hero{min-height:660px;background-position:64% center}
+    .quickgrid{grid-template-columns:1fr 1fr}.quick:nth-child(2){border-right:0}.quick:nth-child(-n+2){border-bottom:1px solid var(--line)}
+    .two{grid-template-columns:1fr;gap:36px}.cards,.impact-grid{grid-template-columns:1fr 1fr}.flow{grid-template-columns:repeat(3,1fr)}
+    .cta-box{display:block}.cta-actions{margin-top:25px}
+  }
+  @media(max-width:620px){
+    .wrap{width:min(100% - 26px,1160px)}
+    .hero-inner{padding:75px 0 105px}.quickbar{margin-top:-38px}
+    .quickgrid,.cards,.impact-grid{grid-template-columns:1fr}.quick{border-right:0!important;border-bottom:1px solid var(--line)}.quick:last-child{border-bottom:0}
+    section{padding:68px 0}.checklist{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}.step:after{display:none}
+    .photo,.photo img{min-height:380px}.quote{grid-template-columns:1fr;padding:30px}.quote p{font-size:20px}
+    .cta-box{padding:36px 26px}.cta-actions{min-width:0}
+  }
+  </style>
+  <style id="intellisoft-standardized-att">
+   /* Standardized Intellisoft case-study treatment.
+   AT&T navy/cyan/white background and color system intentionally preserved. */
+body{
+  font-family:"Inter",ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+h1,h2,h3,.btn,.quick span,.step{
+  font-family:"Inter",ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+}
+.eyebrow,.kicker,.quick b,.num{font-family:"IBM Plex Mono",monospace}
+.wrap{width:min(1160px,calc(100% - 40px))}
+.hero{min-height:0}
+.hero-inner{max-width:900px;padding:68px 0 82px}
+.eyebrow{
+  padding:0;border:0;border-radius:0;background:transparent;backdrop-filter:none;
+  font-size:.70rem;line-height:1.4;font-weight:600;letter-spacing:.13em;
+}
+.eyebrow:before{width:7px;height:7px}
+.hero h1{
+  margin:15px 0 15px;font-size:clamp(2.35rem,4vw,3.75rem);
+  line-height:1.05;letter-spacing:-.045em;font-weight:750;
+}
+.hero h1 span{color:#60d9ff}
+.hero p{font-size:1.02rem;line-height:1.65;max-width:790px;margin:0 0 24px}
+.actions{gap:12px}
+.btn{min-height:46px;padding:0 19px;border-radius:8px;font-size:.90rem;font-weight:600}
+.quickbar{margin-top:-34px}
+.quickgrid{border-radius:12px}
+.quick{padding:18px 21px}
+.quick b{font-size:.66rem;line-height:1.4;font-weight:600;letter-spacing:.11em;margin-bottom:5px}
+.quick span{font-size:.90rem;line-height:1.45;font-weight:650}
+section{padding:72px 0}
+.section-heading-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.section-heading-row .kicker{margin-bottom:0}
+.section-svg{
+  width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:8px;
+  color:var(--blue);background:#e7f7fd;border:1px solid var(--line);
+}
+.band .section-svg{color:#62ddff;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.15)}
+.section-svg svg,.card-svg svg,.impact .icon svg,.cta-svg svg{
+  width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;
+}
+.kicker{font-size:.70rem;line-height:1.4;font-weight:600;letter-spacing:.13em;margin-bottom:10px}
+h2{font-size:clamp(1.75rem,2.65vw,2.35rem);line-height:1.16;letter-spacing:-.035em;margin:0 0 18px;font-weight:700}
+h3{font-size:.98rem;line-height:1.4;margin:0 0 7px}
+.lead{font-size:.96rem;line-height:1.72;max-width:850px}
+.two{gap:44px}
+.photo{min-height:390px;border-radius:14px}
+.photo img{min-height:390px}
+.photo-cap{left:16px;right:16px;bottom:16px;padding:14px 16px;border-radius:10px}
+.photo-cap b{font-size:.86rem}.photo-cap span{font-size:.75rem;line-height:1.5}
+.checklist{gap:9px;margin-top:24px}
+.check{padding:11px 12px;border-radius:9px;font-size:.80rem;line-height:1.45}
+.cards{gap:15px;margin-top:30px}
+.card{padding:21px;border-radius:12px}
+.num{width:32px;height:32px;border-radius:7px;font-size:.62rem;font-weight:600;margin-bottom:10px}
+.card-svg{
+  width:38px;height:38px;display:grid;place-items:center;border-radius:8px;
+  margin-bottom:13px;color:var(--blue);background:#e7f7fd;border:1px solid var(--line);
+}
+.card p{font-size:.82rem;line-height:1.62}
+.band{padding:68px 0}
+.flow{gap:9px;margin-top:30px}
+.step{padding:15px 10px;border-radius:9px;font-size:.80rem;line-height:1.4}
+.impact-grid{gap:14px;margin-top:29px}
+.impact{padding:20px;border-radius:11px}
+.impact .icon{
+  width:38px;height:38px;display:grid;place-items:center;margin-bottom:13px;border-radius:8px;
+  color:var(--blue);background:#e7f7fd;border:1px solid var(--line);font-size:0;
+}
+.impact p{font-size:.79rem;line-height:1.58}
+.quote{border-radius:13px;padding:30px;gap:18px}
+.quote-mark{font-size:54px}.quote p{font-size:1.08rem;line-height:1.55}
+.disclaimer{font-size:.70rem;line-height:1.55}
+.cta{padding:58px 0}
+.cta-box{border-radius:14px;padding:34px 36px;gap:28px}
+.cta-box h2{font-size:clamp(1.55rem,2.5vw,2rem);line-height:1.2;margin-bottom:9px}
+.cta-box p{font-size:.90rem;line-height:1.62}
+.cta-svg{
+  width:44px;height:44px;display:grid;place-items:center;margin-bottom:14px;border-radius:9px;
+  color:#62ddff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+}
+.cta-svg svg{width:25px;height:25px}
+.card,.impact,.check{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+@media(hover:hover){
+ .card:hover,.impact:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(10,42,72,.08)}
+}
+a:focus-visible{outline:3px solid rgba(49,195,243,.42);outline-offset:3px}
+@media(max-width:900px){
+ .hero{background-position:64% center}
+ .two{grid-template-columns:1fr;gap:34px}
+ .cards,.impact-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:620px){
+ .wrap{width:min(100% - 26px,1160px)}
+ .hero-inner{padding:50px 0 48px}
+ .hero h1{font-size:clamp(2rem,10vw,2.65rem);line-height:1.08}
+ .hero p{font-size:.96rem}
+ .quickbar{margin-top:0;padding-top:14px}
+ section{padding:54px 0}
+ h2{font-size:clamp(1.55rem,7.5vw,2rem)}
+ .cards,.impact-grid,.quickgrid{grid-template-columns:1fr}
+ .photo,.photo img{min-height:330px}
+ .flow{grid-template-columns:1fr 1fr}
+ .quote{grid-template-columns:1fr;padding:24px}
+ .quote p{font-size:1rem}
+ .cta{padding:46px 0 56px}
+ .cta-box{padding:26px 22px}
+ .cta-actions{min-width:0}
+ .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*:before,*:after{transition:none!important;animation:none!important}
+}
+  </style>
+<link rel="stylesheet" href="/assets/site.css?v=1.0.0"><script src="/assets/config.js?v=1.0.0" defer></script><script src="/assets/site.js?v=1.0.0" defer></script></head>
+<body><is-header class="stick"><template shadowrootmode="open"><style>:host{all:initial;display:block;font-family:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:15px;line-height:1.5;color:#dfe8ee;-webkit-font-smoothing:antialiased}*{box-sizing:border-box}a{color:inherit;text-decoration:none}ul{list-style:none;margin:0;padding:0}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}:focus-visible{outline:2px solid #5cc8d2;outline-offset:2px;border-radius:4px}.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;color:#14222c;padding:8px 14px;z-index:9}.bar{background:#14222c;border-bottom:1px solid #26394680}.in{max-width:1320px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;gap:12px}.logo{display:block;flex:none}.logo img{display:block;height:40px;width:auto}nav.main{margin-left:auto;height:100%}.menu{display:flex;height:100%;align-items:center;gap:2px}.menu>li{height:100%;display:flex;align-items:center}.menu>li>a{display:flex;align-items:center;height:100%;padding:0 12px;font-weight:550;font-size:14.5px;white-space:nowrap;border-bottom:3px solid transparent;border-top:3px solid transparent}.menu>li:hover>a,.menu>li.open>a{color:#fff;background:#1c2e3a}.menu>li>a[aria-current]{border-bottom-color:#5cc8d2;color:#fff}.tg{width:24px;height:36px;margin-left:-12px;display:grid;place-items:center;opacity:.7}.tg:hover{opacity:1}.tg svg{width:10px}.cta{background:#5cc8d2;color:#0d1b24!important;height:auto!important;padding:9px 16px!important;border-radius:7px;border:0!important;margin-left:8px}.menu>li:hover>a.cta{background:#7bd6de}.ic{width:40px;height:40px;display:grid;place-items:center;border-radius:7px}.ic:hover{background:#1c2e3a}.ic svg{width:19px}.panel{position:absolute;top:68px;left:0;right:0;background:#182834;border-bottom:1px solid #2b4050;box-shadow:0 22px 40px #0006;visibility:hidden;opacity:0;transition:opacity .14s;z-index:5;max-height:calc(100vh - 68px);overflow:auto}.wrap{position:relative}.menu>li:hover .panel,.menu>li.open .panel{visibility:visible;opacity:1}.pin{max-width:1320px;margin:0 auto;padding:26px 24px 30px;display:grid;grid-template-columns:210px 1fr;gap:34px}.pin h2{font-size:21px;line-height:1.25;margin:0 0 8px;color:#fff;font-weight:650;letter-spacing:-.01em}.all{color:#7bd6de;font-weight:600;font-size:14px}.all:hover{text-decoration:underline}.cols{columns:4;column-gap:22px}.cols.few{columns:2;max-width:560px}.cols li{break-inside:avoid}.cols a{display:block;padding:7px 10px;margin-left:-10px;border-radius:6px;font-size:14.5px;color:#cfdbe3}.cols a:hover{background:#243845;color:#fff}.cols a[aria-current]{color:#7bd6de}.grp{display:grid;grid-template-columns:1fr 2.6fr;gap:34px}.grp h3{margin:0 0 8px;font-size:14px;color:#fff}.grp h3 a:hover{text-decoration:underline}.grp>div:first-child .cols{columns:1}.grp .cols{columns:3}.burger,.drawer{display:none}.drawer{position:absolute;left:0;right:0;top:68px;background:#14222c;max-height:calc(100dvh - 68px);overflow:auto;padding:8px 20px 28px;border-top:1px solid #26394a;box-shadow:0 22px 40px #0006;z-index:6}.drawer details{border-bottom:1px solid #26394a}.drawer summary,.drawer .solo{display:block;padding:14px 4px;font-size:17px;font-weight:600;cursor:pointer;list-style:none}.drawer .solo{border-bottom:1px solid #26394a}.drawer summary::-webkit-details-marker{display:none}.drawer summary:after{content:"+";float:right;font-weight:400;opacity:.7}.drawer details[open]>summary:after{content:"–"}.drawer details details{margin-left:12px;border:0}.drawer details details summary{font-size:15.5px;padding:10px 4px}.drawer li a{display:block;padding:10px 12px;color:#cfdbe3}@media(max-width:1180px){nav.main{display:none}.burger{display:grid;margin-left:auto;width:44px;height:44px;place-items:center}.burger svg{width:24px}.search{margin-left:0}.wrap.dopen .drawer{display:block}.ic.search{order:3}}@media(max-width:1280px) and (min-width:1181px){.menu>li>a{padding:0 9px;font-size:14px}}@media(max-width:560px){.in{padding:0 14px}.logo img{height:34px}}.foot{background:#14222c;color:#b9c8d2;font-size:14.5px}.fin{max-width:1320px;margin:0 auto;padding:52px 24px 30px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:34px}.fin img{height:44px;display:block;margin-bottom:16px}.fin h2{margin:0 0 12px;color:#fff;font-size:15px;font-weight:650}.fin li a{display:block;padding:5px 0}.fin a:hover{color:#fff;text-decoration:underline}.fin address{font-style:normal;line-height:1.7}.k{color:#8fa3b0;display:block;font-size:13px;margin-top:10px}.base{border-top:1px solid #263946}.base>div{max-width:1320px;margin:0 auto;padding:18px 24px;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;font-size:13.5px;color:#9fb1bd}.base a{margin-left:18px}.base a:hover{color:#fff}@media(max-width:1000px){.fin{grid-template-columns:1fr 1fr}}@media(max-width:560px){.fin{grid-template-columns:1fr;padding:38px 20px 24px}.base a:first-child{margin-left:0}}@media(prefers-reduced-motion:reduce){.panel{transition:none}}@media print{:host{display:none}}</style><a class="skip" href="#content">Skip to content</a><header class="wrap"><div class="bar"><div class="in"><a class="logo" href="/" aria-label="Intellisoft Technologies home"><img src="/assets/img/logo.webp" width="168" height="40" alt="Intellisoft Technologies"></a><nav class="main" aria-label="Main"><ul class="menu"><li><a data-top="1" href="/">Home</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Home menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Company</h2><a class="all" href="/">Home page</a></div><ul class="cols few"><li><a href="/home/about/">About</a></li><li><a href="/home/clients/">Clients</a></li><li><a href="/home/partners/">Partners</a></li><li><a href="/home/what-we-do/">What We Do</a></li><li><a href="/home/certifications/">Certifications</a></li><li><a href="/home/vendors/">Vendors</a></li></ul></div></div></li><li><a data-top="1" href="/services/">Services</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Services menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Services</h2><a class="all" href="/services/">All services</a></div><ul class="cols"><li><a href="/services/enterprise-ai-services/">Enterprise AI Services</a></li><li><a href="/services/generative-ai-llms/">Generative AI &amp; LLMs</a></li><li><a href="/services/machine-learning-ai-gpt/">Machine Learning &amp; AI GPT</a></li><li><a href="/services/aiaas/">AI as a Service</a></li><li><a href="/services/ai-data-center/">AI Data Center</a></li><li><a href="/services/geo-services/">Geo Services</a></li><li><a href="/services/federal-services/">Federal Services</a></li><li><a href="/services/cloud-professional-services/">Cloud Professional Services</a></li><li><a href="/services/cloud-data-services/">Cloud Data Services</a></li><li><a href="/services/data-analytics/">Data Analytics</a></li><li><a href="/services/consumer-data-analytic-system/">Consumer Data Analytic System</a></li><li><a href="/services/cybersecurity-services/">Cybersecurity Services</a></li><li><a href="/services/application-development-services/">Application Development</a></li><li><a href="/services/digital-transformation-e-commerce/">Digital Transformation &amp; E-Commerce</a></li><li><a href="/services/project-and-program-management/">Project &amp; Program Management</a></li></ul></div></div></li><li><a data-top="1" href="/products/">Products</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Products menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Products</h2><a class="all" href="/products/">All products</a></div><ul class="cols"><li><a href="/products/intellisoft-arctic/">Intellisoft Arctic</a></li><li><a href="/products/intelligaurd/">IntelliGuard</a></li><li><a href="/products/intelliextract/">IntelliExtract</a></li><li><a href="/products/intellidocs/">IntelliDocs</a></li><li><a href="/products/intellicosql/">IntelliCoSQL</a></li><li><a href="/products/intellierp/">IntelliERP</a></li><li><a href="/products/intellibooks/">IntelliBooks</a></li><li><a href="/products/intellitax/">IntelliTax</a></li><li><a href="/products/intelliinsure/">IntelliInsure</a></li><li><a href="/products/intelliscc/">IntelliSCC</a></li><li><a href="/products/intellicommerce/">IntelliCommerce</a></li><li><a href="/products/intellirebate/">IntelliRebate</a></li><li><a href="/products/intelllidelivery-app/">IntelliDelivery</a></li><li><a href="/products/intellihire/">IntelliHire</a></li><li><a href="/products/intelliems/">IntellEMS</a></li><li><a href="/products/intelliestate/">IntelliEstate</a></li><li><a href="/products/intellibuild/">IntelliBuild</a></li><li><a href="/products/intellicmms/">IntelliCMMS</a></li><li><a href="/products/intelligeoai/">IntelliGeoAI</a></li><li><a href="/products/intellihydro/">IntelliHydro</a></li><li><a href="/products/intellinourish/">IntelliNourish</a></li><li><a href="/products/rescueme/">RescueMe</a></li></ul></div></div></li><li><a data-top="1" href="/case-studies/">Case Studies</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Case Studies menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Case Studies</h2><a class="all" href="/case-studies/">All case studies</a></div><div class="grp"><div><h3><a href="/case-studies/federal/">Federal</a></h3><ul class="cols"><li><a href="/case-studies/federal/irs-modernized-electronic-filing-support/">IRS — Modernized Electronic Filing</a></li><li><a href="/case-studies/federal/irs-nonfiler-identification-process-modernization/">IRS — Nonfiler Identification</a></li><li><a href="/case-studies/federal/irs-middleware-operational-and-maintainence-support/">IRS — Middleware Operations &amp; Maintenance</a></li><li><a href="/case-studies/federal/uscis-transformation-service/">USCIS — Transformation Service</a></li><li><a href="/case-studies/federal/census-bureau-elastic-search/">Census Bureau — Elastic Search</a></li><li><a href="/case-studies/federal/cms-securing-snowflake-data-lake/">CMS — Securing Snowflake Data Lake</a></li><li><a href="/case-studies/federal/cms-affordable-care-act/">CMS — Affordable Care Act</a></li><li><a href="/case-studies/federal/twcc-workflow-management/">TWCC — Workflow Management</a></li></ul></div><div><h3><a href="/case-studies/commercial/">Commercial</a></h3><ul class="cols"><li><a href="/case-studies/commercial/american-express/">American Express</a></li><li><a href="/case-studies/commercial/amgen/">Amgen</a></li><li><a href="/case-studies/commercial/apple/">Apple</a></li><li><a href="/case-studies/commercial/att/">AT&amp;T</a></li><li><a href="/case-studies/commercial/carefirst-bluecross-blueshield/">CareFirst BlueCross BlueShield</a></li><li><a href="/case-studies/commercial/chevron/">Chevron</a></li><li><a href="/case-studies/commercial/citibank/">Citibank</a></li><li><a href="/case-studies/commercial/cloud-federations/">Cloud Federations</a></li><li><a href="/case-studies/commercial/cvs/">CVS</a></li><li><a href="/case-studies/commercial/floridablue/">Florida Blue</a></li><li><a href="/case-studies/commercial/geico/">GEICO</a></li><li><a href="/case-studies/commercial/gilead/">Gilead</a></li><li><a href="/case-studies/commercial/heart-media/">Hearst Media</a></li><li><a href="/case-studies/commercial/keya-accounting/">Keya Accounting</a></li><li><a href="/case-studies/commercial/lululemon/">Lululemon</a></li><li><a href="/case-studies/commercial/marriott-international/">Marriott International</a></li><li><a href="/case-studies/commercial/master-card/">Mastercard</a></li><li><a href="/case-studies/commercial/meta/">Meta</a></li><li><a href="/case-studies/commercial/pseg/">PSEG</a></li><li><a href="/case-studies/commercial/tbc-corporation/">TBC Corporation</a></li><li><a href="/case-studies/commercial/valero-energy/">Valero Energy</a></li><li><a href="/case-studies/commercial/vanguard/">Vanguard</a></li><li><a href="/case-studies/commercial/verizon/">Verizon</a></li><li><a href="/case-studies/commercial/wells-fargo/">Wells Fargo</a></li><li><a href="/case-studies/commercial/zoll/">ZOLL</a></li></ul></div></div></div></div></li><li><a data-top="1" href="/live/">Live</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Live menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Live applications</h2><a class="all" href="/live/">All live apps</a></div><ul class="cols"><li><a href="/live/intelliarctic/">IntelliArctic</a></li><li><a href="/live/intellitax/">IntelliTax</a></li><li><a href="/live/intellidocs/">IntelliDocs</a></li><li><a href="/live/intelliextract/">IntelliExtract</a></li><li><a href="/live/intellicosql/">IntelliCoSQL</a></li><li><a href="/live/intellisam/">IntelliSAM</a></li><li><a href="/live/intellihire/">IntelliHire</a></li><li><a href="/live/intelllforce/">IntelliForce</a></li><li><a href="/live/intelliguard/">IntelliGuard</a></li><li><a href="/live/intelliinsure/">IntelliInsure</a></li><li><a href="/live/intelliscc/">IntelliSCC</a></li><li><a href="/live/intellibooks/">IntelliBooks</a></li><li><a href="/live/intellierp/">IntelliERP</a></li><li><a href="/live/intellicommerce/">IntelliCommerce</a></li><li><a href="/live/intellinourish/">IntelliNourish</a></li><li><a href="/live/intelliems/">IntellEMS</a></li><li><a href="/live/intelliestate/">IntelliEstate</a></li><li><a href="/live/intellibuild/">IntelliBuild</a></li><li><a href="/live/rescueme/">RescueMe</a></li><li><a href="/live/intellicorptaxanalyzer/">IntelliCorpTaxAnalyzer</a></li></ul></div></div></li><li><a data-top="1" href="/white-papers/">Insights</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Insights menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Insights</h2><a class="all" href="/white-papers/">White papers</a></div><ul class="cols few"><li><a href="/white-papers/ai-powered-up/">AI Powered Up</a></li><li><a href="/white-papers/blogs/">Blogs</a></li><li><a href="/white-papers/highlights/">Highlights</a></li></ul></div></div></li><li><a data-top="1" href="/jobs/">Jobs</a></li><li><a data-top="1" href="/contact-us/" class="cta">Contact Us</a><div class="panel"><div class="pin"><div><h2>Contact Us</h2><a class="all" href="/contact-us/">Contact form</a></div><ul class="cols few"><li><a href="/contact-us/upcoming-seminars/">Upcoming Seminars</a></li><li><a href="/contact-us/outsourcing/">Outsourcing</a></li></ul></div></div></li></ul></nav><a class="ic search" href="/search/" aria-label="Search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="5.8"/><path d="M13 13l5 5"/></svg></a><button class="burger" type="button" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div><nav class="drawer" aria-label="Mobile"><details><summary>Home</summary><ul><li><a href="/">Home page</a></li><li><a href="/home/about/">About</a></li><li><a href="/home/clients/">Clients</a></li><li><a href="/home/partners/">Partners</a></li><li><a href="/home/what-we-do/">What We Do</a></li><li><a href="/home/certifications/">Certifications</a></li><li><a href="/home/vendors/">Vendors</a></li></ul></details><details><summary>Services</summary><ul><li><a href="/services/">Overview</a></li><li><a href="/services/enterprise-ai-services/">Enterprise AI Services</a></li><li><a href="/services/generative-ai-llms/">Generative AI &amp; LLMs</a></li><li><a href="/services/machine-learning-ai-gpt/">Machine Learning &amp; AI GPT</a></li><li><a href="/services/aiaas/">AI as a Service</a></li><li><a href="/services/ai-data-center/">AI Data Center</a></li><li><a href="/services/geo-services/">Geo Services</a></li><li><a href="/services/federal-services/">Federal Services</a></li><li><a href="/services/cloud-professional-services/">Cloud Professional Services</a></li><li><a href="/services/cloud-data-services/">Cloud Data Services</a></li><li><a href="/services/data-analytics/">Data Analytics</a></li><li><a href="/services/consumer-data-analytic-system/">Consumer Data Analytic System</a></li><li><a href="/services/cybersecurity-services/">Cybersecurity Services</a></li><li><a href="/services/application-development-services/">Application Development</a></li><li><a href="/services/digital-transformation-e-commerce/">Digital Transformation &amp; E-Commerce</a></li><li><a href="/services/project-and-program-management/">Project &amp; Program Management</a></li></ul></details><details><summary>Products</summary><ul><li><a href="/products/">Overview</a></li><li><a href="/products/intellisoft-arctic/">Intellisoft Arctic</a></li><li><a href="/products/intelligaurd/">IntelliGuard</a></li><li><a href="/products/intelliextract/">IntelliExtract</a></li><li><a href="/products/intellidocs/">IntelliDocs</a></li><li><a href="/products/intellicosql/">IntelliCoSQL</a></li><li><a href="/products/intellierp/">IntelliERP</a></li><li><a href="/products/intellibooks/">IntelliBooks</a></li><li><a href="/products/intellitax/">IntelliTax</a></li><li><a href="/products/intelliinsure/">IntelliInsure</a></li><li><a href="/products/intelliscc/">IntelliSCC</a></li><li><a href="/products/intellicommerce/">IntelliCommerce</a></li><li><a href="/products/intellirebate/">IntelliRebate</a></li><li><a href="/products/intelllidelivery-app/">IntelliDelivery</a></li><li><a href="/products/intellihire/">IntelliHire</a></li><li><a href="/products/intelliems/">IntellEMS</a></li><li><a href="/products/intelliestate/">IntelliEstate</a></li><li><a href="/products/intellibuild/">IntelliBuild</a></li><li><a href="/products/intellicmms/">IntelliCMMS</a></li><li><a href="/products/intelligeoai/">IntelliGeoAI</a></li><li><a href="/products/intellihydro/">IntelliHydro</a></li><li><a href="/products/intellinourish/">IntelliNourish</a></li><li><a href="/products/rescueme/">RescueMe</a></li></ul></details><details><summary>Case Studies</summary><ul><li><a href="/case-studies/">All case studies</a></li></ul><details><summary>Federal</summary><ul><li><a href="/case-studies/federal/">Overview</a></li><li><a href="/case-studies/federal/irs-modernized-electronic-filing-support/">IRS — Modernized Electronic Filing</a></li><li><a href="/case-studies/federal/irs-nonfiler-identification-process-modernization/">IRS — Nonfiler Identification</a></li><li><a href="/case-studies/federal/irs-middleware-operational-and-maintainence-support/">IRS — Middleware Operations &amp; Maintenance</a></li><li><a href="/case-studies/federal/uscis-transformation-service/">USCIS — Transformation Service</a></li><li><a href="/case-studies/federal/census-bureau-elastic-search/">Census Bureau — Elastic Search</a></li><li><a href="/case-studies/federal/cms-securing-snowflake-data-lake/">CMS — Securing Snowflake Data Lake</a></li><li><a href="/case-studies/federal/cms-affordable-care-act/">CMS — Affordable Care Act</a></li><li><a href="/case-studies/federal/twcc-workflow-management/">TWCC — Workflow Management</a></li></ul></details><details><summary>Commercial</summary><ul><li><a href="/case-studies/commercial/">Overview</a></li><li><a href="/case-studies/commercial/american-express/">American Express</a></li><li><a href="/case-studies/commercial/amgen/">Amgen</a></li><li><a href="/case-studies/commercial/apple/">Apple</a></li><li><a href="/case-studies/commercial/att/">AT&amp;T</a></li><li><a href="/case-studies/commercial/carefirst-bluecross-blueshield/">CareFirst BlueCross BlueShield</a></li><li><a href="/case-studies/commercial/chevron/">Chevron</a></li><li><a href="/case-studies/commercial/citibank/">Citibank</a></li><li><a href="/case-studies/commercial/cloud-federations/">Cloud Federations</a></li><li><a href="/case-studies/commercial/cvs/">CVS</a></li><li><a href="/case-studies/commercial/floridablue/">Florida Blue</a></li><li><a href="/case-studies/commercial/geico/">GEICO</a></li><li><a href="/case-studies/commercial/gilead/">Gilead</a></li><li><a href="/case-studies/commercial/heart-media/">Hearst Media</a></li><li><a href="/case-studies/commercial/keya-accounting/">Keya Accounting</a></li><li><a href="/case-studies/commercial/lululemon/">Lululemon</a></li><li><a href="/case-studies/commercial/marriott-international/">Marriott International</a></li><li><a href="/case-studies/commercial/master-card/">Mastercard</a></li><li><a href="/case-studies/commercial/meta/">Meta</a></li><li><a href="/case-studies/commercial/pseg/">PSEG</a></li><li><a href="/case-studies/commercial/tbc-corporation/">TBC Corporation</a></li><li><a href="/case-studies/commercial/valero-energy/">Valero Energy</a></li><li><a href="/case-studies/commercial/vanguard/">Vanguard</a></li><li><a href="/case-studies/commercial/verizon/">Verizon</a></li><li><a href="/case-studies/commercial/wells-fargo/">Wells Fargo</a></li><li><a href="/case-studies/commercial/zoll/">ZOLL</a></li></ul></details></details><details><summary>Live</summary><ul><li><a href="/live/">Overview</a></li><li><a href="/live/intelliarctic/">IntelliArctic</a></li><li><a href="/live/intellitax/">IntelliTax</a></li><li><a href="/live/intellidocs/">IntelliDocs</a></li><li><a href="/live/intelliextract/">IntelliExtract</a></li><li><a href="/live/intellicosql/">IntelliCoSQL</a></li><li><a href="/live/intellisam/">IntelliSAM</a></li><li><a href="/live/intellihire/">IntelliHire</a></li><li><a href="/live/intelllforce/">IntelliForce</a></li><li><a href="/live/intelliguard/">IntelliGuard</a></li><li><a href="/live/intelliinsure/">IntelliInsure</a></li><li><a href="/live/intelliscc/">IntelliSCC</a></li><li><a href="/live/intellibooks/">IntelliBooks</a></li><li><a href="/live/intellierp/">IntelliERP</a></li><li><a href="/live/intellicommerce/">IntelliCommerce</a></li><li><a href="/live/intellinourish/">IntelliNourish</a></li><li><a href="/live/intelliems/">IntellEMS</a></li><li><a href="/live/intelliestate/">IntelliEstate</a></li><li><a href="/live/intellibuild/">IntelliBuild</a></li><li><a href="/live/rescueme/">RescueMe</a></li><li><a href="/live/intellicorptaxanalyzer/">IntelliCorpTaxAnalyzer</a></li></ul></details><details><summary>Insights</summary><ul><li><a href="/white-papers/">Overview</a></li><li><a href="/white-papers/ai-powered-up/">AI Powered Up</a></li><li><a href="/white-papers/blogs/">Blogs</a></li><li><a href="/white-papers/highlights/">Highlights</a></li></ul></details><a class="solo" href="/jobs/">Jobs</a><details><summary>Contact Us</summary><ul><li><a href="/contact-us/">Contact form</a></li><li><a href="/contact-us/upcoming-seminars/">Upcoming Seminars</a></li><li><a href="/contact-us/outsourcing/">Outsourcing</a></li></ul></details></nav></header></template></is-header>
+<div id="content"></div>
+<main>
+   <section class="hero">
+    <div class="wrap">
+     <div class="hero-inner">
+      <div class="eyebrow">
+       Commercial Case Study · Telecommunications
+      </div>
+      <h1>
+       AT&amp;T Mobility —
+       <span>
+        Enterprise Quality &amp; Release Assurance
+       </span>
+      </h1>
+      <p>
+       Strengthening enterprise retail technology delivery through quality engineering, automation, release governance, and coordinated global execution.
+      </p>
+      <div class="actions">
+       <a class="btn btn-primary" href="#impact" target="_self">
+        Explore the impact ↓
+       </a>
+       <a class="btn btn-secondary" href="/contact-us/">
+        Talk to Intellisoft →
+       </a>
+      </div>
+     </div>
+    </div>
+   </section>
+   <div class="quickbar">
+    <div class="wrap">
+     <div class="quickgrid">
+      <div class="quick">
+       <b>
+        Client
+       </b>
+       <span>
+        AT&amp;T Mobility
+       </span>
+      </div>
+      <div class="quick">
+       <b>
+        Industry
+       </b>
+       <span>
+        Telecommunications
+       </span>
+      </div>
+      <div class="quick">
+       <b>
+        Focus
+       </b>
+       <span>
+        Retail Technology
+       </span>
+      </div>
+      <div class="quick">
+       <b>
+        Engagement
+       </b>
+       <span>
+        Quality &amp; Release Assurance
+       </span>
+      </div>
+     </div>
+    </div>
+   </div>
+   <section id="challenge">
+    <div class="wrap two">
+     <div>
+      <div class="section-heading-row">
+       <span aria-hidden="true" class="section-svg">
+        <svg viewbox="0 0 64 64">
+         <path d="M32 8 56 52H8L32 8Z">
+         </path>
+         <path d="M32 23v14M32 44h.01">
+         </path>
+        </svg>
+       </span>
+       <div class="kicker">
+        The challenge
+       </div>
+      </div>
+      <h2>
+       Reliable retail experiences at enterprise scale
+      </h2>
+      <p class="lead">
+       AT&amp;T's retail environment depended on interconnected applications supporting customer acquisition, device transactions, account management, billing, and customer care. Changes across this ecosystem required disciplined coordination to protect customer experience and production stability.
+      </p>
+      <div class="checklist">
+       <div class="check">
+        Improve release predictability
+       </div>
+       <div class="check">
+        Reduce regression effort
+       </div>
+       <div class="check">
+        Identify integration risks earlier
+       </div>
+       <div class="check">
+        Strengthen release governance
+       </div>
+       <div class="check">
+        Coordinate distributed teams
+       </div>
+       <div class="check">
+        Protect business-critical journeys
+       </div>
+      </div>
+     </div>
+     <div class="photo">
+      <img alt="AT&amp;T retail employee assisting a customer in store" loading="lazy" src="https://tbcdn.talentbrew.com/company/117/cms/img/content-images/connecting-oommunities.jpg"/>
+      <div class="photo-cap">
+       <b>
+        Customer-facing technology, business-critical reliability
+       </b>
+       <span>
+        Retail systems must perform consistently across every customer interaction.
+       </span>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section class="soft" id="solution">
+    <div class="wrap">
+     <div class="section-heading-row">
+      <span aria-hidden="true" class="section-svg">
+       <svg viewbox="0 0 64 64">
+        <circle cx="14" cy="32" r="6">
+        </circle>
+        <circle cx="32" cy="14" r="6">
+        </circle>
+        <circle cx="50" cy="32" r="6">
+        </circle>
+        <circle cx="32" cy="50" r="6">
+        </circle>
+        <path d="m19 28 8-9M37 19l8 9M45 36l-8 9M27 45l-8-9">
+        </path>
+        <circle cx="32" cy="32" r="7">
+        </circle>
+       </svg>
+      </span>
+      <div class="kicker">
+       Intellisoft's role
+      </div>
+     </div>
+     <h2>
+      From software testing to business assurance
+     </h2>
+     <p class="lead">
+      Intellisoft supported AT&amp;T Mobility's Retail Testing Office and helped coordinate development, validation, release readiness, and quality practices for mission-critical retail applications integrated with the CARE billing environment, including PHOENIX, OPUS, Premier, PDC, and SYSTEM X.
+     </p>
+     <div class="cards">
+      <article class="card">
+       <div class="num">
+        01
+       </div>
+       <div aria-hidden="true" class="card-svg">
+        <svg viewbox="0 0 48 48">
+         <path d="M9 12h30M9 22h22M9 32h26">
+         </path>
+         <circle cx="37" cy="32" r="4">
+         </circle>
+        </svg>
+       </div>
+       <h3>
+        Business &amp; Requirements Alignment
+       </h3>
+       <p>
+        Partnered with business and technology stakeholders through structured requirements and JAD sessions to clarify objectives, dependencies, acceptance criteria, and delivery risks.
+       </p>
+      </article>
+      <article class="card">
+       <div class="num">
+        02
+       </div>
+       <div aria-hidden="true" class="card-svg">
+        <svg viewbox="0 0 48 48">
+         <path d="M24 6 39 12v12c0 9-6 15-15 19C15 39 9 33 9 24V12l15-6Z">
+         </path>
+         <path d="m16 24 5 5 11-12">
+         </path>
+        </svg>
+       </div>
+       <h3>
+        Enterprise Quality Engineering
+       </h3>
+       <p>
+        Integrated functional, regression, end-to-end, UI, backend, and risk-based validation into the delivery lifecycle to strengthen release confidence.
+       </p>
+      </article>
+      <article class="card">
+       <div class="num">
+        03
+       </div>
+       <div aria-hidden="true" class="card-svg">
+        <svg viewbox="0 0 48 48">
+         <path d="M13 14h22v20H13z">
+         </path>
+         <path d="M18 9v5M30 9v5M18 34v5M30 34v5M8 19h5M8 29h5M35 19h5M35 29h5">
+         </path>
+         <path d="m19 24 4 4 7-8">
+         </path>
+        </svg>
+       </div>
+       <h3>
+        Automation at Scale
+       </h3>
+       <p>
+        Evaluated automation strategies and implemented reusable, data-driven approaches to improve regression coverage, repeatability, and delivery efficiency.
+       </p>
+      </article>
+      <article class="card">
+       <div class="num">
+        04
+       </div>
+       <div aria-hidden="true" class="card-svg">
+        <svg viewbox="0 0 48 48">
+         <path d="M24 7v25">
+         </path>
+         <path d="m16 24 8 8 8-8">
+         </path>
+         <path d="M10 38h28">
+         </path>
+        </svg>
+       </div>
+       <h3>
+        Release Governance
+       </h3>
+       <p>
+        Supported pre-release readiness reviews covering business-critical functionality, defects, dependencies, risk, SLA considerations, and production readiness.
+       </p>
+      </article>
+      <article class="card">
+       <div class="num">
+        05
+       </div>
+       <div aria-hidden="true" class="card-svg">
+        <svg viewbox="0 0 48 48">
+         <circle cx="24" cy="24" r="17">
+         </circle>
+         <path d="M7 24h34M24 7c5 5 8 10 8 17s-3 12-8 17M24 7c-5 5-8 10-8 17s3 12 8 17">
+         </path>
+        </svg>
+       </div>
+       <h3>
+        Global Delivery Coordination
+       </h3>
+       <p>
+        Managed coordination across business teams, architects, developers, testing groups, database specialists, and onsite/offshore delivery resources.
+       </p>
+      </article>
+      <article class="card">
+       <div class="num">
+        06
+       </div>
+       <div aria-hidden="true" class="card-svg">
+        <svg viewbox="0 0 48 48">
+         <path d="M14 35h23a7 7 0 0 0 0-14h-1a12 12 0 0 0-23-2 8 8 0 0 0 1 16Z">
+         </path>
+         <path d="M24 20v12M19 27l5 5 5-5">
+         </path>
+        </svg>
+       </div>
+       <h3>
+        Cloud-Ready Validation
+       </h3>
+       <p>
+        Extended quality strategies to AWS and cloud-based environments with attention to integration reliability, scalability, availability, and deployment readiness.
+       </p>
+      </article>
+     </div>
+    </div>
+   </section>
+   <section class="band">
+    <div class="wrap">
+     <div class="section-heading-row">
+      <span aria-hidden="true" class="section-svg">
+       <svg viewbox="0 0 64 64">
+        <path d="M10 32h44">
+        </path>
+        <circle cx="13" cy="32" r="5">
+        </circle>
+        <circle cx="32" cy="32" r="5">
+        </circle>
+        <circle cx="51" cy="32" r="5">
+        </circle>
+       </svg>
+      </span>
+      <div class="kicker">
+       Integrated delivery model
+      </div>
+     </div>
+     <h2>
+      Quality built into the full delivery lifecycle
+     </h2>
+     <p class="lead">
+      Rather than treating testing as a final checkpoint, Intellisoft helped connect business priorities, engineering, validation, and release decisions throughout delivery.
+     </p>
+     <div class="flow">
+      <div class="step">
+       Plan
+      </div>
+      <div class="step">
+       Design
+      </div>
+      <div class="step">
+       Build
+      </div>
+      <div class="step">
+       Validate
+      </div>
+      <div class="step">
+       Release
+      </div>
+      <div class="step">
+       Improve
+      </div>
+     </div>
+    </div>
+   </section>
+   <section id="impact">
+    <div class="wrap">
+     <div class="section-heading-row">
+      <span aria-hidden="true" class="section-svg">
+       <svg viewbox="0 0 64 64">
+        <path d="M10 50h44">
+        </path>
+        <path d="m15 43 11-12 9 7 14-20">
+        </path>
+        <path d="M41 18h8v8">
+        </path>
+       </svg>
+      </span>
+      <div class="kicker">
+       Business impact
+      </div>
+     </div>
+     <h2>
+      Greater confidence in mission-critical retail releases
+     </h2>
+     <p class="lead">
+      The engagement strengthened AT&amp;T Mobility's ability to coordinate complex retail technology changes while maintaining focus on customer experience, release quality, and operational continuity.
+     </p>
+     <div class="impact-grid">
+      <article class="impact">
+       <div class="icon">
+        <svg viewbox="0 0 48 48">
+         <path d="M8 38h32">
+         </path>
+         <path d="m12 32 9-10 7 5 9-13">
+         </path>
+        </svg>
+       </div>
+       <h3>
+        Improved Release Confidence
+       </h3>
+       <p>
+        Structured testing, automation, risk management, and readiness reviews provided greater visibility into application readiness.
+       </p>
+      </article>
+      <article class="impact">
+       <div class="icon">
+        <svg viewbox="0 0 48 48">
+         <path d="M24 8a16 16 0 1 0 16 16">
+         </path>
+         <path d="M24 24 36 14">
+         </path>
+        </svg>
+       </div>
+       <h3>
+        More Efficient Quality Cycles
+       </h3>
+       <p>
+        Reusable automation reduced repetitive manual regression effort and supported faster, more consistent validation.
+       </p>
+      </article>
+      <article class="impact">
+       <div class="icon">
+        <svg viewbox="0 0 48 48">
+         <circle cx="15" cy="18" r="6">
+         </circle>
+         <circle cx="34" cy="18" r="6">
+         </circle>
+         <path d="M6 38c1-8 5-12 9-12s8 4 9 12M25 38c1-8 5-12 9-12s8 4 9 12">
+         </path>
+        </svg>
+       </div>
+       <h3>
+        Better Business Alignment
+       </h3>
+       <p>
+        Joint planning helped translate business objectives into actionable delivery, testing, and release strategies.
+       </p>
+      </article>
+      <article class="impact">
+       <div class="icon">
+        <svg viewbox="0 0 48 48">
+         <path d="M24 6 40 12v12c0 10-6 16-16 20C14 40 8 34 8 24V12l16-6Z">
+         </path>
+         <path d="M24 15v11M24 32h.01">
+         </path>
+        </svg>
+       </div>
+       <h3>
+        Stronger Risk Management
+       </h3>
+       <p>
+        Defect management, escalation, SLA monitoring, and governance improved transparency across delivery teams.
+       </p>
+      </article>
+      <article class="impact">
+       <div class="icon">
+        <svg viewbox="0 0 48 48">
+         <path d="M8 12h13v10H8zM27 26h13v10H27z">
+         </path>
+         <path d="M21 17h5a7 7 0 0 1 7 7v2">
+         </path>
+        </svg>
+       </div>
+       <h3>
+        Scalable Delivery
+       </h3>
+       <p>
+        A coordinated onsite/offshore model helped support complex initiatives across multiple systems and stakeholder groups.
+       </p>
+      </article>
+      <article class="impact">
+       <div class="icon">
+        <svg viewbox="0 0 48 48">
+         <path d="M24 41S8 32 8 20a9 9 0 0 1 16-6 9 9 0 0 1 16 6c0 12-16 21-16 21Z">
+         </path>
+        </svg>
+       </div>
+       <h3>
+        Customer Experience Protection
+       </h3>
+       <p>
+        End-to-end validation helped identify issues before they could disrupt stores, customers, billing processes, or downstream systems.
+       </p>
+      </article>
+     </div>
+    </div>
+   </section>
+   <section class="soft">
+    <div class="wrap">
+     <div class="quote">
+      <div class="quote-mark">
+       “
+      </div>
+      <p>
+       For customer-facing retail systems, application quality is more than a technology metric—it is a safeguard for customer experience, operational continuity, and business performance.
+      </p>
+     </div>
+     <p class="disclaimer">
+      AT&amp;T and related marks are trademarks of their respective owners. This case study describes Intellisoft Technologies' project experience and is not an endorsement statement by AT&amp;T.
+     </p>
+    </div>
+   </section>
+   <section class="cta">
+    <div class="wrap">
+     <div class="cta-box">
+      <div>
+       <div aria-hidden="true" class="cta-svg">
+        <svg viewbox="0 0 64 64">
+         <path d="M13 45V19a6 6 0 0 1 6-6h26a6 6 0 0 1 6 6v26">
+         </path>
+         <path d="M8 45h48v5a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5v-5Z">
+         </path>
+         <path d="m24 31 6 6 11-13">
+         </path>
+        </svg>
+       </div>
+       <h2>
+        Modernize with confidence.
+       </h2>
+       <p>
+        Intellisoft helps enterprises improve application delivery through quality engineering, automation, cloud transformation, application modernization, enterprise AI, and program management.
+       </p>
+      </div>
+      <div class="cta-actions">
+       <a class="btn btn-primary" href="/contact-us/">
+        Contact Us →
+       </a>
+       <a class="btn btn-secondary" href="/services/">
+        Explore Services
+       </a>
+      </div>
+     </div>
+    </div>
+   </section>
+  </main>
+  <script id="google-sites-safe-navigation">
+   (function(){
+  document.querySelectorAll('a[data-legacy-link]').forEach(function(link){
+    link.addEventListener("click",function(event){
+      var url=this.getAttribute("href");
+      event.preventDefault();
+      try{window.top.location.href=url;}
+      catch(error){window.open(url,"_blank","noopener,noreferrer");}
+    });
+  });
+})();
+  </script>
+
+
+<is-footer><template shadowrootmode="open"><style>:host{all:initial;display:block;font-family:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:15px;line-height:1.5;color:#dfe8ee;-webkit-font-smoothing:antialiased}*{box-sizing:border-box}a{color:inherit;text-decoration:none}ul{list-style:none;margin:0;padding:0}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}:focus-visible{outline:2px solid #5cc8d2;outline-offset:2px;border-radius:4px}.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;color:#14222c;padding:8px 14px;z-index:9}.bar{background:#14222c;border-bottom:1px solid #26394680}.in{max-width:1320px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;gap:12px}.logo{display:block;flex:none}.logo img{display:block;height:40px;width:auto}nav.main{margin-left:auto;height:100%}.menu{display:flex;height:100%;align-items:center;gap:2px}.menu>li{height:100%;display:flex;align-items:center}.menu>li>a{display:flex;align-items:center;height:100%;padding:0 12px;font-weight:550;font-size:14.5px;white-space:nowrap;border-bottom:3px solid transparent;border-top:3px solid transparent}.menu>li:hover>a,.menu>li.open>a{color:#fff;background:#1c2e3a}.menu>li>a[aria-current]{border-bottom-color:#5cc8d2;color:#fff}.tg{width:24px;height:36px;margin-left:-12px;display:grid;place-items:center;opacity:.7}.tg:hover{opacity:1}.tg svg{width:10px}.cta{background:#5cc8d2;color:#0d1b24!important;height:auto!important;padding:9px 16px!important;border-radius:7px;border:0!important;margin-left:8px}.menu>li:hover>a.cta{background:#7bd6de}.ic{width:40px;height:40px;display:grid;place-items:center;border-radius:7px}.ic:hover{background:#1c2e3a}.ic svg{width:19px}.panel{position:absolute;top:68px;left:0;right:0;background:#182834;border-bottom:1px solid #2b4050;box-shadow:0 22px 40px #0006;visibility:hidden;opacity:0;transition:opacity .14s;z-index:5;max-height:calc(100vh - 68px);overflow:auto}.wrap{position:relative}.menu>li:hover .panel,.menu>li.open .panel{visibility:visible;opacity:1}.pin{max-width:1320px;margin:0 auto;padding:26px 24px 30px;display:grid;grid-template-columns:210px 1fr;gap:34px}.pin h2{font-size:21px;line-height:1.25;margin:0 0 8px;color:#fff;font-weight:650;letter-spacing:-.01em}.all{color:#7bd6de;font-weight:600;font-size:14px}.all:hover{text-decoration:underline}.cols{columns:4;column-gap:22px}.cols.few{columns:2;max-width:560px}.cols li{break-inside:avoid}.cols a{display:block;padding:7px 10px;margin-left:-10px;border-radius:6px;font-size:14.5px;color:#cfdbe3}.cols a:hover{background:#243845;color:#fff}.cols a[aria-current]{color:#7bd6de}.grp{display:grid;grid-template-columns:1fr 2.6fr;gap:34px}.grp h3{margin:0 0 8px;font-size:14px;color:#fff}.grp h3 a:hover{text-decoration:underline}.grp>div:first-child .cols{columns:1}.grp .cols{columns:3}.burger,.drawer{display:none}.drawer{position:absolute;left:0;right:0;top:68px;background:#14222c;max-height:calc(100dvh - 68px);overflow:auto;padding:8px 20px 28px;border-top:1px solid #26394a;box-shadow:0 22px 40px #0006;z-index:6}.drawer details{border-bottom:1px solid #26394a}.drawer summary,.drawer .solo{display:block;padding:14px 4px;font-size:17px;font-weight:600;cursor:pointer;list-style:none}.drawer .solo{border-bottom:1px solid #26394a}.drawer summary::-webkit-details-marker{display:none}.drawer summary:after{content:"+";float:right;font-weight:400;opacity:.7}.drawer details[open]>summary:after{content:"–"}.drawer details details{margin-left:12px;border:0}.drawer details details summary{font-size:15.5px;padding:10px 4px}.drawer li a{display:block;padding:10px 12px;color:#cfdbe3}@media(max-width:1180px){nav.main{display:none}.burger{display:grid;margin-left:auto;width:44px;height:44px;place-items:center}.burger svg{width:24px}.search{margin-left:0}.wrap.dopen .drawer{display:block}.ic.search{order:3}}@media(max-width:1280px) and (min-width:1181px){.menu>li>a{padding:0 9px;font-size:14px}}@media(max-width:560px){.in{padding:0 14px}.logo img{height:34px}}.foot{background:#14222c;color:#b9c8d2;font-size:14.5px}.fin{max-width:1320px;margin:0 auto;padding:52px 24px 30px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:34px}.fin img{height:44px;display:block;margin-bottom:16px}.fin h2{margin:0 0 12px;color:#fff;font-size:15px;font-weight:650}.fin li a{display:block;padding:5px 0}.fin a:hover{color:#fff;text-decoration:underline}.fin address{font-style:normal;line-height:1.7}.k{color:#8fa3b0;display:block;font-size:13px;margin-top:10px}.base{border-top:1px solid #263946}.base>div{max-width:1320px;margin:0 auto;padding:18px 24px;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;font-size:13.5px;color:#9fb1bd}.base a{margin-left:18px}.base a:hover{color:#fff}@media(max-width:1000px){.fin{grid-template-columns:1fr 1fr}}@media(max-width:560px){.fin{grid-template-columns:1fr;padding:38px 20px 24px}.base a:first-child{margin-left:0}}@media(prefers-reduced-motion:reduce){.panel{transition:none}}@media print{:host{display:none}}</style><footer class="foot"><div class="fin"><div><img src="/assets/img/logo.webp" width="185" height="44" alt="Intellisoft Technologies" loading="lazy"><address>Intellisoft Technologies, Inc.<br>3615 Chain Bridge Road, Suite D<br>Fairfax, VA 22030</address></div>
+<div><h2>Services</h2><ul><li><a href="/services/enterprise-ai-services/">Enterprise AI Services</a></li><li><a href="/services/federal-services/">Federal Services</a></li><li><a href="/services/cloud-professional-services/">Cloud Professional Services</a></li><li><a href="/services/cybersecurity-services/">Cybersecurity Services</a></li><li><a href="/services/geo-services/">Geo Services</a></li><li><a href="/services/">All services</a></li></ul></div>
+<div><h2>Products</h2><ul><li><a href="/products/intellisoft-arctic/">Intellisoft Arctic</a></li><li><a href="/products/intelligaurd/">IntelliGuard</a></li><li><a href="/products/intelliextract/">IntelliExtract</a></li><li><a href="/products/intellidocs/">IntelliDocs</a></li><li><a href="/products/intellitax/">IntelliTax</a></li><li><a href="/products/">All products</a></li></ul></div>
+<div><h2>Company</h2><ul><li><a href="/home/about/">About</a></li><li><a href="/home/certifications/">Certifications</a></li><li><a href="/case-studies/">Case studies</a></li><li><a href="/jobs/">Jobs</a></li><li><a href="/home/vendors/">Vendors</a></li><li><a href="/white-papers/">Insights</a></li></ul></div>
+<div><h2>Contact</h2><a href="tel:+17039429358">703-942-9358</a><br>Fax 888-487-7801<span class="k">Sales</span><a href="mailto:sales@intellisoft-tech.com">sales@intellisoft-tech.com</a><span class="k">Federal bids</span><a href="mailto:fedbids@intellisoft-tech.com">fedbids@intellisoft-tech.com</a><span class="k">General</span><a href="mailto:info@intellisoft-tech.com">info@intellisoft-tech.com</a></div></div>
+<div class="base"><div><span>© 1995–2026 Intellisoft Technologies, Inc.</span><span><a href="https://www.linkedin.com/company/intellisoft-tech" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/IntellisoftTechnologies/" rel="noopener">Facebook</a></span></div></div></footer></template></is-footer></body></html>

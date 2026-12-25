@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ZOLL LifeCor Case Study | Intellisoft Technologies</title><meta name="description" content="Transforming wearable cardiac data into organized, longitudinal patient information for healthcare applications and patient-care workflows."><link rel="canonical" href="https://w3.intellisoft-tech.com/case-studies/commercial/zoll/"><meta property="og:type" content="website"><meta property="og:site_name" content="Intellisoft Technologies"><meta property="og:title" content="ZOLL LifeCor Case Study | Intellisoft Technologies"><meta property="og:description" content="Transforming wearable cardiac data into organized, longitudinal patient information for healthcare applications and patient-care workflows."><meta property="og:url" content="https://w3.intellisoft-tech.com/case-studies/commercial/zoll/"><meta property="og:image" content="https://w3.intellisoft-tech.com/assets/icon-512.png"><meta name="theme-color" content="#14222c"><link rel="icon" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  
+  
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&amp;family=Syncopate:wght@700&amp;display=swap" rel="stylesheet"/>
+  <style>
+   :root{
+  --navy:#0b2136;
+  --navy2:#102f4f;
+  --blue:#1468a8;
+  --cyan:#34b6dc;
+  --green:#2aa876;
+  --paper:#ffffff;
+  --mist:#f4f8fb;
+  --mist2:#eaf3f8;
+  --ink:#102133;
+  --muted:#607285;
+  --line:#dce6ed;
+  --shadow:0 18px 55px rgba(9,33,54,.12);
+  --radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"IBM Plex Sans",Arial,sans-serif;
+  color:var(--ink);
+  background:#fff;
+  line-height:1.65;
+}
+a{color:inherit}
+.wrap{max-width:1180px;margin:auto;padding:0 28px}
+section{padding:78px 0}
+.eyebrow{
+  font-size:.76rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  font-weight:700;
+  color:var(--blue);
+}
+h1,h2,h3{margin:0;color:var(--navy);line-height:1.12}
+h1{
+  font-family:"Source Serif 4",serif;
+  font-size:clamp(2.75rem,6vw,5.75rem);
+  letter-spacing:-.045em;
+}
+h2{
+  font-family:"Source Serif 4",serif;
+  font-size:clamp(2rem,4vw,3.5rem);
+  letter-spacing:-.03em;
+}
+h3{font-size:1.15rem}
+p{margin:0 0 18px}
+.lead{font-size:1.2rem;color:#385269;max-width:800px}
+.muted{color:var(--muted)}
+.hero{
+  min-height:690px;
+  display:flex;
+  align-items:center;
+  color:#fff;
+  background:
+    radial-gradient(circle at 78% 28%,rgba(52,182,220,.24),transparent 28%),
+    linear-gradient(135deg,#071827 0%,#0b2136 52%,#123b5e 100%);
+  overflow:hidden;
+  position:relative;
+}
+.hero:before{
+  content:"";
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:52px 52px;
+  mask-image:linear-gradient(to bottom,#000,transparent 90%);
+}
+.hero .wrap{position:relative;width:100%}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:54px;align-items:center}
+.hero .eyebrow{color:#71d5ef}
+.hero h1{color:#fff}
+.hero .lead{color:#c9d8e5;max-width:700px}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0}
+.pill{
+  border:1px solid rgba(255,255,255,.19);
+  background:rgba(255,255,255,.07);
+  color:#dcebf4;
+  padding:8px 13px;border-radius:999px;
+  font-size:.83rem;font-weight:600;
+}
+.ctas{display:flex;gap:13px;flex-wrap:wrap;margin-top:28px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:48px;padding:0 20px;
+  border-radius:10px;
+  font-weight:700;text-decoration:none;
+  border:1px solid transparent;
+  transition:.2s ease;
+}
+.btn-primary{background:#fff;color:var(--navy)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.btn-outline{border-color:rgba(255,255,255,.34);color:#fff}
+.btn-outline:hover{background:rgba(255,255,255,.08)}
+.device-card{
+  border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.075);
+  backdrop-filter:blur(8px);
+  border-radius:28px;
+  padding:24px;
+  box-shadow:0 35px 85px rgba(0,0,0,.25);
+}
+.brandlock{
+  display:flex;justify-content:space-between;align-items:center;
+  border-bottom:1px solid rgba(255,255,255,.14);
+  padding-bottom:18px;margin-bottom:18px;
+}
+.brand-name{
+  font-family:"Syncopate",sans-serif;
+  color:#fff;font-size:1.55rem;letter-spacing:.08em;
+}
+.brand-sub{font-size:.8rem;color:#abc6d8;text-align:right}
+.ecg{
+  height:190px;border-radius:18px;
+  background:linear-gradient(180deg,rgba(7,24,39,.75),rgba(6,19,31,.92));
+  position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.09)
+}
+.ecg:before{
+  content:"";
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(69,194,223,.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(69,194,223,.08) 1px,transparent 1px);
+  background-size:22px 22px;
+}
+.ecg svg{position:absolute;inset:0;width:100%;height:100%}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.stat{
+  padding:16px 12px;border-radius:16px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+}
+.stat b{display:block;color:#fff;font-size:1rem}
+.stat span{font-size:.73rem;color:#a9c2d4}
+.intro{background:#fff}
+.intro-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:start}
+.quote-card{
+  position:sticky;top:28px;
+  background:var(--navy);color:white;padding:34px;border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+.quote-card p{font-family:"Source Serif 4",serif;font-size:1.4rem;line-height:1.42}
+.quote-card small{color:#a9c2d4}
+.challenge{background:var(--mist)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:18px;padding:25px;
+  box-shadow:0 8px 26px rgba(12,42,68,.05);
+}
+.icon{
+  width:42px;height:42px;border-radius:12px;
+  display:grid;place-items:center;
+  background:#e8f5fa;color:var(--blue);font-weight:700;margin-bottom:16px;
+}
+.card p{font-size:.94rem;color:var(--muted);margin:8px 0 0}
+.role{background:#fff}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.role-list{display:grid;gap:13px;margin-top:26px}
+.role-item{
+  display:grid;grid-template-columns:30px 1fr;gap:12px;
+  padding:15px 0;border-bottom:1px solid var(--line);
+}
+.tick{
+  width:24px;height:24px;border-radius:50%;
+  background:#eaf7f2;color:var(--green);display:grid;place-items:center;font-weight:800;
+}
+.flow-panel{
+  background:linear-gradient(145deg,#0b2136,#123b5e);
+  padding:30px;border-radius:24px;color:#fff;
+  box-shadow:var(--shadow);
+}
+.flow-panel h3{color:#fff;margin-bottom:22px}
+.flow{display:grid;gap:11px}
+.flow-step{
+  display:grid;grid-template-columns:42px 1fr;gap:14px;align-items:center;
+  padding:15px;border-radius:14px;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.12);
+}
+.flow-step b{color:#fff}
+.flow-step small{display:block;color:#a9c2d4}
+.num{
+  width:36px;height:36px;border-radius:11px;background:rgba(52,182,220,.14);
+  color:#7eddf2;display:grid;place-items:center;font-weight:700;
+}
+.reliability{background:var(--navy);color:#fff}
+.reliability h2{color:#fff}
+.reliability .eyebrow{color:#75d4eb}
+.reliability .lead{color:#bed0dd}
+.dark-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.dark-card{
+  padding:22px;border-radius:16px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);
+}
+.dark-card h3{color:#fff}
+.dark-card p{font-size:.9rem;color:#b8cad8;margin:8px 0 0}
+.impact{background:#fff}
+.impact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:center}
+.impact-points{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.impact-point{
+  padding:18px;border-radius:14px;background:var(--mist);border:1px solid var(--line)
+}
+.impact-point b{display:block;color:var(--navy);margin-bottom:5px}
+.impact-point span{font-size:.9rem;color:var(--muted)}
+.ai{background:linear-gradient(180deg,#eef8fb,#f8fbfd)}
+.ai-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+.ai-card{
+  background:#fff;border:1px solid var(--line);border-radius:17px;padding:23px;
+}
+.ai-card b{display:block;color:var(--navy);margin-bottom:7px}
+.ai-card span{font-size:.9rem;color:var(--muted)}
+.disclaimer{
+  margin-top:24px;padding:17px 19px;border-left:4px solid var(--blue);
+  background:#fff;border-radius:0 12px 12px 0;color:#52677b;font-size:.88rem
+}
+.cta-sec{
+  background:
+    radial-gradient(circle at 80% 20%,rgba(52,182,220,.18),transparent 30%),
+    var(--navy);
+  color:#fff;text-align:center;
+}
+.cta-sec h2{color:#fff}
+.cta-sec p{color:#bfd0dd;max-width:740px;margin:18px auto 28px}
+.cta-sec .btn-primary{min-width:180px}
+.source-note{
+  background:#f8fafb;border-top:1px solid var(--line);padding:22px 0;
+  font-size:.78rem;color:#748493
+}
+.source-note a{color:#3f6686}
+@media(max-width:900px){
+  .hero{min-height:auto;padding:84px 0}
+  .hero-grid,.intro-grid,.two-col,.impact-grid{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr 1fr}
+  .dark-cards,.ai-grid{grid-template-columns:1fr 1fr}
+  .quote-card{position:static}
+}
+@media(max-width:620px){
+  .wrap{padding:0 20px}
+  section{padding:58px 0}
+  .cards,.dark-cards,.ai-grid,.impact-points,.stats{grid-template-columns:1fr}
+  .device-card{padding:18px}
+  .brandlock{align-items:flex-start;gap:12px}
+  .brand-name{font-size:1.15rem}
+  .brand-sub{text-align:left}
+}
+  </style>
+  <style id="zoll-case-study-sync">
+   /* Intellisoft case-study synchronization — original ZOLL palette retained */
+body{
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  font-size:15px;
+  line-height:1.65;
+}
+
+.wrap{
+  width:min(1120px,calc(100% - 40px)) !important;
+  max-width:1120px !important;
+  padding-left:0 !important;
+  padding-right:0 !important;
+  margin-left:auto !important;
+  margin-right:auto !important;
+}
+
+/* Hero: real visible container margin + synchronized height */
+.hero{
+  min-height:0 !important;
+  display:block !important;
+  align-items:initial !important;
+  padding:0 !important;
+}
+
+.hero > .wrap{
+  width:min(1120px,calc(100% - 40px)) !important;
+  max-width:1120px !important;
+  margin-left:auto !important;
+  margin-right:auto !important;
+  padding:68px 0 62px !important;
+  position:relative;
+  z-index:1;
+}
+
+.hero-grid{
+  grid-template-columns:1.08fr .92fr;
+  gap:52px;
+  align-items:center;
+}
+
+.eyebrow{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:.70rem;
+  line-height:1.4;
+  font-weight:600;
+  letter-spacing:.13em;
+}
+
+.hero .eyebrow{
+  margin:0 0 13px !important;
+}
+
+h1,h2,h3{
+  font-family:Inter,ui-sans-serif,system-ui,sans-serif;
+}
+
+.hero h1{
+  font-size:clamp(2.35rem,4vw,3.75rem) !important;
+  line-height:1.05 !important;
+  letter-spacing:-.045em;
+  font-weight:750;
+  max-width:900px;
+  margin:0 0 15px !important;
+}
+
+.hero .lead{
+  font-size:1.02rem !important;
+  line-height:1.65;
+  max-width:760px;
+  margin:0 0 24px !important;
+}
+
+.pills{
+  gap:9px;
+  margin:0 0 24px !important;
+}
+
+.pill{
+  border-radius:8px;
+  padding:7px 11px;
+  font-size:.78rem;
+}
+
+.ctas{
+  gap:12px;
+  margin-top:0 !important;
+  justify-content:flex-start;
+  align-items:center;
+}
+
+.btn{
+  min-height:46px;
+  padding:12px 18px;
+  border-radius:8px;
+  font-size:.90rem;
+  font-weight:700;
+}
+
+.device-card{
+  border-radius:14px;
+  padding:22px;
+}
+
+section{padding:78px 0}
+
+h2{
+  font-size:clamp(1.75rem,2.65vw,2.35rem);
+  line-height:1.16;
+  letter-spacing:-.035em;
+  font-weight:750;
+}
+
+.lead{
+  font-size:.96rem;
+  line-height:1.72;
+}
+
+.quote-card,.card,.flow-step,.dark-card,.impact-point,.ai-card{
+  border-radius:12px;
+}
+
+.flow-panel{border-radius:14px}
+
+/* CTA heading synchronized with Marriott/CareFirst/Verizon */
+.cta-sec h2{
+  font-size:clamp(1.75rem,2.65vw,2.35rem) !important;
+  line-height:1.16 !important;
+  letter-spacing:-.035em !important;
+  font-weight:750;
+  margin:0 0 14px !important;
+}
+
+.cta-sec p{
+  font-size:.96rem;
+  line-height:1.72;
+  margin:0 auto 24px;
+}
+
+@media (hover:hover){
+  .btn-primary:hover{transform:translateY(-2px)}
+}
+
+@media(max-width:900px){
+  .hero > .wrap{
+    padding:60px 0 56px !important;
+  }
+  .hero-grid{
+    grid-template-columns:1fr !important;
+    gap:28px;
+  }
+}
+
+@media(max-width:620px){
+  .wrap,
+  .hero > .wrap{
+    width:min(100% - 26px,1120px) !important;
+  }
+  .hero > .wrap{
+    padding:50px 0 48px !important;
+  }
+  .hero h1{
+    font-size:clamp(2rem,10vw,2.65rem) !important;
+  }
+  section{padding:64px 0}
+  h2,
+  .cta-sec h2{
+    font-size:clamp(1.55rem,7.5vw,2rem) !important;
+  }
+  .ctas{align-items:stretch}
+  .ctas .btn{width:100%}
+}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    transition-duration:.01ms !important;
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+  }
+}
+
+a:focus-visible,
+button:focus-visible{
+  outline:3px solid #34b6dc;
+  outline-offset:3px;
+}
+  </style>
+<link rel="stylesheet" href="/assets/site.css?v=1.0.0"><script src="/assets/config.js?v=1.0.0" defer></script><script src="/assets/site.js?v=1.0.0" defer></script></head>
+<body><is-header class="stick"><template shadowrootmode="open"><style>:host{all:initial;display:block;font-family:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:15px;line-height:1.5;color:#dfe8ee;-webkit-font-smoothing:antialiased}*{box-sizing:border-box}a{color:inherit;text-decoration:none}ul{list-style:none;margin:0;padding:0}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}:focus-visible{outline:2px solid #5cc8d2;outline-offset:2px;border-radius:4px}.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;color:#14222c;padding:8px 14px;z-index:9}.bar{background:#14222c;border-bottom:1px solid #26394680}.in{max-width:1320px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;gap:12px}.logo{display:block;flex:none}.logo img{display:block;height:40px;width:auto}nav.main{margin-left:auto;height:100%}.menu{display:flex;height:100%;align-items:center;gap:2px}.menu>li{height:100%;display:flex;align-items:center}.menu>li>a{display:flex;align-items:center;height:100%;padding:0 12px;font-weight:550;font-size:14.5px;white-space:nowrap;border-bottom:3px solid transparent;border-top:3px solid transparent}.menu>li:hover>a,.menu>li.open>a{color:#fff;background:#1c2e3a}.menu>li>a[aria-current]{border-bottom-color:#5cc8d2;color:#fff}.tg{width:24px;height:36px;margin-left:-12px;display:grid;place-items:center;opacity:.7}.tg:hover{opacity:1}.tg svg{width:10px}.cta{background:#5cc8d2;color:#0d1b24!important;height:auto!important;padding:9px 16px!important;border-radius:7px;border:0!important;margin-left:8px}.menu>li:hover>a.cta{background:#7bd6de}.ic{width:40px;height:40px;display:grid;place-items:center;border-radius:7px}.ic:hover{background:#1c2e3a}.ic svg{width:19px}.panel{position:absolute;top:68px;left:0;right:0;background:#182834;border-bottom:1px solid #2b4050;box-shadow:0 22px 40px #0006;visibility:hidden;opacity:0;transition:opacity .14s;z-index:5;max-height:calc(100vh - 68px);overflow:auto}.wrap{position:relative}.menu>li:hover .panel,.menu>li.open .panel{visibility:visible;opacity:1}.pin{max-width:1320px;margin:0 auto;padding:26px 24px 30px;display:grid;grid-template-columns:210px 1fr;gap:34px}.pin h2{font-size:21px;line-height:1.25;margin:0 0 8px;color:#fff;font-weight:650;letter-spacing:-.01em}.all{color:#7bd6de;font-weight:600;font-size:14px}.all:hover{text-decoration:underline}.cols{columns:4;column-gap:22px}.cols.few{columns:2;max-width:560px}.cols li{break-inside:avoid}.cols a{display:block;padding:7px 10px;margin-left:-10px;border-radius:6px;font-size:14.5px;color:#cfdbe3}.cols a:hover{background:#243845;color:#fff}.cols a[aria-current]{color:#7bd6de}.grp{display:grid;grid-template-columns:1fr 2.6fr;gap:34px}.grp h3{margin:0 0 8px;font-size:14px;color:#fff}.grp h3 a:hover{text-decoration:underline}.grp>div:first-child .cols{columns:1}.grp .cols{columns:3}.burger,.drawer{display:none}.drawer{position:absolute;left:0;right:0;top:68px;background:#14222c;max-height:calc(100dvh - 68px);overflow:auto;padding:8px 20px 28px;border-top:1px solid #26394a;box-shadow:0 22px 40px #0006;z-index:6}.drawer details{border-bottom:1px solid #26394a}.drawer summary,.drawer .solo{display:block;padding:14px 4px;font-size:17px;font-weight:600;cursor:pointer;list-style:none}.drawer .solo{border-bottom:1px solid #26394a}.drawer summary::-webkit-details-marker{display:none}.drawer summary:after{content:"+";float:right;font-weight:400;opacity:.7}.drawer details[open]>summary:after{content:"–"}.drawer details details{margin-left:12px;border:0}.drawer details details summary{font-size:15.5px;padding:10px 4px}.drawer li a{display:block;padding:10px 12px;color:#cfdbe3}@media(max-width:1180px){nav.main{display:none}.burger{display:grid;margin-left:auto;width:44px;height:44px;place-items:center}.burger svg{width:24px}.search{margin-left:0}.wrap.dopen .drawer{display:block}.ic.search{order:3}}@media(max-width:1280px) and (min-width:1181px){.menu>li>a{padding:0 9px;font-size:14px}}@media(max-width:560px){.in{padding:0 14px}.logo img{height:34px}}.foot{background:#14222c;color:#b9c8d2;font-size:14.5px}.fin{max-width:1320px;margin:0 auto;padding:52px 24px 30px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:34px}.fin img{height:44px;display:block;margin-bottom:16px}.fin h2{margin:0 0 12px;color:#fff;font-size:15px;font-weight:650}.fin li a{display:block;padding:5px 0}.fin a:hover{color:#fff;text-decoration:underline}.fin address{font-style:normal;line-height:1.7}.k{color:#8fa3b0;display:block;font-size:13px;margin-top:10px}.base{border-top:1px solid #263946}.base>div{max-width:1320px;margin:0 auto;padding:18px 24px;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;font-size:13.5px;color:#9fb1bd}.base a{margin-left:18px}.base a:hover{color:#fff}@media(max-width:1000px){.fin{grid-template-columns:1fr 1fr}}@media(max-width:560px){.fin{grid-template-columns:1fr;padding:38px 20px 24px}.base a:first-child{margin-left:0}}@media(prefers-reduced-motion:reduce){.panel{transition:none}}@media print{:host{display:none}}</style><a class="skip" href="#content">Skip to content</a><header class="wrap"><div class="bar"><div class="in"><a class="logo" href="/" aria-label="Intellisoft Technologies home"><img src="/assets/img/logo.webp" width="168" height="40" alt="Intellisoft Technologies"></a><nav class="main" aria-label="Main"><ul class="menu"><li><a data-top="1" href="/">Home</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Home menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Company</h2><a class="all" href="/">Home page</a></div><ul class="cols few"><li><a href="/home/about/">About</a></li><li><a href="/home/clients/">Clients</a></li><li><a href="/home/partners/">Partners</a></li><li><a href="/home/what-we-do/">What We Do</a></li><li><a href="/home/certifications/">Certifications</a></li><li><a href="/home/vendors/">Vendors</a></li></ul></div></div></li><li><a data-top="1" href="/services/">Services</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Services menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Services</h2><a class="all" href="/services/">All services</a></div><ul class="cols"><li><a href="/services/enterprise-ai-services/">Enterprise AI Services</a></li><li><a href="/services/generative-ai-llms/">Generative AI &amp; LLMs</a></li><li><a href="/services/machine-learning-ai-gpt/">Machine Learning &amp; AI GPT</a></li><li><a href="/services/aiaas/">AI as a Service</a></li><li><a href="/services/ai-data-center/">AI Data Center</a></li><li><a href="/services/geo-services/">Geo Services</a></li><li><a href="/services/federal-services/">Federal Services</a></li><li><a href="/services/cloud-professional-services/">Cloud Professional Services</a></li><li><a href="/services/cloud-data-services/">Cloud Data Services</a></li><li><a href="/services/data-analytics/">Data Analytics</a></li><li><a href="/services/consumer-data-analytic-system/">Consumer Data Analytic System</a></li><li><a href="/services/cybersecurity-services/">Cybersecurity Services</a></li><li><a href="/services/application-development-services/">Application Development</a></li><li><a href="/services/digital-transformation-e-commerce/">Digital Transformation &amp; E-Commerce</a></li><li><a href="/services/project-and-program-management/">Project &amp; Program Management</a></li></ul></div></div></li><li><a data-top="1" href="/products/">Products</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Products menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Products</h2><a class="all" href="/products/">All products</a></div><ul class="cols"><li><a href="/products/intellisoft-arctic/">Intellisoft Arctic</a></li><li><a href="/products/intelligaurd/">IntelliGuard</a></li><li><a href="/products/intelliextract/">IntelliExtract</a></li><li><a href="/products/intellidocs/">IntelliDocs</a></li><li><a href="/products/intellicosql/">IntelliCoSQL</a></li><li><a href="/products/intellierp/">IntelliERP</a></li><li><a href="/products/intellibooks/">IntelliBooks</a></li><li><a href="/products/intellitax/">IntelliTax</a></li><li><a href="/products/intelliinsure/">IntelliInsure</a></li><li><a href="/products/intelliscc/">IntelliSCC</a></li><li><a href="/products/intellicommerce/">IntelliCommerce</a></li><li><a href="/products/intellirebate/">IntelliRebate</a></li><li><a href="/products/intelllidelivery-app/">IntelliDelivery</a></li><li><a href="/products/intellihire/">IntelliHire</a></li><li><a href="/products/intelliems/">IntellEMS</a></li><li><a href="/products/intelliestate/">IntelliEstate</a></li><li><a href="/products/intellibuild/">IntelliBuild</a></li><li><a href="/products/intellicmms/">IntelliCMMS</a></li><li><a href="/products/intelligeoai/">IntelliGeoAI</a></li><li><a href="/products/intellihydro/">IntelliHydro</a></li><li><a href="/products/intellinourish/">IntelliNourish</a></li><li><a href="/products/rescueme/">RescueMe</a></li></ul></div></div></li><li><a data-top="1" href="/case-studies/">Case Studies</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Case Studies menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Case Studies</h2><a class="all" href="/case-studies/">All case studies</a></div><div class="grp"><div><h3><a href="/case-studies/federal/">Federal</a></h3><ul class="cols"><li><a href="/case-studies/federal/irs-modernized-electronic-filing-support/">IRS — Modernized Electronic Filing</a></li><li><a href="/case-studies/federal/irs-nonfiler-identification-process-modernization/">IRS — Nonfiler Identification</a></li><li><a href="/case-studies/federal/irs-middleware-operational-and-maintainence-support/">IRS — Middleware Operations &amp; Maintenance</a></li><li><a href="/case-studies/federal/uscis-transformation-service/">USCIS — Transformation Service</a></li><li><a href="/case-studies/federal/census-bureau-elastic-search/">Census Bureau — Elastic Search</a></li><li><a href="/case-studies/federal/cms-securing-snowflake-data-lake/">CMS — Securing Snowflake Data Lake</a></li><li><a href="/case-studies/federal/cms-affordable-care-act/">CMS — Affordable Care Act</a></li><li><a href="/case-studies/federal/twcc-workflow-management/">TWCC — Workflow Management</a></li></ul></div><div><h3><a href="/case-studies/commercial/">Commercial</a></h3><ul class="cols"><li><a href="/case-studies/commercial/american-express/">American Express</a></li><li><a href="/case-studies/commercial/amgen/">Amgen</a></li><li><a href="/case-studies/commercial/apple/">Apple</a></li><li><a href="/case-studies/commercial/att/">AT&amp;T</a></li><li><a href="/case-studies/commercial/carefirst-bluecross-blueshield/">CareFirst BlueCross BlueShield</a></li><li><a href="/case-studies/commercial/chevron/">Chevron</a></li><li><a href="/case-studies/commercial/citibank/">Citibank</a></li><li><a href="/case-studies/commercial/cloud-federations/">Cloud Federations</a></li><li><a href="/case-studies/commercial/cvs/">CVS</a></li><li><a href="/case-studies/commercial/floridablue/">Florida Blue</a></li><li><a href="/case-studies/commercial/geico/">GEICO</a></li><li><a href="/case-studies/commercial/gilead/">Gilead</a></li><li><a href="/case-studies/commercial/heart-media/">Hearst Media</a></li><li><a href="/case-studies/commercial/keya-accounting/">Keya Accounting</a></li><li><a href="/case-studies/commercial/lululemon/">Lululemon</a></li><li><a href="/case-studies/commercial/marriott-international/">Marriott International</a></li><li><a href="/case-studies/commercial/master-card/">Mastercard</a></li><li><a href="/case-studies/commercial/meta/">Meta</a></li><li><a href="/case-studies/commercial/pseg/">PSEG</a></li><li><a href="/case-studies/commercial/tbc-corporation/">TBC Corporation</a></li><li><a href="/case-studies/commercial/valero-energy/">Valero Energy</a></li><li><a href="/case-studies/commercial/vanguard/">Vanguard</a></li><li><a href="/case-studies/commercial/verizon/">Verizon</a></li><li><a href="/case-studies/commercial/wells-fargo/">Wells Fargo</a></li><li><a href="/case-studies/commercial/zoll/">ZOLL</a></li></ul></div></div></div></div></li><li><a data-top="1" href="/live/">Live</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Live menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Live applications</h2><a class="all" href="/live/">All live apps</a></div><ul class="cols"><li><a href="/live/intelliarctic/">IntelliArctic</a></li><li><a href="/live/intellitax/">IntelliTax</a></li><li><a href="/live/intellidocs/">IntelliDocs</a></li><li><a href="/live/intelliextract/">IntelliExtract</a></li><li><a href="/live/intellicosql/">IntelliCoSQL</a></li><li><a href="/live/intellisam/">IntelliSAM</a></li><li><a href="/live/intellihire/">IntelliHire</a></li><li><a href="/live/intelllforce/">IntelliForce</a></li><li><a href="/live/intelliguard/">IntelliGuard</a></li><li><a href="/live/intelliinsure/">IntelliInsure</a></li><li><a href="/live/intelliscc/">IntelliSCC</a></li><li><a href="/live/intellibooks/">IntelliBooks</a></li><li><a href="/live/intellierp/">IntelliERP</a></li><li><a href="/live/intellicommerce/">IntelliCommerce</a></li><li><a href="/live/intellinourish/">IntelliNourish</a></li><li><a href="/live/intelliems/">IntellEMS</a></li><li><a href="/live/intelliestate/">IntelliEstate</a></li><li><a href="/live/intellibuild/">IntelliBuild</a></li><li><a href="/live/rescueme/">RescueMe</a></li><li><a href="/live/intellicorptaxanalyzer/">IntelliCorpTaxAnalyzer</a></li></ul></div></div></li><li><a data-top="1" href="/white-papers/">Insights</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Insights menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Insights</h2><a class="all" href="/white-papers/">White papers</a></div><ul class="cols few"><li><a href="/white-papers/ai-powered-up/">AI Powered Up</a></li><li><a href="/white-papers/blogs/">Blogs</a></li><li><a href="/white-papers/highlights/">Highlights</a></li></ul></div></div></li><li><a data-top="1" href="/jobs/">Jobs</a></li><li><a data-top="1" href="/contact-us/" class="cta">Contact Us</a><div class="panel"><div class="pin"><div><h2>Contact Us</h2><a class="all" href="/contact-us/">Contact form</a></div><ul class="cols few"><li><a href="/contact-us/upcoming-seminars/">Upcoming Seminars</a></li><li><a href="/contact-us/outsourcing/">Outsourcing</a></li></ul></div></div></li></ul></nav><a class="ic search" href="/search/" aria-label="Search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="5.8"/><path d="M13 13l5 5"/></svg></a><button class="burger" type="button" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div><nav class="drawer" aria-label="Mobile"><details><summary>Home</summary><ul><li><a href="/">Home page</a></li><li><a href="/home/about/">About</a></li><li><a href="/home/clients/">Clients</a></li><li><a href="/home/partners/">Partners</a></li><li><a href="/home/what-we-do/">What We Do</a></li><li><a href="/home/certifications/">Certifications</a></li><li><a href="/home/vendors/">Vendors</a></li></ul></details><details><summary>Services</summary><ul><li><a href="/services/">Overview</a></li><li><a href="/services/enterprise-ai-services/">Enterprise AI Services</a></li><li><a href="/services/generative-ai-llms/">Generative AI &amp; LLMs</a></li><li><a href="/services/machine-learning-ai-gpt/">Machine Learning &amp; AI GPT</a></li><li><a href="/services/aiaas/">AI as a Service</a></li><li><a href="/services/ai-data-center/">AI Data Center</a></li><li><a href="/services/geo-services/">Geo Services</a></li><li><a href="/services/federal-services/">Federal Services</a></li><li><a href="/services/cloud-professional-services/">Cloud Professional Services</a></li><li><a href="/services/cloud-data-services/">Cloud Data Services</a></li><li><a href="/services/data-analytics/">Data Analytics</a></li><li><a href="/services/consumer-data-analytic-system/">Consumer Data Analytic System</a></li><li><a href="/services/cybersecurity-services/">Cybersecurity Services</a></li><li><a href="/services/application-development-services/">Application Development</a></li><li><a href="/services/digital-transformation-e-commerce/">Digital Transformation &amp; E-Commerce</a></li><li><a href="/services/project-and-program-management/">Project &amp; Program Management</a></li></ul></details><details><summary>Products</summary><ul><li><a href="/products/">Overview</a></li><li><a href="/products/intellisoft-arctic/">Intellisoft Arctic</a></li><li><a href="/products/intelligaurd/">IntelliGuard</a></li><li><a href="/products/intelliextract/">IntelliExtract</a></li><li><a href="/products/intellidocs/">IntelliDocs</a></li><li><a href="/products/intellicosql/">IntelliCoSQL</a></li><li><a href="/products/intellierp/">IntelliERP</a></li><li><a href="/products/intellibooks/">IntelliBooks</a></li><li><a href="/products/intellitax/">IntelliTax</a></li><li><a href="/products/intelliinsure/">IntelliInsure</a></li><li><a href="/products/intelliscc/">IntelliSCC</a></li><li><a href="/products/intellicommerce/">IntelliCommerce</a></li><li><a href="/products/intellirebate/">IntelliRebate</a></li><li><a href="/products/intelllidelivery-app/">IntelliDelivery</a></li><li><a href="/products/intellihire/">IntelliHire</a></li><li><a href="/products/intelliems/">IntellEMS</a></li><li><a href="/products/intelliestate/">IntelliEstate</a></li><li><a href="/products/intellibuild/">IntelliBuild</a></li><li><a href="/products/intellicmms/">IntelliCMMS</a></li><li><a href="/products/intelligeoai/">IntelliGeoAI</a></li><li><a href="/products/intellihydro/">IntelliHydro</a></li><li><a href="/products/intellinourish/">IntelliNourish</a></li><li><a href="/products/rescueme/">RescueMe</a></li></ul></details><details><summary>Case Studies</summary><ul><li><a href="/case-studies/">All case studies</a></li></ul><details><summary>Federal</summary><ul><li><a href="/case-studies/federal/">Overview</a></li><li><a href="/case-studies/federal/irs-modernized-electronic-filing-support/">IRS — Modernized Electronic Filing</a></li><li><a href="/case-studies/federal/irs-nonfiler-identification-process-modernization/">IRS — Nonfiler Identification</a></li><li><a href="/case-studies/federal/irs-middleware-operational-and-maintainence-support/">IRS — Middleware Operations &amp; Maintenance</a></li><li><a href="/case-studies/federal/uscis-transformation-service/">USCIS — Transformation Service</a></li><li><a href="/case-studies/federal/census-bureau-elastic-search/">Census Bureau — Elastic Search</a></li><li><a href="/case-studies/federal/cms-securing-snowflake-data-lake/">CMS — Securing Snowflake Data Lake</a></li><li><a href="/case-studies/federal/cms-affordable-care-act/">CMS — Affordable Care Act</a></li><li><a href="/case-studies/federal/twcc-workflow-management/">TWCC — Workflow Management</a></li></ul></details><details><summary>Commercial</summary><ul><li><a href="/case-studies/commercial/">Overview</a></li><li><a href="/case-studies/commercial/american-express/">American Express</a></li><li><a href="/case-studies/commercial/amgen/">Amgen</a></li><li><a href="/case-studies/commercial/apple/">Apple</a></li><li><a href="/case-studies/commercial/att/">AT&amp;T</a></li><li><a href="/case-studies/commercial/carefirst-bluecross-blueshield/">CareFirst BlueCross BlueShield</a></li><li><a href="/case-studies/commercial/chevron/">Chevron</a></li><li><a href="/case-studies/commercial/citibank/">Citibank</a></li><li><a href="/case-studies/commercial/cloud-federations/">Cloud Federations</a></li><li><a href="/case-studies/commercial/cvs/">CVS</a></li><li><a href="/case-studies/commercial/floridablue/">Florida Blue</a></li><li><a href="/case-studies/commercial/geico/">GEICO</a></li><li><a href="/case-studies/commercial/gilead/">Gilead</a></li><li><a href="/case-studies/commercial/heart-media/">Hearst Media</a></li><li><a href="/case-studies/commercial/keya-accounting/">Keya Accounting</a></li><li><a href="/case-studies/commercial/lululemon/">Lululemon</a></li><li><a href="/case-studies/commercial/marriott-international/">Marriott International</a></li><li><a href="/case-studies/commercial/master-card/">Mastercard</a></li><li><a href="/case-studies/commercial/meta/">Meta</a></li><li><a href="/case-studies/commercial/pseg/">PSEG</a></li><li><a href="/case-studies/commercial/tbc-corporation/">TBC Corporation</a></li><li><a href="/case-studies/commercial/valero-energy/">Valero Energy</a></li><li><a href="/case-studies/commercial/vanguard/">Vanguard</a></li><li><a href="/case-studies/commercial/verizon/">Verizon</a></li><li><a href="/case-studies/commercial/wells-fargo/">Wells Fargo</a></li><li><a href="/case-studies/commercial/zoll/">ZOLL</a></li></ul></details></details><details><summary>Live</summary><ul><li><a href="/live/">Overview</a></li><li><a href="/live/intelliarctic/">IntelliArctic</a></li><li><a href="/live/intellitax/">IntelliTax</a></li><li><a href="/live/intellidocs/">IntelliDocs</a></li><li><a href="/live/intelliextract/">IntelliExtract</a></li><li><a href="/live/intellicosql/">IntelliCoSQL</a></li><li><a href="/live/intellisam/">IntelliSAM</a></li><li><a href="/live/intellihire/">IntelliHire</a></li><li><a href="/live/intelllforce/">IntelliForce</a></li><li><a href="/live/intelliguard/">IntelliGuard</a></li><li><a href="/live/intelliinsure/">IntelliInsure</a></li><li><a href="/live/intelliscc/">IntelliSCC</a></li><li><a href="/live/intellibooks/">IntelliBooks</a></li><li><a href="/live/intellierp/">IntelliERP</a></li><li><a href="/live/intellicommerce/">IntelliCommerce</a></li><li><a href="/live/intellinourish/">IntelliNourish</a></li><li><a href="/live/intelliems/">IntellEMS</a></li><li><a href="/live/intelliestate/">IntelliEstate</a></li><li><a href="/live/intellibuild/">IntelliBuild</a></li><li><a href="/live/rescueme/">RescueMe</a></li><li><a href="/live/intellicorptaxanalyzer/">IntelliCorpTaxAnalyzer</a></li></ul></details><details><summary>Insights</summary><ul><li><a href="/white-papers/">Overview</a></li><li><a href="/white-papers/ai-powered-up/">AI Powered Up</a></li><li><a href="/white-papers/blogs/">Blogs</a></li><li><a href="/white-papers/highlights/">Highlights</a></li></ul></details><a class="solo" href="/jobs/">Jobs</a><details><summary>Contact Us</summary><ul><li><a href="/contact-us/">Contact form</a></li><li><a href="/contact-us/upcoming-seminars/">Upcoming Seminars</a></li><li><a href="/contact-us/outsourcing/">Outsourcing</a></li></ul></details></nav></header></template></is-header>
+<div id="content"></div>
+<section class="hero">
+   <div class="wrap">
+    <div class="hero-grid">
+     <div>
+      <div class="eyebrow">
+       Commercial Case Study · Healthcare &amp; Medical Devices
+      </div>
+      <h1>
+       ZOLL LifeCor
+      </h1>
+      <p class="lead">
+       Transforming wearable cardiac data into organized, longitudinal patient information for healthcare applications and patient-care workflows.
+      </p>
+      <div class="pills">
+       <span class="pill">
+        Healthcare
+       </span>
+       <span class="pill">
+        Medical Devices
+       </span>
+       <span class="pill">
+        Data Engineering
+       </span>
+       <span class="pill">
+        Analytics
+       </span>
+       <span class="pill">
+        Application Development
+       </span>
+      </div>
+      <div class="ctas">
+       <a class="btn btn-primary" href="/contact-us/?subject=Healthcare%20Data%20and%20Medical%20Device%20Solutions">
+        Talk to Our Team →
+       </a>
+       <a class="btn btn-outline" href="#engagement">
+        Explore the Engagement
+       </a>
+      </div>
+     </div>
+     <div aria-label="Illustrative cardiac data visualization" class="device-card">
+      <div class="brandlock">
+       <div class="brand-name">
+        ZOLL
+       </div>
+       <div class="brand-sub">
+        LifeCor · LifeVest®
+        <br/>
+        Wearable cardiac technology
+       </div>
+      </div>
+      <div class="ecg">
+       <svg aria-label="Illustrative ECG waveform" role="img" viewbox="0 0 800 220">
+        <polyline fill="none" points="0,118 90,118 120,112 145,118 215,118 245,112 272,116 308,118 326,100 344,172 363,42 386,145 406,118 474,118 500,111 526,118 590,118 610,104 626,165 645,58 665,140 685,118 800,118" stroke="#65d7ef" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
+        </polyline>
+       </svg>
+      </div>
+      <div class="stats">
+       <div class="stat">
+        <b>
+         Longitudinal
+        </b>
+        <span>
+         Patient history over time
+        </span>
+       </div>
+       <div class="stat">
+        <b>
+         Integrated
+        </b>
+        <span>
+         Device + healthcare data
+        </span>
+       </div>
+       <div class="stat">
+        <b>
+         Trusted
+        </b>
+        <span>
+         Secure application workflows
+        </span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+  <section class="intro" id="engagement">
+   <div class="wrap">
+    <div class="intro-grid">
+     <aside class="quote-card">
+      <p>
+       “The core challenge was not simply collecting wearable-device data — it was turning accumulated information into a usable longitudinal patient view.”
+      </p>
+      <small>
+       Intellisoft Technologies · Engagement perspective
+      </small>
+     </aside>
+     <div>
+      <div class="eyebrow">
+       Engagement Overview
+      </div>
+      <h2>
+       Healthcare data that becomes more valuable over time
+      </h2>
+      <p class="lead" style="margin-top:20px">
+       Intellisoft supported ZOLL LifeCor in analyzing health information accumulated while patients were wearing the LifeVest® wearable cardioverter defibrillator.
+      </p>
+      <p>
+       ZOLL’s LifeVest is designed for patients at risk of sudden cardiac death and continuously monitors the patient’s heart while worn. Intellisoft’s role centered on the technology and data side of this environment: helping organize, process, retrieve and analyze patient information across time so healthcare applications could work with a more complete monitored history.
+      </p>
+      <p>
+       The engagement brought together Intellisoft experience in healthcare technology, enterprise application development, data processing and analytics within a mission-critical medical-device ecosystem.
+      </p>
+     </div>
+    </div>
+   </div>
+  </section>
+  <section class="challenge">
+   <div class="wrap">
+    <div class="eyebrow">
+     The Business Challenge
+    </div>
+    <h2>
+     From continuous monitoring to usable patient information
+    </h2>
+    <p class="lead" style="margin-top:18px">
+     Wearable medical devices can generate valuable information continuously. The enterprise challenge is making that information reliable, accessible, secure and meaningful across the patient journey.
+    </p>
+    <div class="cards">
+     <div class="card">
+      <div class="icon">
+       01
+      </div>
+      <h3>
+       Longitudinal analysis
+      </h3>
+      <p>
+       Organize health information across time rather than treating each observation as an isolated event.
+      </p>
+     </div>
+     <div class="card">
+      <div class="icon">
+       02
+      </div>
+      <h3>
+       Data organization
+      </h3>
+      <p>
+       Maintain clear relationships among patient records, monitoring periods and device-associated information.
+      </p>
+     </div>
+     <div class="card">
+      <div class="icon">
+       03
+      </div>
+      <h3>
+       Historical access
+      </h3>
+      <p>
+       Make accumulated information retrievable for authorized healthcare and operational workflows.
+      </p>
+     </div>
+     <div class="card">
+      <div class="icon">
+       04
+      </div>
+      <h3>
+       Application integration
+      </h3>
+      <p>
+       Connect patient and device information with enterprise applications and downstream analytical use.
+      </p>
+     </div>
+     <div class="card">
+      <div class="icon">
+       05
+      </div>
+      <h3>
+       Security &amp; privacy
+      </h3>
+      <p>
+       Support controlled access to sensitive healthcare information throughout processing and retrieval.
+      </p>
+     </div>
+     <div class="card">
+      <div class="icon">
+       06
+      </div>
+      <h3>
+       Scalability
+      </h3>
+      <p>
+       Support growing volumes of historical data as monitoring programs and patient populations expand.
+      </p>
+     </div>
+    </div>
+   </div>
+  </section>
+  <section class="role">
+   <div class="wrap">
+    <div class="two-col">
+     <div>
+      <div class="eyebrow">
+       Intellisoft’s Role
+      </div>
+      <h2>
+       Building the data foundation for longitudinal patient analysis
+      </h2>
+      <p class="lead" style="margin-top:18px">
+       Intellisoft supported the applications and data-processing capabilities needed to analyze information accumulated during LifeVest monitoring.
+      </p>
+      <div class="role-list">
+       <div class="role-item">
+        <span class="tick">
+         ✓
+        </span>
+        <div>
+         <b>
+          Receive and process patient/device information
+         </b>
+         <br/>
+         <span class="muted">
+          Support reliable ingestion and handling of healthcare information.
+         </span>
+        </div>
+       </div>
+       <div class="role-item">
+        <span class="tick">
+         ✓
+        </span>
+        <div>
+         <b>
+          Organize information by patient and monitoring period
+         </b>
+         <br/>
+         <span class="muted">
+          Preserve context across historical records and monitored timeframes.
+         </span>
+        </div>
+       </div>
+       <div class="role-item">
+        <span class="tick">
+         ✓
+        </span>
+        <div>
+         <b>
+          Maintain historical information
+         </b>
+         <br/>
+         <span class="muted">
+          Enable longitudinal retrieval instead of point-in-time-only views.
+         </span>
+        </div>
+       </div>
+       <div class="role-item">
+        <span class="tick">
+         ✓
+        </span>
+        <div>
+         <b>
+          Support application retrieval and analysis
+         </b>
+         <br/>
+         <span class="muted">
+          Make information usable to authorized applications and analytical workflows.
+         </span>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="flow-panel">
+      <h3>
+       Patient Data Lifecycle
+      </h3>
+      <div class="flow">
+       <div class="flow-step">
+        <div class="num">
+         1
+        </div>
+        <div>
+         <b>
+          LifeVest® monitoring
+         </b>
+         <small>
+          Wearable cardiac monitoring generates patient-related information.
+         </small>
+        </div>
+       </div>
+       <div class="flow-step">
+        <div class="num">
+         2
+        </div>
+        <div>
+         <b>
+          Patient &amp; device data
+         </b>
+         <small>
+          Information is associated with the patient and monitored period.
+         </small>
+        </div>
+       </div>
+       <div class="flow-step">
+        <div class="num">
+         3
+        </div>
+        <div>
+         <b>
+          Processing &amp; organization
+         </b>
+         <small>
+          Validation, structuring and application integration.
+         </small>
+        </div>
+       </div>
+       <div class="flow-step">
+        <div class="num">
+         4
+        </div>
+        <div>
+         <b>
+          Longitudinal history
+         </b>
+         <small>
+          Historical information is preserved across time.
+         </small>
+        </div>
+       </div>
+       <div class="flow-step">
+        <div class="num">
+         5
+        </div>
+        <div>
+         <b>
+          Analytics &amp; workflows
+         </b>
+         <small>
+          Authorized users and systems can review, search and analyze.
+         </small>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+  <section class="reliability">
+   <div class="wrap">
+    <div class="eyebrow">
+     Mission-Critical Healthcare Engineering
+    </div>
+    <h2>
+     Reliability, integrity and security matter
+    </h2>
+    <p class="lead" style="margin-top:18px">
+     Technology associated with connected medical devices operates in an environment where trust in the data platform is essential.
+    </p>
+    <div class="dark-cards">
+     <div class="dark-card">
+      <h3>
+       Reliability
+      </h3>
+      <p>
+       Applications and supporting services designed for consistent operation in healthcare environments.
+      </p>
+     </div>
+     <div class="dark-card">
+      <h3>
+       Data Integrity
+      </h3>
+      <p>
+       Patient and device information kept correctly associated with the relevant historical context.
+      </p>
+     </div>
+     <div class="dark-card">
+      <h3>
+       Security
+      </h3>
+      <p>
+       Controlled access and appropriate protection of sensitive healthcare information.
+      </p>
+     </div>
+     <div class="dark-card">
+      <h3>
+       Performance
+      </h3>
+      <p>
+       Efficient retrieval and processing as patient histories and data volumes increase.
+      </p>
+     </div>
+    </div>
+   </div>
+  </section>
+  <section class="impact">
+   <div class="wrap">
+    <div class="impact-grid">
+     <div>
+      <div class="eyebrow">
+       Business Impact
+      </div>
+      <h2>
+       A stronger foundation for patient-data driven applications
+      </h2>
+      <p class="lead" style="margin-top:18px">
+       The engagement helped ZOLL LifeCor make better use of information generated during patient monitoring by organizing it into a form suitable for enterprise healthcare applications and analysis.
+      </p>
+     </div>
+     <div class="impact-points">
+      <div class="impact-point">
+       <b>
+        Longitudinal visibility
+       </b>
+       <span>
+        More organized access to patient information across time.
+       </span>
+      </div>
+      <div class="impact-point">
+       <b>
+        Analytical usability
+       </b>
+       <span>
+        Improved ability to review health information as a historical sequence.
+       </span>
+      </div>
+      <div class="impact-point">
+       <b>
+        Integrated information
+       </b>
+       <span>
+        Patient and device-related data available to supporting workflows.
+       </span>
+      </div>
+      <div class="impact-point">
+       <b>
+        Scalable history
+       </b>
+       <span>
+        A foundation for managing growing healthcare datasets.
+       </span>
+      </div>
+      <div class="impact-point">
+       <b>
+        Enterprise reliability
+       </b>
+       <span>
+        Data-processing capabilities aligned with critical healthcare use.
+       </span>
+      </div>
+      <div class="impact-point">
+       <b>
+        Future-ready platform
+       </b>
+       <span>
+        A base that can evolve with analytics, cloud and governed AI.
+       </span>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+  <section class="ai">
+   <div class="wrap">
+    <div class="eyebrow">
+     What This Enables Today
+    </div>
+    <h2>
+     Extending longitudinal healthcare data with governed AI
+    </h2>
+    <p class="lead" style="margin-top:18px">
+     The same architectural pattern is highly relevant to modern remote patient monitoring, connected-device analytics and AI-assisted healthcare platforms.
+    </p>
+    <div class="ai-grid">
+     <div class="ai-card">
+      <b>
+       Patient Trend Detection
+      </b>
+      <span>
+       Surface meaningful changes across longitudinal patient information for review.
+      </span>
+     </div>
+     <div class="ai-card">
+      <b>
+       Risk Stratification
+      </b>
+      <span>
+       Combine approved data sources with governed analytical models to prioritize review.
+      </span>
+     </div>
+     <div class="ai-card">
+      <b>
+       Clinical Data Summarization
+      </b>
+      <span>
+       Generate concise summaries from authorized historical information for clinician review.
+      </span>
+     </div>
+     <div class="ai-card">
+      <b>
+       Anomaly Detection
+      </b>
+      <span>
+       Highlight unusual patterns in device-generated or longitudinal information for further evaluation.
+      </span>
+     </div>
+    </div>
+    <div class="disclaimer">
+     AI and analytical capabilities described in this section represent modern extension opportunities, not claims about the original ZOLL LifeCor engagement. Such capabilities should complement appropriate clinical judgment, medical-device controls, privacy requirements and healthcare governance.
+    </div>
+   </div>
+  </section>
+  <section class="cta-sec">
+   <div class="wrap">
+    <div class="eyebrow">
+     Healthcare · Data · AI
+    </div>
+    <h2>
+     Modernize your healthcare data platform
+    </h2>
+    <p>
+     Building a connected medical-device, remote patient monitoring, healthcare analytics or governed AI solution? Intellisoft can help design the data, application and integration foundation.
+    </p>
+    <a class="btn btn-primary" href="/contact-us/?subject=Healthcare%20Data%20and%20Medical%20Device%20Solutions">
+     Talk to Our Team →
+    </a>
+   </div>
+  </section>
+  <div class="source-note">
+   <div class="wrap">
+    LifeVest® and ZOLL® are trademarks of their respective owner. Product references are for case-study context. This page does not provide medical advice.
+    <a href="https://cardiac.zoll.com/patients/lifevest" rel="noopener noreferrer" target="_blank">
+     Learn more about LifeVest at ZOLL
+    </a>
+    .
+   </div>
+  </div>
+  <script>
+   
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click', function(e){
+    var target = document.querySelector(this.getAttribute('href'));
+    if(target){
+      e.preventDefault();
+      target.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  });
+});
+  </script>
+  <script id="google-sites-link-fix">
+   (function(){
+  document.querySelectorAll('a[data-legacy-link]').forEach(function(link){
+    link.addEventListener("click", function(event){
+      var url = this.getAttribute("href");
+      event.preventDefault();
+      try{
+        window.top.location.href = url;
+      }catch(error){
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+    });
+  });
+})();
+  </script>
+
+
+<is-footer><template shadowrootmode="open"><style>:host{all:initial;display:block;font-family:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:15px;line-height:1.5;color:#dfe8ee;-webkit-font-smoothing:antialiased}*{box-sizing:border-box}a{color:inherit;text-decoration:none}ul{list-style:none;margin:0;padding:0}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}:focus-visible{outline:2px solid #5cc8d2;outline-offset:2px;border-radius:4px}.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;color:#14222c;padding:8px 14px;z-index:9}.bar{background:#14222c;border-bottom:1px solid #26394680}.in{max-width:1320px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;gap:12px}.logo{display:block;flex:none}.logo img{display:block;height:40px;width:auto}nav.main{margin-left:auto;height:100%}.menu{display:flex;height:100%;align-items:center;gap:2px}.menu>li{height:100%;display:flex;align-items:center}.menu>li>a{display:flex;align-items:center;height:100%;padding:0 12px;font-weight:550;font-size:14.5px;white-space:nowrap;border-bottom:3px solid transparent;border-top:3px solid transparent}.menu>li:hover>a,.menu>li.open>a{color:#fff;background:#1c2e3a}.menu>li>a[aria-current]{border-bottom-color:#5cc8d2;color:#fff}.tg{width:24px;height:36px;margin-left:-12px;display:grid;place-items:center;opacity:.7}.tg:hover{opacity:1}.tg svg{width:10px}.cta{background:#5cc8d2;color:#0d1b24!important;height:auto!important;padding:9px 16px!important;border-radius:7px;border:0!important;margin-left:8px}.menu>li:hover>a.cta{background:#7bd6de}.ic{width:40px;height:40px;display:grid;place-items:center;border-radius:7px}.ic:hover{background:#1c2e3a}.ic svg{width:19px}.panel{position:absolute;top:68px;left:0;right:0;background:#182834;border-bottom:1px solid #2b4050;box-shadow:0 22px 40px #0006;visibility:hidden;opacity:0;transition:opacity .14s;z-index:5;max-height:calc(100vh - 68px);overflow:auto}.wrap{position:relative}.menu>li:hover .panel,.menu>li.open .panel{visibility:visible;opacity:1}.pin{max-width:1320px;margin:0 auto;padding:26px 24px 30px;display:grid;grid-template-columns:210px 1fr;gap:34px}.pin h2{font-size:21px;line-height:1.25;margin:0 0 8px;color:#fff;font-weight:650;letter-spacing:-.01em}.all{color:#7bd6de;font-weight:600;font-size:14px}.all:hover{text-decoration:underline}.cols{columns:4;column-gap:22px}.cols.few{columns:2;max-width:560px}.cols li{break-inside:avoid}.cols a{display:block;padding:7px 10px;margin-left:-10px;border-radius:6px;font-size:14.5px;color:#cfdbe3}.cols a:hover{background:#243845;color:#fff}.cols a[aria-current]{color:#7bd6de}.grp{display:grid;grid-template-columns:1fr 2.6fr;gap:34px}.grp h3{margin:0 0 8px;font-size:14px;color:#fff}.grp h3 a:hover{text-decoration:underline}.grp>div:first-child .cols{columns:1}.grp .cols{columns:3}.burger,.drawer{display:none}.drawer{position:absolute;left:0;right:0;top:68px;background:#14222c;max-height:calc(100dvh - 68px);overflow:auto;padding:8px 20px 28px;border-top:1px solid #26394a;box-shadow:0 22px 40px #0006;z-index:6}.drawer details{border-bottom:1px solid #26394a}.drawer summary,.drawer .solo{display:block;padding:14px 4px;font-size:17px;font-weight:600;cursor:pointer;list-style:none}.drawer .solo{border-bottom:1px solid #26394a}.drawer summary::-webkit-details-marker{display:none}.drawer summary:after{content:"+";float:right;font-weight:400;opacity:.7}.drawer details[open]>summary:after{content:"–"}.drawer details details{margin-left:12px;border:0}.drawer details details summary{font-size:15.5px;padding:10px 4px}.drawer li a{display:block;padding:10px 12px;color:#cfdbe3}@media(max-width:1180px){nav.main{display:none}.burger{display:grid;margin-left:auto;width:44px;height:44px;place-items:center}.burger svg{width:24px}.search{margin-left:0}.wrap.dopen .drawer{display:block}.ic.search{order:3}}@media(max-width:1280px) and (min-width:1181px){.menu>li>a{padding:0 9px;font-size:14px}}@media(max-width:560px){.in{padding:0 14px}.logo img{height:34px}}.foot{background:#14222c;color:#b9c8d2;font-size:14.5px}.fin{max-width:1320px;margin:0 auto;padding:52px 24px 30px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:34px}.fin img{height:44px;display:block;margin-bottom:16px}.fin h2{margin:0 0 12px;color:#fff;font-size:15px;font-weight:650}.fin li a{display:block;padding:5px 0}.fin a:hover{color:#fff;text-decoration:underline}.fin address{font-style:normal;line-height:1.7}.k{color:#8fa3b0;display:block;font-size:13px;margin-top:10px}.base{border-top:1px solid #263946}.base>div{max-width:1320px;margin:0 auto;padding:18px 24px;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;font-size:13.5px;color:#9fb1bd}.base a{margin-left:18px}.base a:hover{color:#fff}@media(max-width:1000px){.fin{grid-template-columns:1fr 1fr}}@media(max-width:560px){.fin{grid-template-columns:1fr;padding:38px 20px 24px}.base a:first-child{margin-left:0}}@media(prefers-reduced-motion:reduce){.panel{transition:none}}@media print{:host{display:none}}</style><footer class="foot"><div class="fin"><div><img src="/assets/img/logo.webp" width="185" height="44" alt="Intellisoft Technologies" loading="lazy"><address>Intellisoft Technologies, Inc.<br>3615 Chain Bridge Road, Suite D<br>Fairfax, VA 22030</address></div>
+<div><h2>Services</h2><ul><li><a href="/services/enterprise-ai-services/">Enterprise AI Services</a></li><li><a href="/services/federal-services/">Federal Services</a></li><li><a href="/services/cloud-professional-services/">Cloud Professional Services</a></li><li><a href="/services/cybersecurity-services/">Cybersecurity Services</a></li><li><a href="/services/geo-services/">Geo Services</a></li><li><a href="/services/">All services</a></li></ul></div>
+<div><h2>Products</h2><ul><li><a href="/products/intellisoft-arctic/">Intellisoft Arctic</a></li><li><a href="/products/intelligaurd/">IntelliGuard</a></li><li><a href="/products/intelliextract/">IntelliExtract</a></li><li><a href="/products/intellidocs/">IntelliDocs</a></li><li><a href="/products/intellitax/">IntelliTax</a></li><li><a href="/products/">All products</a></li></ul></div>
+<div><h2>Company</h2><ul><li><a href="/home/about/">About</a></li><li><a href="/home/certifications/">Certifications</a></li><li><a href="/case-studies/">Case studies</a></li><li><a href="/jobs/">Jobs</a></li><li><a href="/home/vendors/">Vendors</a></li><li><a href="/white-papers/">Insights</a></li></ul></div>
+<div><h2>Contact</h2><a href="tel:+17039429358">703-942-9358</a><br>Fax 888-487-7801<span class="k">Sales</span><a href="mailto:sales@intellisoft-tech.com">sales@intellisoft-tech.com</a><span class="k">Federal bids</span><a href="mailto:fedbids@intellisoft-tech.com">fedbids@intellisoft-tech.com</a><span class="k">General</span><a href="mailto:info@intellisoft-tech.com">info@intellisoft-tech.com</a></div></div>
+<div class="base"><div><span>© 1995–2026 Intellisoft Technologies, Inc.</span><span><a href="https://www.linkedin.com/company/intellisoft-tech" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/IntellisoftTechnologies/" rel="noopener">Facebook</a></span></div></div></footer></template></is-footer></body></html>

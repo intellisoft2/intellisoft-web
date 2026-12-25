@@ -1,0 +1,17 @@
+/* Light-DOM rules shared by every page. Page content keeps its own styles. */
+is-header,is-footer{display:block}
+is-header{position:relative;z-index:2147483000}
+is-header.stick{position:sticky;top:0}
+html:has(is-header.stick){scroll-padding-top:84px}
+.is-banner{background:#5cc8d2;color:#0d1b24;font:600 14.5px/1.45 Inter,"Segoe UI",system-ui,Arial,sans-serif;padding:10px 48px;text-align:center;position:relative}
+.is-banner a{color:inherit;text-decoration:underline;margin-left:8px}.is-banner button{position:absolute;right:12px;top:6px;width:30px;height:30px;border:0;background:none;font-size:20px;cursor:pointer;color:inherit}
+.is-gal{background:#fff;color:#14222c;padding:64px 24px;font-family:Inter,"Segoe UI",system-ui,Arial,sans-serif}
+.is-gal>div{max-width:1240px;margin:0 auto}.is-gal h2{font:650 28px/1.2 Inter,"Segoe UI",system-ui,Arial,sans-serif;letter-spacing:-.015em;margin:0 0 28px;color:#14222c}
+.is-logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:14px;list-style:none;margin:0;padding:0}
+.is-logos li{margin:0}.is-logos li>*{display:grid;place-items:center;height:104px;padding:14px;border:1px solid #dde5ea;border-radius:8px;background:#fff}.is-logos a:hover{border-color:#1b8c97}
+.is-logos img{max-width:100%;max-height:76px;width:auto;height:auto;object-fit:contain}
+.is-covers{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;list-style:none;margin:0;padding:0}.is-covers a{display:block;border-radius:8px;overflow:hidden;color:#14222c;text-decoration:none;font-weight:600}
+.is-covers img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:8px}.is-covers span{display:block;padding:10px 2px}.is-covers a:hover span{text-decoration:underline}
+.is-covers a:focus-visible,.is-logos a:focus-visible{outline:3px solid #1b8c97;outline-offset:2px}
+img.is-broken{visibility:hidden}
+body{margin:0}

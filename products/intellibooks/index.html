@@ -1,0 +1,2626 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IntelliBooks — AI Finance Operations Platform | Intellisoft Technologies</title><meta name="description" content="IntelliBooks turns invoices, receipts, timesheets, payroll data and bank transactions into validated, accounting-ready entries. AI does the repetitive work…"><link rel="canonical" href="https://w3.intellisoft-tech.com/products/intellibooks/"><meta property="og:type" content="website"><meta property="og:site_name" content="Intellisoft Technologies"><meta property="og:title" content="IntelliBooks — AI Finance Operations Platform | Intellisoft Technologies"><meta property="og:description" content="IntelliBooks turns invoices, receipts, timesheets, payroll data and bank transactions into validated, accounting-ready entries. AI does the repetitive work…"><meta property="og:url" content="https://w3.intellisoft-tech.com/products/intellibooks/"><meta property="og:image" content="https://w3.intellisoft-tech.com/assets/icon-512.png"><meta name="theme-color" content="#14222c"><link rel="icon" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light"/>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+/* ---------- embedded live demo (unchanged behaviour) ---------- */
+#demo-frame{
+    border:1px solid var(--ink); border-radius:4px; overflow:hidden;
+    box-shadow:0 22px 50px -28px rgba(27,42,34,0.45);
+  }
+#demo{
+    background:var(--paper); color:var(--ink); font-family:var(--serif);
+    font-size:15.5px; line-height:1.55;
+  }
+#demo *{ box-sizing:border-box; }
+#demo .tabnum{ font-feature-settings:"tnum" 1; font-variant-numeric:tabular-nums; }
+#demo button{ font-family:var(--mono); cursor:pointer; }
+#demo input, #demo select{ font-family:var(--serif); }
+#demo .appbar{
+    background:var(--ink); color:var(--paper); padding:14px 22px;
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    border-bottom:3px solid var(--brass);
+  }
+#demo .appbar .title{ font-family:var(--mono); font-weight:700; font-size:15px; letter-spacing:0.02em; }
+#demo .appbar .title span{ color:#9FAC9C; font-weight:400; font-size:12px; margin-left:10px; }
+#demo .appbar .reset{
+    background:transparent; border:1px solid rgba(237,231,216,0.35); color:var(--paper);
+    padding:7px 12px; font-size:11.5px; border-radius:2px; letter-spacing:0.04em;
+  }
+#demo .appbar .reset:hover{ border-color:var(--brass); color:var(--brass); }
+#demo .tabs{
+    display:flex; gap:2px; background:var(--paper-deeper); overflow-x:auto;
+    border-bottom:1px solid var(--line);
+  }
+#demo .tabs button{
+    background:transparent; border:none; padding:12px 16px; font-size:12px; letter-spacing:0.04em;
+    color:var(--ink-soft); white-space:nowrap; border-bottom:2px solid transparent;
+  }
+#demo .tabs button.active{ color:var(--ink); border-bottom-color:var(--brass); background:var(--paper); font-weight:600; }
+#demo .tabs button:hover{ color:var(--ink); }
+#demo .view{ display:none; padding:26px 22px 50px; max-width:1180px; margin:0 auto; }
+#demo .view.active{ display:block; }
+#demo .panel-head{ margin-bottom:20px; }
+#demo .panel-head .eyebrow{ font-family:var(--mono); font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--brass-deep); display:block; margin-bottom:6px; }
+#demo .panel-head h2{ font-size:21px; }
+#demo .panel-head p{ color:var(--ink-soft); font-size:14px; margin:6px 0 0; max-width:640px; }
+#demo .tilegrid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin-bottom:30px; }
+@media(max-width:860px){#demo .tilegrid{ grid-template-columns:repeat(2,1fr); }}
+@media(max-width:520px){#demo .tilegrid{ grid-template-columns:1fr; }}
+#demo .tile{ background:var(--paper); padding:18px 20px; }
+#demo .tile .name{ font-family:var(--mono); font-size:11px; letter-spacing:0.07em; text-transform:uppercase; color:var(--ink-soft); }
+#demo .tile .num{ font-family:var(--mono); font-size:26px; font-weight:700; margin-top:8px; }
+#demo .tile .sub{ font-size:12.5px; color:var(--ink-soft); margin-top:4px; }
+#demo .tile.warn .num{ color:var(--red-deep); }
+#demo .tile.good .num{ color:var(--teal-deep); }
+#demo table{ width:100%; border-collapse:collapse; font-size:13.5px; background:var(--paper); }
+#demo thead th{
+    text-align:left; font-family:var(--mono); font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--ink-soft); border-bottom:1px solid var(--ink); padding:8px 10px; background:var(--paper-deep);
+  }
+#demo tbody td{ padding:9px 10px; border-bottom:1px solid var(--line-soft); vertical-align:middle; }
+#demo tbody tr:hover{ background:var(--paper-deep); }
+#demo tfoot td{ padding:10px; font-family:var(--mono); font-weight:700; border-top:2px solid var(--ink); }
+#demo .badge{ font-family:var(--mono); font-size:10.5px; padding:3px 8px; border-radius:10px; letter-spacing:0.03em; display:inline-block; }
+#demo .badge.pending{ background:var(--brass-tint); color:var(--brass-tint-tx); }
+#demo .badge.approved{ background:var(--teal-tint); color:var(--teal-tint-tx); }
+#demo .badge.posted{ background:var(--teal); color:var(--paper); }
+#demo .badge.flagged{ background:var(--red-tint); color:var(--red-tint-tx); }
+#demo .badge.rejected{ background:var(--neutral-tint); color:var(--neutral-tint-tx); text-decoration:line-through; }
+#demo .badge.overdue{ background:var(--red-tint); color:var(--red-tint-tx); }
+#demo .badge.open{ background:var(--teal-tint); color:var(--teal-tint-tx); }
+#demo .badge.paid{ background:var(--teal); color:var(--paper); }
+#demo .badge.resolved{ background:var(--neutral-tint); color:var(--neutral-tint-tx); }
+#demo .badge.matched{ background:var(--teal); color:var(--paper); }
+#demo .badge.unmatched{ background:var(--brass-tint); color:var(--brass-tint-tx); }
+#demo .btnrow{ display:flex; gap:6px; flex-wrap:wrap; }
+#demo .mini{
+    font-family:var(--mono); font-size:11px; padding:5px 9px; border-radius:2px; border:1px solid var(--ink);
+    background:var(--paper); color:var(--ink);
+  }
+#demo .mini:hover{ background:var(--ink); color:var(--paper); }
+#demo .mini.primary{ background:var(--teal); border-color:var(--teal-deep); color:var(--paper); }
+#demo .mini.primary:hover{ background:var(--teal-deep); }
+#demo .mini.danger{ background:transparent; border-color:var(--red-deep); color:var(--red-deep); }
+#demo .mini.danger:hover{ background:var(--red-deep); color:var(--paper); }
+#demo .mini[disabled]{ opacity:0.35; cursor:not-allowed; }
+#demo .mini[disabled]:hover{ background:var(--paper); color:var(--ink); }
+#demo .tablewrap{ border:1px solid var(--ink); overflow-x:auto; }
+#demo .intake-grid{ display:grid; grid-template-columns:340px 1fr; gap:24px; align-items:start; }
+@media(max-width:820px){#demo .intake-grid{ grid-template-columns:1fr; }}
+#demo .doctypes{ display:flex; flex-direction:column; gap:8px; margin-bottom:16px; }
+#demo .doctypes button{
+    text-align:left; background:var(--paper-deep); border:1px solid var(--line); padding:12px 14px;
+    border-radius:2px; font-family:var(--serif); font-size:14px; color:var(--ink);
+  }
+#demo .doctypes button .tag{ display:block; font-family:var(--mono); font-size:10px; color:var(--brass-deep); letter-spacing:0.06em; margin-bottom:3px; }
+#demo .doctypes button.selected{ border-color:var(--brass); background:var(--brass-tint); }
+#demo .dropzone{
+    border:2px dashed var(--line); border-radius:3px; padding:26px; text-align:center;
+    color:var(--ink-soft); font-size:13.5px; background:var(--paper-deep); margin-bottom:14px;
+  }
+#demo .dropzone.filled{ border-color:var(--teal); color:var(--ink); }
+#demo .filelabel{ font-family:var(--mono); font-size:12px; color:var(--brass-deep); }
+#demo .process{ border:1px solid var(--ink); background:var(--ink); color:var(--paper); padding:18px 20px; border-radius:3px; }
+#demo .process .steps{ display:flex; gap:0; margin-top:14px; }
+#demo .process .step{ flex:1; text-align:center; font-family:var(--mono); font-size:10.5px; color:#7C897A; letter-spacing:0.04em; padding-bottom:8px; border-bottom:2px solid #3A4A3F; }
+#demo .process .step.active{ color:var(--brass); border-color:var(--brass); }
+#demo .process .step.done{ color:#7FB6A4; border-color:#7FB6A4; }
+#demo .process .status{ font-family:var(--mono); font-size:13px; margin-top:14px; min-height:18px; }
+#demo .review-form{ border:1px solid var(--ink); padding:20px; background:var(--paper); border-radius:3px; margin-top:14px; }
+#demo .review-form .frow{ display:grid; grid-template-columns:140px 1fr; gap:10px; align-items:center; margin-bottom:10px; }
+#demo .review-form label{ font-family:var(--mono); font-size:11px; letter-spacing:0.05em; color:var(--ink-soft); text-transform:uppercase; }
+#demo .review-form input, #demo .review-form select{
+    border:1px solid var(--line); background:var(--paper-deep); padding:8px 10px; font-size:14px; border-radius:2px; color:var(--ink);
+    width:100%;
+  }
+#demo .review-form input:focus, #demo .review-form select:focus{ outline:1px solid var(--brass); border-color:var(--brass); }
+#demo .ai-note{ font-family:var(--mono); font-size:11.5px; color:var(--brass-deep); background:var(--brass-tint); padding:8px 10px; border-radius:2px; margin-top:10px; }
+#demo .ask-box{ background:var(--ink); color:var(--paper); border-radius:3px; overflow:hidden; }
+#demo .ask-input-row{ display:flex; gap:8px; padding:16px; border-bottom:1px dashed rgba(237,231,216,0.25); }
+#demo .ask-input-row input{
+    flex:1; background:rgba(237,231,216,0.06); border:1px solid rgba(237,231,216,0.3); color:var(--paper);
+    padding:10px 12px; border-radius:2px; font-size:14px;
+  }
+#demo .ask-input-row input::placeholder{ color:#8E9A8C; }
+#demo .ask-input-row button{
+    background:var(--brass); color:#1B140A; border:1px solid var(--brass); padding:10px 18px; border-radius:2px; font-weight:600; font-size:12.5px;
+  }
+#demo .ask-input-row button:hover{ background:#B47D22; }
+#demo .ask-chips{ display:flex; flex-wrap:wrap; gap:8px; padding:14px 16px; }
+#demo .ask-chips button{
+    background:transparent; border:1px solid rgba(237,231,216,0.3); color:#D3CDB9; font-family:var(--serif);
+    font-size:13px; padding:7px 12px; border-radius:14px;
+  }
+#demo .ask-chips button:hover{ border-color:var(--brass); color:var(--paper); }
+#demo .ask-answer{ margin:0 16px 18px; padding:14px 16px; background:rgba(237,231,216,0.05); border-left:2px solid var(--brass); font-family:var(--mono); font-size:13px; white-space:pre-line; line-height:1.7; min-height:20px; }
+#demo .recon-grid{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+@media(max-width:780px){#demo .recon-grid{ grid-template-columns:1fr; }}
+#demo .recon-col h3{ font-size:13px; margin-bottom:10px; letter-spacing:0.04em; }
+#demo .recon-item{
+    display:flex; justify-content:space-between; align-items:center; gap:10px; padding:11px 12px;
+    border:1px solid var(--line); margin-bottom:6px; background:var(--paper); font-size:13px; border-radius:2px;
+  }
+#demo .recon-item.selected{ border-color:var(--brass); background:var(--brass-tint); }
+#demo .recon-item.matched{ opacity:0.45; }
+#demo .recon-item button{ background:transparent; border:none; text-align:left; flex:1; font-family:var(--serif); font-size:13px; color:var(--ink); }
+#demo .recon-item .amt{ font-family:var(--mono); font-weight:600; }
+#demo .match-cta{ text-align:center; margin:18px 0; }
+#demo .ledger-total-row td{ font-family:var(--mono); }
+#demo .stampword{ color:var(--teal-deep); font-weight:700; border:1px solid var(--teal-deep); padding:3px 9px; border-radius:2px; display:inline-block; transform:rotate(-2deg); }
+#demo .exc-item{ border:1px solid var(--line); background:var(--paper); padding:14px 16px; margin-bottom:8px; display:flex; justify-content:space-between; gap:14px; align-items:flex-start; border-radius:2px; }
+#demo .exc-item.resolved{ opacity:0.45; }
+#demo .exc-item .mod{ font-family:var(--mono); font-size:10px; color:var(--brass-deep); letter-spacing:0.06em; text-transform:uppercase; margin-bottom:4px; }
+#demo .exc-item .desc{ font-size:14px; }
+#demo .footnote{ font-family:var(--mono); font-size:11px; color:var(--ink-soft); margin-top:24px; padding-top:14px; border-top:1px dashed var(--line); }
+#demo .kpi-strip{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:0 0 22px; }
+#demo .kpi-mini{ border:1px solid var(--line); background:var(--paper-deep); padding:12px 14px; border-radius:3px; }
+#demo .kpi-mini b{ font-family:var(--mono); font-size:16px; display:block; }
+#demo .kpi-mini span{ font-size:11px; color:var(--ink-soft); }
+#demo .ai-banner{ border:1px solid var(--teal); background:var(--teal-tint); padding:13px 15px; margin-bottom:20px; display:flex; justify-content:space-between; gap:14px; align-items:center; }
+#demo .ai-banner strong{ font-family:var(--mono); font-size:12px; }
+#demo .ai-banner span{ font-size:12px; color:var(--ink-soft); }
+@media(max-width:760px){#demo .kpi-strip{ grid-template-columns:repeat(2,1fr); }}
+p,li,.card p,.card ul,.sec-head p,.segpanel p,#demo,#demo input,#demo select{font-family:var(--sans)}
+.card h3,.segpanel h3,.close-card h3,#demo .panel-head h2{font-family:var(--sans);font-weight:600;letter-spacing:-.025em}
+.query-chips button,#demo .ask-chips button,#demo .doctypes button,#demo .recon-item button{font-family:var(--sans)}
+.eyebrow,.product-title-strip .product-brand,.topnav .links,.btn,.pipeline .stamp,.flow .step,.integrations span,#demo button,#demo .badge,#demo thead th{font-family:var(--mono)}
+h1,h2,h3,.product-title-strip h1,.hero-headline,.sec-head h2,.card h3,.segpanel h3,.close-card h3,#demo .panel-head h2{font-family:var(--font-display);font-weight:600;}
+p,li,.hero-sub,.product-title-strip p,.card p,.card ul,.sec-head p,.segpanel p,#demo,#demo input,#demo select{font-family:var(--font-body);}
+.eyebrow,.product-title-strip .product-brand,.topnav .links,.btn,.pipeline .stamp,.flow .step,.integrations span,#demo button,#demo .badge,#demo thead th{font-family:var(--font-body);font-weight:700;}
+#demo .intake-toolbar{display:grid;grid-template-columns:1.2fr .8fr;gap:12px;margin-bottom:18px}
+#demo .intake-toolbar label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px}
+#demo .intake-toolbar select{width:100%;border:1px solid var(--line);background:var(--paper-deep);padding:9px 10px;color:var(--ink);border-radius:2px}
+#demo .source-input{margin-top:10px}
+#demo .source-input input,#demo .source-input textarea{width:100%;border:1px solid var(--line);background:var(--paper-deep);padding:9px 10px;font-family:var(--sans);color:var(--ink);border-radius:2px}
+#demo .source-input textarea{min-height:86px;resize:vertical}
+#demo .approval-queue{margin-top:26px;border-top:1px dashed var(--line);padding-top:20px}
+#demo .approval-card{border:1px solid var(--line);background:var(--paper);padding:14px 16px;margin-bottom:9px;display:grid;grid-template-columns:1.2fr .8fr .7fr auto;gap:12px;align-items:center}
+#demo .approval-card .meta{font-size:12px;color:var(--ink-soft)}
+#demo .approval-card .route{font-family:var(--mono);font-size:10.5px;color:var(--brass-deep)}
+#demo .analysis-box{margin-top:12px;border:1px solid var(--line);background:#F6F1E4;padding:12px 14px}
+#demo .analysis-box b{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--brass-deep);margin-bottom:6px}
+#demo .analysis-box ul{margin:0;padding-left:18px;font-size:13px;color:var(--ink-soft)}
+#demo .approval-status{font-family:var(--mono);font-size:10px;padding:4px 8px;border-radius:12px;display:inline-block}
+#demo .approval-status.awaiting{background:var(--brass-tint);color:var(--brass-tint-tx)}
+#demo .approval-status.authorized{background:var(--teal-tint);color:var(--teal-tint-tx)}
+#demo .approval-status.hold{background:var(--red-tint);color:var(--red-tint-tx)}
+@media(max-width:760px){#demo .intake-toolbar{grid-template-columns:1fr}
+#demo .approval-card{grid-template-columns:1fr}}
+#demo .poc-guide{margin:18px 22px 0;border:1px solid var(--line);background:#F6F1E4;padding:16px 18px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+#demo .poc-guide h3{font-size:15px;margin:0 0 5px}
+#demo .poc-guide p{margin:0;font-size:12.5px;color:var(--ink-soft)}
+#demo .guide-steps{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.guide-step{font-family:var(--mono);font-size:10px;padding:5px 8px;border:1px solid var(--line);background:var(--paper);color:var(--ink-soft)}
+.guide-step.done{background:var(--teal-tint);border-color:var(--teal);color:var(--teal-deep)}
+#demo .audit-panel{margin-top:24px;border:1px solid var(--line);background:var(--paper)}
+#demo .audit-head{padding:10px 12px;background:var(--paper-deep);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;display:flex;justify-content:space-between}
+#demo .audit-list{max-height:210px;overflow:auto}
+.audit-row{display:grid;grid-template-columns:82px 120px 1fr;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line-soft);font-size:11.5px}
+.audit-row .time,.audit-row .actor{font-family:var(--mono);color:var(--ink-soft)}
+#demo .confidence{display:inline-block;font-family:var(--mono);font-size:10px;padding:3px 7px;border-radius:10px;background:var(--teal-tint);color:var(--teal-deep);margin-left:6px}
+#demo .completion{padding:10px 12px;margin-top:12px;border-left:3px solid var(--teal);background:var(--teal-tint);font-size:12px;color:var(--teal-deep);display:none}
+@media(max-width:700px){#demo .poc-guide{grid-template-columns:1fr}
+.audit-row{grid-template-columns:70px 1fr}
+.audit-row .event{grid-column:1/-1}}
+#demo .connector-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+#demo .connector{border:1px solid var(--line);background:var(--paper);padding:14px;position:relative}
+#demo .connector strong{display:block;font-size:13px;margin-bottom:3px}
+#demo .connector small{display:block;color:var(--ink-soft);font-size:11px;line-height:1.4}
+#demo .connector .state{font-family:var(--mono);font-size:9px;margin-top:9px;display:inline-block;padding:3px 7px;border-radius:10px;background:var(--neutral-tint)}
+#demo .connector .state.ready{background:var(--teal-tint);color:var(--teal-deep)}
+#demo .connector .state.proposed{background:var(--brass-tint);color:var(--brass-deep)}
+#demo .integration-flow{border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:16px;margin:18px 0}
+#demo .integration-flow .flowline{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:var(--mono);font-size:10.5px}
+#demo .integration-flow .node{border:1px solid rgba(237,231,216,.3);padding:7px 9px}
+.integration-note{font-size:12px;color:var(--ink-soft);margin-top:12px}
+@media(max-width:800px){.integration-grid,#demo .connector-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.integration-grid,#demo .connector-grid{grid-template-columns:1fr}}
+#demo .connector.native{border-color:var(--teal);background:var(--teal-tint)}
+#demo-frame,#integrations-control-plane,#agent,#pipeline,#security,#close,#workflow,#segments{scroll-margin-top:82px}
+.topnav .links button[data-scroll]:focus-visible,.topnav .links a:focus-visible,.btn:focus-visible,#demo button:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+#demo{box-shadow:0 18px 50px rgba(27,42,34,.12)}
+#demo .tabs{scrollbar-width:thin}
+#demo .view{min-height:420px}
+@media(max-width:520px){#demo .appbar{align-items:flex-start;gap:10px}
+#demo .appbar .title span{display:block;margin:3px 0 0}}
+.coa-feature-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:24px}
+.coa-panel{border:1px solid var(--line);background:var(--paper);padding:24px}
+.coa-panel.soft{background:var(--cream,#f7f4ed)}
+.coa-panel h3{margin:0 0 10px;font-size:20px}
+.coa-panel p{margin:0;color:var(--ink-soft);line-height:1.65}
+.coa-pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.coa-pill{font-family:var(--mono);font-size:9px;letter-spacing:.045em;padding:7px 9px;border:1px solid var(--line);background:var(--paper)}
+.coa-flow{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:18px}
+.coa-step{padding:11px 8px;border:1px solid var(--line);font-family:var(--mono);font-size:8.5px;text-align:center;background:var(--paper)}
+.coa-step:not(:last-child)::after{content:"→";float:right;margin-right:-14px;color:var(--ink-soft)}
+.coa-guardrail{margin-top:16px;padding:14px 16px;border-left:3px solid var(--teal);background:var(--teal-tint);font-size:12px;line-height:1.6}
+.coa-crosswalk{display:grid;gap:7px;margin-top:15px}
+.coa-map-row{display:grid;grid-template-columns:1fr auto 1.25fr;gap:9px;align-items:center;font-size:11px}
+.coa-map-row span{padding:9px;border:1px solid var(--line);background:var(--paper)}
+.coa-map-row b{font-family:var(--mono);font-size:10px;color:var(--teal-deep)}
+.coa-poc-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.coa-mode{border:1px solid var(--line);background:var(--paper);padding:9px 12px;font-family:var(--mono);font-size:9px;cursor:pointer}
+.coa-mode.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.coa-recommend{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.coa-result{border:1px solid var(--line);padding:16px;background:var(--paper)}
+.coa-result .k{font-family:var(--mono);font-size:8.5px;letter-spacing:.06em;color:var(--ink-soft);text-transform:uppercase}
+.coa-result .v{font-size:14px;font-weight:650;margin-top:5px}
+.coa-confidence{display:flex;align-items:center;gap:10px;margin-top:12px}
+.coa-meter{height:7px;flex:1;background:#e6e2d8;overflow:hidden}
+.coa-meter > i{display:block;height:100%;width:96%;background:var(--teal)}
+.coa-explain{margin-top:12px;padding:13px;border:1px dashed var(--line);font-size:11px;line-height:1.6;color:var(--ink-soft)}
+.coa-actions{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}
+.coa-actions button{border:1px solid var(--ink);padding:9px 12px;background:var(--paper);font-family:var(--mono);font-size:9px;cursor:pointer}
+.coa-actions button.primary{background:var(--ink);color:var(--paper)}
+@media(max-width:850px){.coa-feature-grid,.coa-recommend{grid-template-columns:1fr}
+.coa-flow{grid-template-columns:repeat(2,1fr)}
+.coa-step::after{display:none}}
+#demo-frame-outer{padding-top:84px}
+.cards,.deployment-switch,.integration-grid,.connector-grid,.coa-feature-grid,.coa-recommend{min-width:0}
+.card,.deploy-card,.integration-card,.connector,.coa-panel,.coa-result{min-width:0;overflow-wrap:anywhere}
+.coa-feature-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.coa-recommend{grid-template-columns:repeat(2,minmax(0,1fr))}
+.coa-flow{grid-template-columns:repeat(6,minmax(0,1fr))}
+.coa-step{position:relative;min-width:0}
+.coa-map-row{grid-template-columns:minmax(0,1fr) auto minmax(0,1.25fr)}
+.coa-map-row span{min-width:0;overflow-wrap:anywhere}
+.coa-meter{min-width:60px}
+.coa-actions button{min-height:36px}
+#demo-frame-outer{overflow:hidden}
+#demo-frame{max-width:100%;min-width:0}
+@media(max-width:850px){.coa-feature-grid,.coa-recommend{grid-template-columns:1fr}
+.coa-flow{grid-template-columns:repeat(3,minmax(0,1fr))}
+.coa-step::after{display:none!important}}
+@media(max-width:700px){.coa-flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+.coa-map-row{grid-template-columns:1fr}
+.coa-map-row b{display:none}}
+@media(max-width:480px){.coa-flow{grid-template-columns:1fr}
+.coa-actions{display:grid;grid-template-columns:1fr}
+.coa-actions button{width:100%}}
+@media print{.topnav,.tabs,.coa-actions{display:none!important}}
+.cards,.deployment-switch,.integration-grid,.connector-grid,.coa-feature-grid,.coa-recommend{width:100%;max-width:100%;min-width:0}
+.cards>*,.deployment-switch>*,.integration-grid>*,.connector-grid>*,.coa-feature-grid>*,.coa-recommend>*{min-width:0}
+.card,.deploy-card,.integration-card,.connector,.coa-panel,.coa-result{height:auto;max-width:100%;min-width:0}
+.coa-feature-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:16px}
+.coa-recommend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.coa-flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.coa-map-row{grid-template-columns:minmax(0,1fr) auto minmax(0,1.25fr)}
+.coa-map-row span{min-width:0;white-space:normal;overflow-wrap:anywhere}
+#demo-frame-outer,#demo-frame,.demo-shell,.app,.workspace,.view,.panel{width:100%;max-width:100%;min-width:0}
+@media(max-width:850px){.deployment-switch,.cards.three,.coa-feature-grid,.coa-recommend{grid-template-columns:1fr}
+.coa-flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.coa-flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+.coa-map-row{grid-template-columns:1fr}
+.coa-map-row b{display:none}}
+@media(max-width:480px){.coa-flow{grid-template-columns:1fr}
+.coa-actions{display:grid;grid-template-columns:1fr}
+.coa-actions button{width:100%}}
+#ai-coa .coa-segment-cards,
+#ai-coa .coa-capability-cards{
+  display:grid;
+  gap:14px;
+  margin-top:18px;
+  background:transparent;
+  border:0;
+}
+#ai-coa .coa-segment-cards{grid-template-columns:repeat(3,minmax(0,1fr));}
+#ai-coa .coa-capability-cards{grid-template-columns:repeat(4,minmax(0,1fr));}
+#ai-coa .coa-segment-cards .card,
+#ai-coa .coa-capability-cards .card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  height:100%;
+  padding:24px;
+  border:1px solid var(--line);
+  border-radius:4px;
+  background:rgba(255,255,255,.18);
+  box-shadow:0 1px 0 rgba(27,42,34,.04);
+  overflow:hidden;
+}
+#ai-coa .coa-segment-cards .card::before{
+  content:"";
+  position:absolute;
+  inset:0 auto 0 0;
+  width:4px;
+  background:var(--brass);
+}
+#ai-coa .coa-segment-cards .card:nth-child(2)::before{background:var(--teal);}
+#ai-coa .coa-segment-cards .card:nth-child(3)::before{background:var(--red);}
+#ai-coa .coa-segment-cards .eyebrow{
+  display:inline-flex;
+  align-self:flex-start;
+  margin:0 0 14px;
+  padding:5px 9px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:var(--paper-deep);
+  color:var(--brass-deep);
+  font-size:10px;
+  letter-spacing:.09em;
+}
+#ai-coa .coa-segment-cards .card:nth-child(2) .eyebrow{color:var(--teal-deep);background:var(--teal-tint);border-color:rgba(46,92,79,.25);}
+#ai-coa .coa-segment-cards .card:nth-child(3) .eyebrow{color:var(--red-deep);background:var(--red-tint);border-color:rgba(139,58,58,.22);}
+#ai-coa .coa-segment-cards h3{font-size:19px;line-height:1.22;margin:0 0 10px;}
+#ai-coa .coa-segment-cards p{font-size:14px;line-height:1.65;margin:0;color:var(--ink-soft);}
+#ai-coa .coa-capability-cards .card{padding:20px;background:var(--paper-deep);}
+#ai-coa .coa-capability-cards .card::after{
+  content:"→";
+  margin-top:auto;
+  padding-top:16px;
+  font-family:var(--font-display);
+  font-weight:700;
+  color:var(--brass-deep);
+}
+#ai-coa .coa-capability-cards h3{font-size:17px;line-height:1.25;margin:0 0 9px;}
+#ai-coa .coa-capability-cards p{font-size:13.5px;line-height:1.6;margin:0;color:var(--ink-soft);}
+@media(max-width:900px){#ai-coa .coa-segment-cards{grid-template-columns:1fr;}
+#ai-coa .coa-capability-cards{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:560px){#ai-coa .coa-capability-cards{grid-template-columns:1fr;}
+#ai-coa .coa-segment-cards .card,#ai-coa .coa-capability-cards .card{padding:20px;}}
+#demo .sim-banner{margin:18px 22px 0;padding:12px 16px;border:1px solid var(--brass);background:var(--brass-tint);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--brass-tint-tx)}
+/* =====================================================================
+   IntelliBooks product page — design system
+   TYPE SCALE: change these tokens to match other Intellisoft product pages.
+   ===================================================================== */
+:root{
+  --fs-hero:    clamp(40px, 5.2vw, 62px);
+  --fs-h2:      clamp(28px, 3.1vw, 38px);
+  --fs-h3:      19px;
+  --fs-lead:    18.5px;
+  --fs-body:    16px;
+  --fs-small:   14px;
+  --fs-micro:   12px;
+  --fs-eyebrow: 12px;
+
+  --paper:#EDE7D8; --paper-deep:#E3DBC6; --paper-deeper:#D9CFB2; --card:#F7F2E6;
+  --ink:#1B2A22; --ink-soft:#4B5A4D; --ink-deep:#14211A; --line:#CFC5A6; --line-soft:#DDD4BB;
+  --brass:#9C6A1B; --brass-deep:#7C5414; --brass-tint:#F1E6C9; --brass-tint-tx:#6B4E14;
+  --teal:#2E5C4F; --teal-deep:#1F433A; --teal-tint:#D8E6DE; --teal-tint-tx:#1F433A;
+  --red:#8B3A3A; --red-deep:#6E2C2C; --red-tint:#EAD1CB; --red-tint-tx:#6E2C2C;
+  --neutral-tint:#DCD4BE; --neutral-tint-tx:#6B6250; --paper-on-dark:#EFE9DA;
+
+  --display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --body:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  /* aliases used by the embedded demo */
+  --mono:var(--body); --sans:var(--body); --serif:var(--body); --font-body:var(--body); --font-display:var(--display);
+
+  --radius:6px;
+  --shadow:0 1px 0 rgba(27,42,34,.04), 0 10px 28px -18px rgba(27,42,34,.35);
+  --container:1180px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:var(--fs-body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+::selection{background:var(--brass);color:var(--paper)}
+.wrap{width:min(var(--container),calc(100% - 48px));margin-inline:auto}
+@media(max-width:600px){.wrap{width:calc(100% - 32px)}}
+
+/* ---------- type ---------- */
+.ib h1,.ib h2,.ib h3{font-family:var(--display);font-weight:600;letter-spacing:-.025em;margin:0;color:inherit}
+.ib h2{font-size:var(--fs-h2);line-height:1.12}
+.ib h3{font-size:var(--fs-h3);line-height:1.25}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:var(--fs-eyebrow);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-deep)}
+.eyebrow .n{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border-radius:13px;background:var(--brass-tint);color:var(--brass-deep);letter-spacing:0;font-size:11px}
+.lead{font-size:var(--fs-lead);color:var(--ink-soft);line-height:1.6;margin:14px 0 0;max-width:720px}
+.muted{color:var(--ink-soft)}
+.tabnum{font-variant-numeric:tabular-nums}
+
+/* ---------- nav ---------- */
+.topnav{position:sticky;top:0;z-index:90;background:rgba(237,231,216,.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(27,42,34,.1)}
+.topnav .inner{width:min(var(--container),calc(100% - 48px));margin:auto;display:flex;align-items:center;gap:22px;height:62px}
+.topnav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:-.02em;white-space:nowrap}
+.topnav .brand .mark{width:28px;height:28px;border-radius:6px;background:var(--ink);display:grid;place-items:center;color:var(--brass);font-size:14px}
+.topnav .brand small{font-family:var(--body);font-weight:600;font-size:11px;letter-spacing:.12em;color:var(--ink-soft);text-transform:uppercase}
+.topnav .links{display:flex;align-items:center;gap:4px;margin-left:auto}
+.topnav .links button,.topnav .links a{background:none;border:0;text-decoration:none;color:var(--ink-soft);font-size:var(--fs-small);font-weight:600;padding:8px 10px;border-radius:4px;white-space:nowrap}
+.topnav .links button:hover,.topnav .links a:hover{color:var(--ink);background:rgba(27,42,34,.06)}
+.topnav .links .try-live{color:var(--teal-deep);border:1.5px solid var(--teal);background:var(--teal-tint);margin-left:8px}
+.topnav .links .try-live:hover{background:var(--teal);color:var(--paper)}
+.topnav .links a.app-launch{background:var(--ink);color:var(--paper-on-dark)}
+.topnav .links a.app-launch:hover{background:var(--teal-deep);color:var(--paper-on-dark)}
+@media(max-width:1020px){.topnav .links .nl{display:none}}
+@media(max-width:560px){.topnav .brand small{display:none}.topnav .links .contact{display:none}}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--body);font-size:15px;font-weight:700;padding:13px 22px;border-radius:4px;text-decoration:none;border:1.5px solid transparent;transition:transform .12s ease,background .15s ease,color .15s ease,border-color .15s ease;line-height:1.2}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--brass);color:#1B140A;border-color:var(--brass)}
+.btn-primary:hover{background:#B47D22;border-color:#B47D22}
+.btn-ghost{background:transparent;color:var(--paper-on-dark);border-color:rgba(239,233,218,.45)}
+.btn-ghost:hover{border-color:var(--paper-on-dark)}
+.on-light .btn-ghost{color:var(--ink);border-color:var(--ink)}
+.on-light .btn-ghost:hover{background:var(--ink);color:var(--paper)}
+.btn:focus-visible,.topnav button:focus-visible,.topnav a:focus-visible,button:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.app-launch{display:none!important}
+.has-app .app-launch{display:inline-flex!important}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;color:var(--paper-on-dark);
+  background:radial-gradient(900px 500px at 85% 10%,rgba(156,106,27,.18),transparent 60%),
+             radial-gradient(700px 500px at 0% 100%,rgba(46,92,79,.35),transparent 60%),
+             linear-gradient(180deg,var(--ink) 0%,var(--ink-deep) 100%);
+  padding:72px 0 64px}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0,transparent 35px,rgba(239,233,218,.04) 36px);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:56px;align-items:center}
+.hero .brandline{font-size:var(--fs-eyebrow);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#B9C4B6;margin-bottom:18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.release-chip{display:inline-flex;align-items:center;gap:8px;padding:5px 11px;border:1px solid rgba(127,182,164,.55);border-radius:20px;color:#9FD0BF;letter-spacing:.06em}
+.release-chip i{width:7px;height:7px;border-radius:50%;background:#7FB6A4;box-shadow:0 0 0 0 rgba(127,182,164,.6);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(127,182,164,.55)}70%{box-shadow:0 0 0 8px rgba(127,182,164,0)}100%{box-shadow:0 0 0 0 rgba(127,182,164,0)}}
+.hero h1{font-size:var(--fs-hero);line-height:1.02;letter-spacing:-.045em;color:var(--paper-on-dark)}
+.hero h1 em{font-style:normal;color:#D9A24A}
+.hero .sub{font-size:var(--fs-lead);color:#D3CDB9;max-width:560px;margin:22px 0 30px;line-height:1.6}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero-proof{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.hero-proof span{font-size:var(--fs-micro);color:#C3CCC0;border:1px solid rgba(239,233,218,.2);padding:6px 11px;border-radius:20px;background:rgba(239,233,218,.03)}
+.journey{position:relative;margin-top:52px;padding-top:22px;border-top:1px solid rgba(239,233,218,.12);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:var(--fs-micro);font-weight:700;letter-spacing:.12em;color:rgba(239,233,218,.75)}
+.journey b{color:var(--brass);font-weight:400}
+
+/* ledger card */
+.ledger{background:rgba(239,233,218,.05);border:1px solid rgba(239,233,218,.2);border-radius:10px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.ledger-head{display:flex;justify-content:space-between;padding:14px 20px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#A7B2A2;border-bottom:1px solid rgba(239,233,218,.15)}
+.ledger-head .live{color:#9FD0BF}
+.ledger-body{padding:8px 0;min-height:226px}
+.ledger-row{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:baseline;padding:8px 20px;font-size:14px;opacity:0;transform:translateY(6px);animation:ledgerIn .5s ease forwards}
+.ledger-row .dc{font-weight:700;font-size:12px}
+.ledger-row.dr .dc{color:#D9A24A}.ledger-row.cr .dc{color:#7FB6A4}
+.ledger-row .desc{color:#CFC8B2}.ledger-row .amt{color:#EFE9DA;font-variant-numeric:tabular-nums}
+.ledger-row.cr .desc{padding-left:16px}
+@keyframes ledgerIn{to{opacity:1;transform:none}}
+.ledger-row:nth-child(1){animation-delay:.2s}.ledger-row:nth-child(2){animation-delay:.55s}.ledger-row:nth-child(3){animation-delay:1s}
+.ledger-row:nth-child(4){animation-delay:1.35s}.ledger-row:nth-child(5){animation-delay:1.85s}.ledger-row:nth-child(6){animation-delay:2.2s}
+.ledger-total{display:flex;justify-content:space-between;align-items:center;margin:6px 20px 18px;padding-top:14px;border-top:1px solid rgba(239,233,218,.2);opacity:0;animation:ledgerIn .6s ease forwards;animation-delay:2.7s}
+.ledger-total .label{color:#A7B2A2;letter-spacing:.08em;text-transform:uppercase;font-size:11px;font-weight:700}
+.stampword{color:#7FB6A4;font-weight:700;font-size:13px;letter-spacing:.04em;border:1.5px solid #7FB6A4;padding:4px 10px;border-radius:3px;transform:rotate(-3deg);display:inline-block}
+@media(prefers-reduced-motion:reduce){.ledger-row,.ledger-total{opacity:1;transform:none}}
+
+/* ---------- sections ---------- */
+section.s{padding:96px 0;border-bottom:1px solid var(--line-soft)}
+section.s.alt{background:var(--paper-deep)}
+section.s.tint{background:linear-gradient(180deg,#DCE6DE 0%,var(--paper) 100%)}
+section.s.dark{background:var(--ink);color:var(--paper-on-dark);border-bottom:0}
+section.s.dark .lead{color:#C9C2AA}
+section.s.dark .eyebrow{color:#D9A24A}
+section.s.dark .eyebrow .n{background:rgba(217,162,74,.15);color:#D9A24A}
+@media(max-width:760px){section.s{padding:64px 0}}
+[id]{scroll-margin-top:76px}
+.sec-head{margin-bottom:44px;max-width:760px}
+.sec-head h2{margin-top:12px}
+.sub-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:56px 0 18px}
+.sub-head h3{font-size:22px}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.is-visible{opacity:1;transform:none}
+
+/* ---------- cards & grids ---------- */
+.g2,.g3,.g4,.g6{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g6{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:1020px){.g4,.g6{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.g2,.g3,.g4,.g6{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;min-width:0;transition:transform .18s ease,box-shadow .18s ease}
+@media(hover:hover){.card.lift:hover{transform:translateY(-3px);box-shadow:var(--shadow)}}
+.card h3{margin-bottom:8px}
+.card p{margin:0;color:var(--ink-soft);font-size:15px;line-height:1.6}
+.card ul{margin:12px 0 0;padding-left:18px;color:var(--ink-soft);font-size:var(--fs-small)}
+.card li{margin-bottom:6px}
+.kicker{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--brass-deep);margin-bottom:10px}
+.kicker.teal{color:var(--teal-deep)}
+.icon{width:40px;height:40px;border-radius:8px;display:grid;place-items:center;background:var(--paper-deep);border:1px solid var(--line);margin-bottom:16px;font-size:18px}
+.card.dark{background:var(--ink);color:var(--paper-on-dark);border-color:var(--ink)}
+.card.dark p{color:#C9C2AA}
+
+/* steps (how it works) */
+.steps{counter-reset:st}
+.step-card{position:relative;padding-top:56px}
+.step-card::before{counter-increment:st;content:"0" counter(st);position:absolute;top:22px;left:24px;font-family:var(--display);font-weight:700;font-size:15px;color:var(--brass)}
+.step-card::after{content:"";position:absolute;top:32px;left:56px;right:24px;height:1px;background:var(--line)}
+.step-card .who{display:inline-block;margin-top:14px;font-size:var(--fs-micro);font-weight:700;color:var(--teal-deep);background:var(--teal-tint);padding:4px 9px;border-radius:12px}
+
+/* governance flow */
+.flow{display:flex;align-items:stretch;gap:0;margin-top:28px;flex-wrap:wrap}
+.flow .fs{flex:1;min-width:150px;text-align:center;padding:16px 12px;font-weight:700;font-size:var(--fs-small);border:1.5px solid var(--ink)}
+.flow .fs:nth-child(1){background:var(--card)}
+.flow .fs:nth-child(3){background:var(--teal);color:var(--paper);border-color:var(--teal-deep)}
+.flow .fs:nth-child(5){background:var(--brass);color:#1B140A;border-color:var(--brass-deep)}
+.flow .fs:nth-child(7){background:var(--ink);color:var(--paper)}
+.flow .ar{display:grid;place-items:center;padding:0 10px;color:var(--brass-deep);font-weight:700}
+@media(max-width:760px){.flow{flex-direction:column}.flow .ar{transform:rotate(90deg);padding:6px 0}}
+
+/* copilot */
+.copilot{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:center}
+@media(max-width:900px){.copilot{grid-template-columns:1fr}}
+.query-box{background:var(--ink);color:var(--paper-on-dark);border-radius:10px;overflow:hidden;box-shadow:var(--shadow)}
+.query-head{padding:14px 20px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#9FAC9C;border-bottom:1px solid rgba(239,233,218,.12);display:flex;justify-content:space-between}
+.query-chips{display:flex;flex-wrap:wrap;gap:8px;padding:18px 20px}
+.query-chips button{background:transparent;border:1px solid rgba(239,233,218,.28);color:#D3CDB9;font-size:var(--fs-small);padding:8px 13px;border-radius:18px;transition:all .15s}
+.query-chips button:hover,.query-chips button.active{border-color:#D9A24A;color:var(--paper-on-dark);background:rgba(156,106,27,.16)}
+.query-answer{margin:0 20px 20px;padding:16px 18px;background:rgba(239,233,218,.05);border-left:2px solid #D9A24A;font-size:15px;line-height:1.65;min-height:76px;border-radius:0 4px 4px 0}
+.query-answer .caret{color:#D9A24A;font-weight:700}
+.checks-list{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.checks-list li{display:flex;gap:12px;font-size:15px}
+.checks-list li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--teal-tint);color:var(--teal-deep);font-weight:700;font-size:12px}
+
+/* modules */
+.module .code{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--brass-deep);margin-bottom:12px}
+.pairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.pairs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.pairs{grid-template-columns:1fr}}
+.pair{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border:1px solid var(--line);background:var(--card);border-radius:var(--radius);font-size:var(--fs-small);font-weight:600}
+.pair .bal{color:var(--teal);font-size:17px}
+.flags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.flags span{font-size:var(--fs-micro);font-weight:600;padding:6px 11px;border-radius:14px;background:var(--red-tint);color:var(--red-tint-tx)}
+
+/* CoA */
+.coa-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:16px}
+@media(max-width:900px){.coa-grid{grid-template-columns:1fr}}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.pills span{font-size:11px;font-weight:700;letter-spacing:.04em;padding:6px 10px;border:1px solid var(--line);background:var(--paper);border-radius:3px}
+.mini-flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:18px}
+.mini-flow span{padding:10px 4px;border:1px solid var(--line);background:var(--paper);font-size:10.5px;font-weight:700;letter-spacing:.04em;text-align:center;border-radius:3px}
+@media(max-width:560px){.mini-flow{grid-template-columns:repeat(3,1fr)}}
+.guard{margin-top:18px;padding:14px 16px;border-left:3px solid var(--teal);background:var(--teal-tint);font-size:var(--fs-small);line-height:1.6;border-radius:0 4px 4px 0}
+.xwalk{display:grid;gap:8px;margin-top:16px}
+.xrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.3fr);gap:8px;align-items:center;font-size:13px}
+.xrow span{padding:9px 10px;border:1px solid var(--line);background:var(--paper);border-radius:3px}
+.xrow b{color:var(--teal-deep)}
+.seg-card{position:relative;overflow:hidden}
+.seg-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--brass)}
+.seg-card:nth-child(2)::before{background:var(--teal)}.seg-card:nth-child(3)::before{background:var(--red)}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:12px;background:var(--brass-tint);color:var(--brass-deep);margin-bottom:12px}
+.seg-card:nth-child(2) .tag{background:var(--teal-tint);color:var(--teal-deep)}
+.seg-card:nth-child(3) .tag{background:var(--red-tint);color:var(--red-deep)}
+
+/* close & dashboard */
+.close-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px}
+@media(max-width:900px){.close-grid{grid-template-columns:1fr}}
+.qlist{list-style:none;padding:0;margin:14px 0 0}
+.qlist li{padding:11px 0;border-bottom:1px dashed var(--line);font-size:15px;display:flex;justify-content:space-between;gap:10px}
+.qlist li span{font-size:var(--fs-micro);font-weight:700;color:var(--brass-deep)}
+.riskline{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px dashed rgba(239,233,218,.18);font-size:15px}
+.riskline b{font-size:12px;letter-spacing:.06em;color:#7FB6A4}
+.riskline.warn b{color:#E4B67B}
+.meter{height:8px;background:rgba(239,233,218,.12);border-radius:4px;overflow:hidden;margin:6px 0 14px}
+.meter i{display:block;height:100%;width:72%;background:linear-gradient(90deg,#7FB6A4,#D9A24A)}
+.tile .name{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.tile .desc{font-size:var(--fs-small);margin-top:6px}
+.tile svg{display:block;margin-top:14px}
+
+/* production */
+.rolechips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 16px}
+.rolechips span{font-size:11.5px;padding:5px 10px;border:1px solid rgba(239,233,218,.28);border-radius:14px;color:#D3CDB9}
+.rule{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed rgba(239,233,218,.18);font-size:15px}
+.rule b{font-size:11px;letter-spacing:.06em;color:#7FB6A4;white-space:nowrap;align-self:center}
+.numlist{list-style:none;margin:0;padding:0;counter-reset:nl}
+.numlist li{counter-increment:nl;display:grid;grid-template-columns:34px 1fr;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.numlist li::before{content:counter(nl);width:28px;height:28px;border-radius:50%;background:var(--teal);color:var(--paper);display:grid;place-items:center;font-weight:700;font-size:12px}
+.numlist li strong{display:block;font-size:15.5px}
+.numlist li span{color:var(--ink-soft);font-size:var(--fs-small)}
+.note{margin-top:20px;padding:16px 18px;border-left:3px solid var(--brass);background:var(--brass-tint);font-size:var(--fs-small);line-height:1.65;color:var(--brass-tint-tx);border-radius:0 4px 4px 0}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+
+/* security */
+.sec-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+@media(max-width:900px){.sec-grid{grid-template-columns:1fr}}
+.checklist{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
+@media(max-width:560px){.checklist{grid-template-columns:1fr}}
+.checklist li{display:flex;gap:10px;font-size:15px;line-height:1.45}
+.checklist li::before{content:"✓";color:var(--teal);font-weight:700;flex:none}
+.role{padding:18px}
+.role h3{font-size:16px}
+.role p{font-size:var(--fs-small)}
+
+/* deploy */
+.deploy{display:flex;flex-direction:column}
+.deploy .num{font-size:12px;font-weight:700;color:var(--ink-soft)}
+.deploy h3{font-size:24px;margin:10px 0}
+.deploy .path{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--teal-deep)}
+.deploy p{margin-bottom:18px}
+.deploy.primary{background:var(--teal-tint);border-color:var(--teal)}
+.banner{margin:22px 0 0;background:var(--ink);color:var(--paper-on-dark);padding:24px 28px;border-radius:var(--radius);display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap}
+.banner strong{font-family:var(--display);font-size:20px;font-weight:600}
+.banner .eyebrow{color:#B9C4B6;display:block;margin-bottom:6px}
+.banner .pf{font-size:11px;font-weight:700;letter-spacing:.08em;color:#D9D2C3;line-height:1.8}
+.integration{display:flex;flex-direction:column}
+.integration h3{font-size:17px}
+.integration p{font-size:var(--fs-small)}
+.istatus{align-self:flex-start;font-size:10.5px;font-weight:700;letter-spacing:.04em;margin:14px 0 12px;padding:5px 9px;border-radius:3px}
+.istatus.live{background:var(--teal-tint);color:var(--teal-deep)}
+.istatus.partial{background:var(--brass-tint);color:var(--brass-tint-tx)}
+.istatus.proposed{background:var(--neutral-tint);color:var(--neutral-tint-tx)}
+.itags{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto}
+.itags span{font-size:11px;padding:4px 8px;border:1px solid var(--line);background:var(--paper);border-radius:10px;white-space:nowrap}
+.adv h3{font-size:17px;margin:6px 0 8px}
+.adv{background:var(--teal-tint);border-color:rgba(46,92,79,.35)}
+.adv .kicker{color:var(--teal-deep)}
+
+/* segments */
+.segwrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:start}
+@media(max-width:900px){.segwrap{grid-template-columns:1fr}}
+.segtabs{display:flex;flex-direction:column;gap:6px}
+.segtabs button{text-align:left;background:transparent;border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;font-size:15px;font-weight:600;color:var(--ink-soft);display:flex;justify-content:space-between}
+.segtabs button::after{content:"→";color:var(--brass)}
+.segtabs button.active{background:var(--ink);color:var(--paper-on-dark);border-color:var(--ink)}
+.segpanel{display:none}.segpanel.active{display:block}
+.segpanel p{font-size:16px}
+.codes{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.codes span{font-size:12px;font-weight:600;color:var(--brass-deep);border:1px solid var(--line);padding:5px 10px;border-radius:3px;background:var(--paper)}
+.why{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.why span{font-size:var(--fs-small);font-weight:600;padding:8px 14px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card)}
+.stats div{padding:22px 24px;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font-family:var(--display);font-size:24px;letter-spacing:-.02em}
+.stats span{font-size:var(--fs-small);color:var(--ink-soft)}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+/* demo framing */
+#demo-frame-outer{padding-top:96px}
+#demo-frame{border-radius:10px;border:1px solid var(--ink);overflow:hidden;box-shadow:0 30px 70px -35px rgba(27,42,34,.55)}
+#demo .sim-banner{margin:18px 22px 0;padding:12px 16px;border:1px solid var(--brass);background:var(--brass-tint);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--brass-tint-tx);border-radius:4px}
+
+/* closing & footer */
+.closing{background:radial-gradient(800px 400px at 80% 0%,rgba(156,106,27,.2),transparent 60%),var(--ink);color:var(--paper-on-dark);padding:96px 0;text-align:center}
+.closing h2{font-size:var(--fs-h2);max-width:720px;margin:14px auto 0}
+.closing .lead{margin:16px auto 0;color:#C9C2AA}
+.closing .ctas{justify-content:center}
+.closing .eyebrow{color:#D9A24A}
+footer{background:var(--ink-deep);color:#8E9A8C;padding:22px 0;font-size:var(--fs-micro)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+
+.card ul.qlist,.card ul.checklist{padding-left:0;margin-top:14px}
+#demo .audit-panel{margin-bottom:26px}
+
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:40px}.hero{padding:52px 0 48px}}
+@media(max-width:480px){.hero h1{font-size:38px}.ledger-row{grid-template-columns:28px 1fr auto;font-size:13px;padding:7px 14px}.ledger-head{padding:12px 14px}}
+</style>
+<link rel="stylesheet" href="/assets/site.css?v=1.0.0"><script src="/assets/config.js?v=1.0.0" defer></script><script src="/assets/site.js?v=1.0.0" defer></script></head>
+<body class="ib"><is-header><template shadowrootmode="open"><style>:host{all:initial;display:block;font-family:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:15px;line-height:1.5;color:#dfe8ee;-webkit-font-smoothing:antialiased}*{box-sizing:border-box}a{color:inherit;text-decoration:none}ul{list-style:none;margin:0;padding:0}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}:focus-visible{outline:2px solid #5cc8d2;outline-offset:2px;border-radius:4px}.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;color:#14222c;padding:8px 14px;z-index:9}.bar{background:#14222c;border-bottom:1px solid #26394680}.in{max-width:1320px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;gap:12px}.logo{display:block;flex:none}.logo img{display:block;height:40px;width:auto}nav.main{margin-left:auto;height:100%}.menu{display:flex;height:100%;align-items:center;gap:2px}.menu>li{height:100%;display:flex;align-items:center}.menu>li>a{display:flex;align-items:center;height:100%;padding:0 12px;font-weight:550;font-size:14.5px;white-space:nowrap;border-bottom:3px solid transparent;border-top:3px solid transparent}.menu>li:hover>a,.menu>li.open>a{color:#fff;background:#1c2e3a}.menu>li>a[aria-current]{border-bottom-color:#5cc8d2;color:#fff}.tg{width:24px;height:36px;margin-left:-12px;display:grid;place-items:center;opacity:.7}.tg:hover{opacity:1}.tg svg{width:10px}.cta{background:#5cc8d2;color:#0d1b24!important;height:auto!important;padding:9px 16px!important;border-radius:7px;border:0!important;margin-left:8px}.menu>li:hover>a.cta{background:#7bd6de}.ic{width:40px;height:40px;display:grid;place-items:center;border-radius:7px}.ic:hover{background:#1c2e3a}.ic svg{width:19px}.panel{position:absolute;top:68px;left:0;right:0;background:#182834;border-bottom:1px solid #2b4050;box-shadow:0 22px 40px #0006;visibility:hidden;opacity:0;transition:opacity .14s;z-index:5;max-height:calc(100vh - 68px);overflow:auto}.wrap{position:relative}.menu>li:hover .panel,.menu>li.open .panel{visibility:visible;opacity:1}.pin{max-width:1320px;margin:0 auto;padding:26px 24px 30px;display:grid;grid-template-columns:210px 1fr;gap:34px}.pin h2{font-size:21px;line-height:1.25;margin:0 0 8px;color:#fff;font-weight:650;letter-spacing:-.01em}.all{color:#7bd6de;font-weight:600;font-size:14px}.all:hover{text-decoration:underline}.cols{columns:4;column-gap:22px}.cols.few{columns:2;max-width:560px}.cols li{break-inside:avoid}.cols a{display:block;padding:7px 10px;margin-left:-10px;border-radius:6px;font-size:14.5px;color:#cfdbe3}.cols a:hover{background:#243845;color:#fff}.cols a[aria-current]{color:#7bd6de}.grp{display:grid;grid-template-columns:1fr 2.6fr;gap:34px}.grp h3{margin:0 0 8px;font-size:14px;color:#fff}.grp h3 a:hover{text-decoration:underline}.grp>div:first-child .cols{columns:1}.grp .cols{columns:3}.burger,.drawer{display:none}.drawer{position:absolute;left:0;right:0;top:68px;background:#14222c;max-height:calc(100dvh - 68px);overflow:auto;padding:8px 20px 28px;border-top:1px solid #26394a;box-shadow:0 22px 40px #0006;z-index:6}.drawer details{border-bottom:1px solid #26394a}.drawer summary,.drawer .solo{display:block;padding:14px 4px;font-size:17px;font-weight:600;cursor:pointer;list-style:none}.drawer .solo{border-bottom:1px solid #26394a}.drawer summary::-webkit-details-marker{display:none}.drawer summary:after{content:"+";float:right;font-weight:400;opacity:.7}.drawer details[open]>summary:after{content:"–"}.drawer details details{margin-left:12px;border:0}.drawer details details summary{font-size:15.5px;padding:10px 4px}.drawer li a{display:block;padding:10px 12px;color:#cfdbe3}@media(max-width:1180px){nav.main{display:none}.burger{display:grid;margin-left:auto;width:44px;height:44px;place-items:center}.burger svg{width:24px}.search{margin-left:0}.wrap.dopen .drawer{display:block}.ic.search{order:3}}@media(max-width:1280px) and (min-width:1181px){.menu>li>a{padding:0 9px;font-size:14px}}@media(max-width:560px){.in{padding:0 14px}.logo img{height:34px}}.foot{background:#14222c;color:#b9c8d2;font-size:14.5px}.fin{max-width:1320px;margin:0 auto;padding:52px 24px 30px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:34px}.fin img{height:44px;display:block;margin-bottom:16px}.fin h2{margin:0 0 12px;color:#fff;font-size:15px;font-weight:650}.fin li a{display:block;padding:5px 0}.fin a:hover{color:#fff;text-decoration:underline}.fin address{font-style:normal;line-height:1.7}.k{color:#8fa3b0;display:block;font-size:13px;margin-top:10px}.base{border-top:1px solid #263946}.base>div{max-width:1320px;margin:0 auto;padding:18px 24px;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;font-size:13.5px;color:#9fb1bd}.base a{margin-left:18px}.base a:hover{color:#fff}@media(max-width:1000px){.fin{grid-template-columns:1fr 1fr}}@media(max-width:560px){.fin{grid-template-columns:1fr;padding:38px 20px 24px}.base a:first-child{margin-left:0}}@media(prefers-reduced-motion:reduce){.panel{transition:none}}@media print{:host{display:none}}</style><a class="skip" href="#content">Skip to content</a><header class="wrap"><div class="bar"><div class="in"><a class="logo" href="/" aria-label="Intellisoft Technologies home"><img src="/assets/img/logo.webp" width="168" height="40" alt="Intellisoft Technologies"></a><nav class="main" aria-label="Main"><ul class="menu"><li><a data-top="1" href="/">Home</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Home menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Company</h2><a class="all" href="/">Home page</a></div><ul class="cols few"><li><a href="/home/about/">About</a></li><li><a href="/home/clients/">Clients</a></li><li><a href="/home/partners/">Partners</a></li><li><a href="/home/what-we-do/">What We Do</a></li><li><a href="/home/certifications/">Certifications</a></li><li><a href="/home/vendors/">Vendors</a></li></ul></div></div></li><li><a data-top="1" href="/services/">Services</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Services menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Services</h2><a class="all" href="/services/">All services</a></div><ul class="cols"><li><a href="/services/enterprise-ai-services/">Enterprise AI Services</a></li><li><a href="/services/generative-ai-llms/">Generative AI &amp; LLMs</a></li><li><a href="/services/machine-learning-ai-gpt/">Machine Learning &amp; AI GPT</a></li><li><a href="/services/aiaas/">AI as a Service</a></li><li><a href="/services/ai-data-center/">AI Data Center</a></li><li><a href="/services/geo-services/">Geo Services</a></li><li><a href="/services/federal-services/">Federal Services</a></li><li><a href="/services/cloud-professional-services/">Cloud Professional Services</a></li><li><a href="/services/cloud-data-services/">Cloud Data Services</a></li><li><a href="/services/data-analytics/">Data Analytics</a></li><li><a href="/services/consumer-data-analytic-system/">Consumer Data Analytic System</a></li><li><a href="/services/cybersecurity-services/">Cybersecurity Services</a></li><li><a href="/services/application-development-services/">Application Development</a></li><li><a href="/services/digital-transformation-e-commerce/">Digital Transformation &amp; E-Commerce</a></li><li><a href="/services/project-and-program-management/">Project &amp; Program Management</a></li></ul></div></div></li><li><a data-top="1" href="/products/">Products</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Products menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Products</h2><a class="all" href="/products/">All products</a></div><ul class="cols"><li><a href="/products/intellisoft-arctic/">Intellisoft Arctic</a></li><li><a href="/products/intelligaurd/">IntelliGuard</a></li><li><a href="/products/intelliextract/">IntelliExtract</a></li><li><a href="/products/intellidocs/">IntelliDocs</a></li><li><a href="/products/intellicosql/">IntelliCoSQL</a></li><li><a href="/products/intellierp/">IntelliERP</a></li><li><a href="/products/intellibooks/">IntelliBooks</a></li><li><a href="/products/intellitax/">IntelliTax</a></li><li><a href="/products/intelliinsure/">IntelliInsure</a></li><li><a href="/products/intelliscc/">IntelliSCC</a></li><li><a href="/products/intellicommerce/">IntelliCommerce</a></li><li><a href="/products/intellirebate/">IntelliRebate</a></li><li><a href="/products/intelllidelivery-app/">IntelliDelivery</a></li><li><a href="/products/intellihire/">IntelliHire</a></li><li><a href="/products/intelliems/">IntellEMS</a></li><li><a href="/products/intelliestate/">IntelliEstate</a></li><li><a href="/products/intellibuild/">IntelliBuild</a></li><li><a href="/products/intellicmms/">IntelliCMMS</a></li><li><a href="/products/intelligeoai/">IntelliGeoAI</a></li><li><a href="/products/intellihydro/">IntelliHydro</a></li><li><a href="/products/intellinourish/">IntelliNourish</a></li><li><a href="/products/rescueme/">RescueMe</a></li></ul></div></div></li><li><a data-top="1" href="/case-studies/">Case Studies</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Case Studies menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Case Studies</h2><a class="all" href="/case-studies/">All case studies</a></div><div class="grp"><div><h3><a href="/case-studies/federal/">Federal</a></h3><ul class="cols"><li><a href="/case-studies/federal/irs-modernized-electronic-filing-support/">IRS — Modernized Electronic Filing</a></li><li><a href="/case-studies/federal/irs-nonfiler-identification-process-modernization/">IRS — Nonfiler Identification</a></li><li><a href="/case-studies/federal/irs-middleware-operational-and-maintainence-support/">IRS — Middleware Operations &amp; Maintenance</a></li><li><a href="/case-studies/federal/uscis-transformation-service/">USCIS — Transformation Service</a></li><li><a href="/case-studies/federal/census-bureau-elastic-search/">Census Bureau — Elastic Search</a></li><li><a href="/case-studies/federal/cms-securing-snowflake-data-lake/">CMS — Securing Snowflake Data Lake</a></li><li><a href="/case-studies/federal/cms-affordable-care-act/">CMS — Affordable Care Act</a></li><li><a href="/case-studies/federal/twcc-workflow-management/">TWCC — Workflow Management</a></li></ul></div><div><h3><a href="/case-studies/commercial/">Commercial</a></h3><ul class="cols"><li><a href="/case-studies/commercial/american-express/">American Express</a></li><li><a href="/case-studies/commercial/amgen/">Amgen</a></li><li><a href="/case-studies/commercial/apple/">Apple</a></li><li><a href="/case-studies/commercial/att/">AT&amp;T</a></li><li><a href="/case-studies/commercial/carefirst-bluecross-blueshield/">CareFirst BlueCross BlueShield</a></li><li><a href="/case-studies/commercial/chevron/">Chevron</a></li><li><a href="/case-studies/commercial/citibank/">Citibank</a></li><li><a href="/case-studies/commercial/cloud-federations/">Cloud Federations</a></li><li><a href="/case-studies/commercial/cvs/">CVS</a></li><li><a href="/case-studies/commercial/floridablue/">Florida Blue</a></li><li><a href="/case-studies/commercial/geico/">GEICO</a></li><li><a href="/case-studies/commercial/gilead/">Gilead</a></li><li><a href="/case-studies/commercial/heart-media/">Hearst Media</a></li><li><a href="/case-studies/commercial/keya-accounting/">Keya Accounting</a></li><li><a href="/case-studies/commercial/lululemon/">Lululemon</a></li><li><a href="/case-studies/commercial/marriott-international/">Marriott International</a></li><li><a href="/case-studies/commercial/master-card/">Mastercard</a></li><li><a href="/case-studies/commercial/meta/">Meta</a></li><li><a href="/case-studies/commercial/pseg/">PSEG</a></li><li><a href="/case-studies/commercial/tbc-corporation/">TBC Corporation</a></li><li><a href="/case-studies/commercial/valero-energy/">Valero Energy</a></li><li><a href="/case-studies/commercial/vanguard/">Vanguard</a></li><li><a href="/case-studies/commercial/verizon/">Verizon</a></li><li><a href="/case-studies/commercial/wells-fargo/">Wells Fargo</a></li><li><a href="/case-studies/commercial/zoll/">ZOLL</a></li></ul></div></div></div></div></li><li><a data-top="1" href="/live/">Live</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Live menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Live applications</h2><a class="all" href="/live/">All live apps</a></div><ul class="cols"><li><a href="/live/intelliarctic/">IntelliArctic</a></li><li><a href="/live/intellitax/">IntelliTax</a></li><li><a href="/live/intellidocs/">IntelliDocs</a></li><li><a href="/live/intelliextract/">IntelliExtract</a></li><li><a href="/live/intellicosql/">IntelliCoSQL</a></li><li><a href="/live/intellisam/">IntelliSAM</a></li><li><a href="/live/intellihire/">IntelliHire</a></li><li><a href="/live/intelllforce/">IntelliForce</a></li><li><a href="/live/intelliguard/">IntelliGuard</a></li><li><a href="/live/intelliinsure/">IntelliInsure</a></li><li><a href="/live/intelliscc/">IntelliSCC</a></li><li><a href="/live/intellibooks/">IntelliBooks</a></li><li><a href="/live/intellierp/">IntelliERP</a></li><li><a href="/live/intellicommerce/">IntelliCommerce</a></li><li><a href="/live/intellinourish/">IntelliNourish</a></li><li><a href="/live/intelliems/">IntellEMS</a></li><li><a href="/live/intelliestate/">IntelliEstate</a></li><li><a href="/live/intellibuild/">IntelliBuild</a></li><li><a href="/live/rescueme/">RescueMe</a></li><li><a href="/live/intellicorptaxanalyzer/">IntelliCorpTaxAnalyzer</a></li></ul></div></div></li><li><a data-top="1" href="/white-papers/">Insights</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Insights menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Insights</h2><a class="all" href="/white-papers/">White papers</a></div><ul class="cols few"><li><a href="/white-papers/ai-powered-up/">AI Powered Up</a></li><li><a href="/white-papers/blogs/">Blogs</a></li><li><a href="/white-papers/highlights/">Highlights</a></li></ul></div></div></li><li><a data-top="1" href="/jobs/">Jobs</a></li><li><a data-top="1" href="/contact-us/" class="cta">Contact Us</a><div class="panel"><div class="pin"><div><h2>Contact Us</h2><a class="all" href="/contact-us/">Contact form</a></div><ul class="cols few"><li><a href="/contact-us/upcoming-seminars/">Upcoming Seminars</a></li><li><a href="/contact-us/outsourcing/">Outsourcing</a></li></ul></div></div></li></ul></nav><a class="ic search" href="/search/" aria-label="Search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="5.8"/><path d="M13 13l5 5"/></svg></a><button class="burger" type="button" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div><nav class="drawer" aria-label="Mobile"><details><summary>Home</summary><ul><li><a href="/">Home page</a></li><li><a href="/home/about/">About</a></li><li><a href="/home/clients/">Clients</a></li><li><a href="/home/partners/">Partners</a></li><li><a href="/home/what-we-do/">What We Do</a></li><li><a href="/home/certifications/">Certifications</a></li><li><a href="/home/vendors/">Vendors</a></li></ul></details><details><summary>Services</summary><ul><li><a href="/services/">Overview</a></li><li><a href="/services/enterprise-ai-services/">Enterprise AI Services</a></li><li><a href="/services/generative-ai-llms/">Generative AI &amp; LLMs</a></li><li><a href="/services/machine-learning-ai-gpt/">Machine Learning &amp; AI GPT</a></li><li><a href="/services/aiaas/">AI as a Service</a></li><li><a href="/services/ai-data-center/">AI Data Center</a></li><li><a href="/services/geo-services/">Geo Services</a></li><li><a href="/services/federal-services/">Federal Services</a></li><li><a href="/services/cloud-professional-services/">Cloud Professional Services</a></li><li><a href="/services/cloud-data-services/">Cloud Data Services</a></li><li><a href="/services/data-analytics/">Data Analytics</a></li><li><a href="/services/consumer-data-analytic-system/">Consumer Data Analytic System</a></li><li><a href="/services/cybersecurity-services/">Cybersecurity Services</a></li><li><a href="/services/application-development-services/">Application Development</a></li><li><a href="/services/digital-transformation-e-commerce/">Digital Transformation &amp; E-Commerce</a></li><li><a href="/services/project-and-program-management/">Project &amp; Program Management</a></li></ul></details><details><summary>Products</summary><ul><li><a href="/products/">Overview</a></li><li><a href="/products/intellisoft-arctic/">Intellisoft Arctic</a></li><li><a href="/products/intelligaurd/">IntelliGuard</a></li><li><a href="/products/intelliextract/">IntelliExtract</a></li><li><a href="/products/intellidocs/">IntelliDocs</a></li><li><a href="/products/intellicosql/">IntelliCoSQL</a></li><li><a href="/products/intellierp/">IntelliERP</a></li><li><a href="/products/intellibooks/">IntelliBooks</a></li><li><a href="/products/intellitax/">IntelliTax</a></li><li><a href="/products/intelliinsure/">IntelliInsure</a></li><li><a href="/products/intelliscc/">IntelliSCC</a></li><li><a href="/products/intellicommerce/">IntelliCommerce</a></li><li><a href="/products/intellirebate/">IntelliRebate</a></li><li><a href="/products/intelllidelivery-app/">IntelliDelivery</a></li><li><a href="/products/intellihire/">IntelliHire</a></li><li><a href="/products/intelliems/">IntellEMS</a></li><li><a href="/products/intelliestate/">IntelliEstate</a></li><li><a href="/products/intellibuild/">IntelliBuild</a></li><li><a href="/products/intellicmms/">IntelliCMMS</a></li><li><a href="/products/intelligeoai/">IntelliGeoAI</a></li><li><a href="/products/intellihydro/">IntelliHydro</a></li><li><a href="/products/intellinourish/">IntelliNourish</a></li><li><a href="/products/rescueme/">RescueMe</a></li></ul></details><details><summary>Case Studies</summary><ul><li><a href="/case-studies/">All case studies</a></li></ul><details><summary>Federal</summary><ul><li><a href="/case-studies/federal/">Overview</a></li><li><a href="/case-studies/federal/irs-modernized-electronic-filing-support/">IRS — Modernized Electronic Filing</a></li><li><a href="/case-studies/federal/irs-nonfiler-identification-process-modernization/">IRS — Nonfiler Identification</a></li><li><a href="/case-studies/federal/irs-middleware-operational-and-maintainence-support/">IRS — Middleware Operations &amp; Maintenance</a></li><li><a href="/case-studies/federal/uscis-transformation-service/">USCIS — Transformation Service</a></li><li><a href="/case-studies/federal/census-bureau-elastic-search/">Census Bureau — Elastic Search</a></li><li><a href="/case-studies/federal/cms-securing-snowflake-data-lake/">CMS — Securing Snowflake Data Lake</a></li><li><a href="/case-studies/federal/cms-affordable-care-act/">CMS — Affordable Care Act</a></li><li><a href="/case-studies/federal/twcc-workflow-management/">TWCC — Workflow Management</a></li></ul></details><details><summary>Commercial</summary><ul><li><a href="/case-studies/commercial/">Overview</a></li><li><a href="/case-studies/commercial/american-express/">American Express</a></li><li><a href="/case-studies/commercial/amgen/">Amgen</a></li><li><a href="/case-studies/commercial/apple/">Apple</a></li><li><a href="/case-studies/commercial/att/">AT&amp;T</a></li><li><a href="/case-studies/commercial/carefirst-bluecross-blueshield/">CareFirst BlueCross BlueShield</a></li><li><a href="/case-studies/commercial/chevron/">Chevron</a></li><li><a href="/case-studies/commercial/citibank/">Citibank</a></li><li><a href="/case-studies/commercial/cloud-federations/">Cloud Federations</a></li><li><a href="/case-studies/commercial/cvs/">CVS</a></li><li><a href="/case-studies/commercial/floridablue/">Florida Blue</a></li><li><a href="/case-studies/commercial/geico/">GEICO</a></li><li><a href="/case-studies/commercial/gilead/">Gilead</a></li><li><a href="/case-studies/commercial/heart-media/">Hearst Media</a></li><li><a href="/case-studies/commercial/keya-accounting/">Keya Accounting</a></li><li><a href="/case-studies/commercial/lululemon/">Lululemon</a></li><li><a href="/case-studies/commercial/marriott-international/">Marriott International</a></li><li><a href="/case-studies/commercial/master-card/">Mastercard</a></li><li><a href="/case-studies/commercial/meta/">Meta</a></li><li><a href="/case-studies/commercial/pseg/">PSEG</a></li><li><a href="/case-studies/commercial/tbc-corporation/">TBC Corporation</a></li><li><a href="/case-studies/commercial/valero-energy/">Valero Energy</a></li><li><a href="/case-studies/commercial/vanguard/">Vanguard</a></li><li><a href="/case-studies/commercial/verizon/">Verizon</a></li><li><a href="/case-studies/commercial/wells-fargo/">Wells Fargo</a></li><li><a href="/case-studies/commercial/zoll/">ZOLL</a></li></ul></details></details><details><summary>Live</summary><ul><li><a href="/live/">Overview</a></li><li><a href="/live/intelliarctic/">IntelliArctic</a></li><li><a href="/live/intellitax/">IntelliTax</a></li><li><a href="/live/intellidocs/">IntelliDocs</a></li><li><a href="/live/intelliextract/">IntelliExtract</a></li><li><a href="/live/intellicosql/">IntelliCoSQL</a></li><li><a href="/live/intellisam/">IntelliSAM</a></li><li><a href="/live/intellihire/">IntelliHire</a></li><li><a href="/live/intelllforce/">IntelliForce</a></li><li><a href="/live/intelliguard/">IntelliGuard</a></li><li><a href="/live/intelliinsure/">IntelliInsure</a></li><li><a href="/live/intelliscc/">IntelliSCC</a></li><li><a href="/live/intellibooks/">IntelliBooks</a></li><li><a href="/live/intellierp/">IntelliERP</a></li><li><a href="/live/intellicommerce/">IntelliCommerce</a></li><li><a href="/live/intellinourish/">IntelliNourish</a></li><li><a href="/live/intelliems/">IntellEMS</a></li><li><a href="/live/intelliestate/">IntelliEstate</a></li><li><a href="/live/intellibuild/">IntelliBuild</a></li><li><a href="/live/rescueme/">RescueMe</a></li><li><a href="/live/intellicorptaxanalyzer/">IntelliCorpTaxAnalyzer</a></li></ul></details><details><summary>Insights</summary><ul><li><a href="/white-papers/">Overview</a></li><li><a href="/white-papers/ai-powered-up/">AI Powered Up</a></li><li><a href="/white-papers/blogs/">Blogs</a></li><li><a href="/white-papers/highlights/">Highlights</a></li></ul></details><a class="solo" href="/jobs/">Jobs</a><details><summary>Contact Us</summary><ul><li><a href="/contact-us/">Contact form</a></li><li><a href="/contact-us/upcoming-seminars/">Upcoming Seminars</a></li><li><a href="/contact-us/outsourcing/">Outsourcing</a></li></ul></details></nav></header></template></is-header>
+<div id="content"></div>
+<nav aria-label="IntelliBooks navigation" class="topnav">
+ <div class="inner">
+  <a class="brand" href="#top" data-scroll="top"><span class="mark">▤</span>IntelliBooks <small>by Intellisoft</small></a>
+  <div class="links">
+   <button class="nl" data-scroll="pipeline" type="button">How it works</button>
+   <button class="nl" data-scroll="modules" type="button">Modules</button>
+   <button class="nl" data-scroll="agent" type="button">Copilot</button>
+   <button class="nl" data-scroll="ai-coa" type="button">AI CoA</button>
+   <button class="nl" data-scroll="security" type="button">Controls</button>
+   <button class="nl" data-scroll="integrations-control-plane" type="button">Deploy</button>
+   <button class="nl" data-scroll="production" type="button">What&rsquo;s in 1.0</button>
+   <a class="contact" href="/contact-us/">Contact</a>
+   <button class="try-live" data-scroll="demo-frame" type="button">Try it live</button>
+   <a class="app-launch" data-app-link="" href="#" rel="noopener noreferrer" target="_blank">Launch app</a>
+  </div>
+ </div>
+</nav>
+
+<!-- ============================== HERO ============================== -->
+<header class="hero" id="top">
+ <div class="wrap">
+  <div class="hero-grid">
+   <div>
+    <div class="brandline"><span>Intellisoft Technologies &middot; IntelliBooks</span><span class="release-chip"><i></i>1.0 production release</span></div>
+    <h1>From documents<br/>to <em>closed books.</em><br/>Automatically.</h1>
+    <p class="sub">IntelliBooks turns invoices, receipts, timesheets, payroll data and bank transactions into validated, accounting-ready entries. AI does the repetitive work; your team keeps the pen on every approval &mdash; on real double-entry books inside your own Google Workspace.</p>
+    <div class="hero-ctas">
+     <a class="btn btn-primary" href="/contact-us/">Request a demonstration</a>
+     <a class="btn btn-ghost app-launch" data-app-link="" href="#" rel="noopener noreferrer" target="_blank">Launch IntelliBooks &rarr;</a>
+     <button class="btn btn-ghost" data-scroll="demo-frame" type="button">Try the live demo &darr;</button>
+    </div>
+    <div class="hero-proof">
+     <span>Real double-entry ledger</span><span>AI document intake</span><span>Separation of duties enforced</span><span>Live exception propagation</span><span>Full audit trail</span>
+    </div>
+   </div>
+   <div aria-label="Animated ledger showing invoices, payroll and receivables posting and reconciling to a zero balance." class="ledger" role="img">
+    <div class="ledger-head"><span>General ledger &mdash; live posting</span><span class="live">● Auto-reconciled</span></div>
+    <div class="ledger-body">
+     <div class="ledger-row dr"><span class="dc">DR</span><span class="desc">Vendor invoice &mdash; Acme Supply Co.</span><span class="amt">$4,210.00</span></div>
+     <div class="ledger-row cr"><span class="dc">CR</span><span class="desc">Accounts Payable</span><span class="amt">$4,210.00</span></div>
+     <div class="ledger-row dr"><span class="dc">DR</span><span class="desc">Payroll &mdash; timesheets W/E 8/16</span><span class="amt">$18,540.00</span></div>
+     <div class="ledger-row cr"><span class="dc">CR</span><span class="desc">Cash</span><span class="amt">$18,540.00</span></div>
+     <div class="ledger-row dr"><span class="dc">DR</span><span class="desc">Accounts Receivable &mdash; Beacon Partners</span><span class="amt">$9,000.00</span></div>
+     <div class="ledger-row cr"><span class="dc">CR</span><span class="desc">Revenue</span><span class="amt">$9,000.00</span></div>
+    </div>
+    <div class="ledger-total"><span class="label">Balance</span><span class="stampword">✓ Reconciled &mdash; $0.00</span></div>
+   </div>
+  </div>
+  <div aria-label="IntelliBooks workflow" class="journey">
+   <span>CAPTURE</span><b>&rarr;</b><span>UNDERSTAND</span><b>&rarr;</b><span>CLASSIFY</span><b>&rarr;</b><span>VALIDATE</span><b>&rarr;</b><span>APPROVE</span><b>&rarr;</b><span>POST</span><b>&rarr;</b><span>RECONCILE</span><b>&rarr;</b><span>CLOSE</span>
+  </div>
+ </div>
+</header>
+
+<!-- ============================== 01 HOW IT WORKS ============================== -->
+<section class="s" id="pipeline">
+ <div class="wrap">
+  <div class="sec-head reveal">
+   <span class="eyebrow"><span class="n">01</span>How it works</span>
+   <h2>Every entry starts as evidence &mdash; and posts only when a person approves it.</h2>
+   <p class="lead">Invoices, receipts, purchase orders, timesheets, payroll files, bank and card statements, contracts, CSVs, PDFs and scans. IntelliBooks reads them, checks them against your rules, and routes each one to the right reviewer.</p>
+  </div>
+  <div class="g3 steps reveal">
+   <div class="card step-card"><h3>Capture</h3><p>Upload, scan, forward an email or import a file. The source document is kept in your Drive and linked to everything it creates.</p><span class="who">Intake Operator</span></div>
+   <div class="card step-card"><h3>Extract &amp; classify</h3><p>AI identifies the document type, parties, dates, amounts and line items, and suggests the GL account &mdash; each with a confidence score.</p><span class="who">IntelliBooks AI</span></div>
+   <div class="card step-card"><h3>Validate &amp; score</h3><p>Duplicate checks, vendor master and W-9, PO / SOW evidence, math footing, policy limits and payroll variances run before a human sees it.</p><span class="who">Rules engine</span></div>
+   <div class="card step-card"><h3>Route</h3><p>AP, AR, payroll, expenses, tax, project accounting or the Controller &mdash; based on content, amount and risk.</p><span class="who">Policy</span></div>
+   <div class="card step-card"><h3>Authorize</h3><p>Approve, correct, hold, reject or escalate. The person who prepared an item can never approve it.</p><span class="who">Finance reviewer</span></div>
+   <div class="card step-card"><h3>Post &amp; prove</h3><p>A balanced journal entry is written, the bank match follows, and the full evidence trail stays attached for audit.</p><span class="who">General ledger</span></div>
+  </div>
+  <div class="flow reveal" aria-label="AI recommends, humans decide">
+   <div class="fs">AI recommendation</div><span class="ar">&rarr;</span><div class="fs">Human review</div><span class="ar">&rarr;</span><div class="fs">Approval</div><span class="ar">&rarr;</span><div class="fs">Execution</div>
+  </div>
+ </div>
+</section>
+
+<!-- ============================== 02 MODULES ============================== -->
+<section class="s alt" id="modules">
+ <div class="wrap">
+  <div class="sec-head reveal">
+   <span class="eyebrow"><span class="n">02</span>Run finance operations</span>
+   <h2>Four books, one intelligent workspace.</h2>
+   <p class="lead">Payables, receivables, payroll and expenses &mdash; each with its own AI-assisted workflow, all posting to the same set of books.</p>
+  </div>
+  <div class="g2 reveal">
+   <div class="card module lift"><div class="code">ACCOUNTS PAYABLE</div><h3>Invoices without the manual queue</h3><p>Capture, match and approve vendor bills; pay them as a separate, separately authorized step.</p>
+    <ul><li>Captures vendor, line items and terms automatically</li><li>Flags possible duplicates and new vendors before payment</li><li>Matches invoices to purchase orders and contracts</li><li>Approval limits; approver cannot release the payment</li></ul></div>
+   <div class="card module lift"><div class="code">ACCOUNTS RECEIVABLE</div><h3>Invoice to cash, faster</h3><p>Issue invoices, apply payments and keep collections focused on what is actually late.</p>
+    <ul><li>Customer invoices post to the ledger when issued</li><li>Full and partial payments; remittances auto-applied</li><li>Aging buckets and overdue alerts</li><li>Receivables summary on demand</li></ul></div>
+   <div class="card module lift"><div class="code">PAYROLL &amp; TIMESHEETS</div><h3>A validation layer before payroll posts</h3><p>Hours, rates and registers are checked against what supervisors approved.</p>
+    <ul><li>Submitted vs. approved hours, with overtime flags</li><li>Payroll registers must foot (gross &minus; withholding = net)</li><li>Gross checked against approved-timesheet cost</li><li>Weekly, bi-weekly, semi-monthly or monthly cycles</li></ul></div>
+   <div class="card module lift"><div class="code">EXPENSES</div><h3>Policy checks before a human looks</h3><p>Receipts become structured expense lines with policy already applied.</p>
+    <ul><li>Merchant, date, amount and category from the receipt</li><li>Per-diem, receipt-required and duplicate checks</li><li>Exceptions routed to the reviewer, not accounting</li><li>Reimbursements tracked through to cash</li></ul></div>
+  </div>
+  <div class="sub-head reveal"><div><span class="eyebrow">Reconcile &amp; resolve</span><h3 style="margin-top:8px">What should match, matched. What doesn&rsquo;t, surfaced.</h3></div></div>
+  <div class="pairs reveal">
+   <div class="pair"><span>Bank transactions</span><span class="bal">&rlarr;</span><span>Ledger cash</span></div>
+   <div class="pair"><span>Invoices</span><span class="bal">&rlarr;</span><span>Payments</span></div>
+   <div class="pair"><span>Purchase orders</span><span class="bal">&rlarr;</span><span>Vendor invoices</span></div>
+   <div class="pair"><span>Timesheets</span><span class="bal">&rlarr;</span><span>Payroll</span></div>
+   <div class="pair"><span>Expenses</span><span class="bal">&rlarr;</span><span>Receipts</span></div>
+   <div class="pair"><span>Customer payments</span><span class="bal">&rlarr;</span><span>Receivables</span></div>
+  </div>
+  <div class="flags reveal"><span>Duplicate invoices &amp; expenses</span><span>Unusual payment amounts</span><span>Unexpected vendor changes</span><span>Missing documentation</span><span>Payroll discrepancies</span><span>Out-of-policy spend</span></div>
+ </div>
+</section>
+
+<!-- ============================== 03 COPILOT ============================== -->
+<section class="s" id="agent">
+ <div class="wrap copilot">
+  <div class="reveal">
+   <span class="eyebrow"><span class="n">03</span>Ask &amp; analyze</span>
+   <h2 style="margin-top:12px">Ask your books a question. Get an answer, not a report.</h2>
+   <p class="lead">The Finance Copilot answers in plain English from a live snapshot of your ledger and queues &mdash; citing the records behind every answer.</p>
+   <ul class="checks-list">
+    <li>Answers from your live books, with record IDs you can open</li>
+    <li>Read-only by design: it explains, it never posts or approves</li>
+    <li>Works without AI too, on built-in finance questions</li>
+   </ul>
+  </div>
+  <div class="query-box reveal">
+   <div class="query-head"><span>Ask IntelliBooks</span><span>Try a question &darr;</span></div>
+   <div class="query-chips" id="chipRow">
+    <button data-a="7 invoices are 60+ days overdue, totaling $41,206.18 &mdash; three belong to Beacon Partners. Reminders drafted for review.">Which customer invoices are overdue?</button>
+    <button data-a="4 expense lines exceed the per-diem policy this week, all from the Denver project team. Flagged for manager approval.">Which expenses break policy?</button>
+    <button data-a="212.5 approved hours vs. 218.0 submitted &mdash; a 5.5 hr variance on 2 timesheets, both missing supervisor sign-off.">Compare payroll hours to approved timesheets.</button>
+    <button data-a="2 vendor invoices from Meridian Logistics carry matching PO numbers and amounts, submitted 6 minutes apart. Held for review.">Which vendor invoices may be duplicates?</button>
+    <button data-a="Accounts receivable stands at $186,430 &mdash; 71% current, 18% at 30&ndash;60 days, 11% at 60+ days requiring attention.">Summarize our receivables.</button>
+   </div>
+   <div class="query-answer" id="chipAnswer"><span class="caret">&rsaquo;</span> Pick a question to see how IntelliBooks answers. The full Copilot runs on live data in the demo below.</div>
+  </div>
+ </div>
+</section>
+
+<!-- ============================== 04 AI COA ============================== -->
+<section class="s alt" id="ai-coa">
+ <div class="wrap">
+  <div class="sec-head reveal">
+   <span class="eyebrow"><span class="n">04</span>Classify &amp; code</span>
+   <h2>Turn the chart of accounts into financial intelligence.</h2>
+   <p class="lead">Governed accounting rules plus AI-assisted classification recommend the account, dimensions and reporting context from the transaction evidence itself &mdash; for commercial, federal and regulated structures.</p>
+  </div>
+  <div class="coa-grid reveal">
+   <div class="card">
+    <span class="kicker">Explainable AI classification</span>
+    <h3>Every recommendation shows its work</h3>
+    <p>Invoice lines, vendor history, purchase orders, contracts, projects, prior approved postings and policy rules drive the recommendation &mdash; with the evidence, rule matches and confidence visible before anyone approves it.</p>
+    <div class="pills"><span>GL + SUBACCOUNT</span><span>ENTITY</span><span>COST CENTER</span><span>PROJECT</span><span>CONTRACT / TASK</span><span>FUNDING</span><span>TAX / REPORTING</span><span>POLICY CHECK</span></div>
+    <div class="mini-flow"><span>EVIDENCE</span><span>UNDERSTAND</span><span>CLASSIFY</span><span>VALIDATE</span><span>APPROVE</span><span>POST</span></div>
+    <div class="guard"><strong>Human-controlled accounting.</strong> AI recommends, rules validate, authorized users approve. Low-confidence or policy-sensitive coding goes to review instead of posting.</div>
+   </div>
+   <div class="card">
+    <span class="kicker teal">One operating CoA &middot; many reporting views</span>
+    <h3>Governed crosswalks</h3>
+    <p>Keep the account structure that fits the organization; map it to every reporting view you need.</p>
+    <div class="xwalk">
+     <div class="xrow"><span>Operating CoA</span><b>&rarr;</b><span>Management reporting</span></div>
+     <div class="xrow"><span>Operating CoA</span><b>&rarr;</b><span>Contract / project dimensions</span></div>
+     <div class="xrow"><span>Operating CoA</span><b>&rarr;</b><span>Federal accounting classification</span></div>
+     <div class="xrow"><span>Operating CoA</span><b>&rarr;</b><span>Regulatory / tax mapping</span></div>
+     <div class="xrow"><span>Entity CoA</span><b>&rarr;</b><span>Enterprise consolidation</span></div>
+    </div>
+   </div>
+  </div>
+  <div class="g3 reveal" style="margin-top:16px">
+   <div class="card seg-card"><span class="tag">Commercial</span><h3>Industry-aware classification</h3><p>Account structures and mappings for services, technology, energy, healthcare, manufacturing and more &mdash; with entity, department, project, product and cost-center dimensions.</p></div>
+   <div class="card seg-card"><span class="tag">Federal</span><h3>Federal classification &amp; crosswalk</h3><p>Fund or Treasury-account references, program/project/activity, organization, object class and contract/task. Authoritative structures stay customer-configured and controlled.</p></div>
+   <div class="card seg-card"><span class="tag">Regulated</span><h3>Governed reporting mappings</h3><p>Versioned, effective-dated crosswalks with maker/checker approval translate operating accounts into statutory, tax or regulatory views without changing the source ledger.</p></div>
+  </div>
+  <div class="g4 reveal" style="margin-top:16px">
+   <div class="card lift"><h3>AI CoA Designer</h3><p>Proposes duplicate cleanup, inactive-account review and hierarchy improvements from your posting patterns.</p></div>
+   <div class="card lift"><h3>Multi-entity mapping</h3><p>Maps subsidiary accounts into a governed enterprise hierarchy while keeping local detail.</p></div>
+   <div class="card lift"><h3>CoA governance</h3><p>Account creation, changes and retirement under approval, with history and segregation of duties.</p></div>
+   <div class="card lift"><h3>Continuous CoA quality</h3><p>Surfaces inconsistent coding, stale accounts, missing dimensions and holding-account balances.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============================== 05 CLOSE ============================== -->
+<section class="s" id="close">
+ <div class="wrap">
+  <div class="sec-head reveal">
+   <span class="eyebrow"><span class="n">05</span>Continuous close</span>
+   <h2>Move from month-end scramble to continuous control.</h2>
+   <p class="lead">Transactions stay classified, exceptions surfaced, approvals visible and reconciliation moving all period long &mdash; not only when the books are about to close.</p>
+  </div>
+  <div class="close-grid reveal">
+   <div class="card">
+    <span class="kicker">One operations queue</span>
+    <h3>What finance actually needs to act on</h3>
+    <ul class="qlist">
+     <li>Invoices waiting for approval or duplicate review <span>PAYABLES</span></li>
+     <li>Receivables approaching or past due <span>RECEIVABLES</span></li>
+     <li>Timesheet and payroll variances <span>PAYROLL</span></li>
+     <li>Expenses outside policy or missing support <span>EXPENSES</span></li>
+     <li>Unmatched bank and ledger transactions <span>RECONCILIATION</span></li>
+    </ul>
+   </div>
+   <div class="card dark">
+    <span class="kicker" style="color:#D9A24A">Close readiness</span>
+    <h3>A live score, not a checklist</h3>
+    <div class="meter" aria-hidden="true"><i></i></div>
+    <div class="riskline"><span>Trial balance</span><b>BALANCED</b></div>
+    <div class="riskline"><span>Approval controls</span><b>ACTIVE</b></div>
+    <div class="riskline warn"><span>Open exceptions</span><b>REVIEW</b></div>
+    <div class="riskline"><span>Bank reconciliation</span><b>ONLINE</b></div>
+    <div class="riskline"><span>Period lock</span><b>CONTROLLER</b></div>
+   </div>
+  </div>
+  <div class="g3 reveal" style="margin-top:16px">
+   <div class="card tile"><div class="name">Cash position</div><div class="desc">Inflows, outflows, account activity</div><svg height="28" viewBox="0 0 120 28" width="120"><polyline fill="none" points="0,20 15,16 30,18 45,10 60,13 75,6 90,9 105,4 120,7" stroke="#2E5C4F" stroke-width="2"/></svg></div>
+   <div class="card tile"><div class="name">Accounts receivable</div><div class="desc">Outstanding invoices &amp; aging</div><svg height="28" viewBox="0 0 120 28" width="120"><polyline fill="none" points="0,10 15,14 30,9 45,16 60,12 75,18 90,15 105,20 120,17" stroke="#9C6A1B" stroke-width="2"/></svg></div>
+   <div class="card tile"><div class="name">Accounts payable</div><div class="desc">Upcoming obligations &amp; vendors</div><svg height="28" viewBox="0 0 120 28" width="120"><polyline fill="none" points="0,22 15,18 30,20 45,14 60,16 75,10 90,12 105,8 120,11" stroke="#8B3A3A" stroke-width="2"/></svg></div>
+   <div class="card tile"><div class="name">Revenue &amp; expenses</div><div class="desc">Performance &amp; spending trends</div><svg height="28" viewBox="0 0 120 28" width="120"><polyline fill="none" points="0,18 15,12 30,15 45,7 60,11 75,5 90,9 105,3 120,6" stroke="#2E5C4F" stroke-width="2"/></svg></div>
+   <div class="card tile"><div class="name">Payroll</div><div class="desc">Costs, hours and trends</div><svg height="28" viewBox="0 0 120 28" width="120"><polyline fill="none" points="0,14 15,15 30,13 45,15 60,14 75,16 90,13 105,15 120,14" stroke="#9C6A1B" stroke-width="2"/></svg></div>
+   <div class="card tile"><div class="name">Exceptions</div><div class="desc">What needs review or approval</div><svg height="28" viewBox="0 0 120 28" width="120"><polyline fill="none" points="0,20 15,19 30,10 45,18 60,17 75,9 90,19 105,18 120,11" stroke="#8B3A3A" stroke-width="2"/></svg></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============================== 06 CONTROLS & SECURITY ============================== -->
+<section class="s alt" id="security">
+ <div class="wrap">
+  <div class="sec-head reveal">
+   <span class="eyebrow"><span class="n">06</span>Governance &amp; security</span>
+   <h2>AI recommends. Your team decides.</h2>
+   <p class="lead">Financial AI should assist finance professionals, not bypass them. Every role sees and does only what it should, and every action is recorded.</p>
+  </div>
+  <div class="sec-grid reveal">
+   <div class="g2">
+    <div class="card role"><h3>Intake Operator</h3><p>Captures mail, uploads and feeds. Cannot authorize postings.</p></div>
+    <div class="card role"><h3>Finance Specialist</h3><p>AP, AR, payroll or expense reviewer validates fields, coding and matches.</p></div>
+    <div class="card role"><h3>Tax / Compliance</h3><p>Reviews W-9, W-2, 1099 and 941 evidence; links rather than posts.</p></div>
+    <div class="card role"><h3>Project / Contract</h3><p>Validates PO, SOW, labor-category and billing-rule alignment.</p></div>
+    <div class="card role"><h3>Controller</h3><p>Final authority for high-value or exception items, payments and period close.</p></div>
+    <div class="card role"><h3>Auditor</h3><p>Sees source, extraction, approvals and postings &mdash; changes nothing.</p></div>
+   </div>
+   <div class="card">
+    <span class="kicker teal">Built-in protections</span>
+    <h3 style="margin-bottom:18px">Financial data earns strong protection</h3>
+    <ul class="checklist">
+     <li>Role-based access controls</li><li>Google account sign-in</li>
+     <li>Separation of duties</li><li>Configurable approval workflows</li>
+     <li>Append-only audit trail</li><li>Closed-period lock</li>
+     <li>Posted entries corrected only by reversal</li><li>Data validation on every entry</li>
+     <li>Encryption in transit and at rest</li><li>AI key held server-side; AI can be off</li>
+     <li>Source documents kept in your Drive</li><li>Formula-injection guard on stored text</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ============================== 07 DEPLOY ============================== -->
+<section class="s" id="integrations-control-plane">
+ <div class="wrap">
+  <div class="sec-head reveal">
+   <span class="eyebrow"><span class="n">07</span>Deploy &amp; integrate</span>
+   <h2>Your finance platform &mdash; or the intelligence layer across yours.</h2>
+   <p class="lead">Run core finance operations in IntelliBooks, connect it to the systems you already use, or combine both by process. The same governed AI, evidence, approvals and audit trail follow every transaction.</p>
+  </div>
+  <div class="g3 reveal">
+   <div class="card deploy primary"><span class="num">01</span><h3>Standalone</h3><p>IntelliBooks is the operating platform: intake, AP/AR, expenses, payroll controls, approvals, reconciliation, reporting and Copilot.</p><div class="path">INTELLIBOOKS &rarr; FINANCE OPERATIONS</div></div>
+   <div class="card deploy"><span class="num">02</span><h3>Integrated</h3><p>Keep your ERP, banking and payroll systems of record. IntelliBooks becomes the intelligence, automation and control layer across them.</p><div class="path">SYSTEMS &rarr; INTELLIBOOKS &rarr; SYSTEMS</div></div>
+   <div class="card deploy"><span class="num">03</span><h3>Hybrid</h3><p>Run selected processes natively while established enterprise, government or legacy platforms keep others.</p><div class="path">NATIVE + CONNECTED WORKFLOWS</div></div>
+  </div>
+  <div class="banner reveal">
+   <div><span class="eyebrow">System of financial intelligence</span><strong>Keep the systems you trust. Add intelligence where you need it.</strong></div>
+   <div class="pf">OPERATE &rarr; CONNECT &rarr; UNDERSTAND &rarr; VALIDATE &rarr; APPROVE &rarr; RECONCILE &rarr; PROVE</div>
+  </div>
+  <div class="sub-head reveal"><div><span class="eyebrow">Integrations</span><h3 style="margin-top:8px">What connects today, and what&rsquo;s on the roadmap</h3></div></div>
+  <div class="g3 reveal">
+   <div class="card integration"><div class="icon">✉</div><h3>Email &amp; collaboration</h3><p>Invoices, remittances and approvals arriving by email become governed work items.</p><span class="istatus partial">UPLOAD / PASTE .EML LIVE &middot; INBOX POLLING ADD-ON</span><div class="itags"><span>Microsoft 365</span><span>Gmail</span><span>Shared inbox</span><span>Teams</span><span>Slack</span></div></div>
+   <div class="card integration"><div class="icon">▦</div><h3>Accounting &amp; ERP</h3><p>Two-way pattern for master data, dimensions, bills, journals and posting status.</p><span class="istatus proposed">PROPOSED CONNECTORS &middot; GL CSV EXPORT LIVE</span><div class="itags"><span>QuickBooks</span><span>NetSuite</span><span>SAP</span><span>Oracle</span><span>Dynamics 365</span><span>Workday</span><span>Xero</span></div></div>
+   <div class="card integration"><div class="icon">🏦</div><h3>Banking, cards &amp; treasury</h3><p>Bank and card activity flows into reconciliation, cash position and exceptions.</p><span class="istatus live">BANK CSV &amp; STATEMENT IMPORT LIVE &middot; DIRECT FEEDS PROPOSED</span><div class="itags"><span>Bank feeds</span><span>ACH</span><span>Card feeds</span><span>Lockbox</span><span>Payment files</span></div></div>
+   <div class="card integration"><div class="icon">♟</div><h3>Payroll, HR &amp; time</h3><p>Payroll registers validated against approved time and accounting rules before posting.</p><span class="istatus partial">REGISTER &amp; TIMESHEET IMPORT LIVE &middot; PROVIDER APIS PROPOSED</span><div class="itags"><span>ADP</span><span>Workday</span><span>UKG</span><span>Paychex</span><span>Timesheets</span></div></div>
+   <div class="card integration"><div class="icon">⚑</div><h3>Government &amp; compliance</h3><p>Tax forms, registrations and award data &mdash; separate from filing unless an authorized interface is configured.</p><span class="istatus partial">TAX-FORM EVIDENCE LIVE &middot; GOV DATA FEEDS PROPOSED</span><div class="itags"><span>IRS / tax</span><span>SAM.gov</span><span>USAspending</span><span>FPDS</span><span>1099 / W-2 / 941</span></div></div>
+   <div class="card integration"><div class="icon">⌘</div><h3>Procurement, contracts &amp; projects</h3><p>PO, SOW and project evidence lets AI validate a bill against the business obligation.</p><span class="istatus live">PO / SOW EVIDENCE MATCHING LIVE</span><div class="itags"><span>Purchase orders</span><span>Contracts</span><span>Projects</span><span>Receiving</span></div></div>
+   <div class="card integration"><div class="icon">{ }</div><h3>Data, API &amp; files</h3><p>CSV, Excel and document stores today; APIs and webhooks for enterprise environments.</p><span class="istatus partial">CSV / EXCEL / DRIVE LIVE &middot; REST / WEBHOOKS PROPOSED</span><div class="itags"><span>CSV / Excel</span><span>REST API</span><span>Webhooks</span><span>SFTP</span><span>SharePoint</span></div></div>
+   <div class="card integration"><div class="icon">◈</div><h3>CRM &amp; revenue operations</h3><p>Customer, contract and billing context for receivables and revenue workflows.</p><span class="istatus proposed">PROPOSED CONNECTORS</span><div class="itags"><span>Salesforce</span><span>Dynamics CRM</span><span>Orders</span><span>Billing</span></div></div>
+   <div class="card integration"><div class="icon">◎</div><h3>Evidence &amp; documents</h3><p>Source documents, extraction, approvals and posting references kept as one traceable package.</p><span class="istatus live">GOOGLE DRIVE EVIDENCE STORE LIVE</span><div class="itags"><span>Drive</span><span>SharePoint</span><span>OneDrive</span><span>Object storage</span></div></div>
+  </div>
+  <div class="sub-head reveal"><div><span class="eyebrow">The IntelliBooks advantage</span><h3 style="margin-top:8px">More than bookkeeping. More than integration.</h3></div></div>
+  <div class="g4 reveal">
+   <div class="card adv"><span class="kicker">Evidence graph</span><h3>One transaction, every proof</h3><p>Email, invoice, PO, approval, bank event and GL posting linked together.</p></div>
+   <div class="card adv"><span class="kicker">Government finance</span><h3>Commercial books + government context</h3><p>Contracts, awards and tax artifacts alongside finance operations.</p></div>
+   <div class="card adv"><span class="kicker">Policy-as-code guard</span><h3>Control AI before it controls money</h3><p>Role, amount, project and segregation rules checked before execution.</p></div>
+   <div class="card adv"><span class="kicker">Explainable posting</span><h3>Ask &ldquo;why did you code this?&rdquo;</h3><p>Evidence, rule matches, confidence and human edits behind every entry.</p></div>
+   <div class="card adv"><span class="kicker">Exception propagation</span><h3>Exceptions follow the transaction</h3><p>A mismatch anywhere holds the related posting and shows in one inbox.</p></div>
+   <div class="card adv"><span class="kicker">Regulated deployment</span><h3>Built for controlled environments</h3><p>Least-privilege roles, immutable audit evidence, customer-controlled data.</p></div>
+   <div class="card adv"><span class="kicker">AI control plane</span><h3>Governed AI, your policy</h3><p>AI can be turned off entirely; rules mode keeps every workflow running.</p></div>
+   <div class="card adv"><span class="kicker">Close readiness</span><h3>Know what blocks close early</h3><p>Reconciliations, approvals and stale items scored continuously.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============================== 08 WHO IT'S FOR ============================== -->
+<section class="s alt" id="segments">
+ <div class="wrap">
+  <div class="sec-head reveal">
+   <span class="eyebrow"><span class="n">08</span>Who it&rsquo;s for</span>
+   <h2>Designed for different finance operating models.</h2>
+  </div>
+  <div class="segwrap reveal">
+   <div class="segtabs" id="segTabs">
+    <button class="active" data-seg="smb" type="button">Small &amp; medium business</button>
+    <button data-seg="pro" type="button">Professional services</button>
+    <button data-seg="staffing" type="button">Staffing companies</button>
+    <button data-seg="gov" type="button">Government contractors</button>
+    <button data-seg="ent" type="button">Enterprise</button>
+   </div>
+   <div class="card" style="padding:30px">
+    <div class="segpanel active" data-seg="smb"><span class="kicker">Small &amp; medium business</span><h3>A real books workflow without a full finance team</h3><p class="muted">Reduce dependence on manual bookkeeping and disconnected spreadsheets. Documents in, reviewed entries out, books that reconcile.</p></div>
+    <div class="segpanel" data-seg="pro"><span class="kicker">Professional services</span><h3>From work performed to invoice sent</h3><p class="muted">Connect timesheets, projects, expenses, payroll and customer billing into one thread.</p></div>
+    <div class="segpanel" data-seg="staffing"><span class="kicker">Staffing companies</span><h3>Built for weekly volume</h3><p class="muted">High-volume timesheet validation, payroll preparation, employee expenses and customer invoicing &mdash; the transaction load staffing firms run every week.</p></div>
+    <div class="segpanel" data-seg="gov"><span class="kicker">Government contractors</span><h3>Structured the way federal work runs</h3><p class="muted">Connect timekeeping, project accounting, expenses, billing and reporting around contract and labor-category structures.</p><div class="codes"><span>Contract</span><span>Project</span><span>Task</span><span>Employee</span><span>Labor category</span><span>Timesheet</span><span>Expense</span><span>Invoice</span></div></div>
+    <div class="segpanel" data-seg="ent"><span class="kicker">Enterprise</span><h3>Platform, layer or both</h3><p class="muted">Deploy as a focused finance platform, an intelligence layer across existing ERP systems, or a hybrid.</p></div>
+   </div>
+  </div>
+  <div class="stats reveal" style="margin-top:40px">
+   <div><b>1 workspace</b><span>Documents, approvals, exceptions and ledger</span></div>
+   <div><b>4 core flows</b><span>Payables, receivables, payroll, expenses</span></div>
+   <div><b>10 roles</b><span>From intake operator to auditor</span></div>
+   <div><b>100% traceable</b><span>Every entry linked to its evidence</span></div>
+  </div>
+  <div class="why reveal"><span>Less data entry</span><span>Fewer reconciliation headaches</span><span>Faster finance operations</span><span>Better visibility</span><span>AI-assisted decisions</span><span>Human-controlled automation</span></div>
+ </div>
+</section>
+
+<!-- ============================== 09 PRODUCTION 1.0 ============================== -->
+<section class="s tint" id="production">
+ <div class="wrap">
+  <div class="sec-head reveal">
+   <span class="eyebrow"><span class="n">09</span>Now in production &middot; IntelliBooks 1.0</span>
+   <h2>Not just a demo. A working finance platform.</h2>
+   <p class="lead">Everything the demo below simulates now runs on real books. IntelliBooks 1.0 deploys into your own Google Workspace: the ledger lives in your Sheets, documents in your Drive, and every action is checked against your roles before it touches the books.</p>
+  </div>
+  <div class="g4 reveal">
+   <div class="card lift"><span class="kicker teal">Ledger</span><h3>True double-entry books</h3><p>Every approval becomes a balanced journal entry. Trial balance, income statement, balance sheet and GL export on demand.</p></div>
+   <div class="card lift"><span class="kicker teal">Intake</span><h3>AI reads your documents</h3><p>PDF, image, Excel, CSV and email &mdash; extracted with confidence, then checked for duplicates, PO evidence and policy.</p></div>
+   <div class="card lift"><span class="kicker teal">Reconciliation</span><h3>Bank matched to ledger</h3><p>Import a bank CSV or statement; matches proposed by amount and date; bank fees booked in one step.</p></div>
+   <div class="card lift"><span class="kicker teal">Close</span><h3>Continuous close</h3><p>Live readiness score, daily control checks, self-clearing exceptions and a Controller period lock.</p></div>
+  </div>
+  <div class="g2 reveal" style="margin-top:16px">
+   <div class="card dark">
+    <span class="kicker" style="color:#D9A24A">Enforced, not just displayed</span>
+    <h3 style="margin-bottom:14px">Controls built into every action</h3>
+    <div class="rolechips"><span>Administrator</span><span>Controller</span><span>AP Specialist</span><span>AR Specialist</span><span>Payroll Reviewer</span><span>Expense Reviewer</span><span>Tax / Compliance</span><span>Project / Contract</span><span>Intake Operator</span><span>Auditor</span></div>
+    <div class="rule"><span>Preparer cannot approve their own item</span><b>ENFORCED</b></div>
+    <div class="rule"><span>Bill approver cannot release the payment</span><b>ENFORCED</b></div>
+    <div class="rule"><span>Bills above the AP limit need the Controller</span><b>CONFIGURABLE</b></div>
+    <div class="rule"><span>Flagged items need a written override reason</span><b>ENFORCED</b></div>
+    <div class="rule"><span>No postings into a closed period</span><b>ENFORCED</b></div>
+    <div class="rule"><span>Every action in an append-only audit trail</span><b>ALWAYS ON</b></div>
+   </div>
+   <div class="card">
+    <span class="kicker teal">Pilot in four steps</span>
+    <h3 style="margin-bottom:8px">How a pilot gets running</h3>
+    <ol class="numlist">
+     <li><div><strong>Install in your Google Workspace</strong><span>Ledger, documents and users stay in your organization&rsquo;s Google account.</span></div></li>
+     <li><div><strong>Load your chart of accounts and people</strong><span>Start from the IntelliBooks chart or map your own; add vendors, customers, employees and roles.</span></div></li>
+     <li><div><strong>Turn on AI, or run in rules mode</strong><span>AI extraction and Copilot use the Claude API; without it, manual entry and rule-based checks.</span></div></li>
+     <li><div><strong>Process real documents</strong><span>Intake, approve, reconcile and close &mdash; with the audit trail building from day one.</span></div></li>
+    </ol>
+   </div>
+  </div>
+  <div class="note reveal"><strong>What 1.0 does not do yet:</strong> payments are recorded and reconciled, not sent to the bank; ERP, payroll-provider and government-data connectors are proposed, not active; federal object-class mappings ship as illustrative and are configured by each agency. Documents sent for AI extraction are processed by the AI provider &mdash; rules mode keeps everything inside your Workspace.</div>
+  <div class="ctas on-light reveal">
+   <a class="btn btn-primary" href="/contact-us/">Start a pilot</a>
+   <a class="btn btn-ghost app-launch" data-app-link="" href="#" rel="noopener noreferrer" target="_blank">Launch IntelliBooks &rarr;</a>
+   <button class="btn btn-ghost" data-scroll="demo-frame" type="button">Try the demo first &darr;</button>
+  </div>
+ </div>
+</section>
+
+<!-- ============================== 10 LIVE DEMO ============================== -->
+<section class="s" id="demo-frame-outer">
+ <div class="wrap">
+  <div class="sec-head reveal">
+   <span class="eyebrow"><span class="n">10</span>Live demo &middot; interactive</span>
+   <h2>Try the workflow in your browser.</h2>
+   <p class="lead">Upload a document, watch the extraction pipeline run, approve or reject what it finds, reconcile the books and ask the Copilot. Start with <strong>Document Intake</strong>, or press <strong>Start guided POC</strong> for the five-minute path.</p>
+  </div>
+<div id="demo-frame">
+     <div id="demo">
+      <div class="appbar">
+       <div class="title">
+        INTELLIBOOKS.AI
+        <span>
+         Finance Operations Copilot &middot; interactive working demo
+        </span>
+       </div>
+       <div style="display:flex;gap:8px;align-items:center">
+        <span style="font-family:var(--mono);font-size:10px;padding:4px 8px;border:1px solid #7FB6A4;color:#9FD0BF;border-radius:10px">
+         ● AI ONLINE
+        </span>
+        <button class="reset" id="resetDemoBtn" type="button">
+         &orarr; Reset demo data
+        </button>
+       </div>
+      </div>
+      <div class="sim-banner">
+       <span><strong>Simulation.</strong> Sample data lives only in this browser tab. The production app runs the same workflow on real books, with enforced roles.</span>
+       <a class="mini primary app-launch" data-app-link="" href="#" rel="noopener noreferrer" style="text-decoration:none" target="_blank">Launch IntelliBooks &rarr;</a>
+      </div>
+      <div class="poc-guide" id="pocGuide">
+       <div>
+        <h3>
+         5-minute evaluator path
+        </h3>
+        <p>
+         Run one controlled transaction end-to-end and watch every downstream view update.
+        </p>
+        <div class="guide-steps">
+         <span class="guide-step" id="gs1">
+          1 &middot; Intake
+         </span>
+         <span class="guide-step" id="gs2">
+          2 &middot; Analyze
+         </span>
+         <span class="guide-step" id="gs3">
+          3 &middot; Authorize
+         </span>
+         <span class="guide-step" id="gs4">
+          4 &middot; Reconcile
+         </span>
+         <span class="guide-step" id="gs5">
+          5 &middot; Ask Copilot
+         </span>
+        </div>
+       </div>
+       <button class="mini primary" onclick="startGuidedPOC()" type="button">
+        Start guided POC &rarr;
+       </button>
+      </div>
+      <div class="tabs" id="demoTabs">
+       <button class="active" data-tab="dashboard">
+        Executive Dashboard
+       </button>
+       <button data-tab="intake">
+        Document Intake
+       </button>
+       <button data-tab="ap">
+        Payables
+       </button>
+       <button data-tab="ar">
+        Receivables
+       </button>
+       <button data-tab="payroll">
+        Payroll
+       </button>
+       <button data-tab="expenses">
+        Expenses
+       </button>
+       <button data-tab="recon">
+        Reconciliation
+       </button>
+       <button data-tab="exceptions">
+        Exceptions
+       </button>
+       <button data-tab="ask">
+        IntelliBooks.AI Copilot
+       </button>
+       <button data-tab="coa">
+        AI Chart of Accounts
+       </button>
+       <button data-tab="integrations">
+        Integration Hub
+       </button>
+       <button data-tab="ledger">
+        General Ledger
+       </button>
+      </div>
+      <div class="view active" id="view-dashboard">
+       <div class="panel-head">
+        <span class="eyebrow">
+         Live Overview
+        </span>
+        <h2>
+         Finance Operations Command Center
+        </h2>
+        <p>
+         A live finance operations view spanning cash, receivables, payables, payroll, exceptions, and reconciliation. Actions taken anywhere in the demo update the books immediately.
+        </p>
+       </div>
+       <div class="ai-banner">
+        <div>
+         <strong>
+          INTELLIBOOKS.AI CONTROL LAYER
+         </strong>
+         <br/>
+         <span>
+          Document intelligence &rarr; validation &rarr; exception detection &rarr; human approval &rarr; accounting action.
+         </span>
+        </div>
+        <button class="mini primary" onclick="demoGoTo('ask')">
+         Ask Copilot &rarr;
+        </button>
+       </div>
+       <div class="kpi-strip">
+        <div class="kpi-mini">
+         <b>
+          96.8%
+         </b>
+         <span>
+          simulated extraction confidence
+         </span>
+        </div>
+        <div class="kpi-mini">
+         <b>
+          4
+         </b>
+         <span>
+          finance workflows automated
+         </span>
+        </div>
+        <div class="kpi-mini">
+         <b>
+          Human
+         </b>
+         <span>
+          approval on controlled actions
+         </span>
+        </div>
+        <div class="kpi-mini">
+         <b>
+          Live
+         </b>
+         <span>
+          ledger &amp; exception propagation
+         </span>
+        </div>
+       </div>
+       <div class="tilegrid" id="tileGrid">
+       </div>
+       <div class="audit-panel">
+        <div class="audit-head">
+         <span>
+          Control &amp; Audit Trail
+         </span>
+         <span id="auditCount">
+          0 events
+         </span>
+        </div>
+        <div class="audit-list" id="auditList">
+        </div>
+       </div>
+       <div class="completion" id="pocCompletion">
+        &checkmark; End-to-end scenario completed. The transaction was analyzed, human-authorized, reflected in the books, and is available to the Copilot.
+       </div>
+       <div class="panel-head">
+        <span class="eyebrow">
+         Attention Required
+        </span>
+        <h2>
+         Open Exceptions
+        </h2>
+       </div>
+       <div id="dashExceptions">
+       </div>
+      </div>
+      <div class="view" id="view-intake">
+       <div class="panel-head">
+        <span class="eyebrow">
+         Acct 01 &middot; Document Intake
+        </span>
+        <h2>
+         Upload &rarr; Extract &rarr; Validate &rarr; Classify &rarr; Approve &rarr; Post
+        </h2>
+        <p>
+         Choose a financial document and upload a PDF, image, spreadsheet, or text file. IntelliBooks.AI demonstrates extraction, validation, classification, confidence review, and human approval before the transaction enters the books.
+        </p>
+       </div>
+       <div class="intake-toolbar">
+        <div>
+         <label>
+          Acting user / role
+         </label>
+         <select id="actingRole">
+          <option>
+           Intake Operator
+          </option>
+          <option>
+           AP Specialist
+          </option>
+          <option>
+           AR Specialist
+          </option>
+          <option>
+           Payroll Reviewer
+          </option>
+          <option>
+           Expense Reviewer
+          </option>
+          <option>
+           Tax / Compliance Reviewer
+          </option>
+          <option>
+           Project / Contract Reviewer
+          </option>
+          <option>
+           Finance Manager / Controller
+          </option>
+          <option>
+           Auditor / Read Only
+          </option>
+         </select>
+        </div>
+        <div>
+         <label>
+          Intake channel
+         </label>
+         <select id="intakeChannel">
+          <option>
+           File Upload
+          </option>
+          <option>
+           Email + Attachment
+          </option>
+          <option>
+           Shared Finance Inbox
+          </option>
+          <option>
+           Bank / Card Feed
+          </option>
+          <option>
+           ERP / API Feed
+          </option>
+          <option>
+           Scanner / Mobile Capture
+          </option>
+         </select>
+        </div>
+       </div>
+       <div class="intake-grid">
+        <div>
+         <div class="doctypes" id="docTypes">
+         </div>
+         <div class="source-input" id="emailSource" style="display:none">
+          <input id="emailFrom" placeholder="From: vendor@example.com"/>
+          <textarea id="emailBody" placeholder="Paste or simulate email message body / remittance instructions / invoice context"></textarea>
+         </div>
+         <input accept=".pdf,.png,.jpg,.jpeg,.csv,.xlsx,.xls,.txt,.eml" id="fileInput" style="display:none" type="file"/>
+         <div class="dropzone" id="dropzone">
+          Drop source material here or click to choose
+          <br/>
+          <span style="font-size:11px">
+           PDF &middot; image &middot; Excel &middot; CSV &middot; text &middot; EML
+          </span>
+          <br/>
+          <span class="filelabel" id="fileLabel">
+          </span>
+         </div>
+         <button class="mini primary" disabled="" id="extractBtn" style="width:100%; padding:11px;">
+          Analyze Intake
+         </button>
+        </div>
+        <div>
+         <div class="process" id="processBox" style="display:none;">
+          <div class="eyebrow" style="color:#B9C4B6;">
+           AI Analysis Pipeline
+          </div>
+          <div class="steps" id="processSteps">
+          </div>
+          <div class="status" id="processStatus">
+           &mdash;
+          </div>
+         </div>
+         <div class="review-form" id="reviewForm" style="display:none;">
+         </div>
+        </div>
+       </div>
+       <div class="approval-queue">
+        <div class="panel-head">
+         <span class="eyebrow">
+          Authorization Queue
+         </span>
+         <h2>
+          Staged items waiting for human authorization
+         </h2>
+         <p>
+          Nothing below enters the books until the correct role authorizes it. Supporting-only documents are linked to the audit record rather than posted.
+         </p>
+        </div>
+        <div id="approvalQueue">
+        </div>
+       </div>
+      </div>
+      <div class="view" id="view-ap">
+       <div class="panel-head">
+        <span class="eyebrow">
+         Acct 02 &middot; Payables
+        </span>
+        <h2>
+         Accounts Payable
+        </h2>
+        <p>
+         AI-extracted invoices land here for review. Duplicate detection runs automatically against existing vendor + amount combinations.
+        </p>
+       </div>
+       <div class="tablewrap">
+        <table id="apTable">
+        </table>
+       </div>
+      </div>
+      <div class="view" id="view-ar">
+       <div class="panel-head">
+        <span class="eyebrow">
+         Acct 03 &middot; Receivables
+        </span>
+        <h2>
+         Accounts Receivable
+        </h2>
+        <p>
+         Customer invoices, aging, and collections in one place.
+        </p>
+       </div>
+       <div class="tablewrap">
+        <table id="arTable">
+        </table>
+       </div>
+      </div>
+      <div class="view" id="view-payroll">
+       <div class="panel-head">
+        <span class="eyebrow">
+         Acct 05 &middot; Payroll
+        </span>
+        <h2>
+         Payroll &amp; Timesheet Intelligence
+        </h2>
+        <p>
+         Submitted hours are compared against supervisor-approved hours automatically. Variances are flagged before payroll posts.
+        </p>
+       </div>
+       <div class="tablewrap">
+        <table id="payrollTable">
+        </table>
+       </div>
+      </div>
+      <div class="view" id="view-expenses">
+       <div class="panel-head">
+        <span class="eyebrow">
+         Acct 06 &middot; Expenses
+        </span>
+        <h2>
+         Expense Management
+        </h2>
+        <p>
+         Receipts are checked against policy automatically &mdash; flagged items route to a human before they post.
+        </p>
+       </div>
+       <div class="tablewrap">
+        <table id="expTable">
+        </table>
+       </div>
+      </div>
+      <div class="view" id="view-recon">
+       <div class="panel-head">
+        <span class="eyebrow">
+         Acct 07 &middot; Reconciliation
+        </span>
+        <h2>
+         Bank &rlarr; Ledger Matching
+        </h2>
+        <p>
+         Select one unmatched bank transaction and one unmatched ledger entry of equal amount, then confirm the match.
+        </p>
+       </div>
+       <div class="recon-grid">
+        <div class="recon-col">
+         <h3>
+          BANK TRANSACTIONS
+         </h3>
+         <div id="bankList">
+         </div>
+        </div>
+        <div class="recon-col">
+         <h3>
+          UNRECONCILED LEDGER ENTRIES
+         </h3>
+         <div id="ledgerUnmatchedList">
+         </div>
+        </div>
+       </div>
+       <div class="match-cta">
+        <button class="mini primary" disabled="" id="matchBtn">
+         Match Selected
+        </button>
+       </div>
+      </div>
+      <div class="view" id="view-exceptions">
+       <div class="panel-head">
+        <span class="eyebrow">
+         Exceptions Inbox
+        </span>
+        <h2>
+         Everything Flagged, In One Place
+        </h2>
+        <p>
+         Duplicate invoices, payroll variances, policy violations, and unmatched transactions from every module &mdash; routed here for a human decision.
+        </p>
+       </div>
+       <div id="excList">
+       </div>
+      </div>
+      <div class="view" id="view-ask">
+       <div class="panel-head">
+        <span class="eyebrow">
+         Acct 00 &middot; Conversational Intelligence
+        </span>
+        <h2>
+         IntelliBooks.AI Finance Copilot
+        </h2>
+        <p>
+         Ask questions in plain English about cash, receivables, payables, expenses, payroll, anomalies, and exceptions. The copilot answers from the live demo data and changes as you process transactions.
+        </p>
+       </div>
+       <div class="ask-box">
+        <div class="ask-input-row">
+         <input id="askInput" placeholder="Ask IntelliBooks.AI &mdash; e.g. summarize our financial risks" type="text"/>
+         <button onclick="handleAsk()">
+          Ask
+         </button>
+        </div>
+        <div class="ask-chips" id="askChips">
+        </div>
+        <div class="ask-answer" id="askAnswer">
+         &rsaquo; Ask a question, or pick one above.
+        </div>
+       </div>
+      </div>
+      <div class="view" id="view-coa">
+       <div class="view-head">
+        <div>
+         <span class="eyebrow">
+          AI Chart of Accounts
+         </span>
+         <h2>
+          Classify with evidence. Approve with confidence.
+         </h2>
+         <p>
+          Explore how one transaction can be coded for commercial, federal or regulated operating contexts. This browser POC uses illustrative mappings only; production account structures and government/regulatory dimensions are customer-configured and validated.
+         </p>
+        </div>
+       </div>
+       <div aria-label="Chart of accounts scenario" class="coa-poc-toolbar" role="group">
+        <button class="coa-mode active" data-coa-mode="commercial" type="button">
+         COMMERCIAL
+        </button>
+        <button class="coa-mode" data-coa-mode="federal" type="button">
+         FEDERAL
+        </button>
+        <button class="coa-mode" data-coa-mode="regulated" type="button">
+         REGULATED
+        </button>
+       </div>
+       <div class="coa-recommend">
+        <div class="coa-result">
+         <div class="k">
+          Illustrative transaction
+         </div>
+         <div class="v">
+          Cloud engineering services &middot; Invoice INV-1048 &middot; Project Atlas
+         </div>
+         <div class="coa-explain">
+          <strong>
+           Evidence:
+          </strong>
+          invoice description + vendor profile + approved SOW + PO coding + Project Atlas + prior approved postings.
+         </div>
+        </div>
+        <div class="coa-result">
+         <div class="k">
+          AI recommendation
+         </div>
+         <div class="v" id="coa-account">
+          6100 &middot; Professional Services
+         </div>
+         <div id="coa-dims" style="margin-top:9px;font-size:11px;line-height:1.65">
+          Entity: US Operations &middot; Cost Center: Technology &middot; Project: Atlas &middot; Contract: SOW-24-018
+         </div>
+         <div class="coa-confidence">
+          <span class="k">
+           Confidence
+          </span>
+          <div class="coa-meter">
+           <i id="coa-meter">
+           </i>
+          </div>
+          <strong id="coa-confidence">
+           96%
+          </strong>
+         </div>
+        </div>
+       </div>
+       <div class="coa-recommend">
+        <div class="coa-result">
+         <div class="k">
+          Why this classification?
+         </div>
+         <div class="coa-explain" id="coa-why">
+          The service description aligns with the approved professional-services category; the PO and SOW reference Project Atlas; recent approved transactions for this vendor used the same operating account and cost center.
+         </div>
+        </div>
+        <div class="coa-result">
+         <div class="k">
+          Control decision
+         </div>
+         <div class="v" id="coa-control">
+          Ready for Finance approval
+         </div>
+         <div class="coa-explain" id="coa-rule">
+          No duplicate detected &middot; PO/SOW evidence present &middot; coding consistent with configured rule &middot; human approval required before posting.
+         </div>
+         <div class="coa-actions">
+          <button id="coa-review" type="button">
+           SEND TO REVIEW
+          </button>
+          <button class="primary" id="coa-approve" type="button">
+           APPROVE CLASSIFICATION
+          </button>
+         </div>
+        </div>
+       </div>
+       <div class="coa-panel soft" style="margin-top:12px">
+        <h3>
+         Governed crosswalk preview
+        </h3>
+        <div class="coa-crosswalk" id="coa-crosswalk">
+         <div class="coa-map-row">
+          <span>
+           6100 &middot; Professional Services
+          </span>
+          <b>
+           &rarr;
+          </b>
+          <span>
+           Management: Technology Services
+          </span>
+         </div>
+         <div class="coa-map-row">
+          <span>
+           Project Atlas
+          </span>
+          <b>
+           &rarr;
+          </b>
+          <span>
+           Program: Digital Modernization
+          </span>
+         </div>
+         <div class="coa-map-row">
+          <span>
+           SOW-24-018
+          </span>
+          <b>
+           &rarr;
+          </b>
+          <span>
+           Contract / Project Reporting
+          </span>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="view" id="view-integrations">
+       <div class="panel-head">
+        <span class="eyebrow">
+         Standalone + Integration Control Plane
+        </span>
+        <h2>
+         Operate here. Connect everywhere.
+        </h2>
+        <p>
+         IntelliBooks can execute finance workflows natively and can also orchestrate them across external systems. This POC illustrates both patterns. Connector names marked &ldquo;proposed&rdquo; are integration targets, not a claim of a currently activated production connection.
+        </p>
+       </div>
+       <div class="connector-grid">
+        <div class="connector native">
+         <strong>
+          IntelliBooks Native Finance
+         </strong>
+         <small>
+          Document intake, approvals, AP/AR, expenses, payroll controls, exceptions, reconciliation and ledger workflows.
+         </small>
+         <span class="state ready">
+          STANDALONE
+         </span>
+        </div>
+        <div class="connector">
+         <strong>
+          Finance Inbox
+         </strong>
+         <small>
+          Invoice, remittance and approval intake from email.
+         </small>
+         <span class="state ready">
+          POC READY
+         </span>
+        </div>
+        <div class="connector">
+         <strong>
+          ERP / Accounting
+         </strong>
+         <small>
+          Vendors, COA, dimensions, bills, journals and posting status.
+         </small>
+         <span class="state proposed">
+          PROPOSED CONNECTOR
+         </span>
+        </div>
+        <div class="connector">
+         <strong>
+          Bank / Treasury
+         </strong>
+         <small>
+          Transactions, balances and reconciliation events.
+         </small>
+         <span class="state ready">
+          POC SIMULATED
+         </span>
+        </div>
+        <div class="connector">
+         <strong>
+          Payroll / Time
+         </strong>
+         <small>
+          Payroll registers, approved hours and project coding.
+         </small>
+         <span class="state ready">
+          POC SIMULATED
+         </span>
+        </div>
+        <div class="connector">
+         <strong>
+          Government Data
+         </strong>
+         <small>
+          Tax, registration, award/contract and reference-data context.
+         </small>
+         <span class="state proposed">
+          PROPOSED CONNECTOR
+         </span>
+        </div>
+        <div class="connector">
+         <strong>
+          Contracts / Procurement
+         </strong>
+         <small>
+          PO, SOW, receiving, funding and obligation evidence.
+         </small>
+         <span class="state proposed">
+          PROPOSED CONNECTOR
+         </span>
+        </div>
+       </div>
+       <div class="integration-flow">
+        <div class="eyebrow" style="color:#b9c4b6;margin-bottom:10px">
+         Governed transaction path
+        </div>
+        <div class="flowline">
+         <span class="node">
+          NATIVE / EMAIL / API / FILE
+         </span>
+         <span>
+          &rarr;
+         </span>
+         <span class="node">
+          EXTRACT + CLASSIFY
+         </span>
+         <span>
+          &rarr;
+         </span>
+         <span class="node">
+          EVIDENCE GRAPH
+         </span>
+         <span>
+          &rarr;
+         </span>
+         <span class="node">
+          POLICY / AI GUARD
+         </span>
+         <span>
+          &rarr;
+         </span>
+         <span class="node">
+          HUMAN APPROVAL
+         </span>
+         <span>
+          &rarr;
+         </span>
+         <span class="node">
+          ERP / GL
+         </span>
+         <span>
+          &rarr;
+         </span>
+         <span class="node">
+          BANK RECON
+         </span>
+        </div>
+       </div>
+       <div class="analysis-box">
+        <b>
+         Example cross-system control
+        </b>
+        <ul>
+         <li>
+          Email invoice arrives and is classified as AP.
+         </li>
+         <li>
+          IntelliBooks links the invoice to PO + contract/SOW evidence.
+         </li>
+         <li>
+          Policy engine checks amount, project/funding, duplicate risk and approver authority.
+         </li>
+         <li>
+          Human authorization releases the accounting action.
+         </li>
+         <li>
+          Posting ID and subsequent bank match are attached back to the same evidence trail.
+         </li>
+        </ul>
+       </div>
+       <p class="integration-note">
+        Production connectors would require customer authorization, vendor APIs, credentials, security review, data mapping and environment-specific testing.
+       </p>
+      </div>
+      <div class="view" id="view-ledger">
+       <div class="panel-head">
+        <span class="eyebrow">
+         General Ledger
+        </span>
+        <h2>
+         Every Posted Entry
+        </h2>
+        <p>
+         Only approved, posted transactions appear here &mdash; this is the system of record every other tab feeds.
+        </p>
+       </div>
+       <div class="tablewrap">
+        <table id="ledgerTable">
+        </table>
+       </div>
+      </div>
+      <div class="footnote" style="padding:0 22px 30px;">
+       IntelliBooks.AI demo &mdash; interactive simulation. Financial data is generated and held in memory only for this browser session; no real bank, ERP, accounting, or payroll systems are connected. The production IntelliBooks 1.0 app posts to a real double-entry ledger with role-based authorization.
+      </div>
+     </div>
+    </div>
+ </div>
+</section>
+
+<section class="closing" id="contact">
+ <div class="wrap">
+  <span class="eyebrow">Request a demonstration</span>
+  <h2>See your own documents become closed books.</h2>
+  <p class="lead">Tell us about your accounting, payroll, expense, invoicing or reconciliation workflow &mdash; we&rsquo;ll show you where IntelliBooks fits.</p>
+  <div class="ctas">
+   <a class="btn btn-primary" href="/contact-us/">Request a demonstration</a>
+   <a class="btn btn-ghost app-launch" data-app-link="" href="#" rel="noopener noreferrer" target="_blank">Launch IntelliBooks &rarr;</a>
+   <button class="btn btn-ghost" data-scroll="demo-frame" type="button">Try the live demo &uarr;</button>
+  </div>
+ </div>
+</section>
+<footer><div class="wrap"><span>&copy; Intellisoft Technologies Inc. &middot; Fairfax, Virginia</span><span>IntelliBooks 1.0 &middot; AI finance operations</span></div></footer>
+
+<script>
+/* scroll reveal, Copilot preview chips, segment tabs, in-page navigation */
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('is-visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.08 });
+    els.forEach(function(el){ io.observe(el); });
+  } else { els.forEach(function(el){ el.classList.add('is-visible'); }); }
+
+  var chipRow = document.getElementById('chipRow'), chipAnswer = document.getElementById('chipAnswer');
+  if(chipRow) chipRow.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    chipRow.querySelectorAll('button').forEach(function(x){ x.classList.toggle('active', x===b); });
+    chipAnswer.innerHTML = '<span class="caret">&rsaquo;</span> ' + b.dataset.a;
+  });
+
+  var segTabs = document.getElementById('segTabs');
+  if(segTabs) segTabs.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    segTabs.querySelectorAll('button').forEach(function(x){ x.classList.toggle('active', x===b); });
+    document.querySelectorAll('.segpanel').forEach(function(p){ p.classList.toggle('active', p.dataset.seg===b.dataset.seg); });
+  });
+
+  
+  document.addEventListener('click', function(e){
+    var c = e.target.closest('[data-scroll]'); if(!c) return;
+    e.preventDefault();
+    var t = document.getElementById(c.getAttribute('data-scroll'));
+    if(t) t.scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+})();
+</script>
+<script>
+/* ================================================================ */
+/* ==================  LIVE DEMO (embedded POC)  =================== */
+/* ================================================================ */
+(function(){
+
+/* ============================= STATE ============================= */
+let nextId = 900;
+const state = {
+  cash: 312500,
+  ledger: [],
+  ap: [],
+  ar: [],
+  payroll: [],
+  expenses: [],
+  exceptions: [],
+  bank: [],
+  audit: []
+};
+
+const fmt = n => '$' + n.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+const id = () => ++nextId;
+const today = () => '2026-09-27';
+let auditTick = 0;
+function audit(actor,event){ auditTick++; const m=String(9+Math.floor(auditTick/6)).padStart(2,'0'), sec=String((auditTick*7)%60).padStart(2,'0'); state.audit.unshift({time:m+':'+String((auditTick*5)%60).padStart(2,'0')+':'+sec,actor,event}); }
+
+function addLedger(desc, dr, cr, amount){
+  state.ledger.unshift({ id:id(), date:today(), desc, dr, cr, amount });
+}
+
+function addException(module, desc, refType, refId){
+  state.exceptions.unshift({ id:id(), module, desc, status:'open', refType, refId });
+}
+function resolveExceptionsFor(refType, refId){
+  state.exceptions.forEach(x=>{ if(x.refType===refType && x.refId===refId) x.status='resolved'; });
+}
+
+/* ============================= SEED ============================= */
+function seedDemo(){
+  // AP
+  state.ap.push({id:id(), vendor:'Acme Supply Co.', amount:4210.00, date:'2026-08-10', due:'2026-09-09', status:'posted'});
+  const m1 = {id:id(), vendor:'Meridian Logistics', amount:2150.00, date:'2026-08-14', due:'2026-09-13', status:'approved'};
+  state.ap.push(m1);
+  const m2 = {id:id(), vendor:'Meridian Logistics', amount:2150.00, date:'2026-08-14', due:'2026-09-13', status:'flagged'};
+  state.ap.push(m2);
+  addException('Payables', 'Possible duplicate — Meridian Logistics, ' + fmt(2150) + ', submitted 6 minutes apart (INV pending vs approved).', 'ap', m2.id);
+  state.ap.push({id:id(), vendor:'Beacon Office Supply', amount:640.50, date:'2026-08-20', due:'2026-09-19', status:'pending'});
+
+  // AR
+  state.ar.push({id:id(), customer:'Beacon Partners', amount:9000.00, date:'2026-07-01', due:'2026-07-31', status:'overdue'});
+  state.ar.push({id:id(), customer:'Halston Group', amount:15400.00, date:'2026-08-05', due:'2026-09-04', status:'open'});
+  state.ar.push({id:id(), customer:'Verity Health Systems', amount:31000.00, date:'2026-06-15', due:'2026-07-15', status:'overdue'});
+  state.ar.push({id:id(), customer:'Northgate Rentals', amount:5200.00, date:'2026-07-22', due:'2026-08-21', status:'paid'});
+
+  // Payroll
+  const p1 = {id:id(), employee:'J. Alvarez', period:'W/E 8/16', submitted:42.5, approved:40, status:'flagged'};
+  state.payroll.push(p1);
+  addException('Payroll', 'J. Alvarez: 2.5 hrs submitted above supervisor-approved timesheet (W/E 8/16).', 'payroll', p1.id);
+  state.payroll.push({id:id(), employee:'D. Ortiz', period:'W/E 8/16', submitted:40, approved:40, status:'approved'});
+  state.payroll.push({id:id(), employee:'S. Whitfield', period:'W/E 8/16', submitted:38, approved:38, status:'approved'});
+  state.payroll.push({id:id(), employee:'R. Kapoor', period:'W/E 8/16', submitted:45, approved:40, status:'pending'});
+
+  // Expenses
+  state.expenses.push({id:id(), employee:'D. Ortiz', merchant:'Delta Air Lines', amount:412.00, category:'Travel', flag:false, status:'approved'});
+  const e2 = {id:id(), employee:'J. Alvarez', merchant:'The Capital Grille', amount:286.40, category:'Meals', flag:true, status:'pending'};
+  state.expenses.push(e2);
+  addException('Expenses', 'J. Alvarez: ' + fmt(286.40) + ' meal exceeds $75 per-diem policy.', 'expense', e2.id);
+  state.expenses.push({id:id(), employee:'S. Whitfield', merchant:'Office Depot', amount:64.20, category:'Supplies', flag:false, status:'approved'});
+
+  // Ledger (already posted history)
+  addLedger('Vendor Invoice — Acme Supply Co.', 'Accounts Payable', 'Cash', 4210.00);
+  addLedger('Payroll Clearing — Timesheets W/E 8/9', 'Payroll Expense', 'Cash', 18540.00);
+  addLedger('Customer Invoice — Northgate Rentals', 'Cash', 'Accounts Receivable', 5200.00);
+  addLedger('Customer Invoice — Halston Group', 'Accounts Receivable', 'Revenue', 15400.00);
+  addLedger('Customer Invoice — Beacon Partners', 'Accounts Receivable', 'Revenue', 9000.00);
+  addLedger('Customer Invoice — Verity Health Systems', 'Accounts Receivable', 'Revenue', 31000.00);
+
+  // Bank
+  state.bank.push({id:id(), desc:'ACH DEBIT — Acme Supply Co.', amount:4210.00, matched:true});
+  state.bank.push({id:id(), desc:'WIRE — Payroll Clearing 8/9', amount:18540.00, matched:true});
+  state.bank.push({id:id(), desc:'ACH CREDIT — Northgate Rentals', amount:5200.00, matched:true});
+  state.bank.push({id:id(), desc:'ACH CREDIT — Beacon Partners', amount:9000.00, matched:false});
+  state.bank.push({id:id(), desc:'ACH DEBIT — Meridian Logistics', amount:2150.00, matched:false});
+  addException('Reconciliation', '2 bank transactions unmatched to the ledger: ' + fmt(9000) + ' (Beacon Partners) and ' + fmt(2150) + ' (Meridian Logistics).', 'recon', null);
+  audit('System','Demo baseline loaded; controls and seeded finance data initialized.');
+}
+seedDemo();
+
+/* ============================= RESET DEMO ============================= */
+function resetDemoData(){
+  nextId = 900;
+  state.cash = 312500;
+  state.ledger.length = 0;
+  state.ap.length = 0;
+  state.ar.length = 0;
+  state.payroll.length = 0;
+  state.expenses.length = 0;
+  state.exceptions.length = 0;
+  state.bank.length = 0;
+  state.audit.length = 0;
+  auditTick = 0;
+  if(typeof stagedIntakes !== 'undefined') stagedIntakes.length = 0;
+
+  selBank = null;
+  selLedger = null;
+  selectedDocType = 'vendor';
+  extractedData = null;
+
+  seedDemo();
+
+  const fileInput = document.getElementById('fileInput');
+  const dropzone = document.getElementById('dropzone');
+  const fileLabel = document.getElementById('fileLabel');
+  const extractBtn = document.getElementById('extractBtn');
+  const processBox = document.getElementById('processBox');
+  const reviewForm = document.getElementById('reviewForm');
+  const askInput = document.getElementById('askInput');
+  const askAnswer = document.getElementById('askAnswer');
+
+  if(fileInput) fileInput.value = '';
+  if(dropzone){ dropzone.classList.remove('filled'); dropzone.style.borderColor = ''; }
+  if(fileLabel) fileLabel.textContent = '';
+  if(extractBtn) extractBtn.disabled = true;
+  if(processBox) processBox.style.display = 'none';
+  if(reviewForm){ reviewForm.style.display = 'none'; reviewForm.innerHTML = ''; }
+  if(askInput) askInput.value = '';
+  if(askAnswer) askAnswer.textContent = '› Ask about overdue invoices, duplicates, payroll variances, cash, receivables, payables, or exceptions.';
+
+  const dashBtn = document.querySelector('#demoTabs button[data-tab="dashboard"]');
+  if(dashBtn){
+    document.querySelectorAll('#demoTabs button').forEach(b=>b.classList.toggle('active', b===dashBtn));
+    document.querySelectorAll('#demo .view').forEach(v=>v.classList.toggle('active', v.id==='view-dashboard'));
+  }
+
+  updateGuide(0); const done=document.getElementById('pocCompletion'); if(done) done.style.display='none';
+  renderAll();
+
+  const btn = document.getElementById('resetDemoBtn');
+  if(btn){
+    const old = btn.textContent;
+    btn.textContent = '✓ Demo reset';
+    btn.disabled = true;
+    setTimeout(()=>{ btn.textContent = old; btn.disabled = false; }, 900);
+  }
+}
+window.resetDemoData = resetDemoData;
+
+const resetDemoBtn = document.getElementById('resetDemoBtn');
+if(resetDemoBtn){
+  resetDemoBtn.addEventListener('click', function(e){
+    e.preventDefault();
+    resetDemoData();
+  });
+}
+
+/* ============================= TABS ============================= */
+document.getElementById('demoTabs').addEventListener('click', e=>{
+  const btn = e.target.closest('button'); if(!btn) return;
+  document.querySelectorAll('#demoTabs button').forEach(b=>b.classList.toggle('active', b===btn));
+  document.querySelectorAll('#demo .view').forEach(v=>v.classList.toggle('active', v.id==='view-'+btn.dataset.tab));
+  renderAll();
+});
+window.demoGoTo = function(tab){
+  document.querySelector('#demoTabs button[data-tab="'+tab+'"]').click();
+};
+
+/* ============================= GUIDED POC + AUDIT ============================= */
+window.startGuidedPOC=function(){
+  window.demoGoTo('intake'); selectedDocType='vendor'; renderDocTypes();
+  const role=document.getElementById('actingRole'); if(role) role.value='Intake Operator';
+  const channel=document.getElementById('intakeChannel'); if(channel) channel.value='ERP / API Feed';
+  const btn=document.getElementById('extractBtn'); if(btn) btn.disabled=false;
+  audit('Evaluator','Guided POC started: vendor invoice intake selected.'); updateGuide(1); renderAudit();
+};
+function updateGuide(step){ for(let i=1;i<=5;i++){const e=document.getElementById('gs'+i);if(e)e.classList.toggle('done',i<=step);} }
+function renderAudit(){ const el=document.getElementById('auditList'); if(!el)return; document.getElementById('auditCount').textContent=state.audit.length+' event'+(state.audit.length===1?'':'s'); el.innerHTML=state.audit.slice(0,12).map(x=>`<div class="audit-row"><span class="time">${x.time}</span><span class="actor">${x.actor}</span><span class="event">${x.event}</span></div>`).join('')||'<div class="audit-row"><span>—</span><span>System</span><span>No events yet.</span></div>'; }
+
+/* ============================= RENDER: DASHBOARD ============================= */
+function renderDashboard(){
+  const apOutstanding = state.ap.filter(x=>x.status!=='posted' && x.status!=='rejected').reduce((s,x)=>s+x.amount,0);
+  const arOutstanding = state.ar.filter(x=>x.status!=='paid').reduce((s,x)=>s+x.amount,0);
+  const revenue = state.ar.reduce((s,x)=>s+x.amount,0);
+  const expenseTotal = state.ap.filter(x=>x.status==='posted').reduce((s,x)=>s+x.amount,0) + state.expenses.filter(x=>x.status==='approved').reduce((s,x)=>s+x.amount,0);
+  const openExc = state.exceptions.filter(x=>x.status==='open').length;
+  const payrollFlagged = state.payroll.filter(x=>x.status==='flagged').length;
+  const payrollHours = state.payroll.reduce((s,x)=>s+x.submitted,0);
+
+  const tiles = [
+    {name:'Cash Position', num: fmt(state.cash), sub:'Net of posted ledger activity', cls:'good'},
+    {name:'Accounts Receivable', num: fmt(arOutstanding), sub: state.ar.filter(x=>x.status==='overdue').length + ' invoice(s) overdue', cls: state.ar.some(x=>x.status==='overdue')?'warn':''},
+    {name:'Accounts Payable', num: fmt(apOutstanding), sub: state.ap.filter(x=>x.status==='flagged').length + ' flagged for review', cls: state.ap.some(x=>x.status==='flagged')?'warn':''},
+    {name:'Revenue vs Expenses', num: fmt(revenue-expenseTotal), sub: fmt(revenue)+' revenue · '+fmt(expenseTotal)+' expenses', cls:'good'},
+    {name:'Payroll — Current Period', num: payrollHours.toFixed(1)+' hrs', sub: payrollFlagged + ' timesheet(s) flagged', cls: payrollFlagged?'warn':''},
+    {name:'Open Exceptions', num: openExc, sub:'Across all modules', cls: openExc?'warn':'good'},
+  ];
+  document.getElementById('tileGrid').innerHTML = tiles.map(t=>`
+    <div class="tile ${t.cls}">
+      <div class="name">${t.name}</div>
+      <div class="num tabnum">${t.num}</div>
+      <div class="sub">${t.sub}</div>
+    </div>`).join('');
+
+  const open = state.exceptions.filter(x=>x.status==='open');
+  document.getElementById('dashExceptions').innerHTML = open.length ? open.map(x=>`
+    <div class="exc-item">
+      <div><div class="mod">${x.module}</div><div class="desc">${x.desc}</div></div>
+      <button class="mini" onclick="demoGoTo('exceptions')">Review →</button>
+    </div>`).join('') : `<p style="color:var(--ink-soft); font-size:14px;">No open exceptions. Books are clean.</p>`;
+}
+
+/* ============================= RENDER: AP ============================= */
+function renderAP(){
+  const rows = state.ap.map(x=>`
+    <tr>
+      <td class="tabnum">#${x.id}</td>
+      <td>${x.vendor}</td>
+      <td class="tabnum">${fmt(x.amount)}</td>
+      <td class="tabnum">${x.date}</td>
+      <td class="tabnum">${x.due}</td>
+      <td><span class="badge ${x.status}">${x.status}</span></td>
+      <td><div class="btnrow">
+        ${x.status==='pending'||x.status==='flagged' ? `<button class="mini" onclick="apDecide(${x.id},'approved')">Approve</button><button class="mini danger" onclick="apDecide(${x.id},'rejected')">Reject</button>` : ''}
+        ${x.status==='approved' ? `<button class="mini primary" onclick="apPost(${x.id})">Post &amp; Pay</button>` : ''}
+        ${x.status==='posted' ? '—' : ''}
+      </div></td>
+    </tr>`).join('');
+  document.getElementById('apTable').innerHTML = `
+    <thead><tr><th>ID</th><th>Vendor</th><th>Amount</th><th>Date</th><th>Due</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>${rows}</tbody>`;
+}
+window.apDecide = function(idNum, decision){
+  const item = state.ap.find(x=>x.id===idNum);
+  item.status = decision;
+  resolveExceptionsFor('ap', idNum);
+  renderAll();
+};
+window.apPost = function(idNum){
+  const item = state.ap.find(x=>x.id===idNum);
+  addLedger('Vendor Invoice — '+item.vendor, 'Accounts Payable', 'Cash', item.amount);
+  state.cash -= item.amount;
+  item.status = 'posted';
+  renderAll();
+};
+
+/* ============================= RENDER: AR ============================= */
+function renderAR(){
+  const rows = state.ar.map(x=>`
+    <tr>
+      <td class="tabnum">#${x.id}</td>
+      <td>${x.customer}</td>
+      <td class="tabnum">${fmt(x.amount)}</td>
+      <td class="tabnum">${x.date}</td>
+      <td class="tabnum">${x.due}</td>
+      <td><span class="badge ${x.status}">${x.status}</span></td>
+      <td>${x.status!=='paid' ? `<button class="mini primary" onclick="arMarkPaid(${x.id})">Mark Paid</button>` : '—'}</td>
+    </tr>`).join('');
+  document.getElementById('arTable').innerHTML = `
+    <thead><tr><th>ID</th><th>Customer</th><th>Amount</th><th>Invoiced</th><th>Due</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>${rows}</tbody>`;
+}
+window.arMarkPaid = function(idNum){
+  const item = state.ar.find(x=>x.id===idNum);
+  addLedger('Payment Received — '+item.customer, 'Cash', 'Accounts Receivable', item.amount);
+  state.cash += item.amount;
+  item.status = 'paid';
+  renderAll();
+};
+
+/* ============================= RENDER: PAYROLL ============================= */
+function renderPayroll(){
+  const rows = state.payroll.map(x=>{
+    const variance = (x.submitted - x.approved).toFixed(1);
+    return `<tr>
+      <td class="tabnum">#${x.id}</td>
+      <td>${x.employee}</td>
+      <td>${x.period}</td>
+      <td class="tabnum">${x.submitted.toFixed(1)}</td>
+      <td class="tabnum">${x.approved.toFixed(1)}</td>
+      <td class="tabnum" style="${variance!='0.0'?'color:var(--red-deep); font-weight:600;':''}">${variance>0?'+':''}${variance}</td>
+      <td><span class="badge ${x.status}">${x.status}</span></td>
+      <td>${x.status!=='approved' ? `<button class="mini" onclick="payrollApprove(${x.id})">Approve at ${x.approved.toFixed(1)} hrs</button>` : '—'}</td>
+    </tr>`;
+  }).join('');
+  document.getElementById('payrollTable').innerHTML = `
+    <thead><tr><th>ID</th><th>Employee</th><th>Period</th><th>Submitted</th><th>Approved</th><th>Variance</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>${rows}</tbody>`;
+}
+window.payrollApprove = function(idNum){
+  const item = state.payroll.find(x=>x.id===idNum);
+  const rate = 45;
+  addLedger('Payroll — '+item.employee+' ('+item.period+')', 'Payroll Expense', 'Cash', item.approved*rate);
+  state.cash -= item.approved*rate;
+  item.status = 'approved';
+  resolveExceptionsFor('payroll', idNum);
+  renderAll();
+};
+
+/* ============================= RENDER: EXPENSES ============================= */
+function renderExpenses(){
+  const rows = state.expenses.map(x=>`
+    <tr>
+      <td class="tabnum">#${x.id}</td>
+      <td>${x.employee}</td>
+      <td>${x.merchant}</td>
+      <td>${x.category}</td>
+      <td class="tabnum">${fmt(x.amount)}</td>
+      <td>${x.flag ? '<span class="badge flagged">policy</span>' : '—'}</td>
+      <td><span class="badge ${x.status}">${x.status}</span></td>
+      <td>${x.status==='pending' ? `<button class="mini" onclick="expApprove(${x.id})">Approve</button>` : '—'}</td>
+    </tr>`).join('');
+  document.getElementById('expTable').innerHTML = `
+    <thead><tr><th>ID</th><th>Employee</th><th>Merchant</th><th>Category</th><th>Amount</th><th>Flag</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>${rows}</tbody>`;
+}
+window.expApprove = function(idNum){
+  const item = state.expenses.find(x=>x.id===idNum);
+  addLedger('Expense Reimbursement — '+item.employee+' ('+item.merchant+')', 'Expense', 'Cash', item.amount);
+  state.cash -= item.amount;
+  item.status = 'approved';
+  resolveExceptionsFor('expense', idNum);
+  renderAll();
+};
+
+/* ============================= RENDER: RECON ============================= */
+let selBank = null, selLedger = null;
+function renderRecon(){
+  const bankItems = state.bank.filter(x=>!x.matched);
+  const bankMatched = state.bank.filter(x=>x.matched);
+  document.getElementById('bankList').innerHTML =
+    bankItems.map(x=>`<div class="recon-item ${selBank===x.id?'selected':''}"><button onclick="pickBank(${x.id})">${x.desc}</button><span class="amt tabnum">${fmt(x.amount)}</span></div>`).join('') +
+    bankMatched.map(x=>`<div class="recon-item matched"><span>${x.desc}</span><span class="badge matched">matched</span></div>`).join('');
+
+  const unmatchedLedger = state.ledger.filter(x=>!x.reconciled);
+  document.getElementById('ledgerUnmatchedList').innerHTML = unmatchedLedger.slice(0,8).map(x=>`
+    <div class="recon-item ${selLedger===x.id?'selected':''}"><button onclick="pickLedger(${x.id})">${x.desc}</button><span class="amt tabnum">${fmt(x.amount)}</span></div>`).join('');
+
+  const btn = document.getElementById('matchBtn');
+  const b = state.bank.find(x=>x.id===selBank);
+  const l = state.ledger.find(x=>x.id===selLedger);
+  btn.disabled = !(b && l && Math.abs(b.amount-l.amount) < 0.01);
+}
+window.pickBank = function(idNum){ selBank = (selBank===idNum) ? null : idNum; renderRecon(); };
+window.pickLedger = function(idNum){ selLedger = (selLedger===idNum) ? null : idNum; renderRecon(); };
+document.getElementById('matchBtn').addEventListener('click', ()=>{
+  const b = state.bank.find(x=>x.id===selBank);
+  const l = state.ledger.find(x=>x.id===selLedger);
+  if(!b || !l) return;
+  b.matched = true; l.reconciled = true;
+  audit('Finance Reviewer','Reconciled bank transaction "'+b.desc+'" to ledger entry "'+l.desc+'".'); updateGuide(4);
+  selBank = null; selLedger = null;
+  if(!state.bank.some(x=>!x.matched)){
+    state.exceptions.forEach(x=>{ if(x.refType==='recon') x.status='resolved'; });
+  }
+  renderAll();
+});
+
+/* ============================= RENDER: EXCEPTIONS ============================= */
+function renderExceptions(){
+  document.getElementById('excList').innerHTML = state.exceptions.map(x=>`
+    <div class="exc-item ${x.status==='resolved'?'resolved':''}">
+      <div><div class="mod">${x.module}</div><div class="desc">${x.desc}</div></div>
+      ${x.status==='open' ? `<button class="mini" onclick="resolveExc(${x.id})">Mark Resolved</button>` : `<span class="badge resolved">resolved</span>`}
+    </div>`).join('');
+}
+window.resolveExc = function(idNum){
+  const x = state.exceptions.find(e=>e.id===idNum);
+  x.status = 'resolved';
+  renderAll();
+};
+
+/* ============================= RENDER: LEDGER ============================= */
+function renderLedger(){
+  const totalDr = state.ledger.reduce((s,x)=>s+x.amount,0);
+  const rows = state.ledger.map(x=>`
+    <tr>
+      <td class="tabnum">${x.date}</td>
+      <td>${x.desc}</td>
+      <td>${x.dr}</td>
+      <td>${x.cr}</td>
+      <td class="tabnum">${fmt(x.amount)}</td>
+    </tr>`).join('');
+  document.getElementById('ledgerTable').innerHTML = `
+    <thead><tr><th>Date</th><th>Description</th><th>Debit</th><th>Credit</th><th>Amount</th></tr></thead>
+    <tbody>${rows}</tbody>
+    <tfoot><tr class="ledger-total-row">
+      <td colspan="4">Total posted — Debits = Credits</td>
+      <td class="tabnum"><span class="stampword">✓ ${fmt(totalDr)}</span></td>
+    </tr></tfoot>`;
+}
+
+/* ============================= INTAKE ============================= */
+const docTypeDefs = {
+  vendor: {label:'Vendor Invoice', tag:'AP', route:'AP Specialist', action:'post'},
+  customer: {label:'Customer Invoice', tag:'AR', route:'AR Specialist', action:'post'},
+  po: {label:'Purchase Order', tag:'Procurement', route:'Project / Contract Reviewer', action:'support'},
+  remittance: {label:'Payment Remittance', tag:'AR / Cash', route:'AR Specialist', action:'post'},
+  bankstmt: {label:'Bank Statement', tag:'Reconciliation', route:'Finance Manager / Controller', action:'support'},
+  cardstmt: {label:'Credit Card Statement', tag:'Expenses', route:'Expense Reviewer', action:'support'},
+  timesheet: {label:'Timesheet', tag:'Payroll', route:'Payroll Reviewer', action:'post'},
+  receipt: {label:'Receipt / Expense', tag:'Expenses', route:'Expense Reviewer', action:'post'},
+  payroll: {label:'Payroll Register', tag:'Payroll', route:'Payroll Reviewer', action:'post'},
+  w9: {label:'IRS Form W-9', tag:'Tax', route:'Tax / Compliance Reviewer', action:'support'},
+  w2: {label:'IRS Form W-2', tag:'Tax', route:'Tax / Compliance Reviewer', action:'support'},
+  form1099: {label:'IRS Form 1099', tag:'Tax', route:'Tax / Compliance Reviewer', action:'support'},
+  form941: {label:'IRS Form 941', tag:'Tax', route:'Tax / Compliance Reviewer', action:'support'},
+  contract: {label:'Contract / SOW', tag:'Contract', route:'Project / Contract Reviewer', action:'support'},
+  email: {label:'Email / Finance Inbox', tag:'Email', route:'Intake Operator', action:'support'},
+  spreadsheet: {label:'CSV / Excel Import', tag:'Batch', route:'Finance Manager / Controller', action:'post'},
+  other: {label:'Other Supporting Document', tag:'Evidence', route:'Finance Manager / Controller', action:'support'}
+};
+let selectedDocType = 'vendor';
+let extractedData = null;
+let stagedIntakes = [];
+
+function renderDocTypes(){
+  document.getElementById('docTypes').innerHTML = Object.entries(docTypeDefs).map(([k,v])=>
+    `<button class="${k===selectedDocType?'selected':''}" onclick="selectDocType('${k}')"><span class="tag">${v.tag}</span>${v.label}</button>`
+  ).join('');
+}
+window.selectDocType = function(k){
+  selectedDocType = k;
+  renderDocTypes();
+  const emailBox=document.getElementById('emailSource');
+  if(emailBox) emailBox.style.display = (k==='email'||document.getElementById('intakeChannel').value.includes('Email')) ? 'block':'none';
+};
+
+const channelEl=document.getElementById('intakeChannel');
+if(channelEl) channelEl.addEventListener('change',()=>{
+  const emailBox=document.getElementById('emailSource');
+  if(emailBox) emailBox.style.display = channelEl.value.includes('Email') ? 'block':'none';
+  if(channelEl.value!=='File Upload') document.getElementById('extractBtn').disabled=false;
+});
+
+document.getElementById('dropzone').addEventListener('click', ()=> document.getElementById('fileInput').click());
+const dz = document.getElementById('dropzone');
+['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.style.borderColor='var(--brass)';}));
+['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.style.borderColor='';}));
+dz.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(!f)return;dz.classList.add('filled');document.getElementById('fileLabel').textContent=f.name;document.getElementById('extractBtn').disabled=false;});
+document.getElementById('fileInput').addEventListener('change', e=>{
+  const f = e.target.files[0]; if(!f) return;
+  dz.classList.add('filled'); document.getElementById('fileLabel').textContent = f.name; document.getElementById('extractBtn').disabled = false;
+});
+function drand(min,max){ return Math.random()*(max-min)+min; }
+function dpick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+document.getElementById('extractBtn').addEventListener('click', runExtraction);
+
+function runExtraction(){
+  audit(document.getElementById('actingRole').value,'AI analysis started for '+docTypeDefs[selectedDocType].label+'.'); updateGuide(2);
+  document.getElementById('extractBtn').disabled = true;
+  document.getElementById('reviewForm').style.display = 'none';
+  const box=document.getElementById('processBox'); box.style.display='block';
+  const stepNames=['Capture','Extract','Classify','Validate','Risk Check','Route'];
+  document.getElementById('processSteps').innerHTML=stepNames.map(s=>`<div class="step" id="step-${s.replace(/ /g,'_')}">${s}</div>`).join('');
+  const statusEl=document.getElementById('processStatus'); let t=0; const delays=[250,500,350,450,450,350];
+  stepNames.forEach((s,i)=>{t+=delays[i];setTimeout(()=>{
+    document.querySelectorAll('#demo .process .step').forEach(el=>el.classList.remove('active'));
+    const cur=document.getElementById('step-'+s.replace(/ /g,'_')); if(cur) cur.classList.add('active');
+    statusEl.textContent=s+'…';
+    if(i>0){const prev=document.getElementById('step-'+stepNames[i-1].replace(/ /g,'_'));if(prev)prev.classList.add('done');}
+  },t-delays[i]);});
+  setTimeout(()=>{document.querySelectorAll('#demo .process .step').forEach(el=>el.classList.add('done'));statusEl.textContent='Analysis complete — review required.'; audit('IntelliBooks.AI','Extraction, classification, validation and risk checks completed.'); renderAudit(); showReviewForm();},t);
+}
+
+function buildExtraction(type){
+  const amt=+drand(250,12500).toFixed(2);
+  const base={documentType:docTypeDefs[type].label, source:document.getElementById('intakeChannel').value, confidence:+drand(93.2,99.4).toFixed(1)};
+  if(type==='vendor') return {...base,vendor:dpick(['Cornerstone Facilities','Halcyon IT Services','Vantage Print & Design','Redline Freight Co.']),invoice:'INV-'+Math.floor(drand(20000,90000)),amount:amt,date:today(),due:'2026-10-12'};
+  if(type==='customer') return {...base,customer:dpick(['Summit Analytics','Fairview Municipal Schools','Redwood Capital Partners','Northline Distribution']),invoice:'AR-'+Math.floor(drand(10000,60000)),amount:+drand(2000,42000).toFixed(2),date:today(),due:'2026-10-12'};
+  if(type==='po') return {...base,vendor:'Halcyon IT Services',po:'PO-'+Math.floor(drand(3000,9000)),amount:+drand(5000,75000).toFixed(2),project:'Cloud Modernization'};
+  if(type==='remittance') return {...base,customer:'Beacon Partners',reference:'ACH-'+Math.floor(drand(100000,999999)),amount:9000,date:today()};
+  if(type==='bankstmt') return {...base,account:'Operating •••• 4821',period:'Aug 2026',ending:+drand(250000,390000).toFixed(2),transactions:Math.floor(drand(90,180))};
+  if(type==='cardstmt') return {...base,account:'Corporate Card •••• 1198',period:'Aug 2026',balance:+drand(5000,18000).toFixed(2),transactions:Math.floor(drand(25,70))};
+  if(type==='timesheet') {const submitted=+drand(36,47).toFixed(1),variance=Math.random()<.45?+drand(.5,4).toFixed(1):0;return {...base,employee:dpick(['M. Feldman','T. Grissom','K. Nakamura','P. Osei']),period:'W/E 9/05',submitted,approved:+(submitted-variance).toFixed(1)};}
+  if(type==='receipt') return {...base,employee:dpick(['D. Ortiz','J. Alvarez','S. Whitfield','R. Kapoor']),merchant:dpick(['Marriott Hotels','Uber','Staples','Delta Air Lines','The Capital Grille']),amount:+drand(18,520).toFixed(2),category:'Travel & Expense'};
+  if(type==='payroll') return {...base,period:'09/01/2026–09/15/2026',employees:47,gross:+drand(95000,140000).toFixed(2),taxes:+drand(18000,28000).toFixed(2),net:+drand(70000,105000).toFixed(2)};
+  if(type==='w9') return {...base,name:'Halcyon IT Services LLC',tin:'**-***4821',classification:'LLC / C Corporation',signed:'2026-09-08'};
+  if(type==='w2') return {...base,employee:'M. Feldman',year:'2025',wages:+drand(72000,138000).toFixed(2),federalWithholding:+drand(9000,24000).toFixed(2)};
+  if(type==='form1099') return {...base,payee:'Redline Freight Co.',year:'2025',form:'1099-NEC',nonemployeeComp:+drand(8000,65000).toFixed(2)};
+  if(type==='form941') return {...base,quarter:'Q2 2026',wages:+drand(280000,460000).toFixed(2),taxLiability:+drand(55000,90000).toFixed(2)};
+  if(type==='contract') return {...base,counterparty:'Northline Distribution',agreement:'Statement of Work',effective:'2026-09-01',ceiling:+drand(75000,450000).toFixed(2),project:'Data & AI Services'};
+  if(type==='email') return {...base,from:document.getElementById('emailFrom').value||'ap@vendor-example.com',subject:'Invoice and remittance details',intent:'Financial document / action request',attachment:'invoice.pdf'};
+  if(type==='spreadsheet') return {...base,file:'monthly_import.xlsx',rows:Math.floor(drand(75,400)),debits:+drand(45000,180000).toFixed(2),credits:+drand(45000,180000).toFixed(2)};
+  return {...base,title:'Supporting Financial Document',reference:'DOC-'+Math.floor(drand(10000,99999)),notes:'Classified as audit/supporting evidence; no direct posting rule detected.'};
+}
+
+function showReviewForm(){
+  const type=selectedDocType; extractedData=buildExtraction(type);
+  const hidden=new Set(['documentType','source','confidence']);
+  const fields=Object.entries(extractedData).filter(([k])=>!hidden.has(k));
+  const formHtml=fields.map(([key,val])=>`<div class="frow"><label>${key.replace(/([A-Z])/g,' $1')}</label><input type="${typeof val==='number'?'number':'text'}" id="rf-${key}" value="${val}" step="0.01"></div>`).join('');
+  const route=docTypeDefs[type].route, action=docTypeDefs[type].action;
+  const analysis=[`Document classified as ${docTypeDefs[type].label} with ${extractedData.confidence}% simulated confidence.`,`Route: ${route}.`,`Posting behavior: ${action==='post'?'Creates/updates a financial transaction only after authorization.':'Supporting evidence only; link to vendor/customer/employee/project/tax record.'}`, type==='vendor'?'Duplicate/vendor/PO/amount checks performed.':type.includes('form')||['w9','w2'].includes(type)?'Tax identity, year/period and required-field checks performed.':'Business-rule and completeness checks performed.'];
+  document.getElementById('reviewForm').innerHTML=`
+    <div class="eyebrow" style="display:block;margin-bottom:10px;">Extracted, Analyzed &amp; Editable <span class="confidence">${extractedData.confidence}% confidence</span></div>
+    ${formHtml}
+    <div class="analysis-box"><b>AI analysis</b><ul>${analysis.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    <div class="ai-note">Separation of duties: the intake/analyzing user does not automatically post. Stage this item for the designated reviewer, then authorize before ledger commitment.</div>
+    <div class="btnrow" style="margin-top:14px;"><button class="mini primary" onclick="stageForAuthorization()">Stage for Authorization → ${route}</button><button class="mini danger" onclick="discardIntake()">Discard</button></div>`;
+  document.getElementById('reviewForm').style.display='block';
+}
+
+window.stageForAuthorization=function(){
+  const def=docTypeDefs[selectedDocType];
+  const edited={...extractedData};
+  Object.keys(edited).forEach(k=>{const el=document.getElementById('rf-'+k);if(el) edited[k]=el.type==='number'?parseFloat(el.value):el.value;});
+  audit(document.getElementById('actingRole').value,'Staged '+def.label+' for authorization by '+def.route+'.');
+  stagedIntakes.unshift({id:id(),type:selectedDocType,label:def.label,tag:def.tag,route:def.route,action:def.action,data:edited,status:'awaiting',submittedBy:document.getElementById('actingRole').value,channel:document.getElementById('intakeChannel').value});
+  resetIntake(); renderApprovalQueue();
+};
+
+function renderApprovalQueue(){
+  const q=document.getElementById('approvalQueue'); if(!q) return;
+  if(!stagedIntakes.length){q.innerHTML='<p style="font-size:14px;color:var(--ink-soft)">No staged items. Analyze an intake above to create an authorization item.</p>';return;}
+  const role=document.getElementById('actingRole').value;
+  q.innerHTML=stagedIntakes.map(x=>{
+    const canAuthorize = role===x.route || role==='Finance Manager / Controller';
+    const summary=Object.entries(x.data).filter(([k])=>!['documentType','source','confidence'].includes(k)).slice(0,3).map(([k,v])=>`${k}: ${typeof v==='number'?(k.includes('amount')||k.includes('gross')||k.includes('net')||k.includes('wages')||k.includes('ending')||k.includes('balance')||k.includes('ceiling')?fmt(v):v):v}`).join(' · ');
+    return `<div class="approval-card"><div><strong>${x.label}</strong><div class="meta">${summary}</div></div><div><div class="route">ROUTE → ${x.route}</div><div class="meta">Submitted by ${x.submittedBy} · ${x.channel}</div></div><div><span class="approval-status ${x.status}">${x.status}</span></div><div class="btnrow">${x.status==='awaiting'?(canAuthorize?`<button class="mini primary" onclick="authorizeIntake(${x.id})">Authorize</button><button class="mini danger" onclick="holdIntake(${x.id})">Hold</button>`:`<button class="mini" disabled>Role required</button>`):x.status==='hold'?`<button class="mini" onclick="returnIntake(${x.id})">Return to Queue</button>`:'✓ complete'}</div></div>`;
+  }).join('');
+}
+window.authorizeIntake=function(idNum){const x=stagedIntakes.find(i=>i.id===idNum);if(!x)return;x.status='authorized';audit(document.getElementById('actingRole').value,'Authorized '+x.label+' #'+x.id+'; controlled commit initiated.');updateGuide(3);commitAuthorizedIntake(x);renderAll();renderApprovalQueue();};
+window.holdIntake=function(idNum){const x=stagedIntakes.find(i=>i.id===idNum);if(x){x.status='hold';audit(document.getElementById('actingRole').value,'Placed '+x.label+' #'+x.id+' on hold.');}renderApprovalQueue();renderAudit();};
+window.returnIntake=function(idNum){const x=stagedIntakes.find(i=>i.id===idNum);if(x)x.status='awaiting';renderApprovalQueue();};
+
+function commitAuthorizedIntake(x){
+  const d=x.data, type=x.type;
+  if(x.action==='support'){ addException('Evidence', `${x.label} authorized and linked as supporting evidence; no ledger entry created.`, 'evidence', x.id); return; }
+  if(type==='vendor'){const dup=state.ap.find(a=>a.vendor===d.vendor&&Math.abs(a.amount-d.amount)<.01&&a.status!=='rejected');const item={id:id(),vendor:d.vendor,amount:d.amount,date:d.date,due:d.due,status:dup?'flagged':'approved'};state.ap.push(item);if(dup)addException('Payables','Possible duplicate — '+d.vendor+', '+fmt(d.amount)+'.','ap',item.id);}
+  else if(type==='customer'){const item={id:id(),customer:d.customer,amount:d.amount,date:d.date,due:d.due,status:'open'};state.ar.push(item);addLedger('Customer Invoice — '+item.customer,'Accounts Receivable','Revenue',item.amount);}
+  else if(type==='remittance'){state.cash+=d.amount;addLedger('Payment Remittance — '+d.customer,'Cash','Accounts Receivable',d.amount);}
+  else if(type==='timesheet'){const item={id:id(),employee:d.employee,period:d.period,submitted:d.submitted,approved:d.approved,status:d.submitted!==d.approved?'flagged':'approved'};state.payroll.push(item);if(d.submitted!==d.approved)addException('Payroll',d.employee+': '+(d.submitted-d.approved).toFixed(1)+' hr variance.','payroll',item.id);}
+  else if(type==='receipt'){const item={id:id(),employee:d.employee,merchant:d.merchant,amount:d.amount,category:d.category,flag:d.amount>150,status:'approved'};state.expenses.push(item);addLedger('Expense — '+item.employee+' ('+item.merchant+')','Expense','Cash',item.amount);state.cash-=item.amount;}
+  else if(type==='payroll'){addLedger('Payroll Register — '+d.period,'Payroll Expense','Payroll Clearing',d.gross);}
+  else if(type==='spreadsheet'){addException('Batch Import', `${d.rows} row spreadsheet authorized for controlled batch posting; debit/credit validation required before final GL commit.`, 'batch', x.id);}
+}
+window.discardIntake=function(){resetIntake();};
+function resetIntake(){
+  dz.classList.remove('filled');document.getElementById('fileLabel').textContent='';document.getElementById('fileInput').value='';document.getElementById('extractBtn').disabled=(document.getElementById('intakeChannel').value==='File Upload');document.getElementById('processBox').style.display='none';document.getElementById('reviewForm').style.display='none';renderAll();
+}
+const roleSelect=document.getElementById('actingRole');if(roleSelect)roleSelect.addEventListener('change',renderApprovalQueue);
+renderApprovalQueue();
+
+/* ============================= ASK ============================= */
+const demoAskSamples = [
+  'Which invoices are overdue?',
+  'Any duplicate vendor invoices?',
+  'Show payroll variances',
+  'What is our cash position?',
+  'Summarize open exceptions',
+  'Summarize our financial risks',
+  'What needs my approval?'
+];
+document.getElementById('askChips').innerHTML = demoAskSamples.map(q=>`<button onclick="demoAskAndFill('${q}')">${q}</button>`).join('');
+document.getElementById('askInput').addEventListener('keydown', e=>{ if(e.key==='Enter') handleAsk(); });
+
+window.demoAskAndFill = function(q){ document.getElementById('askInput').value = q; handleAsk(); };
+window.handleAsk = function(){
+  const q = document.getElementById('askInput').value.toLowerCase().trim();
+  document.getElementById('askAnswer').textContent = '› ' + answerQuery(q); if(q){audit('Evaluator','Asked Copilot: '+q);updateGuide(5); const done=document.getElementById('pocCompletion');if(done)done.style.display='block';renderAudit();}
+};
+
+function answerQuery(q){
+  if(!q) return 'Ask about overdue invoices, duplicates, payroll variances, cash, receivables, or exceptions.';
+
+  if(q.includes('risk') || q.includes('attention') || q.includes('approval')){
+    const open=state.exceptions.filter(x=>x.status==='open');
+    const overdue=state.ar.filter(x=>x.status==='overdue');
+    const flaggedAP=state.ap.filter(x=>x.status==='flagged');
+    return 'Finance risk summary:\n  • '+open.length+' open exception(s) require attention\n  • '+overdue.length+' overdue receivable(s), totaling '+fmt(overdue.reduce((s,x)=>s+x.amount,0))+'\n  • '+flaggedAP.length+' payable(s) flagged for duplicate/review\n  • Current cash position: '+fmt(state.cash)+'.';
+  }
+  if(q.includes('overdue')){
+    const list = state.ar.filter(x=>x.status==='overdue');
+    if(!list.length) return 'No overdue invoices right now.';
+    const total = list.reduce((s,x)=>s+x.amount,0);
+    return list.length+' invoice(s) overdue, totaling '+fmt(total)+':\n'+list.map(x=>'  • '+x.customer+' — '+fmt(x.amount)+' (due '+x.due+')').join('\n');
+  }
+  if(q.includes('duplicate')){
+    const list = state.ap.filter(x=>x.status==='flagged');
+    if(!list.length) return 'No suspected duplicate invoices at the moment.';
+    return list.length+' invoice(s) flagged as possible duplicates:\n'+list.map(x=>'  • '+x.vendor+' — '+fmt(x.amount)+' (invoice #'+x.id+')').join('\n');
+  }
+  if(q.includes('payroll') || q.includes('hours') || q.includes('variance') || q.includes('timesheet')){
+    const list = state.payroll.filter(x=>x.status==='flagged');
+    if(!list.length) return 'No payroll variances open — submitted and approved hours match across the board.';
+    return list.length+' timesheet(s) with variance:\n'+list.map(x=>'  • '+x.employee+': '+x.submitted.toFixed(1)+' submitted vs '+x.approved.toFixed(1)+' approved ('+x.period+')').join('\n');
+  }
+  if(q.includes('cash')){
+    return 'Current cash position: '+fmt(state.cash)+'.';
+  }
+  if(q.includes('receivable') || q.includes('ar ')){
+    const open = state.ar.filter(x=>x.status!=='paid');
+    const total = open.reduce((s,x)=>s+x.amount,0);
+    const overdue = open.filter(x=>x.status==='overdue').reduce((s,x)=>s+x.amount,0);
+    return 'Accounts receivable outstanding: '+fmt(total)+'. Of that, '+fmt(overdue)+' is overdue.';
+  }
+  if(q.includes('payable') || q.includes('vendor') || q.includes('ap ')){
+    const open = state.ap.filter(x=>x.status!=='posted' && x.status!=='rejected');
+    const total = open.reduce((s,x)=>s+x.amount,0);
+    return 'Accounts payable outstanding: '+fmt(total)+' across '+open.length+' invoice(s).';
+  }
+  if(q.includes('exception') || q.includes('flag')){
+    const open = state.exceptions.filter(x=>x.status==='open');
+    if(!open.length) return 'No open exceptions — books are clean.';
+    return open.length+' open exception(s):\n'+open.map(x=>'  • ['+x.module+'] '+x.desc).join('\n');
+  }
+  if(q.includes('expense')){
+    const flagged = state.expenses.filter(x=>x.flag && x.status==='pending');
+    if(!flagged.length) return 'No expenses currently flagged for policy review.';
+    return flagged.length+' expense(s) flagged:\n'+flagged.map(x=>'  • '+x.employee+' — '+x.merchant+' — '+fmt(x.amount)).join('\n');
+  }
+  return "I couldn't map that to a live figure. Try: overdue invoices, duplicates, payroll variance, cash position, AR/AP position, or open exceptions.";
+}
+
+/* ============================= RENDER ALL ============================= */
+function renderAll(){
+  renderDashboard();
+  renderDocTypes();
+  renderAP();
+  renderAR();
+  renderPayroll();
+  renderExpenses();
+  renderRecon();
+  renderExceptions();
+  renderLedger();
+  renderAudit();
+  if(typeof renderApprovalQueue === 'function') renderApprovalQueue();
+}
+renderAll();
+
+})();
+</script>
+<script>
+
+// AI Chart of Accounts POC
+(function(){
+  const scenarios = {
+    commercial: {
+      account: "6100 · Professional Services",
+      dims: "Entity: US Operations · Cost Center: Technology · Project: Atlas · Contract: SOW-24-018",
+      confidence: 96,
+      why: "The service description aligns with the approved professional-services category; the PO and SOW reference Project Atlas; recent approved transactions for this vendor used the same operating account and cost center.",
+      control: "Ready for Finance approval",
+      rule: "No duplicate detected · PO/SOW evidence present · coding consistent with configured rule · human approval required before posting.",
+      crosswalk: [
+        ["6100 · Professional Services","Management: Technology Services"],
+        ["Project Atlas","Program: Digital Modernization"],
+        ["SOW-24-018","Contract / Project Reporting"]
+      ]
+    },
+    federal: {
+      account: "6100 · Contractual Services",
+      dims: "Illustrative Fund/TAS: customer-configured · Organization: IT · Program/Project: Atlas · Object Class: customer-configured · Contract/Task: SOW-24-018",
+      confidence: 91,
+      why: "The transaction is associated with a configured contract/task and program context. IntelliBooks proposes agency-defined accounting dimensions from the transaction evidence and mapping rules; authoritative federal coding remains customer-controlled.",
+      control: "Federal coding review required",
+      rule: "Contract evidence present · agency accounting dimensions are illustrative · configured reviewer must validate fund/TAS, object class and program coding before posting.",
+      crosswalk: [
+        ["Operating account 6100","Agency-configured object class"],
+        ["Project Atlas","Program / Project / Activity"],
+        ["SOW-24-018","Contract / Task / Funding reference"]
+      ]
+    },
+    regulated: {
+      account: "6100 · External Professional Services",
+      dims: "Entity: US Operations · Cost Center: Technology · Reporting Map: REG-SVC-01 · Project: Atlas",
+      confidence: 93,
+      why: "The operating account is preserved while a versioned reporting crosswalk proposes the configured regulatory/statutory reporting category. The mapping can be effective-dated and separately approved.",
+      control: "Ready for mapping approval",
+      rule: "Source ledger unchanged · reporting crosswalk version checked · effective date valid · maker/checker approval required for mapping changes.",
+      crosswalk: [
+        ["6100 · External Professional Services","Configured regulatory category"],
+        ["US Operations","Legal entity reporting view"],
+        ["REG-SVC-01","Versioned reporting crosswalk"]
+      ]
+    }
+  };
+
+  function render(mode){
+    const s=scenarios[mode]; if(!s) return;
+    const q=id=>document.getElementById(id);
+    if(q("coa-account")) q("coa-account").textContent=s.account;
+    if(q("coa-dims")) q("coa-dims").textContent=s.dims;
+    if(q("coa-confidence")) q("coa-confidence").textContent=s.confidence+"%";
+    if(q("coa-meter")) q("coa-meter").style.width=s.confidence+"%";
+    if(q("coa-why")) q("coa-why").textContent=s.why;
+    if(q("coa-control")) q("coa-control").textContent=s.control;
+    if(q("coa-rule")) q("coa-rule").textContent=s.rule;
+    if(q("coa-crosswalk")) q("coa-crosswalk").innerHTML=s.crosswalk.map(r=>'<div class="coa-map-row"><span>'+r[0]+'</span><b>→</b><span>'+r[1]+'</span></div>').join("");
+    document.querySelectorAll(".coa-mode").forEach(b=>b.classList.toggle("active",b.dataset.coaMode===mode));
+  }
+  document.addEventListener("click",function(e){
+    const m=e.target.closest(".coa-mode");
+    if(m){ render(m.dataset.coaMode); return; }
+    if(e.target && e.target.id==="coa-review"){
+      const el=document.getElementById("coa-control"); if(el) el.textContent="Routed to classification review queue";
+    }
+    if(e.target && e.target.id==="coa-approve"){
+      const el=document.getElementById("coa-control"); if(el) el.textContent="Approved · ready for controlled posting";
+    }
+  });
+})();
+
+</script>
+<script>
+/* Lightweight accessibility state for POC tabs */
+document.addEventListener("click",function(e){
+  const tab=e.target.closest(".tabs button");
+  if(!tab) return;
+  requestAnimationFrame(function(){
+    document.querySelectorAll(".tabs button").forEach(function(b){
+      b.setAttribute("aria-selected",b.classList.contains("active")?"true":"false");
+    });
+  });
+},{passive:true});
+document.querySelectorAll(".tabs button").forEach(function(b){
+  b.setAttribute("role","tab");
+  b.setAttribute("aria-selected",b.classList.contains("active")?"true":"false");
+});
+</script>
+<script>
+
+var INTELLIBOOKS_APP_URL = '';
+(function(){
+  if(!/^https:\/\//.test(INTELLIBOOKS_APP_URL)) return;
+  document.querySelectorAll('[data-app-link]').forEach(function(a){ a.href = INTELLIBOOKS_APP_URL; });
+  document.body.classList.add('has-app');
+})();
+</script>
+
+
+<is-footer><template shadowrootmode="open"><style>:host{all:initial;display:block;font-family:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:15px;line-height:1.5;color:#dfe8ee;-webkit-font-smoothing:antialiased}*{box-sizing:border-box}a{color:inherit;text-decoration:none}ul{list-style:none;margin:0;padding:0}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}:focus-visible{outline:2px solid #5cc8d2;outline-offset:2px;border-radius:4px}.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;color:#14222c;padding:8px 14px;z-index:9}.bar{background:#14222c;border-bottom:1px solid #26394680}.in{max-width:1320px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;gap:12px}.logo{display:block;flex:none}.logo img{display:block;height:40px;width:auto}nav.main{margin-left:auto;height:100%}.menu{display:flex;height:100%;align-items:center;gap:2px}.menu>li{height:100%;display:flex;align-items:center}.menu>li>a{display:flex;align-items:center;height:100%;padding:0 12px;font-weight:550;font-size:14.5px;white-space:nowrap;border-bottom:3px solid transparent;border-top:3px solid transparent}.menu>li:hover>a,.menu>li.open>a{color:#fff;background:#1c2e3a}.menu>li>a[aria-current]{border-bottom-color:#5cc8d2;color:#fff}.tg{width:24px;height:36px;margin-left:-12px;display:grid;place-items:center;opacity:.7}.tg:hover{opacity:1}.tg svg{width:10px}.cta{background:#5cc8d2;color:#0d1b24!important;height:auto!important;padding:9px 16px!important;border-radius:7px;border:0!important;margin-left:8px}.menu>li:hover>a.cta{background:#7bd6de}.ic{width:40px;height:40px;display:grid;place-items:center;border-radius:7px}.ic:hover{background:#1c2e3a}.ic svg{width:19px}.panel{position:absolute;top:68px;left:0;right:0;background:#182834;border-bottom:1px solid #2b4050;box-shadow:0 22px 40px #0006;visibility:hidden;opacity:0;transition:opacity .14s;z-index:5;max-height:calc(100vh - 68px);overflow:auto}.wrap{position:relative}.menu>li:hover .panel,.menu>li.open .panel{visibility:visible;opacity:1}.pin{max-width:1320px;margin:0 auto;padding:26px 24px 30px;display:grid;grid-template-columns:210px 1fr;gap:34px}.pin h2{font-size:21px;line-height:1.25;margin:0 0 8px;color:#fff;font-weight:650;letter-spacing:-.01em}.all{color:#7bd6de;font-weight:600;font-size:14px}.all:hover{text-decoration:underline}.cols{columns:4;column-gap:22px}.cols.few{columns:2;max-width:560px}.cols li{break-inside:avoid}.cols a{display:block;padding:7px 10px;margin-left:-10px;border-radius:6px;font-size:14.5px;color:#cfdbe3}.cols a:hover{background:#243845;color:#fff}.cols a[aria-current]{color:#7bd6de}.grp{display:grid;grid-template-columns:1fr 2.6fr;gap:34px}.grp h3{margin:0 0 8px;font-size:14px;color:#fff}.grp h3 a:hover{text-decoration:underline}.grp>div:first-child .cols{columns:1}.grp .cols{columns:3}.burger,.drawer{display:none}.drawer{position:absolute;left:0;right:0;top:68px;background:#14222c;max-height:calc(100dvh - 68px);overflow:auto;padding:8px 20px 28px;border-top:1px solid #26394a;box-shadow:0 22px 40px #0006;z-index:6}.drawer details{border-bottom:1px solid #26394a}.drawer summary,.drawer .solo{display:block;padding:14px 4px;font-size:17px;font-weight:600;cursor:pointer;list-style:none}.drawer .solo{border-bottom:1px solid #26394a}.drawer summary::-webkit-details-marker{display:none}.drawer summary:after{content:"+";float:right;font-weight:400;opacity:.7}.drawer details[open]>summary:after{content:"–"}.drawer details details{margin-left:12px;border:0}.drawer details details summary{font-size:15.5px;padding:10px 4px}.drawer li a{display:block;padding:10px 12px;color:#cfdbe3}@media(max-width:1180px){nav.main{display:none}.burger{display:grid;margin-left:auto;width:44px;height:44px;place-items:center}.burger svg{width:24px}.search{margin-left:0}.wrap.dopen .drawer{display:block}.ic.search{order:3}}@media(max-width:1280px) and (min-width:1181px){.menu>li>a{padding:0 9px;font-size:14px}}@media(max-width:560px){.in{padding:0 14px}.logo img{height:34px}}.foot{background:#14222c;color:#b9c8d2;font-size:14.5px}.fin{max-width:1320px;margin:0 auto;padding:52px 24px 30px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:34px}.fin img{height:44px;display:block;margin-bottom:16px}.fin h2{margin:0 0 12px;color:#fff;font-size:15px;font-weight:650}.fin li a{display:block;padding:5px 0}.fin a:hover{color:#fff;text-decoration:underline}.fin address{font-style:normal;line-height:1.7}.k{color:#8fa3b0;display:block;font-size:13px;margin-top:10px}.base{border-top:1px solid #263946}.base>div{max-width:1320px;margin:0 auto;padding:18px 24px;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;font-size:13.5px;color:#9fb1bd}.base a{margin-left:18px}.base a:hover{color:#fff}@media(max-width:1000px){.fin{grid-template-columns:1fr 1fr}}@media(max-width:560px){.fin{grid-template-columns:1fr;padding:38px 20px 24px}.base a:first-child{margin-left:0}}@media(prefers-reduced-motion:reduce){.panel{transition:none}}@media print{:host{display:none}}</style><footer class="foot"><div class="fin"><div><img src="/assets/img/logo.webp" width="185" height="44" alt="Intellisoft Technologies" loading="lazy"><address>Intellisoft Technologies, Inc.<br>3615 Chain Bridge Road, Suite D<br>Fairfax, VA 22030</address></div>
+<div><h2>Services</h2><ul><li><a href="/services/enterprise-ai-services/">Enterprise AI Services</a></li><li><a href="/services/federal-services/">Federal Services</a></li><li><a href="/services/cloud-professional-services/">Cloud Professional Services</a></li><li><a href="/services/cybersecurity-services/">Cybersecurity Services</a></li><li><a href="/services/geo-services/">Geo Services</a></li><li><a href="/services/">All services</a></li></ul></div>
+<div><h2>Products</h2><ul><li><a href="/products/intellisoft-arctic/">Intellisoft Arctic</a></li><li><a href="/products/intelligaurd/">IntelliGuard</a></li><li><a href="/products/intelliextract/">IntelliExtract</a></li><li><a href="/products/intellidocs/">IntelliDocs</a></li><li><a href="/products/intellitax/">IntelliTax</a></li><li><a href="/products/">All products</a></li></ul></div>
+<div><h2>Company</h2><ul><li><a href="/home/about/">About</a></li><li><a href="/home/certifications/">Certifications</a></li><li><a href="/case-studies/">Case studies</a></li><li><a href="/jobs/">Jobs</a></li><li><a href="/home/vendors/">Vendors</a></li><li><a href="/white-papers/">Insights</a></li></ul></div>
+<div><h2>Contact</h2><a href="tel:+17039429358">703-942-9358</a><br>Fax 888-487-7801<span class="k">Sales</span><a href="mailto:sales@intellisoft-tech.com">sales@intellisoft-tech.com</a><span class="k">Federal bids</span><a href="mailto:fedbids@intellisoft-tech.com">fedbids@intellisoft-tech.com</a><span class="k">General</span><a href="mailto:info@intellisoft-tech.com">info@intellisoft-tech.com</a></div></div>
+<div class="base"><div><span>© 1995–2026 Intellisoft Technologies, Inc.</span><span><a href="https://www.linkedin.com/company/intellisoft-tech" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/IntellisoftTechnologies/" rel="noopener">Facebook</a></span></div></div></footer></template></is-footer></body></html>

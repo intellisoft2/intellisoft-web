@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IntellEMS™ | Statewide Elections Management | Intellisoft Technologies</title><meta name="description" content="Explore IntellEMS™, Intellisoft's proposed unified statewide elections management platform for state and county election administrators."><link rel="canonical" href="https://w3.intellisoft-tech.com/products/intelliems/"><meta property="og:type" content="website"><meta property="og:site_name" content="Intellisoft Technologies"><meta property="og:title" content="IntellEMS™ | Statewide Elections Management | Intellisoft Technologies"><meta property="og:description" content="Explore IntellEMS™, Intellisoft's proposed unified statewide elections management platform for state and county election administrators."><meta property="og:url" content="https://w3.intellisoft-tech.com/products/intelliems/"><meta property="og:image" content="https://w3.intellisoft-tech.com/assets/icon-512.png"><meta name="theme-color" content="#14222c"><link rel="icon" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #071221;
+      --bg-elevated: #0b192a;
+      --panel: #0f1f33;
+      --panel-2: #13253b;
+      --line: #2a4057;
+      --line-soft: #243a50;
+      --ink: #eaf3ff;
+      --muted: #9eb2c9;
+      --muted-2: #7d93ab;
+      --aqua: #4de0c3;
+      --aqua-dim: #3bc4ab;
+      --aqua-soft: rgba(77, 224, 195, 0.12);
+      --blue: #70aaff;
+      --gold: #ffc477;
+      --radius: 12px;
+      --radius-lg: 16px;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      --font: 'DM Sans', system-ui, sans-serif;
+      --display: 'Manrope', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; border: none; background: none; }
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--aqua);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: min(1140px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    /* ── Header ── */
+    .top {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(8, 18, 32, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.6px;
+    }
+    .brandmark {
+      width: 36px;
+      height: 36px;
+      border: 2px solid var(--aqua);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: var(--aqua);
+      font-weight: 800;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .brand small {
+      display: block;
+      font-size: 9px;
+      letter-spacing: 1.4px;
+      color: var(--muted-2);
+      margin-top: -3px;
+      font-weight: 700;
+    }
+    .links {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+      color: #c0d0e2;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .links a:hover { color: var(--aqua); }
+    .btn {
+      border-radius: 9px;
+      border: 1px solid #3d5a74;
+      background: transparent;
+      color: var(--ink);
+      padding: 11px 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 13px;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--aqua);
+    }
+    .btn.primary {
+      background: var(--aqua);
+      border-color: var(--aqua);
+      color: #04222c;
+    }
+    .btn.primary:hover {
+      background: #6eebd4;
+    }
+    .menu {
+      display: none;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: white;
+      padding: 8px 12px;
+      font-size: 16px;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 88px 0 72px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 60% 50% at 80% 15%, #163a52 0%, transparent 55%),
+        radial-gradient(ellipse 45% 40% at 10% 90%, #0e2438 0%, transparent 50%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--aqua);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: '';
+      width: 16px;
+      height: 2px;
+      background: var(--aqua);
+      border-radius: 1px;
+    }
+    h1, h2, h3, h4 {
+      font-family: var(--display);
+      line-height: 1.15;
+      letter-spacing: -1.2px;
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(36px, 5vw, 60px);
+      margin: 18px 0 18px;
+      font-weight: 800;
+    }
+    h1 em {
+      font-style: normal;
+      color: var(--aqua);
+    }
+    .lead {
+      font-size: 16.5px;
+      line-height: 1.75;
+      color: #b0c2d6;
+      max-width: 520px;
+      margin: 0;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+    .micro {
+      margin-top: 24px;
+      color: var(--muted-2);
+      font-size: 12px;
+    }
+    .micro strong { color: #d0e0f0; }
+
+    /* Dashboard mock */
+    .dashboard {
+      border: 1px solid #324d66;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      background: #0a1626;
+      transform: perspective(1100px) rotateY(-2.5deg);
+    }
+    .dash-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0f2034;
+      border-bottom: 1px solid #243a50;
+      padding: 12px 16px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .dots { display: flex; gap: 5px; }
+    .dots i {
+      height: 7px;
+      width: 7px;
+      background: #4a6580;
+      border-radius: 50%;
+      display: block;
+    }
+    .dash-body { padding: 16px; }
+    .dash-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .dash-top strong {
+      font: 800 15px var(--display);
+    }
+    .pill {
+      font-size: 10px;
+      border: 1px solid #2a6b5e;
+      color: #6ee3c9;
+      background: #123830;
+      border-radius: 20px;
+      padding: 3px 10px;
+      font-weight: 600;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .metric {
+      border: 1px solid var(--line);
+      background: #12263a;
+      border-radius: 9px;
+      padding: 12px 10px;
+    }
+    .metric small {
+      color: var(--muted-2);
+      font-size: 10px;
+    }
+    .metric strong {
+      font: 800 22px var(--display);
+      display: block;
+      margin-top: 4px;
+    }
+    .metric span {
+      font-size: 10px;
+      color: #6fd8c0;
+    }
+    .dash-mid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .widget {
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 14px;
+      background: #0e1e32;
+      min-height: 160px;
+    }
+    .widget h4 {
+      margin: 0 0 12px;
+      font-size: 11px;
+      letter-spacing: 0;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .bars {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 6px;
+      height: 88px;
+      border-bottom: 1px solid #2e4a62;
+    }
+    .bars i {
+      flex: 1;
+      border-radius: 3px 3px 0 0;
+      background: linear-gradient(180deg, #54e2c7, #1a7688);
+      display: block;
+    }
+    .barlabels {
+      display: flex;
+      justify-content: space-between;
+      color: #6f89a3;
+      font-size: 9px;
+      margin-top: 6px;
+    }
+    .status {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      padding: 8px 0;
+      border-bottom: 1px solid #203848;
+    }
+    .status:last-child { border: 0; }
+    .status b {
+      font-weight: 700;
+      color: #8ee8d4;
+      font-size: 11px;
+    }
+    .notice {
+      border-top: 1px solid var(--line);
+      margin-top: 12px;
+      padding-top: 10px;
+      font-size: 10px;
+      color: #8ea5bc;
+    }
+
+    /* Trust bar */
+    .trust {
+      padding: 18px 0;
+      border-top: 1px solid var(--line-soft);
+      border-bottom: 1px solid var(--line-soft);
+      background: var(--bg-elevated);
+    }
+    .trust .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .trust strong {
+      font: 700 12px var(--display);
+      color: #d4e4f4;
+      letter-spacing: 0.3px;
+    }
+
+    /* Sections */
+    .section { padding: 88px 0; }
+    .section.alt { background: var(--bg-elevated); }
+    .section-head {
+      max-width: 640px;
+      margin-bottom: 36px;
+    }
+    .section-head h2 {
+      font-size: clamp(28px, 3.8vw, 42px);
+      margin: 12px 0 12px;
+      font-weight: 800;
+    }
+    .section-head p {
+      color: var(--muted);
+      font-size: 15.5px;
+      margin: 0;
+      line-height: 1.7;
+    }
+
+    /* Features */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .feature {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      min-height: 220px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .feature:hover {
+      transform: translateY(-3px);
+      border-color: #3a8f8a;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    }
+    .ico {
+      width: 40px;
+      height: 40px;
+      background: var(--aqua-soft);
+      color: var(--aqua);
+      border: 1px solid rgba(77, 224, 195, 0.25);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+    }
+    .feature h3 {
+      font-size: 16px;
+      letter-spacing: -0.4px;
+      margin: 18px 0 8px;
+      font-weight: 700;
+    }
+    .feature p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    /* Platform tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab {
+      background: #12283d;
+      color: #b8c9dc;
+      border: 1px solid #2e4c66;
+      padding: 10px 15px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 12px;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .tab:hover { border-color: #4a7088; color: #e0ecf8; }
+    .tab[aria-selected="true"] {
+      background: var(--aqua);
+      color: #04222c;
+      border-color: var(--aqua);
+    }
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 28px;
+      border: 1px solid #2e465c;
+      background: var(--panel);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      align-items: center;
+    }
+    .workspace h3 {
+      font-size: 24px;
+      margin: 0 0 12px;
+      font-weight: 800;
+    }
+    .workspace p { color: var(--muted); margin: 0 0 12px; font-size: 14px; }
+    .workspace ul {
+      padding-left: 18px;
+      color: #c0d2e4;
+      font-size: 13px;
+      line-height: 2.1;
+      margin: 0;
+    }
+    .screen {
+      background: #081624;
+      border: 1px solid #314e68;
+      border-radius: 10px;
+      padding: 18px;
+      min-height: 250px;
+    }
+    .screen .line {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid #203848;
+      font-size: 12px;
+    }
+    .screen .line:last-child { border: 0; }
+    .screen .line span:last-child { color: var(--aqua); font-weight: 600; }
+    .reveal { animation: appear 0.28s ease; }
+    @keyframes appear {
+      from { opacity: 0.35; transform: translateY(6px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    /* Workflows */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .step {
+      border-top: 2px solid #3a6878;
+      padding-top: 18px;
+    }
+    .step b {
+      color: var(--aqua);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+    .step h3 {
+      font-size: 16px;
+      letter-spacing: -0.4px;
+      margin: 8px 0 8px;
+      font-weight: 700;
+    }
+    .step p {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    /* Security */
+    .security {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .security h2 {
+      font-size: clamp(28px, 3.5vw, 38px);
+      margin: 12px 0 14px;
+      font-weight: 800;
+    }
+    .security > div > p {
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.7;
+      margin: 0 0 20px;
+    }
+    .checks { display: grid; gap: 10px; }
+    .check {
+      display: flex;
+      gap: 12px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 13px;
+    }
+    .check > b {
+      color: var(--aqua);
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .check strong {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .check small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    /* CTA */
+    .cta {
+      padding: 64px 0;
+      background: linear-gradient(125deg, #123e4c 0%, #0c253b 100%);
+      border-top: 1px solid #2e6570;
+    }
+    .cta-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 28px;
+    }
+    .cta h2 {
+      font-size: clamp(26px, 3.5vw, 36px);
+      margin: 10px 0 8px;
+      font-weight: 800;
+    }
+    .cta p {
+      color: #a8c8d4;
+      margin: 0;
+      font-size: 15px;
+    }
+
+    /* PoC section */
+    .poc-section {
+      padding: 72px 0 40px;
+    }
+    .poc-section .section-head { margin-bottom: 24px; }
+    .poc-frame {
+      display: block;
+      width: 100%;
+      height: 860px;
+      min-height: 70vh;
+      border: 1px solid #365568;
+      border-radius: var(--radius-lg);
+      background: #0b1729;
+      box-shadow: var(--shadow);
+    }
+
+    /* Footer */
+    .footer {
+      padding: 36px 0 40px;
+      background: #050e18;
+      color: #8fa4bb;
+      font-size: 12px;
+    }
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .foot a:hover { color: var(--aqua); }
+    .disclaimer {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid #1e3144;
+      color: #74899f;
+      font-size: 11px;
+      line-height: 1.75;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .workspace,
+      .security { grid-template-columns: 1fr; }
+      .dashboard { transform: none; }
+      .hero { padding-top: 56px; }
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: #0c1b2e;
+        padding: 16px 20px 20px;
+        flex-direction: column;
+        align-items: stretch;
+        border-bottom: 1px solid var(--line);
+        gap: 4px;
+      }
+      .links.open { display: flex; }
+      .links a {
+        padding: 10px 4px;
+      }
+      .menu { display: block; }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .feature-grid,
+      .steps,
+      .dash-mid { grid-template-columns: 1fr; }
+      .metrics { grid-template-columns: repeat(3, 1fr); }
+      .metric { padding: 8px; }
+      .metric strong { font-size: 16px; }
+      .hero { padding: 48px 0 56px; }
+      .section { padding: 64px 0; }
+      .cta-inner { flex-direction: column; align-items: flex-start; }
+      .cta-inner .btn { margin-top: 8px; }
+      .workspace { padding: 18px; }
+      .trust .wrap { justify-content: flex-start; }
+      .brand { font-size: 17px; }
+      .poc-frame { height: 920px; }
+    }
+  </style>
+<link rel="stylesheet" href="/assets/site.css?v=1.0.0"><script src="/assets/config.js?v=1.0.0" defer></script><script src="/assets/site.js?v=1.0.0" defer></script></head>
+<body><is-header><template shadowrootmode="open"><style>:host{all:initial;display:block;font-family:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:15px;line-height:1.5;color:#dfe8ee;-webkit-font-smoothing:antialiased}*{box-sizing:border-box}a{color:inherit;text-decoration:none}ul{list-style:none;margin:0;padding:0}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}:focus-visible{outline:2px solid #5cc8d2;outline-offset:2px;border-radius:4px}.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;color:#14222c;padding:8px 14px;z-index:9}.bar{background:#14222c;border-bottom:1px solid #26394680}.in{max-width:1320px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;gap:12px}.logo{display:block;flex:none}.logo img{display:block;height:40px;width:auto}nav.main{margin-left:auto;height:100%}.menu{display:flex;height:100%;align-items:center;gap:2px}.menu>li{height:100%;display:flex;align-items:center}.menu>li>a{display:flex;align-items:center;height:100%;padding:0 12px;font-weight:550;font-size:14.5px;white-space:nowrap;border-bottom:3px solid transparent;border-top:3px solid transparent}.menu>li:hover>a,.menu>li.open>a{color:#fff;background:#1c2e3a}.menu>li>a[aria-current]{border-bottom-color:#5cc8d2;color:#fff}.tg{width:24px;height:36px;margin-left:-12px;display:grid;place-items:center;opacity:.7}.tg:hover{opacity:1}.tg svg{width:10px}.cta{background:#5cc8d2;color:#0d1b24!important;height:auto!important;padding:9px 16px!important;border-radius:7px;border:0!important;margin-left:8px}.menu>li:hover>a.cta{background:#7bd6de}.ic{width:40px;height:40px;display:grid;place-items:center;border-radius:7px}.ic:hover{background:#1c2e3a}.ic svg{width:19px}.panel{position:absolute;top:68px;left:0;right:0;background:#182834;border-bottom:1px solid #2b4050;box-shadow:0 22px 40px #0006;visibility:hidden;opacity:0;transition:opacity .14s;z-index:5;max-height:calc(100vh - 68px);overflow:auto}.wrap{position:relative}.menu>li:hover .panel,.menu>li.open .panel{visibility:visible;opacity:1}.pin{max-width:1320px;margin:0 auto;padding:26px 24px 30px;display:grid;grid-template-columns:210px 1fr;gap:34px}.pin h2{font-size:21px;line-height:1.25;margin:0 0 8px;color:#fff;font-weight:650;letter-spacing:-.01em}.all{color:#7bd6de;font-weight:600;font-size:14px}.all:hover{text-decoration:underline}.cols{columns:4;column-gap:22px}.cols.few{columns:2;max-width:560px}.cols li{break-inside:avoid}.cols a{display:block;padding:7px 10px;margin-left:-10px;border-radius:6px;font-size:14.5px;color:#cfdbe3}.cols a:hover{background:#243845;color:#fff}.cols a[aria-current]{color:#7bd6de}.grp{display:grid;grid-template-columns:1fr 2.6fr;gap:34px}.grp h3{margin:0 0 8px;font-size:14px;color:#fff}.grp h3 a:hover{text-decoration:underline}.grp>div:first-child .cols{columns:1}.grp .cols{columns:3}.burger,.drawer{display:none}.drawer{position:absolute;left:0;right:0;top:68px;background:#14222c;max-height:calc(100dvh - 68px);overflow:auto;padding:8px 20px 28px;border-top:1px solid #26394a;box-shadow:0 22px 40px #0006;z-index:6}.drawer details{border-bottom:1px solid #26394a}.drawer summary,.drawer .solo{display:block;padding:14px 4px;font-size:17px;font-weight:600;cursor:pointer;list-style:none}.drawer .solo{border-bottom:1px solid #26394a}.drawer summary::-webkit-details-marker{display:none}.drawer summary:after{content:"+";float:right;font-weight:400;opacity:.7}.drawer details[open]>summary:after{content:"–"}.drawer details details{margin-left:12px;border:0}.drawer details details summary{font-size:15.5px;padding:10px 4px}.drawer li a{display:block;padding:10px 12px;color:#cfdbe3}@media(max-width:1180px){nav.main{display:none}.burger{display:grid;margin-left:auto;width:44px;height:44px;place-items:center}.burger svg{width:24px}.search{margin-left:0}.wrap.dopen .drawer{display:block}.ic.search{order:3}}@media(max-width:1280px) and (min-width:1181px){.menu>li>a{padding:0 9px;font-size:14px}}@media(max-width:560px){.in{padding:0 14px}.logo img{height:34px}}.foot{background:#14222c;color:#b9c8d2;font-size:14.5px}.fin{max-width:1320px;margin:0 auto;padding:52px 24px 30px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:34px}.fin img{height:44px;display:block;margin-bottom:16px}.fin h2{margin:0 0 12px;color:#fff;font-size:15px;font-weight:650}.fin li a{display:block;padding:5px 0}.fin a:hover{color:#fff;text-decoration:underline}.fin address{font-style:normal;line-height:1.7}.k{color:#8fa3b0;display:block;font-size:13px;margin-top:10px}.base{border-top:1px solid #263946}.base>div{max-width:1320px;margin:0 auto;padding:18px 24px;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;font-size:13.5px;color:#9fb1bd}.base a{margin-left:18px}.base a:hover{color:#fff}@media(max-width:1000px){.fin{grid-template-columns:1fr 1fr}}@media(max-width:560px){.fin{grid-template-columns:1fr;padding:38px 20px 24px}.base a:first-child{margin-left:0}}@media(prefers-reduced-motion:reduce){.panel{transition:none}}@media print{:host{display:none}}</style><a class="skip" href="#content">Skip to content</a><header class="wrap"><div class="bar"><div class="in"><a class="logo" href="/" aria-label="Intellisoft Technologies home"><img src="/assets/img/logo.webp" width="168" height="40" alt="Intellisoft Technologies"></a><nav class="main" aria-label="Main"><ul class="menu"><li><a data-top="1" href="/">Home</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Home menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Company</h2><a class="all" href="/">Home page</a></div><ul class="cols few"><li><a href="/home/about/">About</a></li><li><a href="/home/clients/">Clients</a></li><li><a href="/home/partners/">Partners</a></li><li><a href="/home/what-we-do/">What We Do</a></li><li><a href="/home/certifications/">Certifications</a></li><li><a href="/home/vendors/">Vendors</a></li></ul></div></div></li><li><a data-top="1" href="/services/">Services</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Services menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Services</h2><a class="all" href="/services/">All services</a></div><ul class="cols"><li><a href="/services/enterprise-ai-services/">Enterprise AI Services</a></li><li><a href="/services/generative-ai-llms/">Generative AI &amp; LLMs</a></li><li><a href="/services/machine-learning-ai-gpt/">Machine Learning &amp; AI GPT</a></li><li><a href="/services/aiaas/">AI as a Service</a></li><li><a href="/services/ai-data-center/">AI Data Center</a></li><li><a href="/services/geo-services/">Geo Services</a></li><li><a href="/services/federal-services/">Federal Services</a></li><li><a href="/services/cloud-professional-services/">Cloud Professional Services</a></li><li><a href="/services/cloud-data-services/">Cloud Data Services</a></li><li><a href="/services/data-analytics/">Data Analytics</a></li><li><a href="/services/consumer-data-analytic-system/">Consumer Data Analytic System</a></li><li><a href="/services/cybersecurity-services/">Cybersecurity Services</a></li><li><a href="/services/application-development-services/">Application Development</a></li><li><a href="/services/digital-transformation-e-commerce/">Digital Transformation &amp; E-Commerce</a></li><li><a href="/services/project-and-program-management/">Project &amp; Program Management</a></li></ul></div></div></li><li><a data-top="1" href="/products/">Products</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Products menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Products</h2><a class="all" href="/products/">All products</a></div><ul class="cols"><li><a href="/products/intellisoft-arctic/">Intellisoft Arctic</a></li><li><a href="/products/intelligaurd/">IntelliGuard</a></li><li><a href="/products/intelliextract/">IntelliExtract</a></li><li><a href="/products/intellidocs/">IntelliDocs</a></li><li><a href="/products/intellicosql/">IntelliCoSQL</a></li><li><a href="/products/intellierp/">IntelliERP</a></li><li><a href="/products/intellibooks/">IntelliBooks</a></li><li><a href="/products/intellitax/">IntelliTax</a></li><li><a href="/products/intelliinsure/">IntelliInsure</a></li><li><a href="/products/intelliscc/">IntelliSCC</a></li><li><a href="/products/intellicommerce/">IntelliCommerce</a></li><li><a href="/products/intellirebate/">IntelliRebate</a></li><li><a href="/products/intelllidelivery-app/">IntelliDelivery</a></li><li><a href="/products/intellihire/">IntelliHire</a></li><li><a href="/products/intelliems/">IntellEMS</a></li><li><a href="/products/intelliestate/">IntelliEstate</a></li><li><a href="/products/intellibuild/">IntelliBuild</a></li><li><a href="/products/intellicmms/">IntelliCMMS</a></li><li><a href="/products/intelligeoai/">IntelliGeoAI</a></li><li><a href="/products/intellihydro/">IntelliHydro</a></li><li><a href="/products/intellinourish/">IntelliNourish</a></li><li><a href="/products/rescueme/">RescueMe</a></li></ul></div></div></li><li><a data-top="1" href="/case-studies/">Case Studies</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Case Studies menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Case Studies</h2><a class="all" href="/case-studies/">All case studies</a></div><div class="grp"><div><h3><a href="/case-studies/federal/">Federal</a></h3><ul class="cols"><li><a href="/case-studies/federal/irs-modernized-electronic-filing-support/">IRS — Modernized Electronic Filing</a></li><li><a href="/case-studies/federal/irs-nonfiler-identification-process-modernization/">IRS — Nonfiler Identification</a></li><li><a href="/case-studies/federal/irs-middleware-operational-and-maintainence-support/">IRS — Middleware Operations &amp; Maintenance</a></li><li><a href="/case-studies/federal/uscis-transformation-service/">USCIS — Transformation Service</a></li><li><a href="/case-studies/federal/census-bureau-elastic-search/">Census Bureau — Elastic Search</a></li><li><a href="/case-studies/federal/cms-securing-snowflake-data-lake/">CMS — Securing Snowflake Data Lake</a></li><li><a href="/case-studies/federal/cms-affordable-care-act/">CMS — Affordable Care Act</a></li><li><a href="/case-studies/federal/twcc-workflow-management/">TWCC — Workflow Management</a></li></ul></div><div><h3><a href="/case-studies/commercial/">Commercial</a></h3><ul class="cols"><li><a href="/case-studies/commercial/american-express/">American Express</a></li><li><a href="/case-studies/commercial/amgen/">Amgen</a></li><li><a href="/case-studies/commercial/apple/">Apple</a></li><li><a href="/case-studies/commercial/att/">AT&amp;T</a></li><li><a href="/case-studies/commercial/carefirst-bluecross-blueshield/">CareFirst BlueCross BlueShield</a></li><li><a href="/case-studies/commercial/chevron/">Chevron</a></li><li><a href="/case-studies/commercial/citibank/">Citibank</a></li><li><a href="/case-studies/commercial/cloud-federations/">Cloud Federations</a></li><li><a href="/case-studies/commercial/cvs/">CVS</a></li><li><a href="/case-studies/commercial/floridablue/">Florida Blue</a></li><li><a href="/case-studies/commercial/geico/">GEICO</a></li><li><a href="/case-studies/commercial/gilead/">Gilead</a></li><li><a href="/case-studies/commercial/heart-media/">Hearst Media</a></li><li><a href="/case-studies/commercial/keya-accounting/">Keya Accounting</a></li><li><a href="/case-studies/commercial/lululemon/">Lululemon</a></li><li><a href="/case-studies/commercial/marriott-international/">Marriott International</a></li><li><a href="/case-studies/commercial/master-card/">Mastercard</a></li><li><a href="/case-studies/commercial/meta/">Meta</a></li><li><a href="/case-studies/commercial/pseg/">PSEG</a></li><li><a href="/case-studies/commercial/tbc-corporation/">TBC Corporation</a></li><li><a href="/case-studies/commercial/valero-energy/">Valero Energy</a></li><li><a href="/case-studies/commercial/vanguard/">Vanguard</a></li><li><a href="/case-studies/commercial/verizon/">Verizon</a></li><li><a href="/case-studies/commercial/wells-fargo/">Wells Fargo</a></li><li><a href="/case-studies/commercial/zoll/">ZOLL</a></li></ul></div></div></div></div></li><li><a data-top="1" href="/live/">Live</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Live menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Live applications</h2><a class="all" href="/live/">All live apps</a></div><ul class="cols"><li><a href="/live/intelliarctic/">IntelliArctic</a></li><li><a href="/live/intellitax/">IntelliTax</a></li><li><a href="/live/intellidocs/">IntelliDocs</a></li><li><a href="/live/intelliextract/">IntelliExtract</a></li><li><a href="/live/intellicosql/">IntelliCoSQL</a></li><li><a href="/live/intellisam/">IntelliSAM</a></li><li><a href="/live/intellihire/">IntelliHire</a></li><li><a href="/live/intelllforce/">IntelliForce</a></li><li><a href="/live/intelliguard/">IntelliGuard</a></li><li><a href="/live/intelliinsure/">IntelliInsure</a></li><li><a href="/live/intelliscc/">IntelliSCC</a></li><li><a href="/live/intellibooks/">IntelliBooks</a></li><li><a href="/live/intellierp/">IntelliERP</a></li><li><a href="/live/intellicommerce/">IntelliCommerce</a></li><li><a href="/live/intellinourish/">IntelliNourish</a></li><li><a href="/live/intelliems/">IntellEMS</a></li><li><a href="/live/intelliestate/">IntelliEstate</a></li><li><a href="/live/intellibuild/">IntelliBuild</a></li><li><a href="/live/rescueme/">RescueMe</a></li><li><a href="/live/intellicorptaxanalyzer/">IntelliCorpTaxAnalyzer</a></li></ul></div></div></li><li><a data-top="1" href="/white-papers/">Insights</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Insights menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Insights</h2><a class="all" href="/white-papers/">White papers</a></div><ul class="cols few"><li><a href="/white-papers/ai-powered-up/">AI Powered Up</a></li><li><a href="/white-papers/blogs/">Blogs</a></li><li><a href="/white-papers/highlights/">Highlights</a></li></ul></div></div></li><li><a data-top="1" href="/jobs/">Jobs</a></li><li><a data-top="1" href="/contact-us/" class="cta">Contact Us</a><div class="panel"><div class="pin"><div><h2>Contact Us</h2><a class="all" href="/contact-us/">Contact form</a></div><ul class="cols few"><li><a href="/contact-us/upcoming-seminars/">Upcoming Seminars</a></li><li><a href="/contact-us/outsourcing/">Outsourcing</a></li></ul></div></div></li></ul></nav><a class="ic search" href="/search/" aria-label="Search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="5.8"/><path d="M13 13l5 5"/></svg></a><button class="burger" type="button" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div><nav class="drawer" aria-label="Mobile"><details><summary>Home</summary><ul><li><a href="/">Home page</a></li><li><a href="/home/about/">About</a></li><li><a href="/home/clients/">Clients</a></li><li><a href="/home/partners/">Partners</a></li><li><a href="/home/what-we-do/">What We Do</a></li><li><a href="/home/certifications/">Certifications</a></li><li><a href="/home/vendors/">Vendors</a></li></ul></details><details><summary>Services</summary><ul><li><a href="/services/">Overview</a></li><li><a href="/services/enterprise-ai-services/">Enterprise AI Services</a></li><li><a href="/services/generative-ai-llms/">Generative AI &amp; LLMs</a></li><li><a href="/services/machine-learning-ai-gpt/">Machine Learning &amp; AI GPT</a></li><li><a href="/services/aiaas/">AI as a Service</a></li><li><a href="/services/ai-data-center/">AI Data Center</a></li><li><a href="/services/geo-services/">Geo Services</a></li><li><a href="/services/federal-services/">Federal Services</a></li><li><a href="/services/cloud-professional-services/">Cloud Professional Services</a></li><li><a href="/services/cloud-data-services/">Cloud Data Services</a></li><li><a href="/services/data-analytics/">Data Analytics</a></li><li><a href="/services/consumer-data-analytic-system/">Consumer Data Analytic System</a></li><li><a href="/services/cybersecurity-services/">Cybersecurity Services</a></li><li><a href="/services/application-development-services/">Application Development</a></li><li><a href="/services/digital-transformation-e-commerce/">Digital Transformation &amp; E-Commerce</a></li><li><a href="/services/project-and-program-management/">Project &amp; Program Management</a></li></ul></details><details><summary>Products</summary><ul><li><a href="/products/">Overview</a></li><li><a href="/products/intellisoft-arctic/">Intellisoft Arctic</a></li><li><a href="/products/intelligaurd/">IntelliGuard</a></li><li><a href="/products/intelliextract/">IntelliExtract</a></li><li><a href="/products/intellidocs/">IntelliDocs</a></li><li><a href="/products/intellicosql/">IntelliCoSQL</a></li><li><a href="/products/intellierp/">IntelliERP</a></li><li><a href="/products/intellibooks/">IntelliBooks</a></li><li><a href="/products/intellitax/">IntelliTax</a></li><li><a href="/products/intelliinsure/">IntelliInsure</a></li><li><a href="/products/intelliscc/">IntelliSCC</a></li><li><a href="/products/intellicommerce/">IntelliCommerce</a></li><li><a href="/products/intellirebate/">IntelliRebate</a></li><li><a href="/products/intelllidelivery-app/">IntelliDelivery</a></li><li><a href="/products/intellihire/">IntelliHire</a></li><li><a href="/products/intelliems/">IntellEMS</a></li><li><a href="/products/intelliestate/">IntelliEstate</a></li><li><a href="/products/intellibuild/">IntelliBuild</a></li><li><a href="/products/intellicmms/">IntelliCMMS</a></li><li><a href="/products/intelligeoai/">IntelliGeoAI</a></li><li><a href="/products/intellihydro/">IntelliHydro</a></li><li><a href="/products/intellinourish/">IntelliNourish</a></li><li><a href="/products/rescueme/">RescueMe</a></li></ul></details><details><summary>Case Studies</summary><ul><li><a href="/case-studies/">All case studies</a></li></ul><details><summary>Federal</summary><ul><li><a href="/case-studies/federal/">Overview</a></li><li><a href="/case-studies/federal/irs-modernized-electronic-filing-support/">IRS — Modernized Electronic Filing</a></li><li><a href="/case-studies/federal/irs-nonfiler-identification-process-modernization/">IRS — Nonfiler Identification</a></li><li><a href="/case-studies/federal/irs-middleware-operational-and-maintainence-support/">IRS — Middleware Operations &amp; Maintenance</a></li><li><a href="/case-studies/federal/uscis-transformation-service/">USCIS — Transformation Service</a></li><li><a href="/case-studies/federal/census-bureau-elastic-search/">Census Bureau — Elastic Search</a></li><li><a href="/case-studies/federal/cms-securing-snowflake-data-lake/">CMS — Securing Snowflake Data Lake</a></li><li><a href="/case-studies/federal/cms-affordable-care-act/">CMS — Affordable Care Act</a></li><li><a href="/case-studies/federal/twcc-workflow-management/">TWCC — Workflow Management</a></li></ul></details><details><summary>Commercial</summary><ul><li><a href="/case-studies/commercial/">Overview</a></li><li><a href="/case-studies/commercial/american-express/">American Express</a></li><li><a href="/case-studies/commercial/amgen/">Amgen</a></li><li><a href="/case-studies/commercial/apple/">Apple</a></li><li><a href="/case-studies/commercial/att/">AT&amp;T</a></li><li><a href="/case-studies/commercial/carefirst-bluecross-blueshield/">CareFirst BlueCross BlueShield</a></li><li><a href="/case-studies/commercial/chevron/">Chevron</a></li><li><a href="/case-studies/commercial/citibank/">Citibank</a></li><li><a href="/case-studies/commercial/cloud-federations/">Cloud Federations</a></li><li><a href="/case-studies/commercial/cvs/">CVS</a></li><li><a href="/case-studies/commercial/floridablue/">Florida Blue</a></li><li><a href="/case-studies/commercial/geico/">GEICO</a></li><li><a href="/case-studies/commercial/gilead/">Gilead</a></li><li><a href="/case-studies/commercial/heart-media/">Hearst Media</a></li><li><a href="/case-studies/commercial/keya-accounting/">Keya Accounting</a></li><li><a href="/case-studies/commercial/lululemon/">Lululemon</a></li><li><a href="/case-studies/commercial/marriott-international/">Marriott International</a></li><li><a href="/case-studies/commercial/master-card/">Mastercard</a></li><li><a href="/case-studies/commercial/meta/">Meta</a></li><li><a href="/case-studies/commercial/pseg/">PSEG</a></li><li><a href="/case-studies/commercial/tbc-corporation/">TBC Corporation</a></li><li><a href="/case-studies/commercial/valero-energy/">Valero Energy</a></li><li><a href="/case-studies/commercial/vanguard/">Vanguard</a></li><li><a href="/case-studies/commercial/verizon/">Verizon</a></li><li><a href="/case-studies/commercial/wells-fargo/">Wells Fargo</a></li><li><a href="/case-studies/commercial/zoll/">ZOLL</a></li></ul></details></details><details><summary>Live</summary><ul><li><a href="/live/">Overview</a></li><li><a href="/live/intelliarctic/">IntelliArctic</a></li><li><a href="/live/intellitax/">IntelliTax</a></li><li><a href="/live/intellidocs/">IntelliDocs</a></li><li><a href="/live/intelliextract/">IntelliExtract</a></li><li><a href="/live/intellicosql/">IntelliCoSQL</a></li><li><a href="/live/intellisam/">IntelliSAM</a></li><li><a href="/live/intellihire/">IntelliHire</a></li><li><a href="/live/intelllforce/">IntelliForce</a></li><li><a href="/live/intelliguard/">IntelliGuard</a></li><li><a href="/live/intelliinsure/">IntelliInsure</a></li><li><a href="/live/intelliscc/">IntelliSCC</a></li><li><a href="/live/intellibooks/">IntelliBooks</a></li><li><a href="/live/intellierp/">IntelliERP</a></li><li><a href="/live/intellicommerce/">IntelliCommerce</a></li><li><a href="/live/intellinourish/">IntelliNourish</a></li><li><a href="/live/intelliems/">IntellEMS</a></li><li><a href="/live/intelliestate/">IntelliEstate</a></li><li><a href="/live/intellibuild/">IntelliBuild</a></li><li><a href="/live/rescueme/">RescueMe</a></li><li><a href="/live/intellicorptaxanalyzer/">IntelliCorpTaxAnalyzer</a></li></ul></details><details><summary>Insights</summary><ul><li><a href="/white-papers/">Overview</a></li><li><a href="/white-papers/ai-powered-up/">AI Powered Up</a></li><li><a href="/white-papers/blogs/">Blogs</a></li><li><a href="/white-papers/highlights/">Highlights</a></li></ul></details><a class="solo" href="/jobs/">Jobs</a><details><summary>Contact Us</summary><ul><li><a href="/contact-us/">Contact form</a></li><li><a href="/contact-us/upcoming-seminars/">Upcoming Seminars</a></li><li><a href="/contact-us/outsourcing/">Outsourcing</a></li></ul></details></nav></header></template></is-header>
+<div id="content"></div>
+<header class="top">
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="IntellEMS home">
+        <span class="brandmark">E</span>
+        <span>IntellEMS<small>BY INTELLISOFT TECHNOLOGIES</small></span>
+      </a>
+      <button class="menu" id="menu" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+      <nav class="links" id="links" aria-label="Main navigation">
+        <a href="#capabilities">Capabilities</a>
+        <a href="#editions">Editions</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#platform">Platform</a>
+        <a href="#workflows">Workflows</a>
+        <a href="#security">Security</a>
+        <a href="#poc">Live PoC</a>
+        <a class="btn" href="#contact">Request a Consultation</a>
+        <a class="btn primary" href="https://ems.intellisoft-tech.com" target="_blank" rel="noopener">Launch IntellEMS ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Public-sector technology · Now available for pilots</div>
+          <h1>Election operations.<br/><em>One connected platform.</em></h1>
+          <p class="lead">
+            Introducing <strong>IntellEMS™</strong> — a statewide elections management platform that connects state agencies, county election offices, technology vendors, and authorized administrators in a secure, coordinated workspace.
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="https://ems.intellisoft-tech.com" target="_blank" rel="noopener">Try the Live Demo ↗</a>
+            <a class="btn" href="https://ems.intellisoft-tech.com" target="_blank" rel="noopener">Start a 30-Day Pilot →</a>
+            <a class="btn" href="#contact">Discuss Your Requirements</a>
+          </div>
+          <p class="micro">Designed for <strong>state election agencies</strong> · <strong>county offices</strong> · <strong>authorized administrators</strong></p>
+        </div>
+
+        <div class="dashboard" aria-label="Illustrative IntellEMS administration dashboard">
+          <div class="dash-head">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span>IntellEMS / State Administration</span>
+            <span style="color:#6ee3c5">● Concept preview</span>
+          </div>
+          <div class="dash-body">
+            <div class="dash-top">
+              <strong>Operations overview</strong>
+              <span class="pill">Illustrative data</span>
+            </div>
+            <div class="metrics">
+              <div class="metric">
+                <small>County workspaces</small>
+                <strong>82</strong>
+                <span>Sample state view</span>
+              </div>
+              <div class="metric">
+                <small>Open service cases</small>
+                <strong>14</strong>
+                <span>Across jurisdictions</span>
+              </div>
+              <div class="metric">
+                <small>Training completion</small>
+                <strong>94%</strong>
+                <span>Sample metric</span>
+              </div>
+            </div>
+            <div class="dash-mid">
+              <div class="widget">
+                <h4>Issue resolution trend</h4>
+                <div class="bars">
+                  <i style="height:40%"></i>
+                  <i style="height:68%"></i>
+                  <i style="height:55%"></i>
+                  <i style="height:83%"></i>
+                  <i style="height:72%"></i>
+                  <i style="height:91%"></i>
+                  <i style="height:66%"></i>
+                </div>
+                <div class="barlabels">
+                  <span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span>
+                </div>
+              </div>
+              <div class="widget">
+                <h4>Operational workstreams</h4>
+                <div class="status"><span>County onboarding</span><b>On track</b></div>
+                <div class="status"><span>Vendor releases</span><b>In review</b></div>
+                <div class="status"><span>Training readiness</span><b>On track</b></div>
+                <div class="status"><span>Service requests</span><b>Active</b></div>
+              </div>
+            </div>
+            <div class="notice">◈ Illustrative interface only. Metrics are fictitious and do not represent live election systems or official election data.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust bar -->
+    <div class="trust">
+      <div class="wrap">
+        <strong>BUILT AROUND PUBLIC-SECTOR NEEDS</strong>
+        <span>State ↔ County coordination</span>
+        <span>Vendor accountability</span>
+        <span>Traceable workflows</span>
+        <span>Accessible user experiences</span>
+      </div>
+    </div>
+
+    <!-- Capabilities -->
+    <section class="section" id="capabilities">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Integrated capabilities</div>
+          <h2>Every election operations workflow, connected.</h2>
+          <p>Modules spanning the administrative and technical work of statewide election programs, all available in the IntellEMS application for pilots today. Availability for pilots does not mean production deployment, certification or agency authorization.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature">
+            <div class="ico">▦</div>
+            <h3>Election configuration</h3>
+            <p>Plan election calendars, administrative milestones, jurisdiction setup, task assignments, and configurable review workflows.</p>
+          </article>
+          <article class="feature">
+            <div class="ico">◎</div>
+            <h3>County collaboration</h3>
+            <p>Give authorized county officials a shared channel for guidance, requests, documentation, announcements, and operational coordination.</p>
+          </article>
+          <article class="feature">
+            <div class="ico">◇</div>
+            <h3>Voter administration integration</h3>
+            <p>Explore controlled integration with authorized voter-registration systems without assuming direct access to sensitive voter records.</p>
+          </article>
+          <article class="feature">
+            <div class="ico">⚑</div>
+            <h3>Issue &amp; incident management</h3>
+            <p>Capture, categorize, prioritize, escalate, and resolve technical incidents with accountable ownership and documented histories.</p>
+          </article>
+          <article class="feature">
+            <div class="ico">↗</div>
+            <h3>Vendor &amp; release management</h3>
+            <p>Track enhancements, acceptance criteria, development milestones, testing cycles, releases, and third-party deliverables.</p>
+          </article>
+          <article class="feature">
+            <div class="ico">▤</div>
+            <h3>Training &amp; knowledge hub</h3>
+            <p>Distribute agency-approved materials, coordinate county training, manage FAQs, and track user readiness.</p>
+          </article>
+          <article class="feature">
+            <div class="ico">◈</div>
+            <h3>Reporting &amp; oversight</h3>
+            <p>Review configurable dashboards for case volumes, response times, training progress, and operational readiness.</p>
+          </article>
+          <article class="feature">
+            <div class="ico">⊞</div>
+            <h3>Integration framework</h3>
+            <p>Plan secure APIs, data exchange, validation, monitoring, and controlled interoperability with existing state systems.</p>
+          </article>
+          <article class="feature">
+            <div class="ico">♢</div>
+            <h3>Audit &amp; compliance workflows</h3>
+            <p>Support time-stamped activity records, approvals, access reviews, retention policies, and exportable audit evidence.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Editions -->
+    <section class="section alt" id="editions">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Two editions</div>
+          <h2>A full statewide elections management system, or the operations layer around yours.</h2>
+          <p>Choose IntellEMS SEMS to modernize voter registration and election management, or IntellEMS Operations to coordinate counties, vendors and readiness alongside an existing system.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature"><div class="ico">☷</div><h3>IntellEMS SEMS · Voter registration</h3><p>Applications with duplicate detection and HAVA ID checks, precinct assignment, county transfers, confirmation notices and a full record history.</p></article>
+          <article class="feature"><div class="ico">⇄</div><h3>IntellEMS SEMS · List maintenance</h3><p>Death, conviction, driver-license and NCOA feeds matched to the roll and reviewed before any change, with an NVRA 90-day quiet-period guard before federal elections.</p></article>
+          <article class="feature"><div class="ico">✉</div><h3>IntellEMS SEMS · Ballots, candidates & results</h3><p>Absentee and UOCAVA ballots, candidate qualifying, petition verification, poll books, voting history, jury pool draws, and results reporting with two-person certification.</p></article>
+        </div>
+        <p style="color:var(--muted);font-size:13px;margin-top:16px">IntellEMS Operations includes every capability above this section without voter-level records. <a href="https://ems.intellisoft-tech.com" target="_blank" rel="noopener" style="color:var(--aqua)">Try the Mississippi, Virginia, North Carolina, Maryland, Pennsylvania or New Hampshire SEMS examples, or a generic state demo ↗</a>. Demos use synthetic data and are not affiliated with any election authority.</p>
+      </div>
+    </section>
+
+
+    <!-- Pricing -->
+    <section class="section" id="pricing">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Pricing</div>
+          <h2>Simple subscriptions. Start with a free 30-day pilot.</h2>
+          <p>List prices. Implementation, legacy data conversion and state interfaces are quoted per state. Public-sector contract vehicles available.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature"><div class="ico">◎</div><h3>SEMS State — $65,000/month</h3><p>Full statewide elections management for up to 5 million voter records, 150 jurisdictions and 2,500 users. Includes every Operations capability.</p></article>
+          <article class="feature"><div class="ico">◈</div><h3>SEMS Enterprise — $120,000/month</h3><p>For large states: up to 40 million voter records, 1,000 jurisdictions and 10,000 users, with dedicated support and an SSO integration project.</p></article>
+          <article class="feature"><div class="ico">▦</div><h3>Operations — from $1,250/month</h3><p>County $1,250 · State $9,500 · Enterprise $18,000 per month. Readiness, issues, vendor releases, poll workers, chain of custody, training and audit, alongside your existing voter registration system.</p></article>
+        </div>
+        <p style="color:var(--muted);font-size:13px;margin-top:16px">Free 30-day pilots for both editions. <a href="https://ems.intellisoft-tech.com" target="_blank" rel="noopener" style="color:var(--aqua)">Start a pilot or see current plans ↗</a> · <a href="mailto:sales@intellisoft-tech.com?subject=IntellEMS%20pricing" style="color:var(--aqua)">sales@intellisoft-tech.com</a></p>
+      </div>
+    </section>
+
+    <!-- Platform experience -->
+    <section class="section alt" id="platform">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Platform experience</div>
+          <h2>One workspace. Purpose-built views.</h2>
+          <p>Explore illustrative workflows for state administrators, county users, vendor coordinators, and training teams.</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Platform workspace previews">
+          <button class="tab" role="tab" aria-selected="true" data-tab="state">State command center</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="county">County portal</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="vendor">Vendor oversight</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="training">Training hub</button>
+        </div>
+        <div class="workspace" id="workspace" aria-live="polite">
+          <div>
+            <h3 id="tabtitle">A unified view for statewide coordination</h3>
+            <p id="tabdesc">Track program readiness, cross-county requests, milestones, and escalations from one role-aware administrative workspace.</p>
+            <ul id="tablist">
+              <li>Configurable jurisdiction overview</li>
+              <li>Issue and milestone visibility</li>
+              <li>Approval and escalation queues</li>
+            </ul>
+          </div>
+          <div class="screen">
+            <div class="dash-top">
+              <strong id="screenTitle">State coordination queue</strong>
+              <span class="pill">Concept preview</span>
+            </div>
+            <div id="screenRows">
+              <div class="line"><span>County onboarding review</span><span>In progress</span></div>
+              <div class="line"><span>Change request approval</span><span>Pending</span></div>
+              <div class="line"><span>Support escalation</span><span>Assigned</span></div>
+              <div class="line"><span>Readiness assessment</span><span>On track</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workflows -->
+    <section class="section" id="workflows">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">How IntellEMS works</div>
+          <h2>From request to resolution. With accountability.</h2>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <b>01 / INTAKE</b>
+            <h3>Capture the request</h3>
+            <p>Authorized users submit structured issues, support requests, or enhancement proposals.</p>
+          </div>
+          <div class="step">
+            <b>02 / TRIAGE</b>
+            <h3>Route &amp; prioritize</h3>
+            <p>Apply categories, ownership, urgency, escalation paths, and agency-defined rules.</p>
+          </div>
+          <div class="step">
+            <b>03 / EXECUTE</b>
+            <h3>Coordinate action</h3>
+            <p>Align state teams, county stakeholders, and vendors on tracked next steps.</p>
+          </div>
+          <div class="step">
+            <b>04 / VERIFY</b>
+            <h3>Review &amp; close</h3>
+            <p>Document testing, approvals, resolution evidence, and a complete activity history.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security -->
+    <section class="section alt" id="security">
+      <div class="wrap security">
+        <div>
+          <div class="eyebrow">Security-first architecture</div>
+          <h2>Trust must be engineered into every workflow.</h2>
+          <p>Election systems demand rigorous controls. IntellEMS is envisioned with defense-in-depth and agency-governed access, subject to security engineering, independent validation, and applicable state and federal requirements before production use.</p>
+          <a class="btn" href="#contact">Discuss security requirements →</a>
+        </div>
+        <div class="checks">
+          <div class="check">
+            <b>✓</b>
+            <div>
+              <strong>Role-based access &amp; least privilege</strong>
+              <small>Separate state, county, vendor, and administrator permissions.</small>
+            </div>
+          </div>
+          <div class="check">
+            <b>✓</b>
+            <div>
+              <strong>Authentication &amp; identity integration</strong>
+              <small>Plan SSO, MFA, session controls, and identity lifecycle management.</small>
+            </div>
+          </div>
+          <div class="check">
+            <b>✓</b>
+            <div>
+              <strong>Traceability &amp; change control</strong>
+              <small>Time-stamped audit records, controlled releases, and reviewable approvals.</small>
+            </div>
+          </div>
+          <div class="check">
+            <b>✓</b>
+            <div>
+              <strong>Secure integration &amp; data protection</strong>
+              <small>Encryption, API authorization, data minimization, and monitoring by design.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="contact">
+      <div class="wrap cta-inner">
+        <div>
+          <div class="eyebrow">Let's design the next generation</div>
+          <h2>Modernize election operations with confidence.</h2>
+          <p>Open the live demo with eight role views, start a 30-day pilot workspace, or talk with us about requirements and deployment.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn" href="https://ems.intellisoft-tech.com" target="_blank" rel="noopener">Launch IntellEMS ↗</a>
+        <a class="btn primary" href="mailto:sales@intellisoft-tech.com?subject=IntellEMS%20Product%20Consultation&body=Hello%20Intellisoft%2C%0A%0AI%20would%20like%20to%20discuss%20IntellEMS%20for%20our%20organization.%0A%0AOrganization%3A%0ARequirements%3A%0A">Request a Consultation ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive PoC -->
+    <section class="poc-section" id="poc">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Interactive demonstration</div>
+          <h2>Explore the IntellEMS PoC</h2>
+          <p>Switch between six roles and try the controls that matter in election offices: separation of duties on readiness, restricted security incidents, evidence-gated releases with a pre-election change freeze and two-person approval, automatic seal-mismatch incidents, and a hash-chained audit trail you can try to tamper with. All records are fictional and stay in your browser. For everything else, <a href="https://ems.intellisoft-tech.com" target="_blank" rel="noopener" style="color:var(--aqua)">open the full IntellEMS live demo ↗</a>.</p>
+        </div>
+        <iframe
+          id="intellems-demo"
+          class="poc-frame"
+          loading="lazy"
+          sandbox="allow-scripts allow-same-origin allow-forms allow-modals"
+          title="IntellEMS interactive proof of concept"
+          srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;IntellEMS™ | Interactive PoC&lt;/title&gt;&lt;style&gt;
+:root{color-scheme:dark;--bg:#071321;--panel:#112237;--p2:#0e2031;--line:#294158;--txt:#eaf5ff;--muted:#a9bdcf;--mint:#5ee3cf;--gold:#f5be68;--red:#ff8080}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--mint)}.shell{max-width:1460px;margin:auto;padding:16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px}.brand{font-size:20px;font-weight:800}.brand b{color:var(--mint)}.sub{color:var(--muted);font-size:12px}
+.pill{display:inline-block;background:#163e43;color:#8cf2de;padding:3px 9px;border-radius:99px;font-size:10px;font-weight:700;margin-left:6px;vertical-align:middle}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.ctl select,.ctl button,.ctl a{border:1px solid var(--line);background:#172c41;border-radius:8px;padding:8px 11px;font-size:13px;text-decoration:none;color:var(--txt)}
+.notice{border:1px solid #665033;background:#2c261b;padding:9px 13px;border-radius:10px;color:#f6d5a2;margin:12px 0;font-size:12.5px}
+.warnbar{border:1px solid #6a5426;background:#2b2412;color:var(--gold);padding:9px 13px;border-radius:10px;margin-bottom:12px;font-size:13px}
+.layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px}.nav{background:var(--p2);border:1px solid var(--line);border-radius:12px;padding:8px;align-self:start}
+.nav button{display:block;width:100%;background:none;border:0;text-align:left;color:var(--muted);padding:10px 11px;border-radius:8px;font-size:13px}.nav button.on,.nav button:hover{background:#214356;color:#fff}
+h1{font-size:21px;margin:0 0 2px}h2{font-size:15px;margin:0 0 10px}.muted{color:var(--muted)}.small{font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px}.card strong{font-size:25px;display:block;margin:4px 0}.card span{color:var(--muted);font-size:12px}
+.panel{margin-bottom:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tw{overflow:auto}table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;font-size:13px}th{color:var(--muted);font-size:11px}
+.b{border-radius:20px;background:#214055;color:#c6f5eb;padding:2px 8px;font-size:11px;white-space:nowrap;display:inline-block}.b.bad{background:#4a2027;color:#ffb3b3}.b.warn{background:#4a3b1c;color:#ffd99a}.b.ok{background:#14453d;color:#8cf2de}
+.btn{border:1px solid #42637a;background:#1b354a;color:#fff;border-radius:6px;padding:5px 9px;font-size:12px;margin:0 4px 4px 0}.btn:disabled{opacity:.4;cursor:not-allowed}.primary{background:var(--mint);color:#05212a;border:0;font-weight:800;padding:9px 13px;border-radius:8px}
+form{display:grid;gap:9px}.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}label{display:grid;gap:4px;color:var(--muted);font-size:12px}input,select,textarea{width:100%;padding:8px 10px;border-radius:7px;border:1px solid #3b566b;background:#091c2e}
+.bar{height:8px;border-radius:9px;background:#254057;overflow:hidden;min-width:90px}.bar&gt;i{display:block;height:100%;background:var(--mint)}.steps{display:flex;gap:3px;flex-wrap:wrap}.steps span{font-size:10.5px;padding:3px 6px;border-radius:5px;background:#1a2f44;color:#7d93ab}.steps .d{background:#14453d;color:#8cf2de}.steps .c{background:var(--mint);color:#05212a;font-weight:700}
+.toast{position:fixed;right:14px;bottom:14px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--mint);padding:10px 13px;border-radius:9px;max-width:380px;font-size:13px;z-index:9}.toast.bad{border-left-color:var(--red)}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:11.5px}.foot{font-size:11px;color:var(--muted);padding:12px 0 2px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.nav{display:flex;overflow-x:auto;gap:4px}.nav button{min-width:max-content}.two{grid-template-columns:1fr}}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&quot;shell&quot;&gt;
+&lt;header class=&quot;top&quot;&gt;&lt;div&gt;&lt;div class=&quot;brand&quot;&gt;Intell&lt;b&gt;EMS&lt;/b&gt;™ &lt;span class=&quot;pill&quot;&gt;INTERACTIVE PoC&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;sub&quot;&gt;Intellisoft Technologies · Election administration &amp; operations · fictional State of Lakeland&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;ctl&quot;&gt;&lt;label class=&quot;small&quot; style=&quot;display:flex;gap:6px;align-items:center&quot;&gt;Viewing as &lt;select id=&quot;who&quot; aria-label=&quot;Role&quot;&gt;&lt;/select&gt;&lt;/label&gt;&lt;button id=&quot;reset&quot;&gt;Reset demo&lt;/button&gt;&lt;a href=&quot;https://ems.intellisoft-tech.com&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Open full app ↗&lt;/a&gt;&lt;/div&gt;&lt;/header&gt;
+&lt;div class=&quot;notice&quot;&gt;SYNTHETIC DEMONSTRATION. No real voter records, results or agency connections. IntellEMS does not cast, tabulate or report votes. Data stays in this browser.&lt;/div&gt;
+&lt;div class=&quot;layout&quot;&gt;&lt;nav class=&quot;nav&quot; id=&quot;nav&quot; aria-label=&quot;Sections&quot;&gt;&lt;/nav&gt;&lt;main id=&quot;main&quot; aria-live=&quot;polite&quot;&gt;&lt;/main&gt;&lt;/div&gt;
+&lt;div class=&quot;foot&quot;&gt;This preview shows key IntellEMS controls. The full application adds jurisdictions and sites, poll workers, training, the knowledge hub, integrations, reports, access reviews, multi-tenant pilots and the Intellisoft platform console. © 2026 Intellisoft Technologies, Inc.&lt;/div&gt;&lt;/div&gt;
+&lt;script&gt;
+&#x27;use strict&#x27;;
+var KEY=&#x27;intellems-poc-v2&#x27;,H=36e5,D=864e5;
+var PEOPLE=[{id:&#x27;dana&#x27;,name:&#x27;Dana Whitfield&#x27;,role:&#x27;state_admin&#x27;,label:&#x27;State election administrator&#x27;},{id:&#x27;chris&#x27;,name:&#x27;Chris Albright&#x27;,role:&#x27;state_admin&#x27;,label:&#x27;State election administrator (2nd)&#x27;},{id:&#x27;marcus&#x27;,name:&#x27;Marcus Lee&#x27;,role:&#x27;state_staff&#x27;,label:&#x27;State operations staff&#x27;},{id:&#x27;priya&#x27;,name:&#x27;Priya Raman&#x27;,role:&#x27;county&#x27;,label:&#x27;Alder County election official&#x27;,county:&#x27;Alder&#x27;},{id:&#x27;pat&#x27;,name:&#x27;Pat Rivera&#x27;,role:&#x27;vendor&#x27;,label:&#x27;Vendor coordinator — Northstar (fictional)&#x27;},{id:&#x27;jordan&#x27;,name:&#x27;Jordan Ellis&#x27;,role:&#x27;auditor&#x27;,label:&#x27;Auditor (read-only)&#x27;}];
+var COUNTIES=[&#x27;Alder&#x27;,&#x27;Birch&#x27;,&#x27;Cedar&#x27;,&#x27;Dogwood&#x27;,&#x27;Elm&#x27;],SLA={Critical:4,High:24,Medium:72,Low:168},PR=[&#x27;Critical&#x27;,&#x27;High&#x27;,&#x27;Medium&#x27;,&#x27;Low&#x27;],STAGES=[&#x27;Planned&#x27;,&#x27;In development&#x27;,&#x27;Vendor testing&#x27;,&#x27;State UAT&#x27;,&#x27;Approved&#x27;,&#x27;Deployed&#x27;];
+var ITEMS=[&#x27;Polling places confirmed &amp; ADA surveys current&#x27;,&#x27;Poll worker staffing at target&#x27;,&#x27;Equipment reconciled to asset register&#x27;,&#x27;Logic &amp; accuracy testing documented&#x27;,&#x27;Seals &amp; custody forms issued&#x27;,&#x27;Public notices published&#x27;];
+function seed(){var now=Date.now(),cl={};COUNTIES.forEach(function(c,i){cl[c]=ITEMS.map(function(t,j){var done=(j+i)%3!==0;return{t:t,done:done,by:done?&#x27;Priya Raman&#x27;:&#x27;&#x27;,byId:done?&#x27;priya&#x27;:&#x27;&#x27;,ver:done&amp;&amp;j%2===0?&#x27;Marcus Lee&#x27;:&#x27;&#x27;}})});
+ return{elections:[{name:&#x27;Special Election — District 3 Commission&#x27;,date:now+24*D},{name:&#x27;Municipal Runoff — City of Lakeview&#x27;,date:now+9*D}],freezeDays:14,checklists:cl,
+ issues:[{n:1001,t:&#x27;Pollbook sync delay at early voting site&#x27;,c:&#x27;Birch&#x27;,cat:&#x27;Technical / system&#x27;,p:&#x27;High&#x27;,s:&#x27;In progress&#x27;,at:now-30*H,v:true,by:&#x27;priya&#x27;},{n:1002,t:&#x27;Ballot stock short two cartons&#x27;,c:&#x27;Cedar&#x27;,cat:&#x27;Ballot logistics&#x27;,p:&#x27;Medium&#x27;,s:&#x27;New&#x27;,at:now-5*H,by:&#x27;priya&#x27;},{n:1003,t:&#x27;Polling place relocation — renovation&#x27;,c:&#x27;Alder&#x27;,cat:&#x27;Polling place&#x27;,p:&#x27;Low&#x27;,s:&#x27;Resolved&#x27;,at:now-60*H,by:&#x27;priya&#x27;}],
+ releases:[{id:&#x27;R-102&#x27;,t:&#x27;County reporting enhancements v4.3.0&#x27;,stage:&#x27;State UAT&#x27;,env:&#x27;Production&#x27;,ev:[{type:&#x27;Vendor test&#x27;,r:&#x27;Pass&#x27;,by:&#x27;Pat Rivera&#x27;},{type:&#x27;Security scan&#x27;,r:&#x27;Pass&#x27;,by:&#x27;Pat Rivera&#x27;}],req:&#x27;pat&#x27;,appr:&#x27;&#x27;,em:null},{id:&#x27;R-103&#x27;,t:&#x27;Early voting hours statutory update v4.3.1&#x27;,stage:&#x27;In development&#x27;,env:&#x27;Production&#x27;,ev:[],req:&#x27;dana&#x27;,appr:&#x27;&#x27;,em:null}],
+ assets:[{tag:&#x27;ALD-SC-1001&#x27;,type:&#x27;Ballot scanner&#x27;,c:&#x27;Alder&#x27;,seals:&#x27;S410221&#x27;},{tag:&#x27;ALD-BM-1002&#x27;,type:&#x27;Ballot marking device&#x27;,c:&#x27;Alder&#x27;,seals:&#x27;S410222&#x27;},{tag:&#x27;BIR-PB-1003&#x27;,type:&#x27;Electronic pollbook&#x27;,c:&#x27;Birch&#x27;,seals:&#x27;S420310&#x27;}],
+ custody:[],audit:[]}}
+var S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||!S.releases)S=seed();
+var me=PEOPLE[0],tab=&#x27;overview&#x27;,chain=Promise.resolve();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(s){return document.querySelector(s)}function esc(s){return String(s==null?&#x27;&#x27;:s).replace(/[&amp;&lt;&gt;&quot;&#x27;]/g,function(c){return{&#x27;&amp;&#x27;:&#x27;&amp;amp;&#x27;,&#x27;&lt;&#x27;:&#x27;&amp;lt;&#x27;,&#x27;&gt;&#x27;:&#x27;&amp;gt;&#x27;,&#x27;&quot;&#x27;:&#x27;&amp;quot;&#x27;,&quot;&#x27;&quot;:&#x27;&amp;#39;&#x27;}[c]})}
+function b(t,k){return&#x27;&lt;span class=&quot;b &#x27;+(k||&#x27;&#x27;)+&#x27;&quot;&gt;&#x27;+esc(t)+&#x27;&lt;/span&gt;&#x27;}function tone(s){return/Resolved|Closed|Deployed|Approved|Pass|Intact/.test(s)?&#x27;ok&#x27;:/Escalated|Critical|Fail|Rejected|Blocked/.test(s)?&#x27;bad&#x27;:/progress|Waiting|UAT|testing|High/.test(s)?&#x27;warn&#x27;:&#x27;&#x27;}
+function toast(m,bad){document.querySelectorAll(&#x27;.toast&#x27;).forEach(function(x){x.remove()});var t=document.createElement(&#x27;div&#x27;);t.className=&#x27;toast&#x27;+(bad?&#x27; bad&#x27;:&#x27;&#x27;);t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},4200)}
+function isState(){return me.role===&#x27;state_admin&#x27;||me.role===&#x27;state_staff&#x27;}function rel(ms){var a=Math.abs(ms),u=a&lt;H?Math.round(a/6e4)+&#x27;m&#x27;:a&lt;2*D?Math.round(a/H)+&#x27;h&#x27;:Math.round(a/D)+&#x27;d&#x27;;return ms&gt;=0?&#x27;in &#x27;+u:u+&#x27; ago&#x27;}
+async function sha(s){var h=await crypto.subtle.digest(&#x27;SHA-256&#x27;,new TextEncoder().encode(s));return Array.from(new Uint8Array(h)).map(function(x){return(&#x27;0&#x27;+x.toString(16)).slice(-2)}).join(&#x27;&#x27;)}
+function fields(e){return[e.seq,e.at,e.who,e.action].join(&#x27;|&#x27;)}
+function audit(action){var who=me.name;chain=chain.then(async function(){var prev=S.audit.length?S.audit[S.audit.length-1].hash:&#x27;GENESIS&#x27;,e={seq:S.audit.length+1,at:new Date().toLocaleString(),who:who,action:action,prev:prev};e.hash=await sha(prev+&#x27;~&#x27;+fields(e));S.audit.push(e);save();if(tab===&#x27;audit&#x27;)render()});return chain}
+function freeze(){var now=Date.now();return S.elections.filter(function(e){return now&gt;=e.date-S.freezeDays*D&amp;&amp;now&lt;=e.date+3*D})[0]}
+function visible(i){if(i.r)return me.role===&#x27;state_admin&#x27;||me.role===&#x27;auditor&#x27;||i.by===me.id;if(me.role===&#x27;vendor&#x27;)return!!i.v;if(me.role===&#x27;county&#x27;)return i.c===me.county;return true}
+function pct(c){var x=S.checklists[c];return Math.round(100*x.filter(function(i){return i.done}).length/x.length)}
+var TABS=[[&#x27;overview&#x27;,&#x27;◫ Overview&#x27;],[&#x27;ready&#x27;,&#x27;▦ Readiness&#x27;],[&#x27;issues&#x27;,&#x27;⚑ Issues &amp; incidents&#x27;],[&#x27;rel&#x27;,&#x27;⇧ Releases &amp; freeze&#x27;],[&#x27;cus&#x27;,&#x27;⛓ Chain of custody&#x27;],[&#x27;audit&#x27;,&#x27;♢ Audit trail&#x27;],[&#x27;guide&#x27;,&#x27;ⓘ Guided tour&#x27;]];
+var V={
+overview:function(){var now=Date.now(),open=S.issues.filter(function(i){return visible(i)&amp;&amp;!/Resolved|Closed/.test(i.s)}),br=open.filter(function(i){return now&gt;i.at+SLA[i.p]*H}),fz=freeze(),cs=me.role===&#x27;county&#x27;?[me.county]:COUNTIES;
+ var avg=Math.round(cs.reduce(function(s,c){return s+pct(c)},0)/cs.length),next=S.elections.slice().sort(function(a,b){return a.date-b.date})[0];
+ return(fz?&#x27;&lt;div class=&quot;warnbar&quot;&gt;&lt;b&gt;Change freeze in effect&lt;/b&gt; for “&#x27;+esc(fz.name)+&#x27;”. Production releases need an emergency change approved by a second administrator.&lt;/div&gt;&#x27;:&#x27;&#x27;)+&#x27;&lt;h1&gt;Operations overview&lt;/h1&gt;&lt;div class=&quot;muted small&quot;&gt;&#x27;+esc(me.label)+&#x27;&lt;/div&gt;&lt;div class=&quot;cards&quot;&gt;&#x27;+
+ [[&#x27;Next election&#x27;,Math.round((next.date-now)/D)+&#x27; days&#x27;,next.name],[&#x27;Open issues&#x27;,open.length,open.filter(function(i){return i.p===&#x27;Critical&#x27;}).length+&#x27; critical&#x27;],[&#x27;Past SLA&#x27;,br.length,&#x27;Open and overdue&#x27;],[&#x27;Readiness&#x27;,avg+&#x27;%&#x27;,me.role===&#x27;county&#x27;?me.county+&#x27; County&#x27;:&#x27;Average of 5 counties&#x27;],[&#x27;Releases in flight&#x27;,S.releases.filter(function(r){return r.stage!==&#x27;Deployed&#x27;}).length,&#x27;Evidence-gated&#x27;],[&#x27;Custody discrepancies&#x27;,S.custody.filter(function(c){return c.bad}).length,&#x27;Seal mismatches&#x27;]].map(function(k){return&#x27;&lt;div class=&quot;card&quot;&gt;&lt;span&gt;&#x27;+esc(k[0])+&#x27;&lt;/span&gt;&lt;strong&gt;&#x27;+esc(k[1])+&#x27;&lt;/strong&gt;&lt;span&gt;&#x27;+esc(k[2])+&#x27;&lt;/span&gt;&lt;/div&gt;&#x27;}).join(&#x27;&#x27;)+&#x27;&lt;/div&gt;&#x27;+
+ &#x27;&lt;div class=&quot;two&quot;&gt;&lt;div class=&quot;panel&quot;&gt;&lt;h2&gt;County readiness&lt;/h2&gt;&#x27;+cs.map(function(c){return&#x27;&lt;div style=&quot;display:grid;grid-template-columns:90px 1fr 40px;gap:8px;align-items:center;margin:7px 0&quot;&gt;&lt;span&gt;&#x27;+c+&#x27;&lt;/span&gt;&lt;div class=&quot;bar&quot;&gt;&lt;i style=&quot;width:&#x27;+pct(c)+&#x27;%&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;b class=&quot;small&quot;&gt;&#x27;+pct(c)+&#x27;%&lt;/b&gt;&lt;/div&gt;&#x27;}).join(&#x27;&#x27;)+&#x27;&lt;/div&gt;&#x27;+
+ &#x27;&lt;div class=&quot;panel&quot;&gt;&lt;h2&gt;Priority issues&lt;/h2&gt;&#x27;+(open.length?open.sort(function(a,b){return PR.indexOf(a.p)-PR.indexOf(b.p)}).slice(0,5).map(function(i){return&#x27;&lt;div style=&quot;padding:6px 0;border-bottom:1px solid var(--line)&quot;&gt;C-&#x27;+i.n+&#x27; &#x27;+esc(i.t)+&#x27; &#x27;+b(i.p,tone(i.p))+&#x27; &#x27;+b(i.s,tone(i.s))+&#x27;&lt;/div&gt;&#x27;}).join(&#x27;&#x27;):&#x27;&lt;p class=&quot;muted&quot;&gt;No open issues in your view.&lt;/p&gt;&#x27;)+&#x27;&lt;/div&gt;&lt;/div&gt;&#x27;},
+ready:function(){var cs=me.role===&#x27;county&#x27;?[me.county]:COUNTIES,can=me.role===&#x27;county&#x27;||isState();
+ return&#x27;&lt;h1&gt;County readiness&lt;/h1&gt;&lt;p class=&quot;muted small&quot;&gt;Completing an item records who did it. A &lt;b&gt;different&lt;/b&gt; state user must verify it (separation of duties). &#x27;+(me.role===&#x27;county&#x27;?&#x27;You only see your county.&#x27;:&#x27;&#x27;)+&#x27;&lt;/p&gt;&#x27;+cs.map(function(c){return&#x27;&lt;div class=&quot;panel&quot;&gt;&lt;h2&gt;&#x27;+c+&#x27; County · &#x27;+pct(c)+&#x27;%&lt;/h2&gt;&lt;div class=&quot;tw&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Item&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;th&gt;Verification&lt;/th&gt;&lt;th&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&#x27;+S.checklists[c].map(function(it,ix){
+ return&#x27;&lt;tr&gt;&lt;td&gt;&#x27;+esc(it.t)+&#x27;&lt;/td&gt;&lt;td&gt;&#x27;+(it.done?b(&#x27;Complete&#x27;,&#x27;ok&#x27;)+&#x27; &lt;span class=&quot;muted small&quot;&gt;&#x27;+esc(it.by)+&#x27;&lt;/span&gt;&#x27;:b(&#x27;Open&#x27;))+&#x27;&lt;/td&gt;&lt;td&gt;&#x27;+(it.ver?b(&#x27;Verified by &#x27;+it.ver,&#x27;ok&#x27;):&#x27;—&#x27;)+&#x27;&lt;/td&gt;&lt;td&gt;&#x27;+(can&amp;&amp;(me.role!==&#x27;county&#x27;||c===me.county)?&#x27;&lt;button class=&quot;btn&quot; data-a=&quot;chk&quot; data-c=&quot;&#x27;+c+&#x27;&quot; data-i=&quot;&#x27;+ix+&#x27;&quot;&gt;&#x27;+(it.done?&#x27;Reopen&#x27;:&#x27;Complete&#x27;)+&#x27;&lt;/button&gt;&#x27;:&#x27;&#x27;)+(isState()&amp;&amp;it.done&amp;&amp;!it.ver?&#x27;&lt;button class=&quot;btn&quot; data-a=&quot;ver&quot; data-c=&quot;&#x27;+c+&#x27;&quot; data-i=&quot;&#x27;+ix+&#x27;&quot;&gt;Verify&lt;/button&gt;&#x27;:&#x27;&#x27;)+&#x27;&lt;/td&gt;&lt;/tr&gt;&#x27;}).join(&#x27;&#x27;)+&#x27;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/div&gt;&#x27;}).join(&#x27;&#x27;)},
+issues:function(){var now=Date.now(),list=S.issues.filter(visible),can=me.role!==&#x27;auditor&#x27;;
+ return&#x27;&lt;h1&gt;Issues &amp; incidents&lt;/h1&gt;&lt;p class=&quot;muted small&quot;&gt;SLA clocks by priority (Critical 4h … Low 7d). Technical and equipment issues route to the vendor automatically. &lt;b&gt;Security incidents&lt;/b&gt; are visible only to administrators, auditors and the reporter.&lt;/p&gt;&#x27;+
+ (can?&#x27;&lt;div class=&quot;panel&quot;&gt;&lt;h2&gt;Report an issue&lt;/h2&gt;&lt;form id=&quot;f&quot;&gt;&lt;div class=&quot;fg&quot;&gt;&lt;label&gt;Title&lt;input name=&quot;t&quot; required maxlength=&quot;100&quot; placeholder=&quot;Brief summary&quot;&gt;&lt;/label&gt;&lt;label&gt;County&lt;select name=&quot;c&quot; &#x27;+(me.role===&#x27;county&#x27;?&#x27;disabled&#x27;:&#x27;&#x27;)+&#x27;&gt;&#x27;+COUNTIES.map(function(c){return&#x27;&lt;option&#x27;+(c===me.county?&#x27; selected&#x27;:&#x27;&#x27;)+&#x27;&gt;&#x27;+c+&#x27;&lt;/option&gt;&#x27;}).join(&#x27;&#x27;)+&#x27;&lt;/select&gt;&lt;/label&gt;&#x27;+
+ &#x27;&lt;label&gt;Category&lt;select name=&quot;cat&quot;&gt;&lt;option&gt;Technical / system&lt;/option&gt;&lt;option&gt;Equipment&lt;/option&gt;&lt;option&gt;Polling place&lt;/option&gt;&lt;option&gt;Ballot logistics&lt;/option&gt;&lt;option&gt;Security incident&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Priority&lt;select name=&quot;p&quot;&gt;&#x27;+PR.map(function(p){return&#x27;&lt;option&#x27;+(p===&#x27;Medium&#x27;?&#x27; selected&#x27;:&#x27;&#x27;)+&#x27;&gt;&#x27;+p+&#x27;&lt;/option&gt;&#x27;}).join(&#x27;&#x27;)+&#x27;&lt;/select&gt;&lt;/label&gt;&lt;/div&gt;&lt;div&gt;&lt;button class=&quot;primary&quot;&gt;Submit&lt;/button&gt;&lt;/div&gt;&lt;/form&gt;&lt;/div&gt;&#x27;:&#x27;&#x27;)+
+ &#x27;&lt;div class=&quot;panel&quot;&gt;&lt;h2&gt;Register (&#x27;+list.length+&#x27;)&lt;/h2&gt;&lt;div class=&quot;tw&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Case&lt;/th&gt;&lt;th&gt;County&lt;/th&gt;&lt;th&gt;Priority&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;th&gt;With&lt;/th&gt;&lt;th&gt;Resolve by&lt;/th&gt;&lt;th&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&#x27;+list.slice().reverse().map(function(i){var due=i.at+SLA[i.p]*H,open=!/Resolved|Closed/.test(i.s);
+ var acts=&#x27;&#x27;;if(open&amp;&amp;(isState()||(me.role===&#x27;vendor&#x27;&amp;&amp;i.v)))acts+=&#x27;&lt;button class=&quot;btn&quot; data-a=&quot;adv&quot; data-n=&quot;&#x27;+i.n+&#x27;&quot;&gt;&#x27;+(i.s===&#x27;In progress&#x27;?&#x27;Resolve&#x27;:&#x27;Start work&#x27;)+&#x27;&lt;/button&gt;&#x27;;if(open&amp;&amp;can)acts+=&#x27;&lt;button class=&quot;btn&quot; data-a=&quot;esc&quot; data-n=&quot;&#x27;+i.n+&#x27;&quot;&gt;Escalate&lt;/button&gt;&#x27;;if(i.s===&#x27;Resolved&#x27;&amp;&amp;(me.role===&#x27;county&#x27;||isState()))acts+=&#x27;&lt;button class=&quot;btn&quot; data-a=&quot;close&quot; data-n=&quot;&#x27;+i.n+&#x27;&quot;&gt;Confirm &amp; close&lt;/button&gt;&#x27;;
+ return&#x27;&lt;tr&gt;&lt;td&gt;C-&#x27;+i.n+(i.r?&#x27; &#x27;+b(&#x27;Restricted&#x27;,&#x27;bad&#x27;):&#x27;&#x27;)+&#x27;&lt;div class=&quot;muted small&quot;&gt;&#x27;+esc(i.t)+&#x27;&lt;/div&gt;&lt;/td&gt;&lt;td&gt;&#x27;+esc(i.c)+&#x27;&lt;/td&gt;&lt;td&gt;&#x27;+b(i.p,tone(i.p))+&#x27;&lt;/td&gt;&lt;td&gt;&#x27;+b(i.s,tone(i.s))+&#x27;&lt;/td&gt;&lt;td class=&quot;small&quot;&gt;&#x27;+(i.v?&#x27;Northstar (vendor)&#x27;:&#x27;State support&#x27;)+&#x27;&lt;/td&gt;&lt;td class=&quot;small&quot;&gt;&#x27;+(open?(now&gt;due?&#x27;&lt;b style=&quot;color:var(--red)&quot;&gt;Overdue &#x27;+rel(due-now)+&#x27;&lt;/b&gt;&#x27;:rel(due-now)):&#x27;—&#x27;)+&#x27;&lt;/td&gt;&lt;td&gt;&#x27;+acts+&#x27;&lt;/td&gt;&lt;/tr&gt;&#x27;}).join(&#x27;&#x27;)+&#x27;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/div&gt;&#x27;},
+rel:function(){var fz=freeze(),st=isState(),work=st||me.role===&#x27;vendor&#x27;;
+ return&#x27;&lt;h1&gt;Vendor releases &amp; change freeze&lt;/h1&gt;&lt;p class=&quot;muted small&quot;&gt;Stages are gated on evidence: a passing Vendor test before State UAT, and a passing State UAT before approval. The requester cannot approve (two-person rule). During the freeze (&#x27;+S.freezeDays+&#x27; days before an election), production deployment needs an emergency change approved by a &lt;b&gt;second&lt;/b&gt; administrator.&lt;/p&gt;&#x27;+(fz?&#x27;&lt;div class=&quot;warnbar&quot;&gt;Freeze active now: “&#x27;+esc(fz.name)+&#x27;”.&lt;/div&gt;&#x27;:&#x27;&#x27;)+
+ S.releases.map(function(r){var si=STAGES.indexOf(r.stage),acts=&#x27;&#x27;;
+ if(work&amp;&amp;si&lt;3)acts+=&#x27;&lt;button class=&quot;btn&quot; data-a=&quot;radv&quot; data-r=&quot;&#x27;+r.id+&#x27;&quot;&gt;Advance&lt;/button&gt;&#x27;;if(work&amp;&amp;si&lt;4)acts+=&#x27;&lt;button class=&quot;btn&quot; data-a=&quot;rev&quot; data-r=&quot;&#x27;+r.id+&#x27;&quot; data-t=&quot;Vendor test&quot;&gt;+ Vendor test pass&lt;/button&gt;&#x27;;if(st&amp;&amp;si&lt;4)acts+=&#x27;&lt;button class=&quot;btn&quot; data-a=&quot;rev&quot; data-r=&quot;&#x27;+r.id+&#x27;&quot; data-t=&quot;State UAT&quot;&gt;+ State UAT pass&lt;/button&gt;&#x27;;
+ if(me.role===&#x27;state_admin&#x27;&amp;&amp;r.stage===&#x27;State UAT&#x27;)acts+=&#x27;&lt;button class=&quot;btn&quot; data-a=&quot;rapp&quot; data-r=&quot;&#x27;+r.id+&#x27;&quot;&gt;Approve&lt;/button&gt;&#x27;;if(st&amp;&amp;r.stage===&#x27;Approved&#x27;)acts+=&#x27;&lt;button class=&quot;btn&quot; data-a=&quot;rdep&quot; data-r=&quot;&#x27;+r.id+&#x27;&quot;&gt;Deploy to production&lt;/button&gt;&#x27;;
+ if(fz&amp;&amp;work&amp;&amp;r.stage===&#x27;Approved&#x27;&amp;&amp;!r.em)acts+=&#x27;&lt;button class=&quot;btn&quot; data-a=&quot;rem&quot; data-r=&quot;&#x27;+r.id+&#x27;&quot;&gt;Request emergency change&lt;/button&gt;&#x27;;if(me.role===&#x27;state_admin&#x27;&amp;&amp;r.em&amp;&amp;!r.em.ok)acts+=&#x27;&lt;button class=&quot;btn&quot; data-a=&quot;remok&quot; data-r=&quot;&#x27;+r.id+&#x27;&quot;&gt;Approve emergency&lt;/button&gt;&#x27;;
+ return&#x27;&lt;div class=&quot;panel&quot;&gt;&lt;h2&gt;&#x27;+r.id+&#x27; · &#x27;+esc(r.t)+&#x27;&lt;/h2&gt;&lt;div class=&quot;steps&quot;&gt;&#x27;+STAGES.map(function(s,i){return&#x27;&lt;span class=&quot;&#x27;+(i&lt;si?&#x27;d&#x27;:i===si?&#x27;c&#x27;:&#x27;&#x27;)+&#x27;&quot;&gt;&#x27;+s+&#x27;&lt;/span&gt;&#x27;}).join(&#x27;&#x27;)+&#x27;&lt;/div&gt;&lt;p class=&quot;small muted&quot; style=&quot;margin:8px 0&quot;&gt;Requested by &#x27;+esc(PEOPLE.filter(function(p){return p.id===r.req})[0].name)+&#x27; · Evidence: &#x27;+(r.ev.length?r.ev.map(function(e){return esc(e.type)+&#x27; &#x27;+e.r}).join(&#x27;, &#x27;):&#x27;none&#x27;)+(r.appr?&#x27; · Approved by &#x27;+esc(r.appr):&#x27;&#x27;)+(r.em?&#x27; · Emergency: &#x27;+(r.em.ok?&#x27;approved by &#x27;+esc(r.em.ok):&#x27;requested by &#x27;+esc(r.em.by)):&#x27;&#x27;)+&#x27;&lt;/p&gt;&#x27;+(acts||&#x27;&lt;span class=&quot;muted small&quot;&gt;No actions for your role at this stage.&lt;/span&gt;&#x27;)+&#x27;&lt;/div&gt;&#x27;}).join(&#x27;&#x27;)},
+cus:function(){var can=me.role===&#x27;county&#x27;||isState(),as=S.assets.filter(function(a){return me.role!==&#x27;county&#x27;||a.c===me.county});
+ return&#x27;&lt;h1&gt;Equipment chain of custody&lt;/h1&gt;&lt;p class=&quot;muted small&quot;&gt;Every custody event needs a second person as witness. When a recorded seal number does not match the register, IntellEMS opens a &lt;b&gt;restricted Critical security incident&lt;/b&gt; automatically.&lt;/p&gt;&lt;div class=&quot;two&quot;&gt;&lt;div class=&quot;panel&quot;&gt;&lt;h2&gt;Asset register&lt;/h2&gt;&lt;div class=&quot;tw&quot;&gt;&lt;table style=&quot;min-width:380px&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Tag&lt;/th&gt;&lt;th&gt;Type&lt;/th&gt;&lt;th&gt;County&lt;/th&gt;&lt;th&gt;Seal on record&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&#x27;+as.map(function(a){return&#x27;&lt;tr&gt;&lt;td class=&quot;mono&quot;&gt;&#x27;+a.tag+&#x27;&lt;/td&gt;&lt;td&gt;&#x27;+a.type+&#x27;&lt;/td&gt;&lt;td&gt;&#x27;+a.c+&#x27;&lt;/td&gt;&lt;td class=&quot;mono&quot;&gt;&#x27;+esc(a.seals)+&#x27;&lt;/td&gt;&lt;/tr&gt;&#x27;}).join(&#x27;&#x27;)+&#x27;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/div&gt;&#x27;+
+ (can?&#x27;&lt;div class=&quot;panel&quot;&gt;&lt;h2&gt;Record custody event&lt;/h2&gt;&lt;form id=&quot;cf&quot;&gt;&lt;label&gt;Asset&lt;select name=&quot;a&quot;&gt;&#x27;+as.map(function(a){return&#x27;&lt;option&gt;&#x27;+a.tag+&#x27;&lt;/option&gt;&#x27;}).join(&#x27;&#x27;)+&#x27;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Action&lt;select name=&quot;act&quot;&gt;&lt;option&gt;Seal verified&lt;/option&gt;&lt;option&gt;Seals applied&lt;/option&gt;&lt;option&gt;Delivered to site&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Seal number observed&lt;input name=&quot;s&quot; required placeholder=&quot;e.g. S410221 (try a different number)&quot;&gt;&lt;/label&gt;&lt;label&gt;Witness (second person)&lt;input name=&quot;w&quot; required placeholder=&quot;Not you&quot;&gt;&lt;/label&gt;&lt;div&gt;&lt;button class=&quot;primary&quot;&gt;Record event&lt;/button&gt;&lt;/div&gt;&lt;/form&gt;&lt;/div&gt;&#x27;:&#x27;&lt;div class=&quot;panel muted&quot;&gt;Your role views custody records only.&lt;/div&gt;&#x27;)+&#x27;&lt;/div&gt;&#x27;+
+ &#x27;&lt;div class=&quot;panel&quot;&gt;&lt;h2&gt;Custody log&lt;/h2&gt;&#x27;+(S.custody.length?&#x27;&lt;div class=&quot;tw&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;When&lt;/th&gt;&lt;th&gt;Asset&lt;/th&gt;&lt;th&gt;Action&lt;/th&gt;&lt;th&gt;Seal&lt;/th&gt;&lt;th&gt;By / witness&lt;/th&gt;&lt;th&gt;Result&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&#x27;+S.custody.slice().reverse().map(function(c){return&#x27;&lt;tr&gt;&lt;td class=&quot;small&quot;&gt;&#x27;+esc(c.at)+&#x27;&lt;/td&gt;&lt;td class=&quot;mono&quot;&gt;&#x27;+c.a+&#x27;&lt;/td&gt;&lt;td&gt;&#x27;+esc(c.act)+&#x27;&lt;/td&gt;&lt;td class=&quot;mono&quot;&gt;&#x27;+esc(c.s)+&#x27;&lt;/td&gt;&lt;td&gt;&#x27;+esc(c.by+&#x27; / &#x27;+c.w)+&#x27;&lt;/td&gt;&lt;td&gt;&#x27;+(c.bad?b(&#x27;Seal mismatch → C-&#x27;+c.case,&#x27;bad&#x27;):b(&#x27;OK&#x27;,&#x27;ok&#x27;))+&#x27;&lt;/td&gt;&lt;/tr&gt;&#x27;}).join(&#x27;&#x27;)+&#x27;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&#x27;:&#x27;&lt;p class=&quot;muted&quot;&gt;No events yet.&lt;/p&gt;&#x27;)+&#x27;&lt;/div&gt;&#x27;},
+audit:function(){var ro=me.role===&#x27;state_admin&#x27;||me.role===&#x27;auditor&#x27;;
+ return&#x27;&lt;h1&gt;Tamper-evident audit trail&lt;/h1&gt;&lt;p class=&quot;muted small&quot;&gt;Each entry stores the SHA-256 of the previous entry, so an edit or deletion breaks the chain. Try &lt;b&gt;Simulate tampering&lt;/b&gt;, then &lt;b&gt;Verify integrity&lt;/b&gt;.&lt;/p&gt;&lt;div class=&quot;panel&quot;&gt;&#x27;+(ro?&#x27;&lt;button class=&quot;primary&quot; data-a=&quot;verify&quot;&gt;Verify integrity&lt;/button&gt; &lt;button class=&quot;btn&quot; data-a=&quot;tamper&quot;&gt;Simulate tampering&lt;/button&gt;&#x27;:&#x27;&lt;span class=&quot;muted small&quot;&gt;Verification is available to administrators and auditors.&lt;/span&gt;&#x27;)+&#x27;&lt;div id=&quot;vres&quot; style=&quot;margin-top:10px&quot;&gt;&lt;/div&gt;&lt;/div&gt;&#x27;+
+ &#x27;&lt;div class=&quot;panel&quot;&gt;&lt;div class=&quot;tw&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;#&lt;/th&gt;&lt;th&gt;Time&lt;/th&gt;&lt;th&gt;Actor&lt;/th&gt;&lt;th&gt;Action&lt;/th&gt;&lt;th&gt;Hash&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&#x27;+S.audit.slice().reverse().map(function(e){return&#x27;&lt;tr&gt;&lt;td&gt;&#x27;+e.seq+&#x27;&lt;/td&gt;&lt;td class=&quot;small&quot;&gt;&#x27;+esc(e.at)+&#x27;&lt;/td&gt;&lt;td&gt;&#x27;+esc(e.who)+&#x27;&lt;/td&gt;&lt;td&gt;&#x27;+esc(e.action)+&#x27;&lt;/td&gt;&lt;td class=&quot;mono&quot;&gt;&#x27;+e.hash.slice(0,12)+&#x27;…&lt;/td&gt;&lt;/tr&gt;&#x27;}).join(&#x27;&#x27;)+&#x27;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/div&gt;&#x27;},
+guide:function(){return&#x27;&lt;div class=&quot;panel&quot;&gt;&lt;h1&gt;Guided tour (5 minutes)&lt;/h1&gt;&lt;ol style=&quot;line-height:2&quot;&gt;&lt;li&gt;As &lt;b&gt;Priya Raman&lt;/b&gt; (county), open &lt;b&gt;Issues&lt;/b&gt; and report a &lt;i&gt;Security incident&lt;/i&gt;. Switch to &lt;b&gt;Marcus Lee&lt;/b&gt; (state staff): he cannot see it. &lt;b&gt;Dana&lt;/b&gt; (administrator) can.&lt;/li&gt;&#x27;+
+ &#x27;&lt;li&gt;As Priya, complete a &lt;b&gt;Readiness&lt;/b&gt; item. As Marcus, verify it.&lt;/li&gt;&lt;li&gt;Open &lt;b&gt;Releases&lt;/b&gt;. As &lt;b&gt;Dana&lt;/b&gt;, try to approve R-103 after adding evidence: she requested it, so the two-person rule blocks her. Approve R-102 instead, then try to deploy it: the Runoff change freeze blocks deployment.&lt;/li&gt;&#x27;+
+ &#x27;&lt;li&gt;As &lt;b&gt;Pat&lt;/b&gt; (vendor), request an emergency change. As &lt;b&gt;Chris&lt;/b&gt; (second administrator), approve it, then deploy.&lt;/li&gt;&lt;li&gt;As Priya, record a &lt;b&gt;custody&lt;/b&gt; “Seal verified” with a wrong seal number. A restricted Critical incident opens automatically.&lt;/li&gt;&lt;li&gt;As &lt;b&gt;Jordan&lt;/b&gt; (auditor), &lt;b&gt;verify the audit trail&lt;/b&gt;, simulate tampering, and verify again.&lt;/li&gt;&lt;/ol&gt;&#x27;+
+ &#x27;&lt;p&gt;The full application adds election calendars and milestone templates, jurisdictions and sites, poll worker staffing, training and knowledge approvals, integrations with checksum-verified data exchange, reports, access reviews, records holds, 30-day pilot workspaces and plans.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://ems.intellisoft-tech.com&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Open the full IntellEMS live demo ↗&lt;/a&gt;&lt;/p&gt;&lt;p class=&quot;small muted&quot;&gt;Not a certified voting system. IntellEMS supports election administration only. Production use requires agency authorization and independent security assessment.&lt;/p&gt;&lt;/div&gt;&#x27;}};
+function render(){$(&#x27;#nav&#x27;).innerHTML=TABS.map(function(t){return&#x27;&lt;button data-tab=&quot;&#x27;+t[0]+&#x27;&quot; class=&quot;&#x27;+(t[0]===tab?&#x27;on&#x27;:&#x27;&#x27;)+&#x27;&quot;&gt;&#x27;+t[1]+&#x27;&lt;/button&gt;&#x27;}).join(&#x27;&#x27;);$(&#x27;#main&#x27;).innerHTML=V[tab]()}
+$(&#x27;#who&#x27;).innerHTML=PEOPLE.map(function(p,i){return&#x27;&lt;option value=&quot;&#x27;+i+&#x27;&quot;&gt;&#x27;+esc(p.name+&#x27; — &#x27;+p.label)+&#x27;&lt;/option&gt;&#x27;}).join(&#x27;&#x27;);
+$(&#x27;#who&#x27;).onchange=function(){me=PEOPLE[+this.value];render()};
+$(&#x27;#reset&#x27;).onclick=function(){if(confirm(&#x27;Reset the demonstration data?&#x27;)){S=seed();save();audit(&#x27;Demo environment reset&#x27;);render()}};
+$(&#x27;#nav&#x27;).onclick=function(e){var x=e.target.closest(&#x27;[data-tab]&#x27;);if(x){tab=x.dataset.tab;render()}};
+$(&#x27;#main&#x27;).addEventListener(&#x27;submit&#x27;,function(e){e.preventDefault();var f=new FormData(e.target);
+ if(e.target.id===&#x27;f&#x27;){var t=String(f.get(&#x27;t&#x27;)).trim();if(!t)return;var cat=f.get(&#x27;cat&#x27;),c=me.role===&#x27;county&#x27;?me.county:f.get(&#x27;c&#x27;),n=Math.max.apply(null,S.issues.map(function(i){return i.n}))+1;
+  var i={n:n,t:t,c:c,cat:cat,p:cat===&#x27;Security incident&#x27;&amp;&amp;f.get(&#x27;p&#x27;)===&#x27;Low&#x27;?&#x27;High&#x27;:f.get(&#x27;p&#x27;),s:&#x27;New&#x27;,at:Date.now(),v:/Technical|Equipment/.test(cat),r:cat===&#x27;Security incident&#x27;,by:me.id};S.issues.push(i);save();
+  audit(&#x27;Opened C-&#x27;+n+&#x27; [&#x27;+i.p+&#x27;, &#x27;+cat+&#x27;]&#x27;+(i.v?&#x27; → routed to Northstar&#x27;:&#x27;&#x27;));toast(&#x27;C-&#x27;+n+&#x27; created&#x27;+(i.r?&#x27; as a restricted security incident&#x27;:i.v?&#x27; and routed to the vendor&#x27;:&#x27;&#x27;));render()}
+ if(e.target.id===&#x27;cf&#x27;){var w=String(f.get(&#x27;w&#x27;)).trim(),s=String(f.get(&#x27;s&#x27;)).trim(),a=S.assets.filter(function(x){return x.tag===f.get(&#x27;a&#x27;)})[0],act=f.get(&#x27;act&#x27;);
+  if(!w||!s)return;if(w.toLowerCase()===me.name.toLowerCase()){toast(&#x27;Two-person rule: the witness must be someone other than you.&#x27;,1);return}
+  var ev={at:new Date().toLocaleString(),a:a.tag,act:act,s:s,by:me.name,w:w,bad:false};
+  if(act===&#x27;Seals applied&#x27;){a.seals=s}else if(a.seals&amp;&amp;a.seals!==s){ev.bad=true;var n2=Math.max.apply(null,S.issues.map(function(i){return i.n}))+1;ev.case=n2;
+   S.issues.push({n:n2,t:&#x27;Seal discrepancy on &#x27;+a.tag+&#x27; (expected &#x27;+a.seals+&#x27;, found &#x27;+s+&#x27;)&#x27;,c:a.c,cat:&#x27;Security incident&#x27;,p:&#x27;Critical&#x27;,s:&#x27;New&#x27;,at:Date.now(),r:true,by:me.id})}
+  S.custody.push(ev);save();audit(act+&#x27; &#x27;+a.tag+&#x27; seal &#x27;+s+&#x27;, witness &#x27;+w+(ev.bad?&#x27; — SEAL MISMATCH, C-&#x27;+ev.case+&#x27; opened&#x27;:&#x27;&#x27;));toast(ev.bad?&#x27;Seal mismatch. C-&#x27;+ev.case+&#x27; opened as a restricted Critical incident.&#x27;:&#x27;Custody event recorded.&#x27;,ev.bad);render()}});
+$(&#x27;#main&#x27;).addEventListener(&#x27;click&#x27;,async function(e){var x=e.target.closest(&#x27;[data-a]&#x27;);if(!x)return;var a=x.dataset.a;
+ function iss(){return S.issues.filter(function(i){return String(i.n)===x.dataset.n})[0]}function rl(){return S.releases.filter(function(r){return r.id===x.dataset.r})[0]}
+ if(a===&#x27;chk&#x27;){var it=S.checklists[x.dataset.c][x.dataset.i];it.done=!it.done;it.by=it.done?me.name:&#x27;&#x27;;it.byId=it.done?me.id:&#x27;&#x27;;it.ver=&#x27;&#x27;;save();audit((it.done?&#x27;Completed&#x27;:&#x27;Reopened&#x27;)+&#x27; &quot;&#x27;+it.t+&#x27;&quot; (&#x27;+x.dataset.c+&#x27;)&#x27;);render()}
+ if(a===&#x27;ver&#x27;){var v=S.checklists[x.dataset.c][x.dataset.i];if(v.byId===me.id){toast(&#x27;Separation of duties: someone other than the person who completed it must verify.&#x27;,1);return}v.ver=me.name;save();audit(&#x27;Verified &quot;&#x27;+v.t+&#x27;&quot; (&#x27;+x.dataset.c+&#x27;)&#x27;);render()}
+ if(a===&#x27;adv&#x27;){var i=iss();i.s=i.s===&#x27;In progress&#x27;?&#x27;Resolved&#x27;:&#x27;In progress&#x27;;save();audit(&#x27;C-&#x27;+i.n+&#x27; → &#x27;+i.s);render()}
+ if(a===&#x27;esc&#x27;){var j=iss();j.s=&#x27;Escalated&#x27;;j.p=PR[Math.max(0,PR.indexOf(j.p)-1)];save();audit(&#x27;Escalated C-&#x27;+j.n+&#x27; (priority &#x27;+j.p+&#x27;)&#x27;);toast(&#x27;Escalated; administrators notified.&#x27;);render()}
+ if(a===&#x27;close&#x27;){var k=iss();k.s=&#x27;Closed&#x27;;save();audit(&#x27;C-&#x27;+k.n+&#x27; confirmed and closed&#x27;);render()}
+ if(a===&#x27;radv&#x27;){var r=rl();if(r.stage===&#x27;Vendor testing&#x27;&amp;&amp;!r.ev.some(function(e){return e.type===&#x27;Vendor test&#x27;})){toast(&#x27;Record a passing Vendor test before State UAT.&#x27;,1);return}r.stage=STAGES[STAGES.indexOf(r.stage)+1];save();audit(r.id+&#x27; → &#x27;+r.stage);render()}
+ if(a===&#x27;rev&#x27;){var r2=rl();r2.ev.push({type:x.dataset.t,r:&#x27;Pass&#x27;,by:me.name});save();audit(r2.id+&#x27;: &#x27;+x.dataset.t+&#x27; Pass recorded&#x27;);render()}
+ if(a===&#x27;rapp&#x27;){var r3=rl();if(!r3.ev.some(function(e){return e.type===&#x27;State UAT&#x27;})){toast(&#x27;Record a passing State UAT first.&#x27;,1);return}if(r3.req===me.id){toast(&#x27;Two-person rule: the requester cannot approve this release.&#x27;,1);return}r3.stage=&#x27;Approved&#x27;;r3.appr=me.name;save();audit(r3.id+&#x27; approved&#x27;);render()}
+ if(a===&#x27;rdep&#x27;){var r4=rl();if(freeze()&amp;&amp;(!r4.em||!r4.em.ok)){toast(&#x27;Blocked by change freeze. Request an emergency change and have a second administrator approve it.&#x27;,1);return}r4.stage=&#x27;Deployed&#x27;;save();audit(r4.id+&#x27; deployed to production&#x27;+(r4.em?&#x27; (emergency change)&#x27;:&#x27;&#x27;));toast(r4.id+&#x27; deployed.&#x27;);render()}
+ if(a===&#x27;rem&#x27;){var r5=rl();r5.em={by:me.name,byId:me.id,ok:&#x27;&#x27;};save();audit(r5.id+&#x27; emergency change requested&#x27;);render()}
+ if(a===&#x27;remok&#x27;){var r6=rl();if(r6.em.byId===me.id){toast(&#x27;A different administrator must approve the emergency change.&#x27;,1);return}r6.em.ok=me.name;save();audit(r6.id+&#x27; emergency change approved&#x27;);render()}
+ if(a===&#x27;tamper&#x27;){if(S.audit.length&lt;2){toast(&#x27;Do a few actions first.&#x27;,1);return}S.audit[Math.floor(S.audit.length/2)].action+=&#x27; (edited)&#x27;;save();toast(&#x27;One past entry was silently edited. Now verify.&#x27;);render()}
+ if(a===&#x27;verify&#x27;){await chain;var prev=&#x27;GENESIS&#x27;,bad=0;for(var q=0;q&lt;S.audit.length;q++){var en=S.audit[q];if(en.prev!==prev||await sha(prev+&#x27;~&#x27;+fields(en))!==en.hash){bad=en.seq;break}prev=en.hash}
+  $(&#x27;#vres&#x27;).innerHTML=bad?b(&#x27;Integrity check FAILED at entry #&#x27;+bad,&#x27;bad&#x27;)+&#x27; &lt;span class=&quot;muted small&quot;&gt;Reset the demo to restore.&lt;/span&gt;&#x27;:b(&#x27;Intact — &#x27;+S.audit.length+&#x27; entries verified&#x27;,&#x27;ok&#x27;)}});
+if(!S.audit.length)audit(&#x27;Synthetic demonstration environment initialized&#x27;);render();
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+"
+        ></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="foot">
+        <span>© <span id="year">2026</span> Intellisoft Technologies, Inc. · IntellEMS™</span>
+        <span>
+          <a href="/">Intellisoft Technologies</a>
+          &nbsp;·&nbsp;
+          <a href="mailto:sales@intellisoft-tech.com">sales@intellisoft-tech.com</a>
+        </span>
+      </div>
+      <div class="disclaimer">
+        IntellEMS is an Intellisoft election-administration product offered for pilots. This page does not assert that the platform is deployed in production, certified, authorized, or endorsed by any election authority. Dashboard figures and workflows are illustrative only. IntellEMS is not a vote tabulation, vote casting, or certified voting system; the SEMS edition records results from official county canvass reports. Actual product scope, capabilities, integrations, security validation, and availability are subject to development and agreement.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile nav
+    const menu = document.getElementById('menu');
+    const links = document.getElementById('links');
+    menu.addEventListener('click', () => {
+      const open = links.classList.toggle('open');
+      menu.setAttribute('aria-expanded', String(open));
+    });
+    links.querySelectorAll('a').forEach(a =>
+      a.addEventListener('click', () => {
+        links.classList.remove('open');
+        menu.setAttribute('aria-expanded', 'false');
+      })
+    );
+
+    // Platform tabs
+    const data = {
+      state: {
+        title: 'A unified view for statewide coordination',
+        desc: 'Track program readiness, cross-county requests, milestones, and escalations from one role-aware administrative workspace.',
+        bullets: ['Configurable jurisdiction overview', 'Issue and milestone visibility', 'Approval and escalation queues'],
+        screen: 'State coordination queue',
+        rows: [
+          ['County onboarding review', 'In progress'],
+          ['Change request approval', 'Pending'],
+          ['Support escalation', 'Assigned'],
+          ['Readiness assessment', 'On track']
+        ]
+      },
+      county: {
+        title: 'A simpler experience for county election teams',
+        desc: 'Give county users one place to request assistance, access approved guidance, and follow up on operational tasks.',
+        bullets: ['County-specific tasks and notices', 'Case submission and status tracking', 'Agency-approved resources'],
+        screen: 'County service workspace',
+        rows: [
+          ['Training materials', 'Available'],
+          ['Help request #204', 'Assigned'],
+          ['System notice', 'Published'],
+          ['County checklist', 'In review']
+        ]
+      },
+      vendor: {
+        title: 'Make technology delivery transparent',
+        desc: 'Coordinate external developers and support vendors with clearly documented work items, testing checkpoints, and release approvals.',
+        bullets: ['Enhancement backlog and priorities', 'Vendor deliverable tracking', 'Release and acceptance workflows'],
+        screen: 'Development coordination',
+        rows: [
+          ['Release candidate review', 'In testing'],
+          ['Integration change', 'Awaiting approval'],
+          ['Defect triage', 'Assigned'],
+          ['Sprint milestone', 'On track']
+        ]
+      },
+      training: {
+        title: 'Keep every team informed and prepared',
+        desc: 'Organize approved guidance, training sessions, role-based learning paths, and readiness reporting.',
+        bullets: ['Agency-approved learning resources', 'Training assignments and schedules', 'Completion and feedback insights'],
+        screen: 'Training coordination',
+        rows: [
+          ['County orientation', 'Scheduled'],
+          ['System walkthrough', 'Available'],
+          ['Reference guide', 'Published'],
+          ['Completion review', 'In progress']
+        ]
+      }
+    };
+
+    document.querySelectorAll('.tab').forEach(btn =>
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', String(b === btn)));
+        const d = data[btn.dataset.tab];
+        document.getElementById('tabtitle').textContent = d.title;
+        document.getElementById('tabdesc').textContent = d.desc;
+        document.getElementById('tablist').innerHTML = d.bullets.map(x => '<li>' + x + '</li>').join('');
+        document.getElementById('screenTitle').textContent = d.screen;
+        document.getElementById('screenRows').innerHTML = d.rows
+          .map(x => '<div class="line"><span>' + x[0] + '</span><span>' + x[1] + '</span></div>')
+          .join('');
+        const w = document.getElementById('workspace');
+        w.classList.remove('reveal');
+        void w.offsetWidth;
+        w.classList.add('reveal');
+      })
+    );
+  </script>
+
+
+<is-footer><template shadowrootmode="open"><style>:host{all:initial;display:block;font-family:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:15px;line-height:1.5;color:#dfe8ee;-webkit-font-smoothing:antialiased}*{box-sizing:border-box}a{color:inherit;text-decoration:none}ul{list-style:none;margin:0;padding:0}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}:focus-visible{outline:2px solid #5cc8d2;outline-offset:2px;border-radius:4px}.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;color:#14222c;padding:8px 14px;z-index:9}.bar{background:#14222c;border-bottom:1px solid #26394680}.in{max-width:1320px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;gap:12px}.logo{display:block;flex:none}.logo img{display:block;height:40px;width:auto}nav.main{margin-left:auto;height:100%}.menu{display:flex;height:100%;align-items:center;gap:2px}.menu>li{height:100%;display:flex;align-items:center}.menu>li>a{display:flex;align-items:center;height:100%;padding:0 12px;font-weight:550;font-size:14.5px;white-space:nowrap;border-bottom:3px solid transparent;border-top:3px solid transparent}.menu>li:hover>a,.menu>li.open>a{color:#fff;background:#1c2e3a}.menu>li>a[aria-current]{border-bottom-color:#5cc8d2;color:#fff}.tg{width:24px;height:36px;margin-left:-12px;display:grid;place-items:center;opacity:.7}.tg:hover{opacity:1}.tg svg{width:10px}.cta{background:#5cc8d2;color:#0d1b24!important;height:auto!important;padding:9px 16px!important;border-radius:7px;border:0!important;margin-left:8px}.menu>li:hover>a.cta{background:#7bd6de}.ic{width:40px;height:40px;display:grid;place-items:center;border-radius:7px}.ic:hover{background:#1c2e3a}.ic svg{width:19px}.panel{position:absolute;top:68px;left:0;right:0;background:#182834;border-bottom:1px solid #2b4050;box-shadow:0 22px 40px #0006;visibility:hidden;opacity:0;transition:opacity .14s;z-index:5;max-height:calc(100vh - 68px);overflow:auto}.wrap{position:relative}.menu>li:hover .panel,.menu>li.open .panel{visibility:visible;opacity:1}.pin{max-width:1320px;margin:0 auto;padding:26px 24px 30px;display:grid;grid-template-columns:210px 1fr;gap:34px}.pin h2{font-size:21px;line-height:1.25;margin:0 0 8px;color:#fff;font-weight:650;letter-spacing:-.01em}.all{color:#7bd6de;font-weight:600;font-size:14px}.all:hover{text-decoration:underline}.cols{columns:4;column-gap:22px}.cols.few{columns:2;max-width:560px}.cols li{break-inside:avoid}.cols a{display:block;padding:7px 10px;margin-left:-10px;border-radius:6px;font-size:14.5px;color:#cfdbe3}.cols a:hover{background:#243845;color:#fff}.cols a[aria-current]{color:#7bd6de}.grp{display:grid;grid-template-columns:1fr 2.6fr;gap:34px}.grp h3{margin:0 0 8px;font-size:14px;color:#fff}.grp h3 a:hover{text-decoration:underline}.grp>div:first-child .cols{columns:1}.grp .cols{columns:3}.burger,.drawer{display:none}.drawer{position:absolute;left:0;right:0;top:68px;background:#14222c;max-height:calc(100dvh - 68px);overflow:auto;padding:8px 20px 28px;border-top:1px solid #26394a;box-shadow:0 22px 40px #0006;z-index:6}.drawer details{border-bottom:1px solid #26394a}.drawer summary,.drawer .solo{display:block;padding:14px 4px;font-size:17px;font-weight:600;cursor:pointer;list-style:none}.drawer .solo{border-bottom:1px solid #26394a}.drawer summary::-webkit-details-marker{display:none}.drawer summary:after{content:"+";float:right;font-weight:400;opacity:.7}.drawer details[open]>summary:after{content:"–"}.drawer details details{margin-left:12px;border:0}.drawer details details summary{font-size:15.5px;padding:10px 4px}.drawer li a{display:block;padding:10px 12px;color:#cfdbe3}@media(max-width:1180px){nav.main{display:none}.burger{display:grid;margin-left:auto;width:44px;height:44px;place-items:center}.burger svg{width:24px}.search{margin-left:0}.wrap.dopen .drawer{display:block}.ic.search{order:3}}@media(max-width:1280px) and (min-width:1181px){.menu>li>a{padding:0 9px;font-size:14px}}@media(max-width:560px){.in{padding:0 14px}.logo img{height:34px}}.foot{background:#14222c;color:#b9c8d2;font-size:14.5px}.fin{max-width:1320px;margin:0 auto;padding:52px 24px 30px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:34px}.fin img{height:44px;display:block;margin-bottom:16px}.fin h2{margin:0 0 12px;color:#fff;font-size:15px;font-weight:650}.fin li a{display:block;padding:5px 0}.fin a:hover{color:#fff;text-decoration:underline}.fin address{font-style:normal;line-height:1.7}.k{color:#8fa3b0;display:block;font-size:13px;margin-top:10px}.base{border-top:1px solid #263946}.base>div{max-width:1320px;margin:0 auto;padding:18px 24px;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;font-size:13.5px;color:#9fb1bd}.base a{margin-left:18px}.base a:hover{color:#fff}@media(max-width:1000px){.fin{grid-template-columns:1fr 1fr}}@media(max-width:560px){.fin{grid-template-columns:1fr;padding:38px 20px 24px}.base a:first-child{margin-left:0}}@media(prefers-reduced-motion:reduce){.panel{transition:none}}@media print{:host{display:none}}</style><footer class="foot"><div class="fin"><div><img src="/assets/img/logo.webp" width="185" height="44" alt="Intellisoft Technologies" loading="lazy"><address>Intellisoft Technologies, Inc.<br>3615 Chain Bridge Road, Suite D<br>Fairfax, VA 22030</address></div>
+<div><h2>Services</h2><ul><li><a href="/services/enterprise-ai-services/">Enterprise AI Services</a></li><li><a href="/services/federal-services/">Federal Services</a></li><li><a href="/services/cloud-professional-services/">Cloud Professional Services</a></li><li><a href="/services/cybersecurity-services/">Cybersecurity Services</a></li><li><a href="/services/geo-services/">Geo Services</a></li><li><a href="/services/">All services</a></li></ul></div>
+<div><h2>Products</h2><ul><li><a href="/products/intellisoft-arctic/">Intellisoft Arctic</a></li><li><a href="/products/intelligaurd/">IntelliGuard</a></li><li><a href="/products/intelliextract/">IntelliExtract</a></li><li><a href="/products/intellidocs/">IntelliDocs</a></li><li><a href="/products/intellitax/">IntelliTax</a></li><li><a href="/products/">All products</a></li></ul></div>
+<div><h2>Company</h2><ul><li><a href="/home/about/">About</a></li><li><a href="/home/certifications/">Certifications</a></li><li><a href="/case-studies/">Case studies</a></li><li><a href="/jobs/">Jobs</a></li><li><a href="/home/vendors/">Vendors</a></li><li><a href="/white-papers/">Insights</a></li></ul></div>
+<div><h2>Contact</h2><a href="tel:+17039429358">703-942-9358</a><br>Fax 888-487-7801<span class="k">Sales</span><a href="mailto:sales@intellisoft-tech.com">sales@intellisoft-tech.com</a><span class="k">Federal bids</span><a href="mailto:fedbids@intellisoft-tech.com">fedbids@intellisoft-tech.com</a><span class="k">General</span><a href="mailto:info@intellisoft-tech.com">info@intellisoft-tech.com</a></div></div>
+<div class="base"><div><span>© 1995–2026 Intellisoft Technologies, Inc.</span><span><a href="https://www.linkedin.com/company/intellisoft-tech" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/IntellisoftTechnologies/" rel="noopener">Facebook</a></span></div></div></footer></template></is-footer></body></html>
