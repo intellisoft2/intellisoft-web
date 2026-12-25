@@ -1,7 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Enterprise Machine Learning, Generative AI &amp; Agentic AI | Intellisoft Technologies</title><meta name="description" content="Intellisoft designs and builds production Machine Learning, Generative AI, and Agentic systems that connect to real enterprise data, applications, and…"><link rel="canonical" href="https://w3.intellisoft-tech.com/services/machine-learning-ai-gpt/"><meta property="og:type" content="website"><meta property="og:site_name" content="Intellisoft Technologies"><meta property="og:title" content="Enterprise Machine Learning, Generative AI &amp; Agentic AI | Intellisoft Technologies"><meta property="og:description" content="Intellisoft designs and builds production Machine Learning, Generative AI, and Agentic systems that connect to real enterprise data, applications, and…"><meta property="og:url" content="https://w3.intellisoft-tech.com/services/machine-learning-ai-gpt/"><meta property="og:image" content="https://w3.intellisoft-tech.com/assets/icon-512.png"><meta name="theme-color" content="#14222c"><link rel="icon" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Enterprise Machine Learning, Generative AI &amp; Agentic AI | Intellisoft Technologies</title><meta name="description" content="Intellisoft designs and builds production Machine Learning, Generative AI, and Agentic systems that connect to real enterprise data, applications, and…"><link rel="canonical" href="https://w3.intellisoft-tech.com/services/machine-learning-ai-gpt/"><meta property="og:type" content="website"><meta property="og:site_name" content="Intellisoft Technologies"><meta property="og:title" content="Enterprise Machine Learning, Generative AI &amp; Agentic AI | Intellisoft Technologies"><meta property="og:description" content="Intellisoft designs and builds production Machine Learning, Generative AI, and Agentic systems that connect to real enterprise data, applications, and…"><meta property="og:url" content="https://w3.intellisoft-tech.com/services/machine-learning-ai-gpt/"><meta property="og:image" content="https://w3.intellisoft-tech.com/assets/icon-512.png"><link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin><meta name="theme-color" content="#14222c"><link rel="icon" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <style>
   :root{
     --ink:#0B1F33;
@@ -17,9 +15,9 @@
     --line: rgba(11,31,51,0.10);
     --line-strong: rgba(11,31,51,0.16);
     --line-dark: rgba(255,255,255,0.12);
-    --font-display:'Space Grotesk', sans-serif;
-    --font-body:'IBM Plex Sans', sans-serif;
-    --font-mono:'IBM Plex Mono', monospace;
+    --font-display:var(--is-font);
+    --font-body:var(--is-font);
+    --font-mono:var(--is-font);
     --radius:4px;
     --shadow-sm: 0 1px 2px rgba(11,31,51,0.04);
     --shadow-md: 0 4px 16px rgba(11,31,51,0.06);
@@ -35,7 +33,7 @@
     background:var(--paper);
     color:var(--ink);
     font-family:var(--font-body);
-    font-size:16px;
+    font-size:17px;
     line-height:1.65;
     -webkit-font-smoothing:antialiased;
     -moz-osx-font-smoothing:grayscale;
@@ -48,9 +46,9 @@
   /* Typography */
   .eyebrow{
     font-family:var(--font-mono);
-    font-size:11.5px;
+    font-size:13px;
     font-weight:500;
-    letter-spacing:0.12em;
+    letter-spacing:.04em;
     text-transform:uppercase;
     color:var(--steel);
     display:flex; align-items:center; gap:10px;
@@ -69,9 +67,9 @@
     letter-spacing:-0.02em;
     line-height:1.15;
   }
-  h2{font-size:clamp(26px,3.2vw,40px); line-height:1.15; letter-spacing:-0.025em;}
-  h3{font-size:18px; letter-spacing:-0.015em;}
-  h4{font-size:15.5px; letter-spacing:-0.01em;}
+  h2{font-size:clamp(28px,3vw,36px); line-height:1.15; letter-spacing:-0.025em;}
+  h3{font-size:17px; letter-spacing:-0.015em;}
+  h4{font-size:17px; letter-spacing:-0.01em;}
   p{margin:0;}
   .lede{
     font-size:17px;
@@ -92,9 +90,9 @@
   .btn{
     display:inline-flex; align-items:center; justify-content:center; gap:8px;
     font-family:var(--font-mono);
-    font-size:12.5px;
+    font-size:13px;
     font-weight:500;
-    letter-spacing:0.05em;
+    letter-spacing:.04em;
     text-transform:uppercase;
     padding:13px 24px;
     border-radius:2px;
@@ -128,18 +126,18 @@
   .brand{
     font-family:var(--font-display);
     font-weight:700;
-    font-size:16px;
+    font-size:17px;
     letter-spacing:-0.02em;
     display:flex; align-items:baseline; gap:7px;
   }
   .brand span{
     font-family:var(--font-mono);
-    font-size:10.5px;
+    font-size:13px;
     color:var(--amber);
     font-weight:500;
     letter-spacing:0.04em;
   }
-  nav.links{display:flex; gap:26px; font-size:13.5px; font-weight:500;}
+  nav.links{display:flex; gap:26px; font-size:13px; font-weight:500;}
   nav.links a{
     color:rgba(255,255,255,0.7);
     transition:color .15s ease;
@@ -172,7 +170,7 @@
   .hero .eyebrow{color:var(--amber); margin-bottom:18px;}
   .hero .eyebrow::before{background:var(--amber);}
   .hero h1{
-    font-size:clamp(32px,4.4vw,54px);
+    font-size:clamp(36px,4.4vw,56px);
     line-height:1.05;
     letter-spacing:-0.03em;
     font-weight:600;
@@ -195,7 +193,7 @@
     align-items:center;
     gap:0;
     font-family:var(--font-mono);
-    font-size:12.5px;
+    font-size:12px;
     color:rgba(255,255,255,0.5);
   }
   .flow-line b{color:#fff; font-weight:500;}
@@ -255,7 +253,7 @@
   }
   .stack-cap{
     font-family:var(--font-mono);
-    font-size:10.5px;
+    font-size:11px;
     color:rgba(255,255,255,0.38);
     text-align:center;
     padding-top:12px;
@@ -293,7 +291,7 @@
     padding:16px 18px 14px;
     background:linear-gradient(0deg, rgba(7,18,28,0.92) 0%, transparent 100%);
     font-family:var(--font-mono);
-    font-size:11px;
+    font-size:13px;
     color:rgba(255,255,255,0.88);
     letter-spacing:0.03em;
   }
@@ -316,8 +314,8 @@
   }
   .shift-card:hover{box-shadow:var(--shadow-md); border-color:var(--line-strong);}
   .shift-card h3{font-size:17px; margin-bottom:10px;}
-  .shift-card p{font-size:14.5px; color:var(--slate); margin-bottom:14px; line-height:1.55;}
-  .shift-card ul{margin:0; padding-left:18px; color:var(--slate); font-size:13.5px; line-height:1.55;}
+  .shift-card p{font-size:15px; color:var(--slate); margin-bottom:14px; line-height:1.55;}
+  .shift-card ul{margin:0; padding-left:18px; color:var(--slate); font-size:13px; line-height:1.55;}
   .shift-card li{margin-bottom:5px;}
   .shift-card.dark{
     background:var(--ink);
@@ -329,7 +327,7 @@
   .shift-card.dark ul{color:rgba(255,255,255,0.68);}
   .shift-card .label{
     font-family:var(--font-mono);
-    font-size:10.5px;
+    font-size:11px;
     letter-spacing:0.1em;
     text-transform:uppercase;
     color:var(--amber);
@@ -369,8 +367,8 @@
     border-color:var(--amber);
     box-shadow:0 0 0 3px rgba(201,138,43,0.18);
   }
-  .evo-item h3{font-size:15.5px; margin-bottom:6px;}
-  .evo-item p{font-size:13.5px; color:var(--slate); line-height:1.5;}
+  .evo-item h3{font-size:17px; margin-bottom:6px;}
+  .evo-item p{font-size:15px; color:var(--slate); line-height:1.5;}
 
   /* ---------- CAPABILITIES ---------- */
   .cap-section{border-top:1px solid var(--line);}
@@ -385,17 +383,17 @@
   @media (max-width:900px){ .cap-block{grid-template-columns:1fr; gap:24px; padding:56px 0;} }
   .cap-tag{
     font-family:var(--font-mono);
-    font-size:11px;
+    font-size:13px;
     font-weight:500;
     color:var(--steel);
-    letter-spacing:0.08em;
+    letter-spacing:.04em;
     margin-bottom:12px;
   }
   .cap-block h2{margin-bottom:14px;}
   .taglist{display:flex; flex-wrap:wrap; gap:8px; margin-top:22px;}
   .taglist span{
     font-family:var(--font-mono);
-    font-size:12px;
+    font-size:13px;
     padding:6px 12px;
     border:1px solid var(--line);
     border-radius:2px;
@@ -444,7 +442,7 @@
     transition:box-shadow .2s ease, border-color .2s ease;
   }
   .subcard:hover{box-shadow:var(--shadow-md); border-color:var(--line-strong);}
-  .subcard h4{font-size:14.5px; margin-bottom:8px;}
+  .subcard h4{font-size:14px; margin-bottom:8px;}
   .subcard ul{margin:0; padding-left:17px; font-size:13px; color:var(--slate); line-height:1.5;}
   .subcard li{margin-bottom:3px;}
 
@@ -475,7 +473,7 @@
   .arch-row .idx{
     font-family:var(--font-mono);
     color:rgba(255,255,255,0.32);
-    font-size:12.5px;
+    font-size:12px;
     padding-top:1px;
   }
   .arch-row h4{font-size:15px; margin-bottom:5px;}
@@ -513,14 +511,14 @@
   }
   .control-card .num{
     font-family:var(--font-mono);
-    font-size:11px;
+    font-size:13px;
     font-weight:500;
     color:var(--amber);
     letter-spacing:0.04em;
     margin-bottom:12px;
   }
-  .control-card h3{font-size:16.5px; margin-bottom:8px;}
-  .control-card p{font-size:13.5px; color:var(--slate); line-height:1.55;}
+  .control-card h3{font-size:17px; margin-bottom:8px;}
+  .control-card p{font-size:15px; color:var(--slate); line-height:1.55;}
 
   /* ---------- INTEGRATIONS ---------- */
   .integrations{border-top:1px solid var(--line);}
@@ -535,7 +533,7 @@
     border:1px solid var(--line);
     background:#fff;
     padding:14px 16px;
-    font-size:13.5px;
+    font-size:13px;
     display:flex; align-items:center; gap:10px;
     border-radius:2px;
     box-shadow:var(--shadow-sm);
@@ -578,13 +576,13 @@
     background:var(--ink);
     color:#fff;
     font-family:var(--font-mono);
-    font-size:11.5px;
+    font-size:13px;
     font-weight:500;
     display:flex; align-items:center; justify-content:center;
     margin:0 auto 10px;
   }
   .pipe-step p{
-    font-size:12px;
+    font-size:15px;
     color:var(--slate);
     font-family:var(--font-mono);
     letter-spacing:0.02em;
@@ -604,8 +602,8 @@
     margin-top:52px;
   }
   @media (max-width:800px){ .pipe-two{grid-template-columns:1fr; gap:36px;} }
-  .pipe-two h3{margin-bottom:14px; font-size:18px;}
-  .pipe-two ul{margin:0; padding-left:18px; color:var(--slate); font-size:13.5px; line-height:1.55;}
+  .pipe-two h3{margin-bottom:14px; font-size:17px;}
+  .pipe-two ul{margin:0; padding-left:18px; color:var(--slate); font-size:13px; line-height:1.55;}
   .pipe-two li{margin-bottom:5px;}
 
   /* ---------- GOVERNANCE ---------- */
@@ -620,7 +618,7 @@
   .gov-card.amber{border-top-color:var(--amber);}
   .gov-card.green{border-top-color:var(--green);}
   .gov-card h3{margin-bottom:10px; font-size:17px;}
-  .gov-card ul{margin:0; padding-left:18px; color:var(--slate); font-size:13.5px; line-height:1.55;}
+  .gov-card ul{margin:0; padding-left:18px; color:var(--slate); font-size:13px; line-height:1.55;}
   .gov-card li{margin-bottom:4px;}
 
   /* ---------- MODEL STRATEGY ---------- */
@@ -634,7 +632,7 @@
   @media (max-width:860px){ .strategy-inner{grid-template-columns:1fr; gap:40px;} }
   .formula{
     font-family:var(--font-mono);
-    font-size:14.5px;
+    font-size:14px;
     color:var(--amber);
     letter-spacing:0.02em;
     margin:18px 0 22px;
@@ -646,7 +644,7 @@
   .model-list{display:flex; flex-wrap:wrap; gap:8px;}
   .model-list span{
     font-family:var(--font-mono);
-    font-size:12px;
+    font-size:13px;
     padding:7px 13px;
     border:1px solid var(--line-dark);
     border-radius:20px;
@@ -677,8 +675,8 @@
     transition:box-shadow .2s ease, border-color .2s ease;
   }
   .cloud-card:hover{box-shadow:var(--shadow-md); border-color:var(--line-strong);}
-  .cloud-card .eyebrow{margin-bottom:8px; font-size:10.5px;}
-  .cloud-card p{font-size:13px; color:var(--slate); line-height:1.5;}
+  .cloud-card .eyebrow{margin-bottom:8px; font-size:13px;}
+  .cloud-card p{font-size:15px; color:var(--slate); line-height:1.5;}
 
   /* ---------- INDUSTRIES ---------- */
   .industries{border-top:1px solid var(--line);}
@@ -694,7 +692,7 @@
   .ind-cell{
     background:var(--paper);
     padding:20px 18px;
-    font-size:13.5px;
+    font-size:13px;
     min-height:72px;
     display:flex; align-items:center;
     transition:background .15s ease;
@@ -753,20 +751,20 @@
   }
   .commercial-card .num{
     font-family:var(--font-mono);
-    font-size:11px;
+    font-size:13px;
     font-weight:500;
     color:var(--amber);
     letter-spacing:0.04em;
     margin-bottom:14px;
   }
-  .commercial-card h3{font-size:16.5px; margin-bottom:8px;}
-  .commercial-card p{font-size:13px; color:var(--slate); margin-bottom:16px; line-height:1.5;}
+  .commercial-card h3{font-size:17px; margin-bottom:8px;}
+  .commercial-card p{font-size:15px; color:var(--slate); margin-bottom:16px; line-height:1.5;}
   .commercial-card .deliverable{
     margin-top:auto;
     padding-top:12px;
     border-top:1px solid var(--line);
     font-family:var(--font-mono);
-    font-size:11px;
+    font-size:13px;
     color:var(--steel);
     letter-spacing:0.02em;
   }
@@ -782,11 +780,11 @@
   .value-strip strong{
     display:block;
     font-family:var(--font-display);
-    font-size:14.5px;
+    font-size:14px;
     margin-bottom:4px;
     letter-spacing:-0.01em;
   }
-  .value-strip span{font-size:12px; color:var(--slate); line-height:1.45;}
+  .value-strip span{font-size:13px; color:var(--slate); line-height:1.45;}
   @media (max-width:900px){
     .commercial-grid,.value-strip{grid-template-columns:1fr 1fr;}
   }
@@ -809,14 +807,14 @@
   .step-cell{background:var(--paper-2); padding:24px 20px;}
   .step-cell .num{
     font-family:var(--font-mono);
-    font-size:12px;
+    font-size:13px;
     font-weight:500;
     color:var(--amber);
     margin-bottom:8px;
     display:block;
   }
   .step-cell h4{font-size:15px; margin-bottom:6px;}
-  .step-cell p{font-size:13px; color:var(--slate); line-height:1.5;}
+  .step-cell p{font-size:15px; color:var(--slate); line-height:1.5;}
 
   /* ---------- WHY / OUTCOMES ---------- */
   .why-grid{
@@ -835,7 +833,7 @@
   }
   .why-cell:hover{background:#fafbfa;}
   .why-cell h4{margin-bottom:8px; font-size:15px;}
-  .why-cell p{font-size:13.5px; color:var(--slate); line-height:1.55;}
+  .why-cell p{font-size:15px; color:var(--slate); line-height:1.55;}
 
   /* ---------- CTA / FOOTER ---------- */
   .cta{background:var(--ink); color:#fff;}
@@ -846,7 +844,7 @@
     gap:36px;
     flex-wrap:wrap;
   }
-  .cta h2{max-width:600px; margin-bottom:12px; font-size:clamp(22px,2.8vw,32px);}
+  .cta h2{max-width:600px; margin-bottom:12px; font-size:clamp(24px,2.4vw,28px);}
   .cta .lede{color:rgba(255,255,255,0.62);}
   footer{
     background:#07121c;
@@ -877,9 +875,9 @@
   }
   .reveal.in{opacity:1; transform:translateY(0);}
 </style>
-<link rel="stylesheet" href="/assets/site.css?v=1.0.0"><script src="/assets/config.js?v=1.0.0" defer></script><script src="/assets/site.js?v=1.0.0" defer></script></head>
-<body><is-header><template shadowrootmode="open"><style>:host{all:initial;display:block;font-family:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:15px;line-height:1.5;color:#dfe8ee;-webkit-font-smoothing:antialiased}*{box-sizing:border-box}a{color:inherit;text-decoration:none}ul{list-style:none;margin:0;padding:0}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}:focus-visible{outline:2px solid #5cc8d2;outline-offset:2px;border-radius:4px}.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;color:#14222c;padding:8px 14px;z-index:9}.bar{background:#14222c;border-bottom:1px solid #26394680}.in{max-width:1320px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;gap:12px}.logo{display:block;flex:none}.logo img{display:block;height:40px;width:auto}nav.main{margin-left:auto;height:100%}.menu{display:flex;height:100%;align-items:center;gap:2px}.menu>li{height:100%;display:flex;align-items:center}.menu>li>a{display:flex;align-items:center;height:100%;padding:0 12px;font-weight:550;font-size:14.5px;white-space:nowrap;border-bottom:3px solid transparent;border-top:3px solid transparent}.menu>li:hover>a,.menu>li.open>a{color:#fff;background:#1c2e3a}.menu>li>a[aria-current]{border-bottom-color:#5cc8d2;color:#fff}.tg{width:24px;height:36px;margin-left:-12px;display:grid;place-items:center;opacity:.7}.tg:hover{opacity:1}.tg svg{width:10px}.cta{background:#5cc8d2;color:#0d1b24!important;height:auto!important;padding:9px 16px!important;border-radius:7px;border:0!important;margin-left:8px}.menu>li:hover>a.cta{background:#7bd6de}.ic{width:40px;height:40px;display:grid;place-items:center;border-radius:7px}.ic:hover{background:#1c2e3a}.ic svg{width:19px}.panel{position:absolute;top:68px;left:0;right:0;background:#182834;border-bottom:1px solid #2b4050;box-shadow:0 22px 40px #0006;visibility:hidden;opacity:0;transition:opacity .14s;z-index:5;max-height:calc(100vh - 68px);overflow:auto}.wrap{position:relative}.menu>li:hover .panel,.menu>li.open .panel{visibility:visible;opacity:1}.pin{max-width:1320px;margin:0 auto;padding:26px 24px 30px;display:grid;grid-template-columns:210px 1fr;gap:34px}.pin h2{font-size:21px;line-height:1.25;margin:0 0 8px;color:#fff;font-weight:650;letter-spacing:-.01em}.all{color:#7bd6de;font-weight:600;font-size:14px}.all:hover{text-decoration:underline}.cols{columns:4;column-gap:22px}.cols.few{columns:2;max-width:560px}.cols li{break-inside:avoid}.cols a{display:block;padding:7px 10px;margin-left:-10px;border-radius:6px;font-size:14.5px;color:#cfdbe3}.cols a:hover{background:#243845;color:#fff}.cols a[aria-current]{color:#7bd6de}.grp{display:grid;grid-template-columns:1fr 2.6fr;gap:34px}.grp h3{margin:0 0 8px;font-size:14px;color:#fff}.grp h3 a:hover{text-decoration:underline}.grp>div:first-child .cols{columns:1}.grp .cols{columns:3}.burger,.drawer{display:none}.drawer{position:absolute;left:0;right:0;top:68px;background:#14222c;max-height:calc(100dvh - 68px);overflow:auto;padding:8px 20px 28px;border-top:1px solid #26394a;box-shadow:0 22px 40px #0006;z-index:6}.drawer details{border-bottom:1px solid #26394a}.drawer summary,.drawer .solo{display:block;padding:14px 4px;font-size:17px;font-weight:600;cursor:pointer;list-style:none}.drawer .solo{border-bottom:1px solid #26394a}.drawer summary::-webkit-details-marker{display:none}.drawer summary:after{content:"+";float:right;font-weight:400;opacity:.7}.drawer details[open]>summary:after{content:"–"}.drawer details details{margin-left:12px;border:0}.drawer details details summary{font-size:15.5px;padding:10px 4px}.drawer li a{display:block;padding:10px 12px;color:#cfdbe3}@media(max-width:1180px){nav.main{display:none}.burger{display:grid;margin-left:auto;width:44px;height:44px;place-items:center}.burger svg{width:24px}.search{margin-left:0}.wrap.dopen .drawer{display:block}.ic.search{order:3}}@media(max-width:1280px) and (min-width:1181px){.menu>li>a{padding:0 9px;font-size:14px}}@media(max-width:560px){.in{padding:0 14px}.logo img{height:34px}}.foot{background:#14222c;color:#b9c8d2;font-size:14.5px}.fin{max-width:1320px;margin:0 auto;padding:52px 24px 30px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:34px}.fin img{height:44px;display:block;margin-bottom:16px}.fin h2{margin:0 0 12px;color:#fff;font-size:15px;font-weight:650}.fin li a{display:block;padding:5px 0}.fin a:hover{color:#fff;text-decoration:underline}.fin address{font-style:normal;line-height:1.7}.k{color:#8fa3b0;display:block;font-size:13px;margin-top:10px}.base{border-top:1px solid #263946}.base>div{max-width:1320px;margin:0 auto;padding:18px 24px;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;font-size:13.5px;color:#9fb1bd}.base a{margin-left:18px}.base a:hover{color:#fff}@media(max-width:1000px){.fin{grid-template-columns:1fr 1fr}}@media(max-width:560px){.fin{grid-template-columns:1fr;padding:38px 20px 24px}.base a:first-child{margin-left:0}}@media(prefers-reduced-motion:reduce){.panel{transition:none}}@media print{:host{display:none}}</style><a class="skip" href="#content">Skip to content</a><header class="wrap"><div class="bar"><div class="in"><a class="logo" href="/" aria-label="Intellisoft Technologies home"><img src="/assets/img/logo.webp" width="168" height="40" alt="Intellisoft Technologies"></a><nav class="main" aria-label="Main"><ul class="menu"><li><a data-top="1" href="/">Home</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Home menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Company</h2><a class="all" href="/">Home page</a></div><ul class="cols few"><li><a href="/home/about/">About</a></li><li><a href="/home/clients/">Clients</a></li><li><a href="/home/partners/">Partners</a></li><li><a href="/home/what-we-do/">What We Do</a></li><li><a href="/home/certifications/">Certifications</a></li><li><a href="/home/vendors/">Vendors</a></li></ul></div></div></li><li><a data-top="1" href="/services/">Services</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Services menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Services</h2><a class="all" href="/services/">All services</a></div><ul class="cols"><li><a href="/services/enterprise-ai-services/">Enterprise AI Services</a></li><li><a href="/services/generative-ai-llms/">Generative AI &amp; LLMs</a></li><li><a href="/services/machine-learning-ai-gpt/">Machine Learning &amp; AI GPT</a></li><li><a href="/services/aiaas/">AI as a Service</a></li><li><a href="/services/ai-data-center/">AI Data Center</a></li><li><a href="/services/geo-services/">Geo Services</a></li><li><a href="/services/federal-services/">Federal Services</a></li><li><a href="/services/cloud-professional-services/">Cloud Professional Services</a></li><li><a href="/services/cloud-data-services/">Cloud Data Services</a></li><li><a href="/services/data-analytics/">Data Analytics</a></li><li><a href="/services/consumer-data-analytic-system/">Consumer Data Analytic System</a></li><li><a href="/services/cybersecurity-services/">Cybersecurity Services</a></li><li><a href="/services/application-development-services/">Application Development</a></li><li><a href="/services/digital-transformation-e-commerce/">Digital Transformation &amp; E-Commerce</a></li><li><a href="/services/project-and-program-management/">Project &amp; Program Management</a></li></ul></div></div></li><li><a data-top="1" href="/products/">Products</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Products menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Products</h2><a class="all" href="/products/">All products</a></div><ul class="cols"><li><a href="/products/intellisoft-arctic/">Intellisoft Arctic</a></li><li><a href="/products/intelligaurd/">IntelliGuard</a></li><li><a href="/products/intelliextract/">IntelliExtract</a></li><li><a href="/products/intellidocs/">IntelliDocs</a></li><li><a href="/products/intellicosql/">IntelliCoSQL</a></li><li><a href="/products/intellierp/">IntelliERP</a></li><li><a href="/products/intellibooks/">IntelliBooks</a></li><li><a href="/products/intellitax/">IntelliTax</a></li><li><a href="/products/intelliinsure/">IntelliInsure</a></li><li><a href="/products/intelliscc/">IntelliSCC</a></li><li><a href="/products/intellicommerce/">IntelliCommerce</a></li><li><a href="/products/intellirebate/">IntelliRebate</a></li><li><a href="/products/intelllidelivery-app/">IntelliDelivery</a></li><li><a href="/products/intellihire/">IntelliHire</a></li><li><a href="/products/intelliems/">IntellEMS</a></li><li><a href="/products/intelliestate/">IntelliEstate</a></li><li><a href="/products/intellibuild/">IntelliBuild</a></li><li><a href="/products/intellicmms/">IntelliCMMS</a></li><li><a href="/products/intelligeoai/">IntelliGeoAI</a></li><li><a href="/products/intellihydro/">IntelliHydro</a></li><li><a href="/products/intellinourish/">IntelliNourish</a></li><li><a href="/products/rescueme/">RescueMe</a></li></ul></div></div></li><li><a data-top="1" href="/case-studies/">Case Studies</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Case Studies menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Case Studies</h2><a class="all" href="/case-studies/">All case studies</a></div><div class="grp"><div><h3><a href="/case-studies/federal/">Federal</a></h3><ul class="cols"><li><a href="/case-studies/federal/irs-modernized-electronic-filing-support/">IRS — Modernized Electronic Filing</a></li><li><a href="/case-studies/federal/irs-nonfiler-identification-process-modernization/">IRS — Nonfiler Identification</a></li><li><a href="/case-studies/federal/irs-middleware-operational-and-maintainence-support/">IRS — Middleware Operations &amp; Maintenance</a></li><li><a href="/case-studies/federal/uscis-transformation-service/">USCIS — Transformation Service</a></li><li><a href="/case-studies/federal/census-bureau-elastic-search/">Census Bureau — Elastic Search</a></li><li><a href="/case-studies/federal/cms-securing-snowflake-data-lake/">CMS — Securing Snowflake Data Lake</a></li><li><a href="/case-studies/federal/cms-affordable-care-act/">CMS — Affordable Care Act</a></li><li><a href="/case-studies/federal/twcc-workflow-management/">TWCC — Workflow Management</a></li></ul></div><div><h3><a href="/case-studies/commercial/">Commercial</a></h3><ul class="cols"><li><a href="/case-studies/commercial/american-express/">American Express</a></li><li><a href="/case-studies/commercial/amgen/">Amgen</a></li><li><a href="/case-studies/commercial/apple/">Apple</a></li><li><a href="/case-studies/commercial/att/">AT&amp;T</a></li><li><a href="/case-studies/commercial/carefirst-bluecross-blueshield/">CareFirst BlueCross BlueShield</a></li><li><a href="/case-studies/commercial/chevron/">Chevron</a></li><li><a href="/case-studies/commercial/citibank/">Citibank</a></li><li><a href="/case-studies/commercial/cloud-federations/">Cloud Federations</a></li><li><a href="/case-studies/commercial/cvs/">CVS</a></li><li><a href="/case-studies/commercial/floridablue/">Florida Blue</a></li><li><a href="/case-studies/commercial/geico/">GEICO</a></li><li><a href="/case-studies/commercial/gilead/">Gilead</a></li><li><a href="/case-studies/commercial/heart-media/">Hearst Media</a></li><li><a href="/case-studies/commercial/keya-accounting/">Keya Accounting</a></li><li><a href="/case-studies/commercial/lululemon/">Lululemon</a></li><li><a href="/case-studies/commercial/marriott-international/">Marriott International</a></li><li><a href="/case-studies/commercial/master-card/">Mastercard</a></li><li><a href="/case-studies/commercial/meta/">Meta</a></li><li><a href="/case-studies/commercial/pseg/">PSEG</a></li><li><a href="/case-studies/commercial/tbc-corporation/">TBC Corporation</a></li><li><a href="/case-studies/commercial/valero-energy/">Valero Energy</a></li><li><a href="/case-studies/commercial/vanguard/">Vanguard</a></li><li><a href="/case-studies/commercial/verizon/">Verizon</a></li><li><a href="/case-studies/commercial/wells-fargo/">Wells Fargo</a></li><li><a href="/case-studies/commercial/zoll/">ZOLL</a></li></ul></div></div></div></div></li><li><a data-top="1" href="/live/">Live</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Live menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Live applications</h2><a class="all" href="/live/">All live apps</a></div><ul class="cols"><li><a href="/live/intelliarctic/">IntelliArctic</a></li><li><a href="/live/intellitax/">IntelliTax</a></li><li><a href="/live/intellidocs/">IntelliDocs</a></li><li><a href="/live/intelliextract/">IntelliExtract</a></li><li><a href="/live/intellicosql/">IntelliCoSQL</a></li><li><a href="/live/intellisam/">IntelliSAM</a></li><li><a href="/live/intellihire/">IntelliHire</a></li><li><a href="/live/intelllforce/">IntelliForce</a></li><li><a href="/live/intelliguard/">IntelliGuard</a></li><li><a href="/live/intelliinsure/">IntelliInsure</a></li><li><a href="/live/intelliscc/">IntelliSCC</a></li><li><a href="/live/intellibooks/">IntelliBooks</a></li><li><a href="/live/intellierp/">IntelliERP</a></li><li><a href="/live/intellicommerce/">IntelliCommerce</a></li><li><a href="/live/intellinourish/">IntelliNourish</a></li><li><a href="/live/intelliems/">IntellEMS</a></li><li><a href="/live/intelliestate/">IntelliEstate</a></li><li><a href="/live/intellibuild/">IntelliBuild</a></li><li><a href="/live/rescueme/">RescueMe</a></li><li><a href="/live/intellicorptaxanalyzer/">IntelliCorpTaxAnalyzer</a></li></ul></div></div></li><li><a data-top="1" href="/white-papers/">Insights</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Insights menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Insights</h2><a class="all" href="/white-papers/">White papers</a></div><ul class="cols few"><li><a href="/white-papers/ai-powered-up/">AI Powered Up</a></li><li><a href="/white-papers/blogs/">Blogs</a></li><li><a href="/white-papers/highlights/">Highlights</a></li></ul></div></div></li><li><a data-top="1" href="/jobs/">Jobs</a></li><li><a data-top="1" href="/contact-us/" class="cta">Contact Us</a><div class="panel"><div class="pin"><div><h2>Contact Us</h2><a class="all" href="/contact-us/">Contact form</a></div><ul class="cols few"><li><a href="/contact-us/upcoming-seminars/">Upcoming Seminars</a></li><li><a href="/contact-us/outsourcing/">Outsourcing</a></li></ul></div></div></li></ul></nav><a class="ic search" href="/search/" aria-label="Search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="5.8"/><path d="M13 13l5 5"/></svg></a><button class="burger" type="button" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div><nav class="drawer" aria-label="Mobile"><details><summary>Home</summary><ul><li><a href="/">Home page</a></li><li><a href="/home/about/">About</a></li><li><a href="/home/clients/">Clients</a></li><li><a href="/home/partners/">Partners</a></li><li><a href="/home/what-we-do/">What We Do</a></li><li><a href="/home/certifications/">Certifications</a></li><li><a href="/home/vendors/">Vendors</a></li></ul></details><details><summary>Services</summary><ul><li><a href="/services/">Overview</a></li><li><a href="/services/enterprise-ai-services/">Enterprise AI Services</a></li><li><a href="/services/generative-ai-llms/">Generative AI &amp; LLMs</a></li><li><a href="/services/machine-learning-ai-gpt/">Machine Learning &amp; AI GPT</a></li><li><a href="/services/aiaas/">AI as a Service</a></li><li><a href="/services/ai-data-center/">AI Data Center</a></li><li><a href="/services/geo-services/">Geo Services</a></li><li><a href="/services/federal-services/">Federal Services</a></li><li><a href="/services/cloud-professional-services/">Cloud Professional Services</a></li><li><a href="/services/cloud-data-services/">Cloud Data Services</a></li><li><a href="/services/data-analytics/">Data Analytics</a></li><li><a href="/services/consumer-data-analytic-system/">Consumer Data Analytic System</a></li><li><a href="/services/cybersecurity-services/">Cybersecurity Services</a></li><li><a href="/services/application-development-services/">Application Development</a></li><li><a href="/services/digital-transformation-e-commerce/">Digital Transformation &amp; E-Commerce</a></li><li><a href="/services/project-and-program-management/">Project &amp; Program Management</a></li></ul></details><details><summary>Products</summary><ul><li><a href="/products/">Overview</a></li><li><a href="/products/intellisoft-arctic/">Intellisoft Arctic</a></li><li><a href="/products/intelligaurd/">IntelliGuard</a></li><li><a href="/products/intelliextract/">IntelliExtract</a></li><li><a href="/products/intellidocs/">IntelliDocs</a></li><li><a href="/products/intellicosql/">IntelliCoSQL</a></li><li><a href="/products/intellierp/">IntelliERP</a></li><li><a href="/products/intellibooks/">IntelliBooks</a></li><li><a href="/products/intellitax/">IntelliTax</a></li><li><a href="/products/intelliinsure/">IntelliInsure</a></li><li><a href="/products/intelliscc/">IntelliSCC</a></li><li><a href="/products/intellicommerce/">IntelliCommerce</a></li><li><a href="/products/intellirebate/">IntelliRebate</a></li><li><a href="/products/intelllidelivery-app/">IntelliDelivery</a></li><li><a href="/products/intellihire/">IntelliHire</a></li><li><a href="/products/intelliems/">IntellEMS</a></li><li><a href="/products/intelliestate/">IntelliEstate</a></li><li><a href="/products/intellibuild/">IntelliBuild</a></li><li><a href="/products/intellicmms/">IntelliCMMS</a></li><li><a href="/products/intelligeoai/">IntelliGeoAI</a></li><li><a href="/products/intellihydro/">IntelliHydro</a></li><li><a href="/products/intellinourish/">IntelliNourish</a></li><li><a href="/products/rescueme/">RescueMe</a></li></ul></details><details><summary>Case Studies</summary><ul><li><a href="/case-studies/">All case studies</a></li></ul><details><summary>Federal</summary><ul><li><a href="/case-studies/federal/">Overview</a></li><li><a href="/case-studies/federal/irs-modernized-electronic-filing-support/">IRS — Modernized Electronic Filing</a></li><li><a href="/case-studies/federal/irs-nonfiler-identification-process-modernization/">IRS — Nonfiler Identification</a></li><li><a href="/case-studies/federal/irs-middleware-operational-and-maintainence-support/">IRS — Middleware Operations &amp; Maintenance</a></li><li><a href="/case-studies/federal/uscis-transformation-service/">USCIS — Transformation Service</a></li><li><a href="/case-studies/federal/census-bureau-elastic-search/">Census Bureau — Elastic Search</a></li><li><a href="/case-studies/federal/cms-securing-snowflake-data-lake/">CMS — Securing Snowflake Data Lake</a></li><li><a href="/case-studies/federal/cms-affordable-care-act/">CMS — Affordable Care Act</a></li><li><a href="/case-studies/federal/twcc-workflow-management/">TWCC — Workflow Management</a></li></ul></details><details><summary>Commercial</summary><ul><li><a href="/case-studies/commercial/">Overview</a></li><li><a href="/case-studies/commercial/american-express/">American Express</a></li><li><a href="/case-studies/commercial/amgen/">Amgen</a></li><li><a href="/case-studies/commercial/apple/">Apple</a></li><li><a href="/case-studies/commercial/att/">AT&amp;T</a></li><li><a href="/case-studies/commercial/carefirst-bluecross-blueshield/">CareFirst BlueCross BlueShield</a></li><li><a href="/case-studies/commercial/chevron/">Chevron</a></li><li><a href="/case-studies/commercial/citibank/">Citibank</a></li><li><a href="/case-studies/commercial/cloud-federations/">Cloud Federations</a></li><li><a href="/case-studies/commercial/cvs/">CVS</a></li><li><a href="/case-studies/commercial/floridablue/">Florida Blue</a></li><li><a href="/case-studies/commercial/geico/">GEICO</a></li><li><a href="/case-studies/commercial/gilead/">Gilead</a></li><li><a href="/case-studies/commercial/heart-media/">Hearst Media</a></li><li><a href="/case-studies/commercial/keya-accounting/">Keya Accounting</a></li><li><a href="/case-studies/commercial/lululemon/">Lululemon</a></li><li><a href="/case-studies/commercial/marriott-international/">Marriott International</a></li><li><a href="/case-studies/commercial/master-card/">Mastercard</a></li><li><a href="/case-studies/commercial/meta/">Meta</a></li><li><a href="/case-studies/commercial/pseg/">PSEG</a></li><li><a href="/case-studies/commercial/tbc-corporation/">TBC Corporation</a></li><li><a href="/case-studies/commercial/valero-energy/">Valero Energy</a></li><li><a href="/case-studies/commercial/vanguard/">Vanguard</a></li><li><a href="/case-studies/commercial/verizon/">Verizon</a></li><li><a href="/case-studies/commercial/wells-fargo/">Wells Fargo</a></li><li><a href="/case-studies/commercial/zoll/">ZOLL</a></li></ul></details></details><details><summary>Live</summary><ul><li><a href="/live/">Overview</a></li><li><a href="/live/intelliarctic/">IntelliArctic</a></li><li><a href="/live/intellitax/">IntelliTax</a></li><li><a href="/live/intellidocs/">IntelliDocs</a></li><li><a href="/live/intelliextract/">IntelliExtract</a></li><li><a href="/live/intellicosql/">IntelliCoSQL</a></li><li><a href="/live/intellisam/">IntelliSAM</a></li><li><a href="/live/intellihire/">IntelliHire</a></li><li><a href="/live/intelllforce/">IntelliForce</a></li><li><a href="/live/intelliguard/">IntelliGuard</a></li><li><a href="/live/intelliinsure/">IntelliInsure</a></li><li><a href="/live/intelliscc/">IntelliSCC</a></li><li><a href="/live/intellibooks/">IntelliBooks</a></li><li><a href="/live/intellierp/">IntelliERP</a></li><li><a href="/live/intellicommerce/">IntelliCommerce</a></li><li><a href="/live/intellinourish/">IntelliNourish</a></li><li><a href="/live/intelliems/">IntellEMS</a></li><li><a href="/live/intelliestate/">IntelliEstate</a></li><li><a href="/live/intellibuild/">IntelliBuild</a></li><li><a href="/live/rescueme/">RescueMe</a></li><li><a href="/live/intellicorptaxanalyzer/">IntelliCorpTaxAnalyzer</a></li></ul></details><details><summary>Insights</summary><ul><li><a href="/white-papers/">Overview</a></li><li><a href="/white-papers/ai-powered-up/">AI Powered Up</a></li><li><a href="/white-papers/blogs/">Blogs</a></li><li><a href="/white-papers/highlights/">Highlights</a></li></ul></details><a class="solo" href="/jobs/">Jobs</a><details><summary>Contact Us</summary><ul><li><a href="/contact-us/">Contact form</a></li><li><a href="/contact-us/upcoming-seminars/">Upcoming Seminars</a></li><li><a href="/contact-us/outsourcing/">Outsourcing</a></li></ul></details></nav></header></template></is-header>
-<div id="content"></div>
+<link rel="stylesheet" href="/assets/type.css?v=1.1.0"><link rel="stylesheet" href="/assets/site.css?v=1.1.0"><style>section.hero>div.wrap>div.hero-grid>div>div.stack-cap{color:#818e99!important}section#shift.tight>div.wrap>div.shift-grid>div.shift-card>div.label,section#control>div.wrap>div.control-grid>div.control-card>div.num,section#engage.delivery>div.wrap>div.commercial-grid>div.commercial-card>span.num{color:#976720!important}section#architecture.architecture>div.wrap>div.eyebrow{color:#5f99c1!important}section.strategy>div.wrap.strategy-inner>div>div.eyebrow,section#contact.cta>div.wrap.cta-inner>div>div.eyebrow{color:#508fbc!important}section#shift.tight>div.wrap>div.shift-grid>div.shift-card.dark>div.label{color:#b97e27!important}</style><script src="/assets/config.js?v=1.1.0" defer></script><script src="/assets/site.js?v=1.1.0" defer></script></head>
+<body><is-header><template shadowrootmode="open"><style>:host{all:initial;display:block;font-family:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:15px;line-height:1.5;color:#dfe8ee;-webkit-font-smoothing:antialiased}*{box-sizing:border-box}a{color:inherit;text-decoration:none}ul{list-style:none;margin:0;padding:0}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}:focus-visible{outline:2px solid #5cc8d2;outline-offset:2px;border-radius:4px}.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;color:#14222c;padding:8px 14px;z-index:9}.bar{background:#14222c;border-bottom:1px solid #26394680}.in{max-width:1320px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;gap:12px}.logo{display:block;flex:none}.logo img{display:block;height:40px;width:auto}nav.main{margin-left:auto;height:100%}.menu{display:flex;height:100%;align-items:center;gap:2px}.menu>li{height:100%;display:flex;align-items:center}.menu>li>a{display:flex;align-items:center;height:100%;padding:0 12px;font-weight:550;font-size:14.5px;white-space:nowrap;border-bottom:3px solid transparent;border-top:3px solid transparent}.menu>li:hover>a,.menu>li.open>a{color:#fff;background:#1c2e3a}.menu>li>a[aria-current]{border-bottom-color:#5cc8d2;color:#fff}.tg{width:24px;height:36px;margin-left:-12px;display:grid;place-items:center;opacity:.7}.tg:hover{opacity:1}.tg svg{width:10px}.cta{background:#5cc8d2;color:#0d1b24!important;height:auto!important;padding:9px 16px!important;border-radius:7px;border:0!important;margin-left:8px}.menu>li:hover>a.cta{background:#7bd6de}.ic{width:40px;height:40px;display:grid;place-items:center;border-radius:7px}.ic:hover{background:#1c2e3a}.ic svg{width:19px}.panel{position:absolute;top:68px;left:0;right:0;background:#182834;border-bottom:1px solid #2b4050;box-shadow:0 22px 40px #0006;visibility:hidden;opacity:0;transition:opacity .14s;z-index:5;max-height:calc(100vh - 68px);overflow:auto}.wrap{position:relative}.menu>li:hover .panel,.menu>li.open .panel{visibility:visible;opacity:1}.pin{max-width:1320px;margin:0 auto;padding:26px 24px 30px;display:grid;grid-template-columns:210px 1fr;gap:34px}.pin h2{font-size:21px;line-height:1.25;margin:0 0 8px;color:#fff;font-weight:650;letter-spacing:-.01em}.all{color:#7bd6de;font-weight:600;font-size:14px}.all:hover{text-decoration:underline}.cols{columns:4;column-gap:22px}.cols.few{columns:2;max-width:560px}.cols li{break-inside:avoid}.cols a{display:block;padding:7px 10px;margin-left:-10px;border-radius:6px;font-size:14.5px;color:#cfdbe3}.cols a:hover{background:#243845;color:#fff}.cols a[aria-current]{color:#7bd6de}.grp{display:grid;grid-template-columns:1fr 2.6fr;gap:34px}.grp h3{margin:0 0 8px;font-size:14px;color:#fff}.grp h3 a:hover{text-decoration:underline}.grp>div:first-child .cols{columns:1}.grp .cols{columns:3}.burger,.drawer{display:none}.drawer{position:absolute;left:0;right:0;top:68px;background:#14222c;max-height:calc(100dvh - 68px);overflow:auto;padding:8px 20px 28px;border-top:1px solid #26394a;box-shadow:0 22px 40px #0006;z-index:6}.drawer details{border-bottom:1px solid #26394a}.drawer summary,.drawer .solo{display:block;padding:14px 4px;font-size:17px;font-weight:600;cursor:pointer;list-style:none}.drawer .solo{border-bottom:1px solid #26394a}.drawer summary::-webkit-details-marker{display:none}.drawer summary:after{content:"+";float:right;font-weight:400;opacity:.7}.drawer details[open]>summary:after{content:"–"}.drawer details details{margin-left:12px;border:0}.drawer details details summary{font-size:15.5px;padding:10px 4px}.drawer li a{display:block;padding:10px 12px;color:#cfdbe3}@media(max-width:1180px){nav.main{display:none}.burger{display:grid;margin-left:auto;width:44px;height:44px;place-items:center}.burger svg{width:24px}.search{margin-left:0}.wrap.dopen .drawer{display:block}.ic.search{order:3}}@media(max-width:1280px) and (min-width:1181px){.menu>li>a{padding:0 9px;font-size:14px}}@media(max-width:560px){.in{padding:0 14px}.logo img{height:34px}}.foot{background:#14222c;color:#b9c8d2;font-size:14.5px}.fin{max-width:1320px;margin:0 auto;padding:52px 24px 30px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:34px}.fin img{height:44px;display:block;margin-bottom:16px}.fin h2{margin:0 0 12px;color:#fff;font-size:15px;font-weight:650}.fin li a{display:block;padding:5px 0}.fin a:hover{color:#fff;text-decoration:underline}.fin address{font-style:normal;line-height:1.7}.k{color:#8fa3b0;display:block;font-size:13px;margin-top:10px}.base{border-top:1px solid #263946}.base>div{max-width:1320px;margin:0 auto;padding:18px 24px;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;font-size:13.5px;color:#9fb1bd}.base a{margin-left:18px}.base a:hover{color:#fff}@media(max-width:1000px){.fin{grid-template-columns:1fr 1fr}}@media(max-width:560px){.fin{grid-template-columns:1fr;padding:38px 20px 24px}.base a:first-child{margin-left:0}}@media(prefers-reduced-motion:reduce){.panel{transition:none}}@media print{:host{display:none}}</style><a class="skip" href="#is-content">Skip to content</a><header class="wrap"><div class="bar"><div class="in"><a class="logo" href="/" aria-label="Intellisoft Technologies home"><img src="/assets/img/logo.webp" width="168" height="40" alt="Intellisoft Technologies"></a><nav class="main" aria-label="Main"><ul class="menu"><li><a data-top="1" href="/">Home</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Home menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Company</h2><a class="all" href="/">Home page</a></div><ul class="cols few"><li><a href="/home/about/">About</a></li><li><a href="/home/clients/">Clients</a></li><li><a href="/home/partners/">Partners</a></li><li><a href="/home/what-we-do/">What We Do</a></li><li><a href="/home/certifications/">Certifications</a></li><li><a href="/home/vendors/">Vendors</a></li></ul></div></div></li><li><a data-top="1" href="/services/">Services</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Services menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Services</h2><a class="all" href="/services/">All services</a></div><ul class="cols"><li><a href="/services/enterprise-ai-services/">Enterprise AI Services</a></li><li><a href="/services/generative-ai-llms/">Generative AI &amp; LLMs</a></li><li><a href="/services/machine-learning-ai-gpt/">Machine Learning &amp; AI GPT</a></li><li><a href="/services/aiaas/">AI as a Service</a></li><li><a href="/services/ai-data-center/">AI Data Center</a></li><li><a href="/services/geo-services/">Geo Services</a></li><li><a href="/services/federal-services/">Federal Services</a></li><li><a href="/services/cloud-professional-services/">Cloud Professional Services</a></li><li><a href="/services/cloud-data-services/">Cloud Data Services</a></li><li><a href="/services/data-analytics/">Data Analytics</a></li><li><a href="/services/consumer-data-analytic-system/">Consumer Data Analytic System</a></li><li><a href="/services/cybersecurity-services/">Cybersecurity Services</a></li><li><a href="/services/application-development-services/">Application Development</a></li><li><a href="/services/digital-transformation-e-commerce/">Digital Transformation &amp; E-Commerce</a></li><li><a href="/services/project-and-program-management/">Project &amp; Program Management</a></li></ul></div></div></li><li><a data-top="1" href="/products/">Products</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Products menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Products</h2><a class="all" href="/products/">All products</a></div><ul class="cols"><li><a href="/products/intellisoft-arctic/">Intellisoft Arctic</a></li><li><a href="/products/intelligaurd/">IntelliGuard</a></li><li><a href="/products/intelliextract/">IntelliExtract</a></li><li><a href="/products/intellidocs/">IntelliDocs</a></li><li><a href="/products/intellicosql/">IntelliCoSQL</a></li><li><a href="/products/intellierp/">IntelliERP</a></li><li><a href="/products/intellibooks/">IntelliBooks</a></li><li><a href="/products/intellitax/">IntelliTax</a></li><li><a href="/products/intelliinsure/">IntelliInsure</a></li><li><a href="/products/intelliscc/">IntelliSCC</a></li><li><a href="/products/intellicommerce/">IntelliCommerce</a></li><li><a href="/products/intellirebate/">IntelliRebate</a></li><li><a href="/products/intelllidelivery-app/">IntelliDelivery</a></li><li><a href="/products/intellihire/">IntelliHire</a></li><li><a href="/products/intelliems/">IntellEMS</a></li><li><a href="/products/intelliestate/">IntelliEstate</a></li><li><a href="/products/intellibuild/">IntelliBuild</a></li><li><a href="/products/intellicmms/">IntelliCMMS</a></li><li><a href="/products/intelligeoai/">IntelliGeoAI</a></li><li><a href="/products/intellihydro/">IntelliHydro</a></li><li><a href="/products/intellinourish/">IntelliNourish</a></li><li><a href="/products/rescueme/">RescueMe</a></li></ul></div></div></li><li><a data-top="1" href="/case-studies/">Case Studies</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Case Studies menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Case Studies</h2><a class="all" href="/case-studies/">All case studies</a></div><div class="grp"><div><h3><a href="/case-studies/federal/">Federal</a></h3><ul class="cols"><li><a href="/case-studies/federal/irs-modernized-electronic-filing-support/">IRS — Modernized Electronic Filing</a></li><li><a href="/case-studies/federal/irs-nonfiler-identification-process-modernization/">IRS — Nonfiler Identification</a></li><li><a href="/case-studies/federal/irs-middleware-operational-and-maintainence-support/">IRS — Middleware Operations &amp; Maintenance</a></li><li><a href="/case-studies/federal/uscis-transformation-service/">USCIS — Transformation Service</a></li><li><a href="/case-studies/federal/census-bureau-elastic-search/">Census Bureau — Elastic Search</a></li><li><a href="/case-studies/federal/cms-securing-snowflake-data-lake/">CMS — Securing Snowflake Data Lake</a></li><li><a href="/case-studies/federal/cms-affordable-care-act/">CMS — Affordable Care Act</a></li><li><a href="/case-studies/federal/twcc-workflow-management/">TWCC — Workflow Management</a></li></ul></div><div><h3><a href="/case-studies/commercial/">Commercial</a></h3><ul class="cols"><li><a href="/case-studies/commercial/american-express/">American Express</a></li><li><a href="/case-studies/commercial/amgen/">Amgen</a></li><li><a href="/case-studies/commercial/apple/">Apple</a></li><li><a href="/case-studies/commercial/att/">AT&amp;T</a></li><li><a href="/case-studies/commercial/carefirst-bluecross-blueshield/">CareFirst BlueCross BlueShield</a></li><li><a href="/case-studies/commercial/chevron/">Chevron</a></li><li><a href="/case-studies/commercial/citibank/">Citibank</a></li><li><a href="/case-studies/commercial/cloud-federations/">Cloud Federations</a></li><li><a href="/case-studies/commercial/cvs/">CVS</a></li><li><a href="/case-studies/commercial/floridablue/">Florida Blue</a></li><li><a href="/case-studies/commercial/geico/">GEICO</a></li><li><a href="/case-studies/commercial/gilead/">Gilead</a></li><li><a href="/case-studies/commercial/heart-media/">Hearst Media</a></li><li><a href="/case-studies/commercial/keya-accounting/">Keya Accounting</a></li><li><a href="/case-studies/commercial/lululemon/">Lululemon</a></li><li><a href="/case-studies/commercial/marriott-international/">Marriott International</a></li><li><a href="/case-studies/commercial/master-card/">Mastercard</a></li><li><a href="/case-studies/commercial/meta/">Meta</a></li><li><a href="/case-studies/commercial/pseg/">PSEG</a></li><li><a href="/case-studies/commercial/tbc-corporation/">TBC Corporation</a></li><li><a href="/case-studies/commercial/valero-energy/">Valero Energy</a></li><li><a href="/case-studies/commercial/vanguard/">Vanguard</a></li><li><a href="/case-studies/commercial/verizon/">Verizon</a></li><li><a href="/case-studies/commercial/wells-fargo/">Wells Fargo</a></li><li><a href="/case-studies/commercial/zoll/">ZOLL</a></li></ul></div></div></div></div></li><li><a data-top="1" href="/live/">Live</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Live menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Live products</h2><a class="all" href="/live/">All live products</a></div><ul class="cols"><li><a href="https://arctic.intellisoft-tech.com/" target="_blank" rel="noopener">IntelliArctic</a></li><li><a href="https://tax.intellisoft-tech.com/" target="_blank" rel="noopener">IntelliTax</a></li><li><a href="https://docs.intellisoft-tech.com/" target="_blank" rel="noopener">IntelliDocs</a></li><li><a href="https://extract.intellisoft-tech.com/" target="_blank" rel="noopener">IntelliExtract</a></li><li><a href="https://cosql.intellisoft-tech.com/" target="_blank" rel="noopener">IntelliCoSQL</a></li><li><a href="https://sam.intellisoft-tech.com/" target="_blank" rel="noopener">IntelliSAM</a></li><li><a href="https://jobs.intellisoft-tech.com/" target="_blank" rel="noopener">IntelliHire</a></li><li><a href="https://employee.intellisoft-tech.com/" target="_blank" rel="noopener">IntelliForce</a></li><li><a href="https://guard.intellisoft-tech.com/" target="_blank" rel="noopener">IntelliGuard</a></li><li><a href="https://insure.intellisoft-tech.com/" target="_blank" rel="noopener">IntelliInsure</a></li><li><a href="https://cc.intellisoft-tech.com/" target="_blank" rel="noopener">IntelliSCC</a></li><li><a href="https://books.intellisoft-tech.com/" target="_blank" rel="noopener">IntelliBooks</a></li><li><a href="https://erp.intellisoft-tech.com/" target="_blank" rel="noopener">IntelliERP</a></li><li><a href="https://shop.intellisoft-tech.com/" target="_blank" rel="noopener">IntelliCommerce</a></li><li><a href="https://nourish.intellisoft-tech.com/" target="_blank" rel="noopener">IntelliNourish</a></li><li><a href="https://ems.intellisoft-tech.com/" target="_blank" rel="noopener">IntellEMS</a></li><li><a href="https://estate.intellisoft-tech.com/" target="_blank" rel="noopener">IntelliEstate</a></li><li><a href="https://build.intellisoft-tech.com/" target="_blank" rel="noopener">IntelliBuild</a></li><li><a href="https://rescue.intellisoft-tech.com/" target="_blank" rel="noopener">RescueMe</a></li><li><a href="/live/intellicorptaxanalyzer/">IntelliCorpTaxAnalyzer</a></li></ul></div></div></li><li><a data-top="1" href="/white-papers/">Insights</a><button class="tg" type="button" aria-expanded="false" aria-label="Show Insights menu"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="panel"><div class="pin"><div><h2>Insights</h2><a class="all" href="/white-papers/">White papers</a></div><ul class="cols few"><li><a href="/white-papers/ai-powered-up/">AI Powered Up</a></li><li><a href="/white-papers/blogs/">Blogs</a></li><li><a href="/white-papers/highlights/">Highlights</a></li></ul></div></div></li><li><a data-top="1" href="/jobs/">Jobs</a></li><li><a data-top="1" href="/contact-us/" class="cta">Contact Us</a><div class="panel"><div class="pin"><div><h2>Contact Us</h2><a class="all" href="/contact-us/">Contact form</a></div><ul class="cols few"><li><a href="/contact-us/upcoming-seminars/">Upcoming Seminars</a></li><li><a href="/contact-us/outsourcing/">Outsourcing</a></li></ul></div></div></li></ul></nav><a class="ic search" href="/search/" aria-label="Search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="5.8"/><path d="M13 13l5 5"/></svg></a><button class="burger" type="button" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div><nav class="drawer" aria-label="Mobile"><details><summary>Home</summary><ul><li><a href="/">Home page</a></li><li><a href="/home/about/">About</a></li><li><a href="/home/clients/">Clients</a></li><li><a href="/home/partners/">Partners</a></li><li><a href="/home/what-we-do/">What We Do</a></li><li><a href="/home/certifications/">Certifications</a></li><li><a href="/home/vendors/">Vendors</a></li></ul></details><details><summary>Services</summary><ul><li><a href="/services/">Overview</a></li><li><a href="/services/enterprise-ai-services/">Enterprise AI Services</a></li><li><a href="/services/generative-ai-llms/">Generative AI &amp; LLMs</a></li><li><a href="/services/machine-learning-ai-gpt/">Machine Learning &amp; AI GPT</a></li><li><a href="/services/aiaas/">AI as a Service</a></li><li><a href="/services/ai-data-center/">AI Data Center</a></li><li><a href="/services/geo-services/">Geo Services</a></li><li><a href="/services/federal-services/">Federal Services</a></li><li><a href="/services/cloud-professional-services/">Cloud Professional Services</a></li><li><a href="/services/cloud-data-services/">Cloud Data Services</a></li><li><a href="/services/data-analytics/">Data Analytics</a></li><li><a href="/services/consumer-data-analytic-system/">Consumer Data Analytic System</a></li><li><a href="/services/cybersecurity-services/">Cybersecurity Services</a></li><li><a href="/services/application-development-services/">Application Development</a></li><li><a href="/services/digital-transformation-e-commerce/">Digital Transformation &amp; E-Commerce</a></li><li><a href="/services/project-and-program-management/">Project &amp; Program Management</a></li></ul></details><details><summary>Products</summary><ul><li><a href="/products/">Overview</a></li><li><a href="/products/intellisoft-arctic/">Intellisoft Arctic</a></li><li><a href="/products/intelligaurd/">IntelliGuard</a></li><li><a href="/products/intelliextract/">IntelliExtract</a></li><li><a href="/products/intellidocs/">IntelliDocs</a></li><li><a href="/products/intellicosql/">IntelliCoSQL</a></li><li><a href="/products/intellierp/">IntelliERP</a></li><li><a href="/products/intellibooks/">IntelliBooks</a></li><li><a href="/products/intellitax/">IntelliTax</a></li><li><a href="/products/intelliinsure/">IntelliInsure</a></li><li><a href="/products/intelliscc/">IntelliSCC</a></li><li><a href="/products/intellicommerce/">IntelliCommerce</a></li><li><a href="/products/intellirebate/">IntelliRebate</a></li><li><a href="/products/intelllidelivery-app/">IntelliDelivery</a></li><li><a href="/products/intellihire/">IntelliHire</a></li><li><a href="/products/intelliems/">IntellEMS</a></li><li><a href="/products/intelliestate/">IntelliEstate</a></li><li><a href="/products/intellibuild/">IntelliBuild</a></li><li><a href="/products/intellicmms/">IntelliCMMS</a></li><li><a href="/products/intelligeoai/">IntelliGeoAI</a></li><li><a href="/products/intellihydro/">IntelliHydro</a></li><li><a href="/products/intellinourish/">IntelliNourish</a></li><li><a href="/products/rescueme/">RescueMe</a></li></ul></details><details><summary>Case Studies</summary><ul><li><a href="/case-studies/">All case studies</a></li></ul><details><summary>Federal</summary><ul><li><a href="/case-studies/federal/">Overview</a></li><li><a href="/case-studies/federal/irs-modernized-electronic-filing-support/">IRS — Modernized Electronic Filing</a></li><li><a href="/case-studies/federal/irs-nonfiler-identification-process-modernization/">IRS — Nonfiler Identification</a></li><li><a href="/case-studies/federal/irs-middleware-operational-and-maintainence-support/">IRS — Middleware Operations &amp; Maintenance</a></li><li><a href="/case-studies/federal/uscis-transformation-service/">USCIS — Transformation Service</a></li><li><a href="/case-studies/federal/census-bureau-elastic-search/">Census Bureau — Elastic Search</a></li><li><a href="/case-studies/federal/cms-securing-snowflake-data-lake/">CMS — Securing Snowflake Data Lake</a></li><li><a href="/case-studies/federal/cms-affordable-care-act/">CMS — Affordable Care Act</a></li><li><a href="/case-studies/federal/twcc-workflow-management/">TWCC — Workflow Management</a></li></ul></details><details><summary>Commercial</summary><ul><li><a href="/case-studies/commercial/">Overview</a></li><li><a href="/case-studies/commercial/american-express/">American Express</a></li><li><a href="/case-studies/commercial/amgen/">Amgen</a></li><li><a href="/case-studies/commercial/apple/">Apple</a></li><li><a href="/case-studies/commercial/att/">AT&amp;T</a></li><li><a href="/case-studies/commercial/carefirst-bluecross-blueshield/">CareFirst BlueCross BlueShield</a></li><li><a href="/case-studies/commercial/chevron/">Chevron</a></li><li><a href="/case-studies/commercial/citibank/">Citibank</a></li><li><a href="/case-studies/commercial/cloud-federations/">Cloud Federations</a></li><li><a href="/case-studies/commercial/cvs/">CVS</a></li><li><a href="/case-studies/commercial/floridablue/">Florida Blue</a></li><li><a href="/case-studies/commercial/geico/">GEICO</a></li><li><a href="/case-studies/commercial/gilead/">Gilead</a></li><li><a href="/case-studies/commercial/heart-media/">Hearst Media</a></li><li><a href="/case-studies/commercial/keya-accounting/">Keya Accounting</a></li><li><a href="/case-studies/commercial/lululemon/">Lululemon</a></li><li><a href="/case-studies/commercial/marriott-international/">Marriott International</a></li><li><a href="/case-studies/commercial/master-card/">Mastercard</a></li><li><a href="/case-studies/commercial/meta/">Meta</a></li><li><a href="/case-studies/commercial/pseg/">PSEG</a></li><li><a href="/case-studies/commercial/tbc-corporation/">TBC Corporation</a></li><li><a href="/case-studies/commercial/valero-energy/">Valero Energy</a></li><li><a href="/case-studies/commercial/vanguard/">Vanguard</a></li><li><a href="/case-studies/commercial/verizon/">Verizon</a></li><li><a href="/case-studies/commercial/wells-fargo/">Wells Fargo</a></li><li><a href="/case-studies/commercial/zoll/">ZOLL</a></li></ul></details></details><details><summary>Live</summary><ul><li><a href="/live/">Overview</a></li><li><a href="https://arctic.intellisoft-tech.com/" target="_blank" rel="noopener">IntelliArctic</a></li><li><a href="https://tax.intellisoft-tech.com/" target="_blank" rel="noopener">IntelliTax</a></li><li><a href="https://docs.intellisoft-tech.com/" target="_blank" rel="noopener">IntelliDocs</a></li><li><a href="https://extract.intellisoft-tech.com/" target="_blank" rel="noopener">IntelliExtract</a></li><li><a href="https://cosql.intellisoft-tech.com/" target="_blank" rel="noopener">IntelliCoSQL</a></li><li><a href="https://sam.intellisoft-tech.com/" target="_blank" rel="noopener">IntelliSAM</a></li><li><a href="https://jobs.intellisoft-tech.com/" target="_blank" rel="noopener">IntelliHire</a></li><li><a href="https://employee.intellisoft-tech.com/" target="_blank" rel="noopener">IntelliForce</a></li><li><a href="https://guard.intellisoft-tech.com/" target="_blank" rel="noopener">IntelliGuard</a></li><li><a href="https://insure.intellisoft-tech.com/" target="_blank" rel="noopener">IntelliInsure</a></li><li><a href="https://cc.intellisoft-tech.com/" target="_blank" rel="noopener">IntelliSCC</a></li><li><a href="https://books.intellisoft-tech.com/" target="_blank" rel="noopener">IntelliBooks</a></li><li><a href="https://erp.intellisoft-tech.com/" target="_blank" rel="noopener">IntelliERP</a></li><li><a href="https://shop.intellisoft-tech.com/" target="_blank" rel="noopener">IntelliCommerce</a></li><li><a href="https://nourish.intellisoft-tech.com/" target="_blank" rel="noopener">IntelliNourish</a></li><li><a href="https://ems.intellisoft-tech.com/" target="_blank" rel="noopener">IntellEMS</a></li><li><a href="https://estate.intellisoft-tech.com/" target="_blank" rel="noopener">IntelliEstate</a></li><li><a href="https://build.intellisoft-tech.com/" target="_blank" rel="noopener">IntelliBuild</a></li><li><a href="https://rescue.intellisoft-tech.com/" target="_blank" rel="noopener">RescueMe</a></li><li><a href="/live/intellicorptaxanalyzer/">IntelliCorpTaxAnalyzer</a></li></ul></details><details><summary>Insights</summary><ul><li><a href="/white-papers/">Overview</a></li><li><a href="/white-papers/ai-powered-up/">AI Powered Up</a></li><li><a href="/white-papers/blogs/">Blogs</a></li><li><a href="/white-papers/highlights/">Highlights</a></li></ul></details><a class="solo" href="/jobs/">Jobs</a><details><summary>Contact Us</summary><ul><li><a href="/contact-us/">Contact form</a></li><li><a href="/contact-us/upcoming-seminars/">Upcoming Seminars</a></li><li><a href="/contact-us/outsourcing/">Outsourcing</a></li></ul></details></nav></header></template></is-header>
+<div id="is-content"></div>
 <!-- NAV -->
 <header class="nav">
   <div class="nav-inner">
@@ -901,7 +899,7 @@
     <div class="hero-grid">
       <div>
         <div class="eyebrow">Enterprise ML · Generative AI · Agentic AI</div>
-        <h1>AI that earns a place<br>in your <em>operating model</em>.</h1>
+        <h1 class="t1">AI that earns a place<br>in your <em>operating model</em>.</h1>
         <p class="lede">Intellisoft designs and builds production Machine Learning, Generative AI, and Agentic systems that connect to real enterprise data, applications, and controls — not isolated demos that never leave the lab.</p>
         <div class="actions">
           <a href="/contact-us/" referrerpolicy="no-referrer-when-downgrade" class="btn btn-primary">Talk to Intellisoft</a>
@@ -950,12 +948,12 @@
 <section class="tight" id="shift">
   <div class="wrap">
     <div class="eyebrow">The real enterprise AI problem</div>
-    <h2>Most AI initiatives stall between pilot and production.</h2>
+    <h2 class="t2">Most AI initiatives stall between pilot and production.</h2>
     <p class="lede">The models work. The demos impress. Then security, data access, integration, cost, and accountability stop the project. Intellisoft is built for the gap between “it works in a notebook” and “it runs in the business.”</p>
     <div class="shift-grid">
       <div class="shift-card">
         <div class="label">Where projects stall</div>
-        <h3>Pilot theater</h3>
+        <h3 class="t3">Pilot theater</h3>
         <p>Impressive prototypes that never clear enterprise constraints.</p>
         <ul>
           <li>No path to approved data or systems of record</li>
@@ -966,7 +964,7 @@
       </div>
       <div class="shift-card dark">
         <div class="label">What production requires</div>
-        <h3>Operating capability</h3>
+        <h3 class="t3">Operating capability</h3>
         <p>AI that survives real workloads, real users, and real scrutiny.</p>
         <ul>
           <li>Grounded retrieval with access controls</li>
@@ -983,14 +981,14 @@
 <section id="evolution">
   <div class="wrap">
     <div class="eyebrow">How enterprise AI has evolved</div>
-    <h2>From prediction to controlled action.</h2>
+    <h2 class="t2">From prediction to controlled action.</h2>
     <p class="lede">Machine learning predicts. Generative AI synthesizes. Enterprise RAG grounds answers in authorized knowledge. Agentic systems plan and execute. The value is in combining them under governance — not treating each as a separate initiative.</p>
     <div class="evo-row">
-      <div class="evo-item on"><div class="evo-dot"></div><h3>Machine Learning</h3><p>Forecasts, scores risk, detects anomalies, optimizes operations at scale.</p></div>
-      <div class="evo-item on"><div class="evo-dot"></div><h3>Generative AI</h3><p>Summarizes, drafts, reasons, and explains across documents and conversations.</p></div>
-      <div class="evo-item on"><div class="evo-dot"></div><h3>Enterprise RAG</h3><p>Connects models to approved organizational knowledge with attribution.</p></div>
-      <div class="evo-item on"><div class="evo-dot"></div><h3>Agentic AI</h3><p>Plans multi-step work, selects tools, and executes under policy.</p></div>
-      <div class="evo-item on"><div class="evo-dot"></div><h3>Human + AI</h3><p>Keeps people accountable at critical decision points.</p></div>
+      <div class="evo-item on"><div class="evo-dot"></div><h3 class="t3">Machine Learning</h3><p>Forecasts, scores risk, detects anomalies, optimizes operations at scale.</p></div>
+      <div class="evo-item on"><div class="evo-dot"></div><h3 class="t3">Generative AI</h3><p>Summarizes, drafts, reasons, and explains across documents and conversations.</p></div>
+      <div class="evo-item on"><div class="evo-dot"></div><h3 class="t3">Enterprise RAG</h3><p>Connects models to approved organizational knowledge with attribution.</p></div>
+      <div class="evo-item on"><div class="evo-dot"></div><h3 class="t3">Agentic AI</h3><p>Plans multi-step work, selects tools, and executes under policy.</p></div>
+      <div class="evo-item on"><div class="evo-dot"></div><h3 class="t3">Human + AI</h3><p>Keeps people accountable at critical decision points.</p></div>
     </div>
   </div>
 </section>
@@ -999,7 +997,7 @@
 <section class="tight" id="outcomes">
   <div class="wrap">
     <div class="eyebrow">What enterprise AI is for</div>
-    <h2>Turn capability into measurable business action.</h2>
+    <h2 class="t2">Turn capability into measurable business action.</h2>
     <p class="lede">We connect AI to the outcomes leadership actually tracks — faster decisions, cleaner operations, controlled automation, and knowledge that stays inside the organization.</p>
     <div class="why-grid" style="margin-top:40px;">
       <div class="why-cell"><h4>KNOW</h4><p>Search, retrieve, and reason across authorized enterprise knowledge with source attribution.</p></div>
@@ -1018,7 +1016,7 @@
   <div class="cap-block wrap">
     <div>
       <div class="cap-tag">01 — GENERATIVE AI &amp; FOUNDATION MODELS</div>
-      <h2>Build on the model that fits the workload — not the one in the headlines.</h2>
+      <h2 class="t2">Build on the model that fits the workload — not the one in the headlines.</h2>
       <p class="lede">We design GenAI applications around accuracy, latency, security, deployment constraints, and cost. Commercial, open-source, and domain models are selected for fit, not lock-in.</p>
     </div>
     <div>
@@ -1036,7 +1034,7 @@
     <div class="cap-block">
       <div>
         <div class="cap-tag">02 — AGENTIC AI &amp; CONTROLLED AUTOMATION</div>
-        <h2>From answering questions to completing work — under policy.</h2>
+        <h2 class="t2">From answering questions to completing work — under policy.</h2>
         <p class="lede">Agents understand an objective, plan steps, call tools, and execute. We design the control plane around them: identity, least privilege, approval gates, memory boundaries, and full audit trails.</p>
         <div class="flow-line" style="margin-top:28px; border-top:none; padding-top:0;">
           <span class="seg"><b>Understand</b></span><span class="arrow">→</span>
@@ -1067,7 +1065,7 @@
   <div class="cap-block wrap">
     <div>
       <div class="cap-tag">03 — ENTERPRISE RAG &amp; KNOWLEDGE SYSTEMS</div>
-      <h2>Ground every answer in what your organization is allowed to know.</h2>
+      <h2 class="t2">Ground every answer in what your organization is allowed to know.</h2>
       <p class="lede">Generic models do not know your policies, contracts, transactions, or institutional knowledge. We build retrieval architectures that respect access control, attribution, and evaluation — so answers are useful and defensible.</p>
     </div>
     <div>
@@ -1084,7 +1082,7 @@
   <div class="cap-block wrap" style="grid-template-columns:1fr;">
     <div>
       <div class="cap-tag">04 — MACHINE LEARNING &amp; PREDICTIVE AI</div>
-      <h2>Where classical ML is still the right tool — and often the better one.</h2>
+      <h2 class="t2">Where classical ML is still the right tool — and often the better one.</h2>
       <p class="lede" style="margin-bottom:28px;">Not every problem needs a large language model. We continue to deliver forecasting, classification, anomaly detection, and computer vision systems that run reliably at enterprise scale.</p>
       <div class="subgrid">
         <div class="subcard">
@@ -1135,7 +1133,7 @@
     <div class="cap-block" style="border-bottom:none;">
       <div>
         <div class="cap-tag">05 — DOCUMENT INTELLIGENCE</div>
-        <h2>Turn unstructured documents into structured, actionable systems input.</h2>
+        <h2 class="t2">Turn unstructured documents into structured, actionable systems input.</h2>
         <p class="lede">OCR, ML, NLP, vision, and LLMs combined with validation workflows — so forms, invoices, contracts, claims, and records become data that downstream systems can trust.</p>
       </div>
       <div>
@@ -1154,7 +1152,7 @@
 <section class="architecture" id="architecture">
   <div class="wrap">
     <div class="eyebrow">Enterprise AI architecture</div>
-    <h2>Production AI is a system — not a model API call.</h2>
+    <h2 class="t2">Production AI is a system — not a model API call.</h2>
     <p class="lede" style="color:rgba(255,255,255,0.62);">Experience, control, intelligence, knowledge, data, integration, and trust must work as one architecture. We design from the interface people use down to the controls that keep AI accountable.</p>
 
     <div class="arch-grid">
@@ -1197,22 +1195,22 @@
 <section id="control">
   <div class="wrap">
     <div class="eyebrow">Agent control plane</div>
-    <h2>Agents without control are a liability. Agents with control become infrastructure.</h2>
+    <h2 class="t2">Agents without control are a liability. Agents with control become infrastructure.</h2>
     <p class="lede">We treat agents as production systems: identity, permissions, tool boundaries, evaluation, and human escalation are first-class design decisions — not add-ons after the pilot.</p>
     <div class="control-grid">
       <div class="control-card">
         <div class="num">01 · IDENTITY</div>
-        <h3>Who is acting</h3>
+        <h3 class="t3">Who is acting</h3>
         <p>Every agent runs under a defined identity with least-privilege access to tools, data, and systems of record.</p>
       </div>
       <div class="control-card">
         <div class="num">02 · POLICY</div>
-        <h3>What is allowed</h3>
+        <h3 class="t3">What is allowed</h3>
         <p>Guardrails, approval gates, and policy checks determine when an agent can proceed, pause, or escalate.</p>
       </div>
       <div class="control-card">
         <div class="num">03 · EVIDENCE</div>
-        <h3>What happened</h3>
+        <h3 class="t3">What happened</h3>
         <p>Full traces of plans, tool calls, retrievals, and decisions support audit, debugging, and continuous improvement.</p>
       </div>
     </div>
@@ -1223,7 +1221,7 @@
 <section class="integrations">
   <div class="wrap">
     <div class="eyebrow">AI agents + enterprise systems</div>
-    <h2>Intelligence only matters when it connects to how work already happens.</h2>
+    <h2 class="t2">Intelligence only matters when it connects to how work already happens.</h2>
     <p class="lede">With the right permissions and controls, solutions integrate with the systems your organization already runs — so AI can retrieve, decide, and act inside real workflows.</p>
     <div class="int-grid">
       <div class="int-chip">ERP</div>
@@ -1246,7 +1244,7 @@
 <section class="pipeline-section" id="operations">
   <div class="wrap">
     <div class="eyebrow">AI/ML engineering &amp; operations</div>
-    <h2>From prototype to production is an engineering discipline.</h2>
+    <h2 class="t2">From prototype to production is an engineering discipline.</h2>
     <div class="pipe-row">
       <div class="pipe-step"><div class="dot">1</div><p>Data</p></div>
       <div class="pipe-step"><div class="dot">2</div><p>Experiment</p></div>
@@ -1259,7 +1257,7 @@
 
     <div class="pipe-two">
       <div>
-        <h3>MLOps</h3>
+        <h3 class="t3">MLOps</h3>
         <ul>
           <li>Feature pipelines and training workflows</li>
           <li>Model registries, versioning, and CI/CD</li>
@@ -1269,7 +1267,7 @@
         </ul>
       </div>
       <div>
-        <h3>LLMOps &amp; GenAIOps</h3>
+        <h3 class="t3">LLMOps &amp; GenAIOps</h3>
         <ul>
           <li>Prompt and context version management</li>
           <li>RAG, agent, and model evaluation suites</li>
@@ -1286,10 +1284,10 @@
 <section id="governance">
   <div class="wrap">
     <div class="eyebrow">Responsible AI, security &amp; governance</div>
-    <h2>Trust is a design requirement — not a slide at the end.</h2>
+    <h2 class="t2">Trust is a design requirement — not a slide at the end.</h2>
     <div class="gov-grid">
       <div class="gov-card">
-        <h3>Responsible AI</h3>
+        <h3 class="t3">Responsible AI</h3>
         <ul>
           <li>Accuracy and transparency</li>
           <li>Explainability and fairness</li>
@@ -1298,7 +1296,7 @@
         </ul>
       </div>
       <div class="gov-card amber">
-        <h3>AI Security</h3>
+        <h3 class="t3">AI Security</h3>
         <ul>
           <li>Role- and attribute-based access</li>
           <li>Prompt-injection defenses</li>
@@ -1307,7 +1305,7 @@
         </ul>
       </div>
       <div class="gov-card green">
-        <h3>Human-in-the-Loop</h3>
+        <h3 class="t3">Human-in-the-Loop</h3>
         <ul>
           <li>AI recommends; people decide</li>
           <li>Review, approve, modify, or reject</li>
@@ -1324,7 +1322,7 @@
   <div class="wrap strategy-inner">
     <div>
       <div class="eyebrow">Model strategy</div>
-      <h2>The strongest model is not always the right model.</h2>
+      <h2 class="t2">The strongest model is not always the right model.</h2>
       <div class="formula">Accuracy + Performance + Security + Latency + Cost</div>
       <p class="lede" style="color:rgba(255,255,255,0.62); margin-bottom:20px;">We implement multi-model architectures with intelligent routing — sending each task to the model or service best suited for quality, risk, and economics.</p>
       <div class="model-list">
@@ -1371,7 +1369,7 @@
 <section class="integrations">
   <div class="wrap">
     <div class="eyebrow">AI engineering ecosystem</div>
-    <h2>Model-agnostic engineering across the full stack.</h2>
+    <h2 class="t2">Model-agnostic engineering across the full stack.</h2>
     <p class="lede">We design around workload requirements and enterprise standards — integrating commercial, open, and specialized technologies without making the architecture dependent on a single provider.</p>
     <div class="int-grid">
       <div class="int-chip">Frontier &amp; open models</div>
@@ -1394,7 +1392,7 @@
 <section>
   <div class="wrap">
     <div class="eyebrow">Cloud &amp; hybrid AI</div>
-    <h2>Wherever the data must live, we can build there.</h2>
+    <h2 class="t2">Wherever the data must live, we can build there.</h2>
     <div class="cloud-grid">
       <div class="cloud-card">
         <div class="eyebrow">AWS</div>
@@ -1420,7 +1418,7 @@
 <section class="industries">
   <div class="wrap">
     <div class="eyebrow">Government &amp; regulated enterprises</div>
-    <h2>Decades of experience where security and auditability are non-negotiable.</h2>
+    <h2 class="t2">Decades of experience where security and auditability are non-negotiable.</h2>
     <div class="ind-grid">
       <div class="ind-cell">Federal agencies</div>
       <div class="ind-cell">State &amp; local government</div>
@@ -1435,7 +1433,7 @@
     <div class="geo-callout">
       <div>
         <div class="eyebrow">Geospatial, scientific &amp; mineral intelligence</div>
-        <h3 style="font-size:20px; margin-bottom:10px;">AI/ML on complex scientific and geospatial datasets.</h3>
+        <h3 class="t3" style="font-size:20px; margin-bottom:10px;">AI/ML on complex scientific and geospatial datasets.</h3>
         <p style="color:var(--slate); font-size:14px; line-height:1.55;">Satellite imagery analytics, geological and geochemical integration, structural and lineament analysis, and mineral prospectivity modeling — combining evidence layers into predictive maps that prioritize expert review and field validation.</p>
       </div>
       <figure>
@@ -1449,7 +1447,7 @@
 <section class="industries" id="use-cases">
   <div class="wrap">
     <div class="eyebrow">Enterprise AI in action</div>
-    <h2>Apply AI where it improves real work.</h2>
+    <h2 class="t2">Apply AI where it improves real work.</h2>
     <p class="lede">Representative patterns that connect AI engineering to operational processes across government and regulated industries.</p>
     <div class="why-grid">
       <div class="why-cell"><h4>Federal &amp; Tax</h4><p>Intelligent document intake, case research, knowledge assistants, data extraction, compliance workflows, and analyst support.</p></div>
@@ -1467,31 +1465,31 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">From idea to operating capability</div>
-      <h2>Start at the right size. Scale when the economics work.</h2>
+      <h2 class="t2">Start at the right size. Scale when the economics work.</h2>
       <p class="lede">Engage at the stage that matches your maturity — from opportunity discovery and a focused proof of value to production implementation and ongoing AI operations.</p>
     </div>
     <div class="commercial-grid">
       <div class="commercial-card">
         <span class="num">01 · DISCOVER</span>
-        <h3>AI Opportunity &amp; Value Workshop</h3>
+        <h3 class="t3">AI Opportunity &amp; Value Workshop</h3>
         <p>Prioritize use cases against business value, data readiness, effort, security, and measurable outcomes.</p>
         <div class="deliverable">OUTPUT · Prioritized roadmap + target architecture</div>
       </div>
       <div class="commercial-card">
         <span class="num">02 · PROVE</span>
-        <h3>Proof of Value / Accelerator</h3>
+        <h3 class="t3">Proof of Value / Accelerator</h3>
         <p>Build a focused working solution on representative enterprise data with clear acceptance measures for quality, risk, and cost.</p>
         <div class="deliverable">OUTPUT · Working PoV + evaluation scorecard</div>
       </div>
       <div class="commercial-card">
         <span class="num">03 · PRODUCTIZE</span>
-        <h3>Production AI Implementation</h3>
+        <h3 class="t3">Production AI Implementation</h3>
         <p>Engineer data, RAG, agents, integrations, security, observability, and UX required for production use.</p>
         <div class="deliverable">OUTPUT · Secure production deployment</div>
       </div>
       <div class="commercial-card">
         <span class="num">04 · OPERATE</span>
-        <h3>Managed AI &amp; Optimization</h3>
+        <h3 class="t3">Managed AI &amp; Optimization</h3>
         <p>Monitor models, agents, retrieval quality, usage, cost, drift, and business KPIs while continuously improving.</p>
         <div class="deliverable">OUTPUT · Governed AI operations + optimization</div>
       </div>
@@ -1512,7 +1510,7 @@
 <section class="delivery" id="delivery" style="border-top:none; padding-top:0;">
   <div class="wrap">
     <div class="eyebrow">Delivery approach</div>
-    <h2>Eight steps from business problem to enterprise scale.</h2>
+    <h2 class="t2">Eight steps from business problem to enterprise scale.</h2>
     <div class="steps-grid">
       <div class="step-cell"><span class="num">01</span><h4>Discover</h4><p>Identify problems, available data, constraints, and measurable outcomes.</p></div>
       <div class="step-cell"><span class="num">02</span><h4>Prioritize</h4><p>Select use cases on value, feasibility, risk, and implementation effort.</p></div>
@@ -1530,7 +1528,7 @@
 <section>
   <div class="wrap">
     <div class="eyebrow">Why Intellisoft Technologies</div>
-    <h2>Enterprise experience, modern AI engineering.</h2>
+    <h2 class="t2">Enterprise experience, modern AI engineering.</h2>
     <p class="lede">AI delivers value when it understands how real enterprises operate. We combine modern AI systems with deep experience in applications, cloud, data, integration, content, cybersecurity, and modernization.</p>
     <div class="why-grid">
       <div class="why-cell"><h4>Enterprise-first architecture</h4><p>Designed around business systems and operational constraints — not isolated demos.</p></div>
@@ -1548,7 +1546,7 @@
   <div class="wrap cta-inner">
     <div>
       <div class="eyebrow">Build AI that earns its place in the enterprise</div>
-      <h2>Bring a business problem, an AI idea, or a prototype that needs a path to production. We help validate value, engineer the system, integrate it into workflows, and operate it under real controls.</h2>
+      <h2 class="t2">Bring a business problem, an AI idea, or a prototype that needs a path to production. We help validate value, engineer the system, integrate it into workflows, and operate it under real controls.</h2>
     </div>
     <div class="actions">
       <a href="/contact-us/" referrerpolicy="no-referrer-when-downgrade" class="btn btn-primary">Contact Us</a>
@@ -1556,12 +1554,7 @@
   </div>
 </section>
 
-<footer>
-  <div class="wrap foot-row">
-    <div><strong>Intellisoft Technologies</strong> · Enterprise ML, Generative AI &amp; Agentic AI</div>
-    <div><a href="/contact-us/" referrerpolicy="no-referrer-when-downgrade">Contact</a></div>
-  </div>
-</footer>
+
 
 <script>
   function scrollToSection(id){

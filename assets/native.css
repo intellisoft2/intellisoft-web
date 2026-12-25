@@ -2,7 +2,7 @@
 :root{--ink:#14222c;--mut:#50636f;--line:#d5dfe5;--acc:#0f7783;--bg:#f4f7f8;--dark:#14222c}
 *{box-sizing:border-box}body{margin:0;font:16px/1.6 Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink);background:var(--bg)}
 .w{max-width:1180px;margin:0 auto;padding:0 24px}
-.hd{background:#1a2d39;color:#fff;padding:56px 0 60px}.hd h1{font-size:clamp(32px,4.4vw,48px);line-height:1.1;letter-spacing:-.022em;margin:0 0 14px;text-wrap:balance}.hd p{margin:0;max-width:62ch;color:#c5d3dc;font-size:18px}
+.hd{background:#1a2d39;color:#fff;padding:56px 0 60px}.hd h1{font-size:clamp(36px,4.4vw,56px);line-height:1.06;letter-spacing:-.028em;font-weight:680;margin:0 0 14px;text-wrap:balance}.hd p{margin:0;max-width:62ch;color:#c5d3dc;font-size:18px}
 main a{color:var(--acc)}h2{font-size:24px;line-height:1.25;letter-spacing:-.01em;margin:0 0 14px}
 .two{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:40px;padding:44px 24px 72px;align-items:start}
 form.f{background:#fff;border:1px solid var(--line);border-radius:10px;padding:30px}
