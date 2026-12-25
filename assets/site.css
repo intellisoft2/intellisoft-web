@@ -15,3 +15,4 @@ html:has(is-header.stick){scroll-padding-top:84px}
 .is-covers a:focus-visible,.is-logos a:focus-visible{outline:3px solid #1b8c97;outline-offset:2px}
 img.is-broken{visibility:hidden}
 body{margin:0}
+html,body{overflow-x:clip!important}
