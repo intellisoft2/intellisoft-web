@@ -1,5 +1,5 @@
 /* Light-DOM rules shared by every page. Page content keeps its own styles. */
-is-header,is-footer{display:block}
+is-header,is-footer,is-sub,is-live{display:block}
 is-header{position:relative;z-index:2147483000}
 is-header.stick{position:sticky;top:0}
 html:has(is-header.stick){scroll-padding-top:84px}

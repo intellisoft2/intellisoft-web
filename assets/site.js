@@ -31,7 +31,7 @@
 
   /* ---------- header ---------- */
   function header() {
-    document.querySelectorAll('is-header,is-footer').forEach(function (h) {       // browsers without declarative shadow DOM
+    document.querySelectorAll('is-header,is-footer,is-sub,is-live').forEach(function (h) {       // browsers without declarative shadow DOM
       var t = h.querySelector('template'); if (t && !h.shadowRoot) { h.attachShadow({ mode: 'open' }).appendChild(t.content); t.remove(); }
     });
     var h = document.querySelector('is-header'); if (!h || !h.shadowRoot) return;
