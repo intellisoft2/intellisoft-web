@@ -55,3 +55,4 @@ img{display:block;max-width:100%;height:auto}a{color:var(--teal)}.w{max-width:12
 .ih-team{background:#020c2a}.ih-team img{object-position:100% 30%}
 @media(max-width:760px){.ih-team picture{margin-top:22px}}
 @media(min-width:761px) and (max-width:1240px){.ih-team .w{min-height:500px;padding-top:36px;padding-bottom:44px}}
+.ih-live{background:#020d2b}.ih-live img{object-position:100% 38%}
