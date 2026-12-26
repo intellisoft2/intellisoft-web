@@ -41,9 +41,20 @@
       var b = li.querySelector('.tg'); if (!b) return;
       b.addEventListener('click', function () { var o = !li.classList.contains('open'); shut(li); li.classList.toggle('open', o); b.setAttribute('aria-expanded', o); });
     });
-    bg.addEventListener('click', function () { var o = wrap.classList.toggle('dopen'); bg.setAttribute('aria-expanded', o); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { shut(); wrap.classList.remove('dopen'); bg.setAttribute('aria-expanded', 'false'); } });
-    document.addEventListener('click', function (e) { if (e.composedPath().indexOf(h) < 0) { shut(); wrap.classList.remove('dopen'); bg.setAttribute('aria-expanded', 'false'); } });
+    /* phone menu: one place opens and closes it, and holds the page still meanwhile */
+    var line = bg.querySelector('path'), bars = line && line.getAttribute('d'), wide = window.matchMedia ? matchMedia('(min-width:1181px)') : null;
+    function menu(o) {
+      if (o === wrap.classList.contains('dopen')) return;
+      wrap.classList.toggle('dopen', o); bg.setAttribute('aria-expanded', o); bg.setAttribute('aria-label', o ? 'Close menu' : 'Menu');
+      if (line) line.setAttribute('d', o ? 'M5 5l14 14M19 5L5 19' : bars);
+      document.documentElement.style.overflow = o ? 'hidden' : '';
+    }
+    bg.addEventListener('click', function () { menu(!wrap.classList.contains('dopen')); });
+    wrap.addEventListener('click', function (e) { if (e.target === wrap || (e.target.closest && e.target.closest('.drawer a'))) menu(false); });
+    if (wide && wide.addEventListener) wide.addEventListener('change', function (e) { if (e.matches) menu(false); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) menu(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { shut(); if (wrap.classList.contains('dopen')) { menu(false); bg.focus(); } } });
+    document.addEventListener('click', function (e) { if (e.composedPath().indexOf(h) < 0) { shut(); menu(false); } });
     var here = location.pathname.replace(/\/?$/, '/');
     r.querySelectorAll('a[href]').forEach(function (a) { var p = a.getAttribute('href'); if (p === here || (a.dataset.top && p !== '/' && here.indexOf(p) === 0) || (a.dataset.top && p === '/' && here.indexOf('/home/') === 0)) a.setAttribute('aria-current', 'page'); });
   }

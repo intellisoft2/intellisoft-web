@@ -1,0 +1,24 @@
+/* Shared finish, loaded on every page.
+   Only things a visitor can open lift under the pointer; plain text cards stay still. */
+:root{--ui-ease:cubic-bezier(.22,1,.36,1)}
+
+/* One focus ring that shows on white and on navy */
+:focus-visible{outline:3px solid #1b8c97!important;outline-offset:3px!important}
+
+.cs a,.sv a b,.product-card,.job-card,.more a,.is-logos li>*,.is-covers a,.eco-logo-item,.btn,.apply-btn,.ct .go .b{transition:transform .28s var(--ui-ease),box-shadow .28s var(--ui-ease),border-color .2s,background-color .2s,color .2s}
+.is-covers img{transition:transform .5s var(--ui-ease)}
+
+@media(hover:hover){
+  .product-card:hover{box-shadow:0 22px 50px rgba(0,0,0,.22),0 0 0 1px rgba(226,183,110,.35)}
+  .job-card:hover,.more a:hover{box-shadow:0 16px 36px rgba(7,27,46,.13)}
+  .is-logos a:hover{border-color:#1b8c97;box-shadow:0 8px 24px rgba(27,140,151,.14)}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .cs a:hover,.product-card:hover,.more a:hover,.is-covers a:hover{transform:translateY(-4px)}
+  .sv a:hover b{transform:translateX(2px)}
+  .is-logos a:hover,.btn:hover,.apply-btn:hover,.ct .go .b:hover{transform:translateY(-2px)}
+  .btn:active,.apply-btn:active,.ct .go .b:active{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .cs a,.sv a b,.product-card,.job-card,.more a,.is-logos li>*,.is-covers a,.eco-logo-item,.btn,.apply-btn,.ct .go .b,.is-covers img{transition:none}
+}
