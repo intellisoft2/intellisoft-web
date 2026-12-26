@@ -44,3 +44,11 @@ img{display:block;max-width:100%;height:auto}a{color:var(--teal)}.w{max-width:12
 @media(max-width:1100px){.pg.n4{grid-template-columns:1fr 1fr;gap:40px 28px}.lv{grid-template-columns:repeat(3,1fr)}.trust .t2+ul{grid-template-columns:repeat(4,1fr)}.sg,.talk .w,.arc .w{gap:44px}}
 @media(max-width:900px){.w{padding:0 20px}.hero .w{grid-template-columns:minmax(0,1fr);height:auto;padding:56px 0 0 20px;gap:44px}.hero .w>div:first-child{padding-right:20px}.wall{height:330px;grid-template-columns:repeat(3,220px);gap:12px}.wall div{gap:12px}.wall div:nth-child(1){margin-top:0}.wall div:nth-child(2){margin-top:-60px}.arc .w,.talk .w,.sg{grid-template-columns:1fr;padding-top:60px;padding-bottom:60px}.pg,.cs{grid-template-columns:1fr 1fr}.sv{grid-template-columns:1fr}.sec{padding:64px 0}.trust{padding:60px 0}.lv{grid-template-columns:repeat(2,minmax(0,1fr));padding:40px 20px 70px}.ih{padding:56px 0}}
 @media(max-width:560px){.pg,.pg.n4,.cs{grid-template-columns:1fr}.talk form{grid-template-columns:1fr}.cs a{min-height:0}.hero p,.ih p{font-size:18px}.lv{gap:26px 14px}}
+
+/* Products: office picture behind the top section; its left side is empty and holds the heading */
+.ih-photo{position:relative;isolation:isolate;overflow:hidden;padding:0;background:#04142f}
+.ih-photo .w{display:flex;flex-direction:column;justify-content:center;min-height:clamp(420px,39vw,720px);padding-bottom:3vw}
+.ih-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 62%;z-index:-1}
+.ih-photo h1,.ih-photo p{max-width:min(31vw,max(340px,564px - 8vw))}.ih-photo h1{font-size:clamp(34px,3.7vw,56px)}.ih-photo p{color:#d3deea}
+@media(max-width:1100px){.ih-photo p{font-size:18px;margin-top:14px}}
+@media(max-width:760px){.ih-photo .w{display:block;min-height:0;padding-top:48px;padding-bottom:0}.ih-photo h1{font-size:36px}.ih-photo h1,.ih-photo p{max-width:none}.ih-photo picture{display:block;margin-top:14px}.ih-photo img{position:static;display:block;height:auto;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 24%);mask-image:linear-gradient(180deg,transparent 0,#000 24%)}}
