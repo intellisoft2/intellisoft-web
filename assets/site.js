@@ -12,6 +12,8 @@
       .catch(function () { throw new Error('We could not reach the server. Please try again, or email info@intellisoft-tech.com.'); })
       .then(function (r) { clearTimeout(t); if (!r || !r.ok) { var e = new Error((r && r.error) || OFFLINE); e.code = r && r.code; throw e; } return r.data; });
   }
+  /* tells analytics.js that a form was saved; carries only the form's name */
+  function sent(fn) { try { window.dispatchEvent(new CustomEvent('is-sent', { detail: fn })); } catch (e) {} }
   window.IS = { api: api, app: function (n) { return dec((C.apps || {})[n]); } };
 
   /* ---------- forms inside the page content ----------
@@ -26,7 +28,7 @@
     var tell = function (ok, message) {
       window.dispatchEvent(new MessageEvent('message', { data: { type: 'intellisoft-contact-result', ok: ok, success: ok, message: message }, origin: location.origin, source: window }));
     };
-    api('contact', d).then(function (r) { tell(true, r.message); }, function (e) { tell(false, e.message); });
+    api('contact', d).then(function (r) { sent('contact'); tell(true, r.message); }, function (e) { tell(false, e.message); });
   };
 
   /* ---------- header ---------- */
@@ -107,7 +109,7 @@
       });
       if (first) { st.className = 'st bad'; st.textContent = 'Please correct the marked fields.'; first.focus(); return; }
       b.disabled = true; b.textContent = 'Sending…'; st.className = 'st'; st.textContent = '';
-      Promise.resolve().then(function () { return build(f); }).then(function (d) { d.page = location.pathname; return api(fn, d); }).then(function (r) { done(r); }, function (err) { st.className = 'st bad'; st.textContent = err.message; }).then(function () { b.disabled = false; b.textContent = label; });
+      Promise.resolve().then(function () { return build(f); }).then(function (d) { d.page = location.pathname; return api(fn, d); }).then(function (r) { sent(fn); done(r); }, function (err) { st.className = 'st bad'; st.textContent = err.message; }).then(function () { b.disabled = false; b.textContent = label; });
     });
   };
   function init() { header(); jobsPage(); if (document.querySelector('is-header') && dec(C.k)) { var KEY = 'is-pub', c = null; try { c = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) {} if (c && Date.now() - c.t < 3e5) banner(c.b); else api('banner').then(function (b) { try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), b: b })); } catch (e) {} banner(b); }, function () {}); } }
