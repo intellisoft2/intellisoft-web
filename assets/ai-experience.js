@@ -33,12 +33,12 @@
     return {score,title:stage[0],description:stage[1],priorities};
   }
   const architecture = {
-    apps:['Enterprise applications','Connect business-facing copilots, portals, APIs and existing workflows.','Assess user roles, human review, accessibility and integration contracts.','/services/application-development-services/'],
-    control:['AI control plane','Route approved requests across tools, models and retrieval services using configurable policies.','Define ownership, model selection, evaluation and escalation policies.','/products/intellisoft-arctic/'],
-    guard:['Security and governance','Apply identity, data protection, access controls, audit and monitoring across the stack.','Classify data, set trust boundaries and test redaction and authorization controls.','/products/intelligaurd/'],
-    model:['Models and agents','Use appropriate model endpoints and bounded agent tools for approved tasks.','Evaluate model quality, cost, deployment constraints and tool permissions.','/services/generative-ai-llms/'],
-    knowledge:['Knowledge and retrieval','Connect permitted enterprise sources; retrieve and cite evidence where applicable.','Plan indexing, document lifecycle, permission filtering and quality evaluation.','/products/intellicosql/'],
-    data:['Data and infrastructure','Integrate governed databases, enterprise systems and cloud or private infrastructure.','Assess network boundaries, data residency, lifecycle, backups and operations.','/services/ai-data-center/']
+    apps:['Enterprise applications','Connect business-facing copilots, portals, APIs and existing workflows.','Assess user roles, human review, accessibility and integration contracts.','/services/application-development-services/','application development'],
+    control:['AI control plane','Route approved requests across tools, models and retrieval services using configurable policies.','Define ownership, model selection, evaluation and escalation policies.','/products/intellisoft-arctic/','Intellisoft Arctic'],
+    guard:['Security and governance','Apply identity, data protection, access controls, audit and monitoring across the stack.','Classify data, set trust boundaries and test redaction and authorization controls.','/products/intelligaurd/','IntelliGuard'],
+    model:['Models and agents','Use appropriate model endpoints and bounded agent tools for approved tasks.','Evaluate model quality, cost, deployment constraints and tool permissions.','/services/generative-ai-llms/','generative AI services'],
+    knowledge:['Knowledge and retrieval','Connect permitted enterprise sources; retrieve and cite evidence where applicable.','Plan indexing, document lifecycle, permission filtering and quality evaluation.','/products/intellicosql/','IntelliCoSQL'],
+    data:['Data and infrastructure','Integrate governed databases, enterprise systems and cloud or private infrastructure.','Assess network boundaries, data residency, lifecycle, backups and operations.','/services/ai-data-center/','AI data center services']
   };
   function init() {
     const $=id=>document.getElementById(id), all=s=>Array.from(document.querySelectorAll(s));
@@ -69,7 +69,7 @@
       const b=e.target.closest('[data-inquiry]');if(b)inquiry('I would like to discuss '+b.dataset.inquiry+'.');
     });
     const select=$('eai-lab-select'), scenario=$('eai-lab-input'), out=$('eai-lab-output');
-    function clearLab(){out.replaceChildren(el('h4','Ready to simulate'),el('p','Run the selected fictional scenario to see the decision and workflow.'));}
+    function clearLab(){out.replaceChildren(el('h4','Your result appears here'),el('p','Choose an example and select Show result.'));}
     function scenarios(){scenario.replaceChildren(...labs[select.value].map((s,i)=>{const o=el('option',s[0]);o.value=String(i);return o;}));clearLab();}
     select.addEventListener('change',scenarios);scenario.addEventListener('change',clearLab);
     $('eai-lab-run').addEventListener('click',()=>{
@@ -80,8 +80,8 @@
     function chooseLayer(key){
       const a=architecture[key];if(!a)return;
       all('[data-arch]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.arch===key)));
-      const link=el('a','Explore related service or product →');link.href=a[3];link.className='eai-link';
-      $('eai-arch-detail').replaceChildren(el('h3',a[0]),el('p',a[1]),el('h4','Integration considerations'),el('p',a[2]),link);
+      const link=el('a','See '+a[4]);link.href=a[3];link.className='eai-link';
+      $('eai-arch-detail').replaceChildren(el('h3',a[0]),el('p',a[1]),el('h4','What to plan'),el('p',a[2]),link);
     }
     all('[data-arch]').forEach(b=>b.addEventListener('click',()=>chooseLayer(b.dataset.arch)));chooseLayer('control');
     const ranges=all('[data-rating]');
@@ -94,8 +94,10 @@
       $('eai-roadmap').replaceChildren(...a.priorities.map(t=>el('li',t)));
       return a;
     }
-    ranges.forEach(r=>r.addEventListener('input',update));update();
+    let rated=false; /* no score is shown until the visitor rates something */
+    ranges.forEach(r=>r.addEventListener('input',()=>{rated=true;$('eai-score-live').hidden=false;update();}));
     $('eai-readiness-inquiry').addEventListener('click',()=>{
+      if(!rated){inquiry('I would like to discuss my AI readiness roadmap.','Enterprise AI / GenAI');return;}
       const a=update(),ratings=getRatings();
       inquiry('I would like to discuss my AI readiness roadmap. Self-assessment: '+a.score+'% ('+a.title+').\n'+dimensions.map((d,i)=>d+': '+ratings[i]+'/5').join('; ')+'.\nPriorities: '+a.priorities.join(' '),'Enterprise AI / GenAI');
     });
