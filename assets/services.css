@@ -1,0 +1,4 @@
+/* Shared by the services pages: one alignment, one rhythm, readable text. */
+.wrap,.container{width:100%!important;max-width:1320px!important;margin-inline:auto!important;padding-inline:28px!important}
+body .reveal,body .fade-up{opacity:1!important;transform:none!important}
+@media(max-width:700px){.wrap,.container{padding-inline:18px!important}}
