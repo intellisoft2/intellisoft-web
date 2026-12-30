@@ -1,4 +1,4 @@
-/* Shared by the services pages: one alignment, one rhythm, readable text. */
-.wrap,.container{width:100%!important;max-width:1320px!important;margin-inline:auto!important;padding-inline:28px!important}
+/* Shared by the services pages and commercial case studies: one alignment, one rhythm, readable text. */
+.wrap,.container,.amgen-wrap,.cf-wrap,.hm-container,.gc-container{width:100%!important;max-width:1320px!important;margin-inline:auto!important;padding-inline:28px!important}
 body .reveal,body .fade-up{opacity:1!important;transform:none!important}
-@media(max-width:700px){.wrap,.container{padding-inline:18px!important}}
+@media(max-width:700px){.wrap,.container,.amgen-wrap,.cf-wrap,.hm-container,.gc-container{padding-inline:18px!important}}
